@@ -156,6 +156,20 @@ npm run deploy
 
 Sırayla `levels:check`, tip kontrolü ve testler, derleme çalışır; `levels/` altındaki değişiklikler commit'lenir ve `main` dalı GitHub'a gönderilir. Yayını GitHub Actions yapar (1–2 dakika). Kod değişikliği commit'lenmemişse komut durur.
 
+## Analiz
+
+```bash
+npm run analyze
+```
+
+Sheet'teki `events` sekmesini çeker, `isTest` satırlarını ayırır ve şunları yazar:
+
+- `analysis/report.md`: level, sürüm ve varyant bazında tablo (medyan deneme, ilk denemede geçme, kazanırken kalan süre, orta faz payı, "az kaldı" kayıpları, ghost kullanımı, inceleme süresi, geç oranı), deneyimli / yeni oyuncu kesitleri, varyantlar yan yana, `predictedIndex` ile medyan deneme, huni ve level içi tempo. Oyuncu sayısı 10'un altındaki satırlar `*` ile işaretlenir.
+- `analysis/levels.csv` ve `analysis/events.csv`.
+- `analysis/charts/*.svg`: medyan deneme, huni, tahmini zorluk, level başına tempo eğrisi.
+
+Kendi test oyunlarını görmek için `npm run analyze -- --test` (yalnızca `isTest=true` satırları). Yerel bir JSON dosyasından çalıştırmak için `npm run analyze -- --source dosya.json`.
+
 ## Komutlar
 
 | Komut | Ne yapar |
@@ -168,9 +182,9 @@ Sırayla `levels:check`, tip kontrolü ve testler, derleme çalışır; `levels/
 | `npm run preview` | Derlenmiş sürümü yerelde açar |
 | `npm run levels:pull` | Sheet'ten level'ları çeker, `levels/levels.json` yazar |
 | `npm run deploy` | Kontrol, derleme, levels commit'i ve push; GitHub Actions yayınlar |
+| `npm run analyze` | Olayları çeker, `analysis/` altına rapor, CSV ve grafik yazar |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
 
-4. aşamada eklenecek: `npm run analyze`.
 
 ## Klasörler
 

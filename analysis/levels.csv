@@ -1,0 +1,2 @@
+order,levelId,variant,version,players,attempts,medianAttempts,targetMedianAttempts,firstTryPass,targetFirstTryPass,timeLeftMedianMs,timeLeftP10Ms,midPhaseShare,nearMissLossRate,ghostUseRate,preTouchMedianMs,skipRate,predictedIndex,smallSample
+1,L01,a,1,2,3,1,,1,,36855.85000014305,34585.33000025749,,0,0,8939,0.5,,true
