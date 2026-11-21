@@ -1,0 +1,29 @@
+{
+  "index": [
+    {
+      "levelId": "L01", "order": "1", "variant": "a", "version": "1", "status": "draft", "sheet": "L01",
+      "width": "4", "height": "5", "timeLimitSec": "40", "section": "warmup", "targetMedianAttempts": "1",
+      "targetFirstTryPass": "0.9", "predictedIndex": "1", "intent": "Mock: 1. aşama test level'ı", "notes": ""
+    },
+    {
+      "levelId": "L02", "order": "2", "variant": "a", "version": "1", "status": "draft", "sheet": "L02",
+      "width": "2", "height": "1", "timeLimitSec": "10", "section": "warmup", "intent": "Hatalı örnek"
+    }
+  ],
+  "sheets": {
+    "L01": [
+      ["", "r", "r", "", "", ""],
+      ["", "r1", "r1", "b1", ".", "b"],
+      ["g2", "g1", ".", "b1", ".", "b"],
+      ["g2", "g1", "y1", "y1", ".", "y"],
+      ["", "p1", "p1", "r2", ".", ""],
+      ["", ".", ".", "r2", ".", ""],
+      ["", "p", "p", "r5", "", ""]
+    ],
+    "L02": [
+      ["", "", "", ""],
+      ["", "r1", "x7", ""],
+      ["", "", "", ""]
+    ]
+  }
+}

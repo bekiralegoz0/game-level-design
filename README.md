@@ -78,6 +78,66 @@ Sonraki her yayın için yalnızca push yeterlidir:
 git push
 ```
 
+## Google Sheet ve Apps Script
+
+Level'lar tek bir Google Sheet'te tutulur. Sheet'e bağlı bir Apps Script web uygulaması level'ları JSON olarak verir ve olay satırlarını yazar. Bu adımları kendi Google hesabında bir kez yaparsın.
+
+### 1. Sheet'i oluştur
+
+1. Google Drive'da yeni bir Google Sheet aç, adını ver (örn. "Ghost Block levels").
+2. Menüden **Uzantılar → Apps Script**'i aç.
+3. Açılan editörde `Code.gs` içeriğini sil, bu repodaki `tools/sheets/Code.gs` dosyasının tamamını yapıştır, kaydet.
+4. Editörün üstündeki fonksiyon listesinden `setupTemplate` seç ve **Çalıştır**'a bas. İlk çalıştırmada izin ister; kendi hesabınla onayla.
+5. Sheet'e dön: `index`, `events` ve `README` sekmeleri oluşmuş olmalı. `README` sekmesi hücre kodlarını anlatır.
+
+### 2. Web uygulaması olarak dağıt
+
+1. Apps Script editöründe **Dağıt → Yeni dağıtım**.
+2. Tür olarak **Web uygulaması** seç.
+3. "Şu kullanıcı olarak çalıştır": **Ben**. "Erişimi olanlar": **Herkes**.
+4. **Dağıt**'a bas, çıkan **Web uygulaması URL'sini** kopyala (`https://script.google.com/macros/s/.../exec` biçiminde).
+5. Repodaki `levels/source.json` dosyasını aç, `url` değerine bu adresi yaz.
+
+Kodu sonradan değiştirirsen **Dağıt → Dağıtımları yönet → kalem simgesi → Sürüm: Yeni sürüm → Dağıt** ile güncelle. URL değişmez.
+
+Kontrol: tarayıcıda `URL?action=levels` adresini aç; `{"index":[],"sheets":{}...}` gibi bir JSON görmelisin.
+
+### 3. Level çizme
+
+- `index` sekmesine her level ve varyant için bir satır yaz. Zorunlu sütunlar: `levelId`, `order`, `variant`, `version`, `status` (draft ya da live), `sheet` (ızgara sekmesinin adı), `width`, `height`, `timeLimitSec`. Brief sütunları: `section`, `targetMedianAttempts`, `targetFirstTryPass`, `predictedIndex`, `intent`, `notes`.
+- Her level için `sheet` sütununda yazdığın adla bir sekme aç (`L01`, `L07b` gibi). Tahta **B2** hücresinden başlar; A sütunu, 1. satır, tahtanın sağındaki sütun ve altındaki satır çerçevedir. Çıkışlar çerçeveye yazılır.
+
+Hücre kodları:
+
+| Kod | Anlam |
+|---|---|
+| boş ya da `.` | zemin |
+| `#` | duvar |
+| `r1`, `b2`, `g3`, `y1`, `p2` | blok: renk harfi (r kırmızı, b mavi, g yeşil, y sarı, p mor) + numara. Aynı kodlu hücreler tek bloktur |
+| `r1*` | ghost: blok koduna yıldız, bloğun her hücresinde |
+| `r` | çerçevede kırmızı çıkış. Bitişik aynı kodlu çerçeve hücreleri tek çıkıştır |
+| `r3` | Ice Door: çıkış rengi + sayı |
+| `#r>` | iç duvarda çıkış: `#` + renk (+ Ice Door sayısı) + yön oku (`^` `v` `<` `>`, bloğun gidiş yönü) |
+| `S2` | Shutter: hücreye ikinci kelime olarak, örn. `g3 S2`. Aynı kodlu hücreler bölgeyi oluşturur, dikdörtgen olmalı. Aynı sayılı iki örtü: `S2a`, `S2b` |
+
+### 4. Tasarımcı modunda dene
+
+Oyunu `?design=1` ile aç (yerelde `http://localhost:5173/?design=1`, yayında `.../?design=1`). Sayfa level'ları doğrudan Sheet'ten okur, üstte level seçici ve brief alanları, altında çözücü sonucu görünür. Hatalı çizim varsa hücre adresiyle listelenir (örn. `L07b!C4: 'x9' bilinmeyen kod`). Sheet'i değiştirdikten sonra **Yenile**'ye bas. Bu modda olay kaydı yapılmaz.
+
+### 5. Level'ları projeye çek
+
+```bash
+npm run levels:pull
+```
+
+Sheet'i okur, doğrular ve `levels/levels.json` dosyasını yazar. Yayındaki (`live`) bir level'ın yerleşimi değişmiş ama `version` artmamışsa durur ve hangi level olduğunu söyler. Yayınlanan her sürümün kopyası `levels/history/` altına yazılır.
+
+```bash
+npm run levels:check
+```
+
+`levels/levels.json` içindeki her level'ı çözer ve `levels/report.md` raporunu yazar. Çözülemeyen ya da hatalı level varsa durur.
+
 ## Komutlar
 
 | Komut | Ne yapar |
@@ -88,9 +148,10 @@ git push
 | `npm run check` | Tip kontrolü ve testler birlikte |
 | `npm run build` | `dist/` altına yayın derlemesi |
 | `npm run preview` | Derlenmiş sürümü yerelde açar |
+| `npm run levels:pull` | Sheet'ten level'ları çeker, `levels/levels.json` yazar |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
 
-2. aşamada eklenecek: `npm run levels:pull`. 3. aşamada: `npm run deploy`. 4. aşamada: `npm run analyze`.
+3. aşamada: `npm run deploy`. 4. aşamada: `npm run analyze`.
 
 ## Klasörler
 
@@ -102,6 +163,6 @@ levels/        2. aşamadan itibaren levels.json ve rapor.
 tools/         2. aşamadan itibaren araçlar ve Apps Script.
 ```
 
-## 1. aşama notu
+## Not
 
-Oyun şimdilik `tests/fixtures/phase1-ice-door.json` dosyasındaki tek test level'ını açar. 2. aşamada level'lar Google Sheet'ten gelecek.
+`levels/levels.json` yoksa oyun `tests/fixtures/phase1-ice-door.json` test level'ını açar. 3. aşamaya kadar normal mod yalnızca ilk level'ı oynatır.

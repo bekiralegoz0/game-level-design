@@ -1,0 +1,137 @@
+// Ghost Block prototipi: Google Sheet web uygulaması.
+// doGet: ?action=levels -> index satırları ve ızgara sekmeleri (ham hücreler).
+//        ?action=events -> events sekmesindeki satırlar.
+// doPost: gövdedeki olay(lar)ı events sekmesine ekler. Eşzamanlı yazma için kilit kullanır.
+// Dağıtım adımları README.md'de.
+
+var INDEX_SHEET = 'index';
+var EVENTS_SHEET = 'events';
+var README_SHEET = 'README';
+
+var INDEX_FIELDS = [
+  'levelId', 'order', 'variant', 'version', 'status', 'sheet', 'width', 'height', 'timeLimitSec',
+  'section', 'targetMedianAttempts', 'targetFirstTryPass', 'predictedIndex', 'intent', 'notes',
+];
+
+var EVENT_FIELDS = [
+  'ts', 'playerId', 'sessionId', 'build', 'isTest', 'experienced', 'event', 'levelId', 'levelVersion',
+  'variant', 'order', 'attemptNo', 'result', 'preTouchMs', 'durationMs', 'moves', 'timeLeftMs',
+  'blocksLeft', 'exitTimesMs', 'lastGateOpenMs', 'ghostPasses', 'device', 'receivedAt',
+];
+
+function doGet(e) {
+  var action = (e && e.parameter && e.parameter.action) || 'levels';
+  var body;
+  if (action === 'levels') body = readLevels();
+  else if (action === 'events') body = readEvents();
+  else body = { error: 'Bilinmeyen action: ' + action };
+  return json_(body);
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var events = Array.isArray(data) ? data : data.events ? data.events : [data];
+    var sheet = ensureSheet_(EVENTS_SHEET, EVENT_FIELDS);
+    var now = new Date().toISOString();
+    var rows = events.map(function (ev) {
+      return EVENT_FIELDS.map(function (f) {
+        if (f === 'receivedAt') return now;
+        var v = ev[f];
+        if (v === undefined || v === null) return '';
+        if (typeof v === 'object') return JSON.stringify(v);
+        return v;
+      });
+    });
+    if (rows.length > 0) {
+      sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, EVENT_FIELDS.length).setValues(rows);
+    }
+    return json_({ ok: true, added: rows.length });
+  } catch (err) {
+    return json_({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function readLevels() {
+  var ss = SpreadsheetApp.getActive();
+  var idx = ss.getSheetByName(INDEX_SHEET);
+  if (!idx) return { error: "'" + INDEX_SHEET + "' sekmesi yok. Önce setupTemplate çalıştırın." };
+  var values = idx.getDataRange().getDisplayValues();
+  if (values.length < 2) return { index: [], sheets: {}, fetchedAt: new Date().toISOString() };
+  var header = values[0].map(function (h) { return String(h).trim(); });
+  var rows = [];
+  for (var i = 1; i < values.length; i++) {
+    var row = values[i];
+    var empty = row.every(function (v) { return String(v).trim() === ''; });
+    if (empty) continue;
+    var obj = {};
+    header.forEach(function (h, j) { if (h) obj[h] = String(row[j] === undefined ? '' : row[j]); });
+    rows.push(obj);
+  }
+  var sheets = {};
+  rows.forEach(function (r) {
+    var name = String(r.sheet || '').trim();
+    if (!name || sheets[name]) return;
+    var sh = ss.getSheetByName(name);
+    if (sh) sheets[name] = sh.getDataRange().getDisplayValues();
+  });
+  return { index: rows, sheets: sheets, fetchedAt: new Date().toISOString() };
+}
+
+function readEvents() {
+  var sheet = SpreadsheetApp.getActive().getSheetByName(EVENTS_SHEET);
+  if (!sheet) return { events: [] };
+  var values = sheet.getDataRange().getValues();
+  if (values.length < 2) return { events: [] };
+  var header = values[0];
+  var events = [];
+  for (var i = 1; i < values.length; i++) {
+    var obj = {};
+    header.forEach(function (h, j) { obj[h] = values[i][j]; });
+    events.push(obj);
+  }
+  return { events: events };
+}
+
+/** Bir kez elle çalıştırılır: index, events ve README sekmelerini başlıklarıyla oluşturur. */
+function setupTemplate() {
+  ensureSheet_(INDEX_SHEET, INDEX_FIELDS);
+  ensureSheet_(EVENTS_SHEET, EVENT_FIELDS);
+  var readme = ensureSheet_(README_SHEET, ['Hücre kodları']);
+  var lines = [
+    ['Her level bir sekmedir (L01 … L16, L07a/L07b/L07c). Tahta B2 hücresinden başlar; A sütunu, 1. satır ve tahtanın sağındaki sütun ile altındaki satır çerçevedir.'],
+    ['Genişlik ve yükseklik index sekmesindeki width/height sütunlarından okunur.'],
+    [''],
+    ['Kod', 'Anlam'],
+    ['boş ya da .', 'zemin'],
+    ['#', 'duvar'],
+    ['r1 b2 g3 y1 p2', 'blok: renk harfi (r b g y p) + numara. Aynı kodlu hücreler tek bloktur'],
+    ['r1*', 'ghost: blok koduna yıldız (bloğun her hücresinde)'],
+    ['r', 'çerçevede kırmızı çıkış. Bitişik aynı kodlu çerçeve hücreleri tek çıkıştır'],
+    ['r3', 'Ice Door: çıkış rengi + sayı'],
+    ['#r>', 'iç duvarda çıkış: # + renk (+ Ice Door sayısı) + yön oku (^ v < >, bloğun gidiş yönü)'],
+    ['S2', 'Shutter: hücreye ikinci kelime olarak, örn. "g3 S2". Aynı kodlu hücreler bölgeyi oluşturur, dikdörtgen olmalı. Aynı sayılı iki örtü: S2a, S2b'],
+  ];
+  readme.getRange(2, 1, lines.length, 2).setValues(lines.map(function (l) { return [l[0] || '', l[1] || '']; }));
+}
+
+function ensureSheet_(name, header) {
+  var ss = SpreadsheetApp.getActive();
+  var sheet = ss.getSheetByName(name);
+  if (!sheet) sheet = ss.insertSheet(name);
+  var first = sheet.getRange(1, 1, 1, header.length).getValues()[0];
+  var hasHeader = first.some(function (v) { return String(v).trim() !== ''; });
+  if (!hasHeader) {
+    sheet.getRange(1, 1, 1, header.length).setValues([header]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function json_(body) {
+  return ContentService.createTextOutput(JSON.stringify(body)).setMimeType(ContentService.MimeType.JSON);
+}

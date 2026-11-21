@@ -14,6 +14,16 @@
       <div id="timer" class="timer">0:00</div>
       <button id="restart" class="restart" type="button" aria-label="Yeniden başlat">↻</button>
     </header>
+    <section id="designer" class="designer hidden">
+      <div class="designer-row">
+        <select id="design-level"></select>
+        <button id="design-reload" type="button">Yenile</button>
+      </div>
+      <div id="design-status" class="designer-status"></div>
+      <div id="design-brief" class="designer-brief"></div>
+      <div id="design-solver" class="designer-solver"></div>
+      <pre id="design-errors" class="designer-errors"></pre>
+    </section>
     <main class="stage">
       <canvas id="board" class="board"></canvas>
     </main>

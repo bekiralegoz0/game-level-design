@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm test",
-    "levels:check": "tsx tools/levels-check.ts"
+    "levels:check": "tsx tools/levels-check.ts",
+    "levels:pull": "tsx tools/levels-pull.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
