@@ -131,6 +131,10 @@ function drawBlock(
     // Komşu hücrelerle birleştir.
     if (cellSet.has(`${c.x + 1},${c.y}`)) ctx.fillRect(px + L.cell - inset - r, py + inset, 2 * inset + 2 * r, L.cell - 2 * inset);
     if (cellSet.has(`${c.x},${c.y + 1}`)) ctx.fillRect(px + inset, py + L.cell - inset - r, L.cell - 2 * inset, 2 * inset + 2 * r);
+    // 2x2 ve daha büyük bloklarda dört hücrenin kesiştiği köşe boşluğunu kapat.
+    if (cellSet.has(`${c.x + 1},${c.y}`) && cellSet.has(`${c.x},${c.y + 1}`) && cellSet.has(`${c.x + 1},${c.y + 1}`)) {
+      ctx.fillRect(px + L.cell - inset - r, py + L.cell - inset - r, 2 * inset + 2 * r, 2 * inset + 2 * r);
+    }
   }
   if (block.ghost) {
     ctx.globalAlpha = alpha * 0.5;

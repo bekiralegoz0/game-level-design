@@ -29,27 +29,23 @@ function isCell(v: unknown): v is Cell {
   return isObj(v) && isInt(v.x) && isInt(v.y);
 }
 
-/** İzin verilen şekiller: 1x1, 1x2, 2x1, 1x3, 3x1, 2x2 ve 3 hücreli L (dört yön). */
-function shapeAllowed(cells: Cell[]): boolean {
-  const minX = Math.min(...cells.map((c) => c.x));
-  const minY = Math.min(...cells.map((c) => c.y));
-  const key = cells
-    .map((c) => `${c.x - minX},${c.y - minY}`)
-    .sort()
-    .join(' ');
-  const allowed = new Set([
-    '0,0',
-    '0,0 1,0',
-    '0,0 0,1',
-    '0,0 1,0 2,0',
-    '0,0 0,1 0,2',
-    '0,0 0,1 1,0 1,1',
-    '0,0 0,1 1,0',
-    '0,0 0,1 1,1',
-    '0,0 1,0 1,1',
-    '0,1 1,0 1,1',
-  ]);
-  return allowed.has(key);
+/** Hücreler kenardan bitişik tek parça mı. */
+function shapeConnected(cells: Cell[]): boolean {
+  const key = (c: Cell): string => `${c.x},${c.y}`;
+  const all = new Set(cells.map(key));
+  const seen = new Set<string>([key(cells[0]!)]);
+  const queue = [cells[0]!];
+  while (queue.length > 0) {
+    const c = queue.shift()!;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      const n = { x: c.x + dx, y: c.y + dy };
+      if (all.has(key(n)) && !seen.has(key(n))) {
+        seen.add(key(n));
+        queue.push(n);
+      }
+    }
+  }
+  return seen.size === cells.length;
 }
 
 export function validateLevel(input: unknown): ValidationResult {
@@ -100,8 +96,8 @@ export function validateLevel(input: unknown): ValidationResult {
       errors.push(`${id}: blok ${b.id} hücre listesi geçersiz`);
       return;
     }
-    if (!shapeAllowed(b.cells as Cell[])) {
-      errors.push(`${id}: blok ${b.id} şekli desteklenmiyor (${(b.cells as Cell[]).length} hücre). İzin verilen: 1x1, 1x2, 2x1, 1x3, 3x1, 2x2, L`);
+    if (!shapeConnected(b.cells as Cell[])) {
+      errors.push(`${id}: blok ${b.id} hücreleri bitişik değil; bir blok tek parça olmalı`);
     }
     if (b.ghost !== undefined && typeof b.ghost !== 'boolean') errors.push(`${id}: blok ${b.id} 'ghost' true/false olmalı`);
   });

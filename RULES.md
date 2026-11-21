@@ -12,7 +12,7 @@ Kural motoru yalnızca bu dosyaya göre yazılır. Tüm maddeler proje sahibi ta
 ## 2. Bloklar
 
 - Bloklar bir ya da birden çok hücreden oluşur. Döndürülemezler.
-- Prototipteki şekiller: 1x1, 1x2, 2x1, 1x3, 3x1, 2x2 ve L.
+- Prototipteki temel şekiller: 1x1, 1x2, 2x1, 1x3, 3x1, 2x2 ve L. Bunların dışında, hücreleri kenardan bitişik olan her şekil (büyük L, 2x3, 2x4 gibi) de kullanılabilir (netleştirme 12).
 - Beş renk kullanılır ve renkler birbirinden kolay ayrılır. Birbirine yakın iki ton (örneğin iki ayrı mavi) kullanılmaz.
 
 ## 3. Hareket
@@ -97,6 +97,7 @@ Aşağıdaki maddeler 1. aşama başında sorulmuş ve proje sahibi tarafından 
 - Duvar hücre bazlıdır. Her hücre ya zemindir ya duvardır.
 - Çıkış, zeminin duvara ya da tahta dışına baktığı her kenara konabilir; iç duvarlar dahil.
 - L bloğu 3 hücredir (2x2 eksi bir köşe). Tasarımcı dört yönde de yerleştirebilir, oyun içinde dönmez.
+- Blok şekli serbesttir: hücreleri kenardan bitişik olduğu sürece her boyut ve biçim olabilir. Temel liste yalnızca öneri. (2. aşamada, Block Out referans level'ı için eklendi.)
 - Renk adları: red, blue, green, yellow, purple.
 
 ### Hareket

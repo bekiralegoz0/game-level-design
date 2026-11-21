@@ -131,5 +131,547 @@
     "brief": {
       "section": "warmup"
     }
+  },
+  {
+    "levelId": "L75",
+    "order": 75,
+    "variant": "a",
+    "version": 1,
+    "status": "draft",
+    "width": 7,
+    "height": 12,
+    "walls": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 5,
+        "y": 0
+      },
+      {
+        "x": 6,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 5,
+        "y": 1
+      },
+      {
+        "x": 6,
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 6,
+        "y": 2
+      },
+      {
+        "x": 0,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 0,
+        "y": 5
+      },
+      {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 6,
+        "y": 5
+      },
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 7
+      },
+      {
+        "x": 1,
+        "y": 7
+      },
+      {
+        "x": 2,
+        "y": 7
+      },
+      {
+        "x": 3,
+        "y": 7
+      },
+      {
+        "x": 4,
+        "y": 7
+      },
+      {
+        "x": 5,
+        "y": 7
+      },
+      {
+        "x": 6,
+        "y": 7
+      },
+      {
+        "x": 0,
+        "y": 8
+      },
+      {
+        "x": 6,
+        "y": 8
+      }
+    ],
+    "blocks": [
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 2,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "color": "red",
+        "cells": [
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "r4",
+        "color": "red",
+        "cells": [
+          {
+            "x": 1,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "color": "green",
+        "cells": [
+          {
+            "x": 2,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "id": "r5",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "id": "g3",
+        "color": "green",
+        "cells": [
+          {
+            "x": 4,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "id": "r6",
+        "color": "red",
+        "cells": [
+          {
+            "x": 5,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "id": "p1",
+        "color": "purple",
+        "cells": [
+          {
+            "x": 0,
+            "y": 9
+          },
+          {
+            "x": 0,
+            "y": 10
+          },
+          {
+            "x": 0,
+            "y": 11
+          },
+          {
+            "x": 1,
+            "y": 11
+          }
+        ]
+      },
+      {
+        "id": "y2",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 1,
+            "y": 9
+          },
+          {
+            "x": 2,
+            "y": 9
+          },
+          {
+            "x": 1,
+            "y": 10
+          },
+          {
+            "x": 2,
+            "y": 10
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "color": "purple",
+        "cells": [
+          {
+            "x": 3,
+            "y": 9
+          },
+          {
+            "x": 4,
+            "y": 9
+          }
+        ]
+      },
+      {
+        "id": "b3",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 5,
+            "y": 9
+          },
+          {
+            "x": 6,
+            "y": 9
+          }
+        ]
+      },
+      {
+        "id": "g4",
+        "color": "green",
+        "cells": [
+          {
+            "x": 3,
+            "y": 10
+          },
+          {
+            "x": 4,
+            "y": 10
+          }
+        ]
+      },
+      {
+        "id": "b4",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 5,
+            "y": 10
+          },
+          {
+            "x": 6,
+            "y": 10
+          },
+          {
+            "x": 6,
+            "y": 11
+          }
+        ]
+      },
+      {
+        "id": "b5",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 2,
+            "y": 11
+          }
+        ]
+      },
+      {
+        "id": "r7",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 11
+          },
+          {
+            "x": 4,
+            "y": 11
+          },
+          {
+            "x": 5,
+            "y": 11
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "yellow",
+        "side": "top",
+        "x": 2,
+        "y": 0,
+        "length": 3,
+        "iceCount": 3
+      },
+      {
+        "id": "e2",
+        "color": "green",
+        "side": "left",
+        "x": 1,
+        "y": 2,
+        "length": 2,
+        "iceCount": 2
+      },
+      {
+        "id": "e3",
+        "color": "blue",
+        "side": "right",
+        "x": 5,
+        "y": 2,
+        "length": 2
+      },
+      {
+        "id": "e4",
+        "color": "red",
+        "side": "bottom",
+        "x": 2,
+        "y": 5,
+        "length": 3,
+        "iceCount": 1
+      },
+      {
+        "id": "e5",
+        "color": "red",
+        "side": "top",
+        "x": 2,
+        "y": 8,
+        "length": 3,
+        "iceCount": 7
+      },
+      {
+        "id": "e6",
+        "color": "purple",
+        "side": "left",
+        "x": 0,
+        "y": 9,
+        "length": 3,
+        "iceCount": 7
+      },
+      {
+        "id": "e7",
+        "color": "blue",
+        "side": "right",
+        "x": 6,
+        "y": 9,
+        "length": 1,
+        "iceCount": 7
+      },
+      {
+        "id": "e8",
+        "color": "yellow",
+        "side": "bottom",
+        "x": 1,
+        "y": 11,
+        "length": 2,
+        "iceCount": 7
+      },
+      {
+        "id": "e9",
+        "color": "green",
+        "side": "bottom",
+        "x": 3,
+        "y": 11,
+        "length": 2,
+        "iceCount": 7
+      },
+      {
+        "id": "e10",
+        "color": "blue",
+        "side": "bottom",
+        "x": 5,
+        "y": 11,
+        "length": 2,
+        "iceCount": 7
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 120,
+    "brief": {
+      "section": "reference",
+      "intent": "Block Out L75 kopyası, referans. Lift, Connected ve Arrow düşürüldü; turuncu bloklar mavi; alt kapılar 7."
+    }
   }
 ]

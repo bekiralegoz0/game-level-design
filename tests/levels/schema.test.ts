@@ -27,11 +27,17 @@ describe('level şeması', () => {
     expect(validateLevel(lv).errors.join('\n')).toMatch(/A.*pink/);
   });
 
-  it('desteklenmeyen blok şekli hata verir', () => {
-    const lv = board(['AAAA'], { A: 'red' }, { exits: [exit('e', 'red', 'left', 0, 0)] });
-    expect(validateLevel(lv).errors.join('\n')).toMatch(/A.*şekl/);
-    const l4 = board(['A..', 'AAA'], { A: 'red' }, { exits: [exit('e', 'red', 'left', 0, 0)] });
-    expect(validateLevel(l4).errors.join('\n')).toMatch(/A.*şekl/);
+  it('hücreleri bitişik olmayan blok hata verir', () => {
+    const lv = board(['A.A'], { A: 'red' }, { exits: [exit('e', 'red', 'left', 0, 0)] });
+    expect(validateLevel(lv).errors.join('\n')).toMatch(/A.*bitişik/);
+  });
+
+  it('büyük ve düzensiz şekiller geçer: 2x3, 5 hücreli L, 1x4', () => {
+    const lv = board(['AAAA.', 'BBB..', 'BBBC.', 'C..C.', 'CCCC.'], { A: 'red', B: 'blue', C: 'green' }, {
+      exits: [exit('e1', 'red', 'top', 0, 0, 4), exit('e2', 'blue', 'left', 0, 1, 2), exit('e3', 'green', 'bottom', 0, 4, 4)],
+    });
+    lv.blocks.find((b) => b.id === 'C')!.cells = [{ x: 3, y: 2 }, { x: 3, y: 3 }, { x: 3, y: 4 }, { x: 2, y: 4 }, { x: 1, y: 4 }, { x: 0, y: 4 }, { x: 0, y: 3 }];
+    expect(validateLevel(lv).errors).toEqual([]);
   });
 
   it('izin verilen şekiller geçer: 1x1, 1x2, 2x1, 1x3, 3x1, 2x2, L', () => {
