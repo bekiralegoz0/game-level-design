@@ -1,0 +1,65 @@
+// Level ve oyun durumu tipleri. Saf veri, DOM yok.
+
+export type Color = 'red' | 'blue' | 'green' | 'yellow' | 'purple';
+
+export type Side = 'top' | 'bottom' | 'left' | 'right';
+
+export interface Cell {
+  x: number;
+  y: number;
+}
+
+export interface BlockDef {
+  id: string;
+  color: Color;
+  /** Tahtadaki mutlak hücreler. */
+  cells: Cell[];
+  ghost?: boolean;
+}
+
+export interface ExitDef {
+  id: string;
+  color: Color;
+  side: Side;
+  /** Çıkışın bağlı olduğu ilk zemin hücresi. top/bottom için x boyunca, left/right için y boyunca uzar. */
+  x: number;
+  y: number;
+  length: number;
+  /** Ice Door: açılması için gereken toplam çıkış sayısı. */
+  iceCount?: number;
+}
+
+export interface LevelDef {
+  levelId: string;
+  order: number;
+  variant: string;
+  version: number;
+  status: 'draft' | 'live';
+  width: number;
+  height: number;
+  walls: Cell[];
+  blocks: BlockDef[];
+  exits: ExitDef[];
+  timeLimitSec: number;
+}
+
+export interface BlockState {
+  id: string;
+  color: Color;
+  ghost: boolean;
+  /** Bloğun sol üst köşesine göre hücreler (min x ve min y sıfır). */
+  shape: Cell[];
+  x: number;
+  y: number;
+  exited: boolean;
+}
+
+export type GameStatus = 'playing' | 'won';
+
+export interface GameState {
+  level: LevelDef;
+  blocks: BlockState[];
+  exitedCount: number;
+  moves: number;
+  status: GameStatus;
+}
