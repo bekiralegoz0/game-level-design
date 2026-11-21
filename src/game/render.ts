@@ -1,5 +1,6 @@
 
 import { exitCells, exitRemaining, sideDelta } from '../core/exits';
+import { isBlockHidden, isShutterOpen, shutterRemaining } from '../core/shutter';
 import type { BlockState, Color, ExitDef, GameState, LevelDef } from '../core/types';
 import type { ExitEvent, Session } from './session';
 
@@ -14,6 +15,8 @@ export const COLORS: Record<Color, string> = {
 const FLOOR = '#ece9e2';
 const ICE = '#bfe3f5';
 const ICE_TEXT = '#1b3a4b';
+const SHUTTER = '#6b7385';
+const SHUTTER_TEXT = '#f2f2f2';
 
 /** Çıkış şeritleri için tahta çevresinde bırakılan pay (hücre). */
 export const MARGIN = 0.6;
@@ -142,6 +145,31 @@ function drawBlock(
   ctx.restore();
 }
 
+function drawShutters(ctx: CanvasRenderingContext2D, state: GameState, L: Layout): void {
+  for (const s of state.level.shutters ?? []) {
+    if (isShutterOpen(state, s)) continue;
+    const inset = L.cell * 0.04;
+    const x = L.ox + s.x * L.cell + inset;
+    const y = L.oy + s.y * L.cell + inset;
+    const w = s.w * L.cell - 2 * inset;
+    const h = s.h * L.cell - 2 * inset;
+    ctx.fillStyle = SHUTTER;
+    roundRect(ctx, x, y, w, h, L.cell * 0.14);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([L.cell * 0.18, L.cell * 0.12]);
+    roundRect(ctx, x + 4, y + 4, w - 8, h - 8, L.cell * 0.1);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = SHUTTER_TEXT;
+    ctx.font = `bold ${Math.round(L.cell * 0.42)}px -apple-system, Segoe UI, Roboto, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(shutterRemaining(state, s)), x + w / 2, y + h / 2 + 1);
+  }
+}
+
 export function draw(
   canvas: HTMLCanvasElement,
   session: Session,
@@ -159,10 +187,11 @@ export function draw(
   for (const exit of state.level.exits) drawExit(ctx, state, exit, L);
   const dragging = session.drag;
   for (const block of state.blocks) {
-    if (block.exited) continue;
+    if (block.exited || isBlockHidden(state, block)) continue;
     if (dragging && dragging.blockId === block.id) continue;
     drawBlock(ctx, block, block.x, block.y, L);
   }
+  drawShutters(ctx, state, L);
   for (const a of anims) {
     const t = Math.min(1, (nowMs - a.startMs) / EXIT_ANIM_MS);
     const d = sideDelta[a.exit.side];

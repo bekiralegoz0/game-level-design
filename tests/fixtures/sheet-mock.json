@@ -1,29 +1,193 @@
 {
   "index": [
     {
-      "levelId": "L01", "order": "1", "variant": "a", "version": "1", "status": "draft", "sheet": "L01",
-      "width": "4", "height": "5", "timeLimitSec": "40", "section": "warmup", "targetMedianAttempts": "1",
-      "targetFirstTryPass": "0.9", "predictedIndex": "1", "intent": "Mock: 1. aşama test level'ı", "notes": ""
+      "levelId": "L01",
+      "order": "1",
+      "variant": "a",
+      "version": "1",
+      "status": "draft",
+      "sheet": "L01",
+      "width": "4",
+      "height": "5",
+      "timeLimitSec": "40",
+      "section": "warmup",
+      "targetMedianAttempts": "1",
+      "targetFirstTryPass": "0.9",
+      "predictedIndex": "1",
+      "intent": "Mock: 1. aşama test level'ı",
+      "notes": ""
     },
     {
-      "levelId": "L02", "order": "2", "variant": "a", "version": "1", "status": "draft", "sheet": "L02",
-      "width": "2", "height": "1", "timeLimitSec": "10", "section": "warmup", "intent": "Hatalı örnek"
+      "levelId": "L02",
+      "order": "2",
+      "variant": "a",
+      "version": "1",
+      "status": "draft",
+      "sheet": "L02",
+      "width": "2",
+      "height": "1",
+      "timeLimitSec": "10",
+      "section": "warmup",
+      "intent": "Hatalı örnek"
+    },
+    {
+      "levelId": "L03",
+      "order": "3",
+      "variant": "a",
+      "version": "1",
+      "status": "draft",
+      "sheet": "L03",
+      "width": "3",
+      "height": "2",
+      "timeLimitSec": "20",
+      "section": "intro",
+      "intent": "Mock: ghost örneği, kırmızı blok hayaletin içinden geçip çıkar"
+    },
+    {
+      "levelId": "L04",
+      "order": "4",
+      "variant": "a",
+      "version": "1",
+      "status": "draft",
+      "sheet": "L04",
+      "width": "3",
+      "height": "1",
+      "timeLimitSec": "15",
+      "section": "intro",
+      "intent": "Mock: Shutter örneği, kırmızı çıkınca örtü kalkar"
     }
   ],
   "sheets": {
     "L01": [
-      ["", "r", "r", "", "", ""],
-      ["", "r1", "r1", "b1", ".", "b"],
-      ["g2", "g1", ".", "b1", ".", "b"],
-      ["g2", "g1", "y1", "y1", ".", "y"],
-      ["", "p1", "p1", "r2", ".", ""],
-      ["", ".", ".", "r2", ".", ""],
-      ["", "p", "p", "r5", "", ""]
+      [
+        "",
+        "r",
+        "r",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "r1",
+        "r1",
+        "b1",
+        ".",
+        "b"
+      ],
+      [
+        "g2",
+        "g1",
+        ".",
+        "b1",
+        ".",
+        "b"
+      ],
+      [
+        "g2",
+        "g1",
+        "y1",
+        "y1",
+        ".",
+        "y"
+      ],
+      [
+        "",
+        "p1",
+        "p1",
+        "r2",
+        ".",
+        ""
+      ],
+      [
+        "",
+        ".",
+        ".",
+        "r2",
+        ".",
+        ""
+      ],
+      [
+        "",
+        "p",
+        "p",
+        "r5",
+        "",
+        ""
+      ]
     ],
     "L02": [
-      ["", "", "", ""],
-      ["", "r1", "x7", ""],
-      ["", "", "", ""]
+      [
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "r1",
+        "x7",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "L03": [
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "r1",
+        "b1*",
+        ".",
+        "r"
+      ],
+      [
+        "",
+        ".",
+        ".",
+        ".",
+        "b"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "L04": [
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "r",
+        "r1",
+        ".",
+        "b1 S1",
+        "b"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     ]
   }
 }
