@@ -18,8 +18,8 @@ function sourceUrl(): string {
     process.exit(1);
   }
   const src = JSON.parse(readFileSync(SOURCE_PATH, 'utf8')) as { url?: string };
-  if (!src.url) {
-    console.error("levels/source.json içinde 'url' yok.");
+  if (!src.url || src.url.includes('BURAYA')) {
+    console.error("levels/source.json içine Apps Script web uygulamasının URL'sini yazın. Adımlar: README.md, 'Google Sheet ve Apps Script'.");
     process.exit(1);
   }
   return src.url;
