@@ -16,6 +16,8 @@ export interface MoveResult {
   /** Çıkış tamamlandıysa null: sürükleme bitti. */
   drag: Drag | null;
   exited: boolean;
+  /** Çıkış tamamlandıysa hangi çıkıştan ve bloğun o andaki konumu (animasyon için). */
+  exitInfo?: { exit: ExitDef; fx: number; fy: number };
 }
 
 const EPS = 1e-9;
@@ -154,7 +156,12 @@ export function moveDrag(state: GameState, drag: Drag, tx: number, ty: number): 
       if (axis === 'x') fx = next;
       else fy = next;
       if (ctx.exit && exitProgress(block, ctx.exit, fx, fy) >= EXIT_THRESHOLD - EPS) {
-        return { state: commitExit(state, block), drag: null, exited: true };
+        return {
+          state: commitExit(state, block),
+          drag: null,
+          exited: true,
+          exitInfo: { exit: ctx.exit, fx, fy },
+        };
       }
     }
     if (fx === startX && fy === startY) break;
