@@ -1,5 +1,5 @@
 // npm run deploy
-// Sırayla: levels:check, build, levels/ değişikliklerini commit, main'e push. Yayını GitHub Actions yapar.
+// Sırayla: levels:check, build, levels/ değişikliklerini commit, main'e push. Yayını Netlify yapar (repo bağlı olmalı).
 import { execSync } from 'node:child_process';
 
 function run(cmd: string): void {
@@ -24,7 +24,7 @@ try {
     run('git commit -m "levels: yayın"');
   }
   run('git push origin main');
-  console.log('Push tamam. GitHub Actions 1–2 dakika içinde yayınlar: Actions sekmesinden izleyin.');
+  console.log('Push tamam. Netlify 1–2 dakika içinde yayınlar: app.netlify.com üzerinden izleyin.');
 } catch (err) {
   console.error(err instanceof Error ? err.message : String(err));
   process.exit(1);

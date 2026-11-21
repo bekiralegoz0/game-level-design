@@ -44,39 +44,25 @@ npm run typecheck
 npm run check
 ```
 
-## Yayın (GitHub Pages)
+## Yayın (Netlify)
 
-Yayın GitHub Actions ile otomatik yapılır: `main` dalına her push, testleri çalıştırır, derler ve GitHub Pages'e yükler. Tek seferlik kurulum:
+Yayın Netlify ile yapılır: repo bir kez Netlify'a bağlanır, sonra `main` dalına her push otomatik derlenir ve yayınlanır. Repo özel kalabilir.
 
-1. GitHub'da boş bir repo aç (README ekleme). Ücretsiz hesapta Pages için repo herkese açık (public) olmalı.
-2. Commit kimliğini GitHub hesabındaki e-posta ile eşle:
+1. GitHub'a push edilmiş olmalı (ilk kurulum: `git remote add origin ...` ve `git push -u origin main`).
+2. [app.netlify.com](https://app.netlify.com) adresinde ücretsiz hesap aç (GitHub ile giriş en kolayı).
+3. **Add new site → Import an existing project → GitHub**. İlk kez soruyorsa Netlify'ın GitHub uygulamasına bu repo için izin ver.
+4. `game-level-design` reposunu seç. Derleme ayarları `netlify.toml` dosyasından gelir (komut `npm run check && npm run build`, klasör `dist`); bir şey değiştirmeden **Deploy**.
+5. 1–2 dakika sonra site adresi görünür: `https://RASTGELE-AD.netlify.app`. **Site configuration → Change site name** ile adı değiştirebilirsin, örn. `ghost-block`.
 
-```bash
-git config user.name "Adın Soyadın"
-```
-
-```bash
-git config user.email "github-hesabindaki@eposta"
-```
-
-3. Uzak depoyu ekle ve gönder (`KULLANICI` ve `REPO` yerine kendi değerlerini yaz):
+Sonraki her yayın için yalnızca push yeterlidir. Kod değişikliklerini commit'ledikten sonra:
 
 ```bash
-git remote add origin https://github.com/KULLANICI/REPO.git
+npm run deploy
 ```
 
-```bash
-git push -u origin main
-```
+Komut önce `levels:check`, testleri ve derlemeyi çalıştırır, `levels/` değişikliklerini commit'ler ve push eder; Netlify yayınlar. Testler ya da çözücü hata verirse push olmaz.
 
-4. GitHub'da repo sayfasında **Settings → Pages → Build and deployment → Source** alanını **GitHub Actions** yap.
-5. **Actions** sekmesinde "Yayın (GitHub Pages)" iş akışının bitmesini bekle (1–2 dakika). Link: `https://KULLANICI.github.io/REPO/`
-
-Sonraki her yayın için yalnızca push yeterlidir:
-
-```bash
-git push
-```
+Oyun linkinin sonuna `?test=1` ekleyerek kendi denemelerini test olarak işaretleyebilirsin.
 
 ## Google Sheet ve Apps Script
 
@@ -154,7 +140,7 @@ npm run levels:check
 npm run deploy
 ```
 
-Sırayla `levels:check`, tip kontrolü ve testler, derleme çalışır; `levels/` altındaki değişiklikler commit'lenir ve `main` dalı GitHub'a gönderilir. Yayını GitHub Actions yapar (1–2 dakika). Kod değişikliği commit'lenmemişse komut durur.
+Sırayla `levels:check`, tip kontrolü ve testler, derleme çalışır; `levels/` altındaki değişiklikler commit'lenir ve `main` dalı GitHub'a gönderilir. Yayını Netlify yapar (1–2 dakika). Kod değişikliği commit'lenmemişse komut durur.
 
 ## Analiz
 
@@ -181,7 +167,7 @@ Kendi test oyunlarını görmek için `npm run analyze -- --test` (yalnızca `is
 | `npm run build` | `dist/` altına yayın derlemesi |
 | `npm run preview` | Derlenmiş sürümü yerelde açar |
 | `npm run levels:pull` | Sheet'ten level'ları çeker, `levels/levels.json` yazar |
-| `npm run deploy` | Kontrol, derleme, levels commit'i ve push; GitHub Actions yayınlar |
+| `npm run deploy` | Kontrol, derleme, levels commit'i ve push; Netlify yayınlar |
 | `npm run analyze` | Olayları çeker, `analysis/` altına rapor, CSV ve grafik yazar |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
 
