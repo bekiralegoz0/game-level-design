@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { validateLevel } from '../../src/levels/schema';
+import { board, exit } from '../helpers';
+
+function ok() {
+  return board(['A.', 'B.'], { A: 'red', B: 'blue' }, {
+    exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'left', 0, 1)],
+  });
+}
+
+describe('level şeması', () => {
+  it('geçerli level hatasız geçer', () => {
+    const r = validateLevel(ok());
+    expect(r.errors).toEqual([]);
+    expect(r.level).toBeDefined();
+  });
+
+  it('eksik alan ve yanlış tip hata verir', () => {
+    const r = validateLevel({ levelId: 'x' });
+    expect(r.errors.join('\n')).toMatch(/width/);
+    expect(r.level).toBeUndefined();
+  });
+
+  it('bilinmeyen renk hata verir', () => {
+    const lv = ok();
+    (lv.blocks[0] as { color: string }).color = 'pink';
+    expect(validateLevel(lv).errors.join('\n')).toMatch(/A.*pink/);
+  });
+
+  it('desteklenmeyen blok şekli hata verir', () => {
+    const lv = board(['AAAA'], { A: 'red' }, { exits: [exit('e', 'red', 'left', 0, 0)] });
+    expect(validateLevel(lv).errors.join('\n')).toMatch(/A.*şekl/);
+    const l4 = board(['A..', 'AAA'], { A: 'red' }, { exits: [exit('e', 'red', 'left', 0, 0)] });
+    expect(validateLevel(l4).errors.join('\n')).toMatch(/A.*şekl/);
+  });
+
+  it('izin verilen şekiller geçer: 1x1, 1x2, 2x1, 1x3, 3x1, 2x2, L', () => {
+    const lv = board(['A.BB.CCC', 'D.EE.FF.', 'D.EE.F..', 'D.......'], {
+      A: 'red', B: 'blue', C: 'green', D: 'yellow', E: 'purple', F: 'red',
+    }, {
+      exits: [exit('e1', 'red', 'left', 0, 0), exit('e2', 'blue', 'top', 2, 0, 2), exit('e3', 'green', 'top', 5, 0, 3),
+        exit('e4', 'yellow', 'left', 0, 1, 3), exit('e5', 'purple', 'bottom', 2, 3, 2)],
+    });
+    expect(validateLevel(lv).errors).toEqual([]);
+  });
+
+  it('rengine uygun çıkışı olmayan blok hata verir', () => {
+    const lv = board(['A.'], { A: 'red' }, { exits: [exit('e', 'blue', 'left', 0, 0)] });
+    expect(validateLevel(lv).errors.join('\n')).toMatch(/A.*red.*çıkış/);
+  });
+
+  it('motor hataları hücre bilgisiyle aktarılır', () => {
+    const lv = ok();
+    lv.blocks[1]!.cells = [{ x: 0, y: 0 }];
+    expect(validateLevel(lv).errors.join('\n')).toMatch(/\(0,0\)/);
+  });
+
+  it('prototip boyutu dışındaki tahta uyarı verir, hata değil', () => {
+    const r = validateLevel(ok());
+    expect(r.warnings.join('\n')).toMatch(/genişlik|yükseklik/);
+    expect(r.errors).toEqual([]);
+  });
+});
