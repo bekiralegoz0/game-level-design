@@ -61,5 +61,7 @@ export interface GameState {
   blocks: BlockState[];
   exitedCount: number;
   moves: number;
+  /** Ghost'un öbür tarafında biten hamle sayısı. */
+  ghostPasses: number;
   status: GameStatus;
 }

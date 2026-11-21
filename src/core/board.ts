@@ -43,8 +43,12 @@ export function createGame(level: LevelDef): GameState {
       occupied.set(cellKey(c.x, c.y), block.id);
     }
   }
+  const ghosts = blocks.filter((b) => b.ghost);
+  if (ghosts.length > 2) {
+    throw new Error(`Bir tahtada en fazla iki ghost olabilir, ${ghosts.length} var: ${ghosts.map((g) => g.id).join(', ')}`);
+  }
   for (const exit of level.exits) validateExit(level, exit);
-  return { level, blocks, exitedCount: 0, moves: 0, status: 'playing' };
+  return { level, blocks, exitedCount: 0, moves: 0, ghostPasses: 0, status: 'playing' };
 }
 
 export function getBlock(state: GameState, id: string): BlockState {

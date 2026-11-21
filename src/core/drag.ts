@@ -9,6 +9,8 @@ export interface Drag {
   startY: number;
   fx: number;
   fy: number;
+  /** Sürükleme boyunca blok bir ghost hücresine değdi mi. */
+  touchedGhost: boolean;
 }
 
 export interface MoveResult {
@@ -20,7 +22,15 @@ export interface MoveResult {
   exitInfo?: { exit: ExitDef; fx: number; fy: number };
 }
 
+export interface EndResult {
+  state: GameState;
+  moved: boolean;
+  /** Hamle ghost'un öbür tarafında bitti mi. */
+  ghostPass: boolean;
+}
+
 const EPS = 1e-9;
+const EXIT_THRESHOLD = 0.5;
 
 const isInt = (v: number): boolean => Math.abs(v - Math.round(v)) < EPS;
 const snapInt = (v: number): number => (isInt(v) ? Math.round(v) : v);
@@ -29,17 +39,29 @@ export function startDrag(state: GameState, blockId: string): Drag | null {
   if (state.status !== 'playing') return null;
   const block = state.blocks.find((b) => b.id === blockId);
   if (!block || block.exited) return null;
-  return { blockId, startX: block.x, startY: block.y, fx: block.x, fy: block.y };
+  return { blockId, startX: block.x, startY: block.y, fx: block.x, fy: block.y, touchedGhost: false };
 }
 
-/** Diğer katı blokların kapladığı hücreler. */
-function solidOccupancy(state: GameState, excludeId: string): Set<string> {
-  const occ = new Set<string>();
+interface Ctx {
+  state: GameState;
+  block: BlockState;
+  /** Diğer katı blokların hücreleri. */
+  solid: Set<string>;
+  /** Diğer ghost blokların hücreleri: geçilir ama üstünde durulmaz. */
+  ghost: Set<string>;
+  /** Bu eksen hareketinde bloğun dışarı itilebileceği çıkış. */
+  exit: ExitDef | null;
+}
+
+function makeCtx(state: GameState, block: BlockState): Ctx {
+  const solid = new Set<string>();
+  const ghost = new Set<string>();
   for (const b of state.blocks) {
-    if (b.exited || b.id === excludeId) continue;
-    for (const c of blockCells(b)) occ.add(cellKey(c.x, c.y));
+    if (b.exited || b.id === block.id) continue;
+    const target = b.ghost ? ghost : solid;
+    for (const c of blockCells(b)) target.add(cellKey(c.x, c.y));
   }
-  return occ;
+  return { state, block, solid, ghost, exit: null };
 }
 
 /** Bir ondalık konumdaki bloğun değdiği tüm tam hücreler. */
@@ -57,20 +79,26 @@ function coverCells(block: BlockState, fx: number, fy: number): Cell[] {
   return out;
 }
 
-interface Ctx {
-  state: GameState;
-  block: BlockState;
-  solid: Set<string>;
-  /** Bu eksen hareketinde bloğun dışarı itilebileceği çıkış. */
-  exit: ExitDef | null;
-}
-
+/** Geçiş sırasında hücre kullanılabilir mi (ghost hücreleri boş sayılır). */
 function passable(ctx: Ctx, c: Cell): boolean {
   if (isFloor(ctx.state.level, c.x, c.y)) return !ctx.solid.has(cellKey(c.x, c.y));
   return ctx.exit !== null && inExitSpace(ctx.exit, c);
 }
 
-const EXIT_THRESHOLD = 0.5;
+function validAt(ctx: Ctx, fx: number, fy: number): boolean {
+  return coverCells(ctx.block, fx, fy).every((c) => passable(ctx, c));
+}
+
+/** Duruş konumu: zemin, boş ve ghost ile çakışmıyor. */
+function restingValid(ctx: Ctx, x: number, y: number): boolean {
+  return blockCells({ ...ctx.block, x, y }).every(
+    (c) => isFloor(ctx.state.level, c.x, c.y) && !ctx.solid.has(cellKey(c.x, c.y)) && !ctx.ghost.has(cellKey(c.x, c.y)),
+  );
+}
+
+function touchesGhost(ctx: Ctx, fx: number, fy: number): boolean {
+  return coverCells(ctx.block, fx, fy).some((c) => ctx.ghost.has(cellKey(c.x, c.y)));
+}
 
 /** Hareket yönünde, bloğun renginde, açık ve bloğun izdüşümünü tamamen kapsayan çıkış. */
 function findExit(ctx: Ctx, side: Side, fx: number, fy: number): ExitDef | null {
@@ -103,10 +131,6 @@ function exitProgress(block: BlockState, exit: ExitDef, fx: number, fy: number):
   }
 }
 
-function validAt(ctx: Ctx, fx: number, fy: number): boolean {
-  return coverCells(ctx.block, fx, fy).every((c) => passable(ctx, c));
-}
-
 /** Tek eksende hedefe doğru gidebildiği kadar kayar; yalnızca tam hücre sınırlarında durur. */
 function slideAxis(ctx: Ctx, axis: 'x' | 'y', fx: number, fy: number, target: number): number {
   let pos = axis === 'x' ? fx : fy;
@@ -126,7 +150,19 @@ function slideAxis(ctx: Ctx, axis: 'x' | 'y', fx: number, fy: number, target: nu
   return pos;
 }
 
-function commitExit(state: GameState, block: BlockState): GameState {
+/** Eksen boyunca a'dan b'ye kayarken ghost hücresine değildi mi. */
+function sweptTouchesGhost(ctx: Ctx, axis: 'x' | 'y', fx: number, fy: number, a: number, b: number): boolean {
+  if (ctx.ghost.size === 0) return false;
+  const lo = Math.min(a, b);
+  const hi = Math.max(a, b);
+  for (let p = lo; p <= hi + EPS; p += 0.5) {
+    const q = Math.min(p, hi);
+    if (axis === 'x' ? touchesGhost(ctx, q, fy) : touchesGhost(ctx, fx, q)) return true;
+  }
+  return false;
+}
+
+function commitExit(state: GameState, block: BlockState, ghostPass: boolean): GameState {
   const blocks = state.blocks.map((b) => (b.id === block.id ? { ...b, exited: true } : b));
   const allOut = blocks.every((b) => b.exited);
   return {
@@ -134,14 +170,15 @@ function commitExit(state: GameState, block: BlockState): GameState {
     blocks,
     exitedCount: state.exitedCount + 1,
     moves: state.moves + 1,
+    ghostPasses: state.ghostPasses + (ghostPass ? 1 : 0),
     status: allOut ? 'won' : 'playing',
   };
 }
 
 export function moveDrag(state: GameState, drag: Drag, tx: number, ty: number): MoveResult {
   const block = getBlock(state, drag.blockId);
-  const ctx: Ctx = { state, block, solid: solidOccupancy(state, block.id), exit: null };
-  let { fx, fy } = drag;
+  const ctx = makeCtx(state, block);
+  let { fx, fy, touchedGhost } = drag;
   for (let i = 0; i < 8; i++) {
     const startX = fx;
     const startY = fy;
@@ -153,11 +190,12 @@ export function moveDrag(state: GameState, drag: Drag, tx: number, ty: number): 
       const side: Side = axis === 'x' ? (dir > 0 ? 'right' : 'left') : dir > 0 ? 'bottom' : 'top';
       ctx.exit = findExit(ctx, side, fx, fy);
       const next = slideAxis(ctx, axis, fx, fy, target);
+      if (!touchedGhost) touchedGhost = sweptTouchesGhost(ctx, axis, fx, fy, cur, next);
       if (axis === 'x') fx = next;
       else fy = next;
       if (ctx.exit && exitProgress(block, ctx.exit, fx, fy) >= EXIT_THRESHOLD - EPS) {
         return {
-          state: commitExit(state, block),
+          state: commitExit(state, block, touchedGhost),
           drag: null,
           exited: true,
           exitInfo: { exit: ctx.exit, fx, fy },
@@ -166,37 +204,101 @@ export function moveDrag(state: GameState, drag: Drag, tx: number, ty: number): 
     }
     if (fx === startX && fy === startY) break;
   }
-  return { state, drag: { ...drag, fx, fy }, exited: false };
+  return { state, drag: { ...drag, fx, fy, touchedGhost }, exited: false };
 }
 
-function restingValid(ctx: Ctx, x: number, y: number): boolean {
-  return blockCells({ ...ctx.block, x, y }).every((c) => passable(ctx, c));
+/** Tam hücre konumlarında 4 komşulu BFS. passableAt duruma göre geçişi belirler. */
+function bfsPositions(
+  from: Cell,
+  passableAt: (x: number, y: number) => boolean,
+  visit: (x: number, y: number) => boolean,
+  limit = 400,
+): void {
+  const seen = new Set<string>([cellKey(from.x, from.y)]);
+  const queue: Cell[] = [from];
+  while (queue.length > 0 && seen.size <= limit) {
+    const cur = queue.shift()!;
+    if (visit(cur.x, cur.y)) return;
+    for (const [dx, dy] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ] as const) {
+      const nx = cur.x + dx;
+      const ny = cur.y + dy;
+      const key = cellKey(nx, ny);
+      if (seen.has(key) || !passableAt(nx, ny)) continue;
+      seen.add(key);
+      queue.push({ x: nx, y: ny });
+    }
+  }
 }
 
-export interface EndResult {
-  state: GameState;
-  moved: boolean;
+/** Geçiş konumu (ghost üstü dahil) olarak geçerli tam hücre konumu. */
+function transientValid(ctx: Ctx, x: number, y: number): boolean {
+  return blockCells({ ...ctx.block, x, y }).every(
+    (c) => isFloor(ctx.state.level, c.x, c.y) && !ctx.solid.has(cellKey(c.x, c.y)),
+  );
+}
+
+/** Bırakılan ondalık konuma en yakın duruş konumu. Eşitlikte başlangıca yakın olan. */
+function snapPosition(ctx: Ctx, drag: Drag): Cell {
+  let best: { x: number; y: number; d: number; d0: number } | null = null;
+  const consider = (x: number, y: number): void => {
+    if (!restingValid(ctx, x, y)) return;
+    const d = Math.hypot(x - drag.fx, y - drag.fy);
+    const d0 = Math.hypot(x - drag.startX, y - drag.startY);
+    if (!best || d < best.d - EPS || (Math.abs(d - best.d) <= EPS && d0 < best.d0)) best = { x, y, d, d0 };
+  };
+  const xs = [Math.floor(drag.fx + EPS), Math.ceil(drag.fx - EPS)];
+  const ys = [Math.floor(drag.fy + EPS), Math.ceil(drag.fy - EPS)];
+  for (const x of xs) for (const y of ys) consider(x, y);
+  if (best) return best;
+  // Köşelerin hepsi ghost üstünde: geçilebilir konumlar üzerinden en yakın duruş konumunu ara.
+  const from = { x: Math.round(drag.fx), y: Math.round(drag.fy) };
+  bfsPositions(
+    from,
+    (x, y) => transientValid(ctx, x, y),
+    (x, y) => {
+      consider(x, y);
+      return false;
+    },
+  );
+  if (best) return best;
+  return { x: drag.startX, y: drag.startY };
+}
+
+/** Başlangıçtan hedefe ghost hücrelerine girmeden ulaşılabiliyor mu. */
+function reachableWithoutGhost(ctx: Ctx, from: Cell, to: Cell): boolean {
+  let found = false;
+  bfsPositions(
+    from,
+    (x, y) => restingValid(ctx, x, y),
+    (x, y) => {
+      found = x === to.x && y === to.y;
+      return found;
+    },
+  );
+  return found;
 }
 
 export function endDrag(state: GameState, drag: Drag): EndResult {
   const block = getBlock(state, drag.blockId);
-  const ctx: Ctx = { state, block, solid: solidOccupancy(state, block.id), exit: null };
-  const xs = [Math.floor(drag.fx + EPS), Math.ceil(drag.fx - EPS)];
-  const ys = [Math.floor(drag.fy + EPS), Math.ceil(drag.fy - EPS)];
-  let best: { x: number; y: number; d: number; d0: number } | null = null;
-  for (const x of xs) {
-    for (const y of ys) {
-      if (!restingValid(ctx, x, y)) continue;
-      const d = Math.hypot(x - drag.fx, y - drag.fy);
-      const d0 = Math.hypot(x - drag.startX, y - drag.startY);
-      if (!best || d < best.d - EPS || (Math.abs(d - best.d) <= EPS && d0 < best.d0)) {
-        best = { x, y, d, d0 };
-      }
-    }
-  }
-  const x = best ? best.x : drag.startX;
-  const y = best ? best.y : drag.startY;
+  const ctx = makeCtx(state, block);
+  const { x, y } = snapPosition(ctx, drag);
   const moved = x !== drag.startX || y !== drag.startY;
+  const ghostPass =
+    moved && drag.touchedGhost && !reachableWithoutGhost(ctx, { x: drag.startX, y: drag.startY }, { x, y });
   const blocks = state.blocks.map((b) => (b.id === block.id ? { ...b, x, y } : b));
-  return { state: { ...state, blocks, moves: state.moves + (moved ? 1 : 0) }, moved };
+  return {
+    state: {
+      ...state,
+      blocks,
+      moves: state.moves + (moved ? 1 : 0),
+      ghostPasses: state.ghostPasses + (ghostPass ? 1 : 0),
+    },
+    moved,
+    ghostPass,
+  };
 }

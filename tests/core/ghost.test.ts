@@ -1,0 +1,135 @@
+import { describe, expect, it } from 'vitest';
+import { createGame, getBlock } from '../../src/core/board';
+import { endDrag, moveDrag, startDrag } from '../../src/core/drag';
+import { exitRemaining } from '../../src/core/exits';
+import { board, exit } from '../helpers';
+
+type Level = ReturnType<typeof board>;
+
+function drag(level: Level, id: string, tx: number, ty: number) {
+  const game = createGame(level);
+  return moveDrag(game, startDrag(game, id)!, tx, ty);
+}
+
+describe('Ghost Block (RULES 9)', () => {
+  it('diğer bloklar ghost hücrelerinden boşmuş gibi geçer', () => {
+    const level = board(['AG..'], { A: 'red', G: 'blue' }, { ghosts: ['G'] });
+    const r = drag(level, 'A', 2, 0);
+    expect(r.drag!.fx).toBeCloseTo(2);
+    const end = endDrag(r.state, r.drag!);
+    expect(getBlock(end.state, 'A').x).toBe(2);
+  });
+
+  it('bir blok ghost içinde duramaz: tam üstünde bırakılırsa en yakın geçerli konuma oturur', () => {
+    const level = board(['AG..'], { A: 'red', G: 'blue' }, { ghosts: ['G'] });
+    const r = drag(level, 'A', 1, 0);
+    const end = endDrag(r.state, r.drag!);
+    expect(getBlock(end.state, 'A').x).toBe(0);
+    expect(end.moved).toBe(false);
+  });
+
+  it('ghost üstünde bırakılınca yakın tarafa oturur, eşitlikte başladığı tarafa döner', () => {
+    const level = board(['AG..'], { A: 'red', G: 'blue' }, { ghosts: ['G'] });
+    // 1.4: öbür taraf (2) daha yakın.
+    const r1 = drag(level, 'A', 1.4, 0);
+    expect(getBlock(endDrag(r1.state, r1.drag!).state, 'A').x).toBe(2);
+    // 0.6: geri (0) daha yakın.
+    const r2 = drag(level, 'A', 0.6, 0);
+    expect(getBlock(endDrag(r2.state, r2.drag!).state, 'A').x).toBe(0);
+  });
+
+  it('öbür tarafta bloğun tamamına yetecek yer yoksa blok ghost üstünde bırakılamaz ve geri döner', () => {
+    const level = board(['AG#'], { A: 'red', G: 'blue' }, { ghosts: ['G'] });
+    const r = drag(level, 'A', 1, 0);
+    expect(r.drag!.fx).toBeCloseTo(1);
+    const end = endDrag(r.state, r.drag!);
+    expect(getBlock(end.state, 'A').x).toBe(0);
+  });
+
+  it('kısmi çakışma da yasaktır: 1x2 blok ghost üstünde yarım kalamaz', () => {
+    const level = board(['AAG.'], { A: 'red', G: 'blue' }, { ghosts: ['G'] });
+    const r = drag(level, 'A', 1, 0);
+    const end = endDrag(r.state, r.drag!);
+    expect(getBlock(end.state, 'A').x).toBe(0);
+  });
+
+  it('ghost normal bir blok gibi hareket eder ve kendi rengindeki çıkıştan çıkar', () => {
+    const level = board(['G..'], { G: 'blue' }, { ghosts: ['G'], exits: [exit('e', 'blue', 'right', 2, 0)] });
+    const r = drag(level, 'G', 3, 0);
+    expect(r.exited).toBe(true);
+  });
+
+  it('ghost normal blokların ve duvarların içinden geçemez', () => {
+    const r1 = drag(board(['G.A.'], { G: 'blue', A: 'red' }, { ghosts: ['G'] }), 'G', 3, 0);
+    expect(r1.drag!.fx).toBeCloseTo(1);
+    const r2 = drag(board(['G.#.'], { G: 'blue' }, { ghosts: ['G'] }), 'G', 3, 0);
+    expect(r2.drag!.fx).toBeCloseTo(1);
+  });
+
+  it('iki ghost birbirinin içinden geçebilir ama üst üste duramaz', () => {
+    const level = board(['GH.'], { G: 'blue', H: 'red' }, { ghosts: ['G', 'H'] });
+    const r = drag(level, 'G', 2, 0);
+    expect(r.drag!.fx).toBeCloseTo(2);
+    const r2 = drag(level, 'G', 1, 0);
+    expect(getBlock(endDrag(r2.state, r2.drag!).state, 'G').x).toBe(0);
+  });
+
+  it('bir tahtada en fazla iki ghost bulunur', () => {
+    const level = board(['GHI'], { G: 'blue', H: 'red', I: 'green' }, { ghosts: ['G', 'H', 'I'] });
+    expect(() => createGame(level)).toThrow(/ghost/i);
+  });
+
+  it('ghost, Ice Door sayacı için bir çıkış sayılır', () => {
+    const level = board(['G.', 'A.'], { G: 'blue', A: 'red' }, {
+      ghosts: ['G'],
+      exits: [exit('eg', 'blue', 'left', 0, 0), exit('ea', 'red', 'left', 0, 1, 1, 1)],
+    });
+    const r = drag(level, 'G', -1, 0);
+    expect(exitRemaining(r.state, r.state.level.exits[1]!)).toBe(0);
+  });
+
+  it('bir blok ghost içinden geçerek doğrudan çıkışa ulaşabilir ve çıkabilir', () => {
+    const level = board(['AG'], { A: 'red', G: 'blue' }, { ghosts: ['G'], exits: [exit('e', 'red', 'right', 1, 0)] });
+    const r = drag(level, 'A', 2, 0);
+    expect(r.exited).toBe(true);
+    expect(getBlock(r.state, 'A').exited).toBe(true);
+    expect(getBlock(r.state, 'G').exited).toBe(false);
+  });
+
+  it('blok ghost hücrelerinin üstündeyken köşe dönebilir', () => {
+    const level = board(['AG', '#.'], { A: 'red', G: 'blue' }, { ghosts: ['G'] });
+    const r = drag(level, 'A', 1, 1);
+    expect(r.drag!.fx).toBeCloseTo(1);
+    expect(r.drag!.fy).toBeCloseTo(1);
+    expect(getBlock(endDrag(r.state, r.drag!).state, 'A')).toMatchObject({ x: 1, y: 1 });
+  });
+
+  it("ghost'un kendi çıkışı Ice Door olabilir", () => {
+    const level = board(['G.', 'A.'], { G: 'blue', A: 'red' }, {
+      ghosts: ['G'],
+      exits: [exit('eg', 'blue', 'left', 0, 0, 1, 1), exit('ea', 'red', 'left', 0, 1)],
+    });
+    expect(drag(level, 'G', -1, 0).exited).toBe(false);
+    const after = drag(level, 'A', -1, 1).state;
+    const r = moveDrag(after, startDrag(after, 'G')!, -1, 0);
+    expect(r.exited).toBe(true);
+  });
+
+  it('ghost geçişi, hamlenin ghost\'un öbür tarafında bitmesiyle sayılır', () => {
+    const level = board(['AG..'], { A: 'red', G: 'blue' }, { ghosts: ['G'] });
+    const r = drag(level, 'A', 2, 0);
+    const end = endDrag(r.state, r.drag!);
+    expect(end.ghostPass).toBe(true);
+    expect(end.state.ghostPasses).toBe(1);
+    // Ghost'a değmeden yapılan hamle sayılmaz.
+    const level2 = board(['A..G'], { A: 'red', G: 'blue' }, { ghosts: ['G'] });
+    const r2 = drag(level2, 'A', 1, 0);
+    expect(endDrag(r2.state, r2.drag!).ghostPass).toBe(false);
+  });
+
+  it('ghost içinden geçerek çıkmak da ghost geçişi sayılır', () => {
+    const level = board(['AG'], { A: 'red', G: 'blue' }, { ghosts: ['G'], exits: [exit('e', 'red', 'right', 1, 0)] });
+    const r = drag(level, 'A', 2, 0);
+    expect(r.state.ghostPasses).toBe(1);
+  });
+});
