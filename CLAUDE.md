@@ -1,0 +1,40 @@
+# Level tasarım prototipi
+
+Telefonda linkle açılan, 16 level'lık bir blok kaydırma bulmacası ve level'ları ölçmek için araçlar. Paket üç engel içerir: Ice Door, Shutter ve yeni engel Ghost Block. Proje sahibi level tasarımcısıdır. Kod yazmaz, komut çalıştırabilir.
+
+## Kaynaklar
+
+- Oyun kuralları: @RULES.md. Tek doğru kaynak budur. Belirsiz bir nokta varsa varsayma, sor.
+- Aşamalar ve bitti ölçütleri: `PLAN.md`. Her aşamaya başlamadan önce ilgili bölümü oku.
+
+## Değişmez kurallar
+
+1. Tek kural motoru. `src/core` saf TypeScript'tir, DOM, saat ya da rastgelelik içermez. Oyun, çözücü ve testler yalnızca bu motoru kullanır.
+2. Level'lar veridir. Kodda level tanımı olmaz. Kaynak Google Sheet, çıktı `levels/levels.json`.
+3. Level tasarımı proje sahibine aittir. Level yerleşimi üretme, değiştirme ya da iyileştirme. Yalnızca `tests/fixtures` altında, test amaçlı birkaç küçük level yazabilirsin.
+4. Her olay kaydı `levelId`, `levelVersion` ve `variant` taşır.
+5. Önce mobil. Dikey ekran, Pointer Events, oyun alanında `touch-action: none`. Tarayıcının hazır sürükle-bırak özelliğini kullanma.
+6. Kişisel veri yok. Yalnızca tarayıcıda üretilen rastgele bir kimlik.
+7. Görseller sade ve özgündür. Block Out'un ya da başka bir oyunun logosunu, dokularını, desenlerini ve ekran düzenini taklit etme.
+8. Kapsam dışı: booster, can, mağaza, reklam, ses, hesap, level üretici, bot, `RULES.md`'de olmayan engeller.
+
+## Çalışma şekli
+
+- Aşama sırasını izle. Bitti ölçütleri sağlanınca dur, kısa bir özet ve proje sahibinin telefonda deneyeceği adımları yaz, onay bekle.
+- Her değişiklikten sonra testleri ve tip kontrolünü çalıştır.
+- Proje sahibinin çalıştıracağı her komutu `README.md`'de adım adım anlat: kurulum, yerelde çalıştırma, level'ları güncelleme, doğrulama, analiz, yayın.
+- Proje sahibinin kendi hesabında yapması gereken işleri (Sheet oluşturma, Apps Script dağıtımı, barındırma hesabı) sen yapma. Adımları yaz ve bekle.
+- Küçük ve açıklayıcı commit'ler at.
+- Yeni bir bağımlılık eklemeden önce nedenini söyle. Az bağımlılık tercih edilir.
+- Proje sahibiyle Türkçe konuş. Kod ve alan adları İngilizce kalsın.
+
+## Komutlar
+
+1. aşamada kur, sonra bu listeyi güncelle.
+
+- `npm run dev`
+- `npm test`
+- `npm run levels:pull`
+- `npm run levels:check`
+- `npm run analyze`
+- `npm run deploy`
