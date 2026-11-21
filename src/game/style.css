@@ -82,8 +82,8 @@ body {
   background: rgba(10, 12, 18, 0.75);
 }
 
-.overlay.hidden {
-  display: none;
+.hidden {
+  display: none !important;
 }
 
 .card {
