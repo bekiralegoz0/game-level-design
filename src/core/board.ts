@@ -1,4 +1,5 @@
 import { validateExit } from './exits';
+import { validateShutter } from './shutter';
 import type { BlockState, Cell, GameState, LevelDef } from './types';
 
 export const cellKey = (x: number, y: number): string => `${x},${y}`;
@@ -48,6 +49,7 @@ export function createGame(level: LevelDef): GameState {
     throw new Error(`Bir tahtada en fazla iki ghost olabilir, ${ghosts.length} var: ${ghosts.map((g) => g.id).join(', ')}`);
   }
   for (const exit of level.exits) validateExit(level, exit);
+  for (const s of level.shutters ?? []) validateShutter(level, s, blocks);
   return { level, blocks, exitedCount: 0, moves: 0, ghostPasses: 0, status: 'playing' };
 }
 

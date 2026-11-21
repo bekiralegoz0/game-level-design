@@ -29,6 +29,17 @@ export interface ExitDef {
   iceCount?: number;
 }
 
+export interface ShutterDef {
+  id: string;
+  /** Dikdörtgen bölge: sol üst köşe ve boyut. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** Kalkması için gereken toplam çıkış sayısı. */
+  count: number;
+}
+
 export interface LevelDef {
   levelId: string;
   order: number;
@@ -40,6 +51,7 @@ export interface LevelDef {
   walls: Cell[];
   blocks: BlockDef[];
   exits: ExitDef[];
+  shutters?: ShutterDef[];
   timeLimitSec: number;
 }
 

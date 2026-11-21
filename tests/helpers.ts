@@ -1,4 +1,4 @@
-import type { BlockDef, Cell, Color, ExitDef, LevelDef } from '../src/core/types';
+import type { BlockDef, Cell, Color, ExitDef, LevelDef, ShutterDef } from '../src/core/types';
 
 /**
  * ASCII tahta: '#' duvar, '.' zemin, harf = blok kimliği.
@@ -7,7 +7,7 @@ import type { BlockDef, Cell, Color, ExitDef, LevelDef } from '../src/core/types
 export function board(
   rows: string[],
   colors: Record<string, Color>,
-  opts: { exits?: ExitDef[]; timeLimitSec?: number; ghosts?: string[] } = {},
+  opts: { exits?: ExitDef[]; shutters?: ShutterDef[]; timeLimitSec?: number; ghosts?: string[] } = {},
 ): LevelDef {
   const height = rows.length;
   const width = Math.max(...rows.map((r) => r.length));
@@ -42,6 +42,7 @@ export function board(
     walls,
     blocks,
     exits: opts.exits ?? [],
+    shutters: opts.shutters ?? [],
     timeLimitSec: opts.timeLimitSec ?? 30,
   };
 }
@@ -58,4 +59,8 @@ export function exit(
   const def: ExitDef = { id, color, side, x, y, length };
   if (iceCount !== undefined) def.iceCount = iceCount;
   return def;
+}
+
+export function shutter(id: string, x: number, y: number, w: number, h: number, count: number): ShutterDef {
+  return { id, x, y, w, h, count };
 }

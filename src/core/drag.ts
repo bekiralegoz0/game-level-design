@@ -1,5 +1,6 @@
 import { blockCells, cellKey, getBlock, isFloor } from './board';
 import { inExitSpace, isExitOpen } from './exits';
+import { coveredCells, isBlockHidden } from './shutter';
 import type { BlockState, Cell, ExitDef, GameState, Side } from './types';
 
 /** Sürüklenen bloğun durumu. fx, fy bloğun sol üst köşesinin hücre biriminde ondalık konumu. */
@@ -39,6 +40,7 @@ export function startDrag(state: GameState, blockId: string): Drag | null {
   if (state.status !== 'playing') return null;
   const block = state.blocks.find((b) => b.id === blockId);
   if (!block || block.exited) return null;
+  if (isBlockHidden(state, block)) return null;
   return { blockId, startX: block.x, startY: block.y, fx: block.x, fy: block.y, touchedGhost: false };
 }
 
@@ -49,6 +51,8 @@ interface Ctx {
   solid: Set<string>;
   /** Diğer ghost blokların hücreleri: geçilir ama üstünde durulmaz. */
   ghost: Set<string>;
+  /** Kapalı Shutter hücreleri: duvar gibi. */
+  covered: Set<string>;
   /** Bu eksen hareketinde bloğun dışarı itilebileceği çıkış. */
   exit: ExitDef | null;
 }
@@ -61,7 +65,7 @@ function makeCtx(state: GameState, block: BlockState): Ctx {
     const target = b.ghost ? ghost : solid;
     for (const c of blockCells(b)) target.add(cellKey(c.x, c.y));
   }
-  return { state, block, solid, ghost, exit: null };
+  return { state, block, solid, ghost, covered: coveredCells(state), exit: null };
 }
 
 /** Bir ondalık konumdaki bloğun değdiği tüm tam hücreler. */
@@ -81,7 +85,10 @@ function coverCells(block: BlockState, fx: number, fy: number): Cell[] {
 
 /** Geçiş sırasında hücre kullanılabilir mi (ghost hücreleri boş sayılır). */
 function passable(ctx: Ctx, c: Cell): boolean {
-  if (isFloor(ctx.state.level, c.x, c.y)) return !ctx.solid.has(cellKey(c.x, c.y));
+  if (isFloor(ctx.state.level, c.x, c.y)) {
+    const key = cellKey(c.x, c.y);
+    return !ctx.solid.has(key) && !ctx.covered.has(key);
+  }
   return ctx.exit !== null && inExitSpace(ctx.exit, c);
 }
 
@@ -91,9 +98,10 @@ function validAt(ctx: Ctx, fx: number, fy: number): boolean {
 
 /** Duruş konumu: zemin, boş ve ghost ile çakışmıyor. */
 function restingValid(ctx: Ctx, x: number, y: number): boolean {
-  return blockCells({ ...ctx.block, x, y }).every(
-    (c) => isFloor(ctx.state.level, c.x, c.y) && !ctx.solid.has(cellKey(c.x, c.y)) && !ctx.ghost.has(cellKey(c.x, c.y)),
-  );
+  return blockCells({ ...ctx.block, x, y }).every((c) => {
+    const key = cellKey(c.x, c.y);
+    return isFloor(ctx.state.level, c.x, c.y) && !ctx.solid.has(key) && !ctx.covered.has(key) && !ctx.ghost.has(key);
+  });
 }
 
 function touchesGhost(ctx: Ctx, fx: number, fy: number): boolean {
@@ -237,9 +245,10 @@ function bfsPositions(
 
 /** Geçiş konumu (ghost üstü dahil) olarak geçerli tam hücre konumu. */
 function transientValid(ctx: Ctx, x: number, y: number): boolean {
-  return blockCells({ ...ctx.block, x, y }).every(
-    (c) => isFloor(ctx.state.level, c.x, c.y) && !ctx.solid.has(cellKey(c.x, c.y)),
-  );
+  return blockCells({ ...ctx.block, x, y }).every((c) => {
+    const key = cellKey(c.x, c.y);
+    return isFloor(ctx.state.level, c.x, c.y) && !ctx.solid.has(key) && !ctx.covered.has(key);
+  });
 }
 
 /** Bırakılan ondalık konuma en yakın duruş konumu. Eşitlikte başlangıca yakın olan. */
