@@ -1,0 +1,135 @@
+[
+  {
+    "levelId": "L01",
+    "order": 1,
+    "variant": "a",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "p1",
+        "color": "purple",
+        "cells": [
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "red",
+        "side": "top",
+        "x": 0,
+        "y": 0,
+        "length": 2
+      },
+      {
+        "id": "e2",
+        "color": "blue",
+        "side": "right",
+        "x": 4,
+        "y": 0,
+        "length": 2
+      },
+      {
+        "id": "e3",
+        "color": "green",
+        "side": "left",
+        "x": 0,
+        "y": 2,
+        "length": 1
+      },
+      {
+        "id": "e4",
+        "color": "purple",
+        "side": "right",
+        "x": 4,
+        "y": 3,
+        "length": 2
+      },
+      {
+        "id": "e5",
+        "color": "yellow",
+        "side": "bottom",
+        "x": 2,
+        "y": 5,
+        "length": 1
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 40,
+    "brief": {
+      "section": "warmup"
+    }
+  }
+]
