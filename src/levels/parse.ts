@@ -90,7 +90,7 @@ export function parseSheet(sheetName: string, grid: SheetData, width: number, he
       for (const token of tokens) {
         if (token === '.') continue;
         if (!inside) {
-          if (!onFrame || isCorner || token === '#' || BLOCK_RE.test(token) || SHUTTER_RE.test(token)) {
+          if (!onFrame || isCorner || token === '#' || token.endsWith('*') || SHUTTER_RE.test(token)) {
             errors.push(`${at(c, r)}: '${token}' ${isCorner ? 'köşe hücresine' : 'tahta dışında'} yazılmış; tahta ${width}x${height}, B2'den başlar`);
             continue;
           }

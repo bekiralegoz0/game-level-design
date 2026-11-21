@@ -110,7 +110,7 @@ describe('ızgara çözümleme', () => {
     const g: SheetData = [
       ['r', '', ''],
       ['', 'r1', ''],
-      ['', 'r1', 'b1'],
+      ['', '#', 'b1'],
     ];
     const r = parseSheet('L06', g, 1, 1);
     const text = r.errors.join('\n');
