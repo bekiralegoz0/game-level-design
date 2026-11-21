@@ -1,6 +1,6 @@
 # Analiz raporu
 
-Üretim: 2026-11-21T16:55:46.578Z
+Üretim: 2026-11-21T16:56:11.004Z
 
 Toplam 20 olay; 0 gerçek satırı ayrıldı. Analiz edilen oyuncu: 3.
 

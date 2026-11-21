@@ -79,7 +79,8 @@ export function lineChart(title: string, values: number[], xLabel = '', yLabel =
   pts.forEach(([x, y], i) => {
     body += `<circle cx="${x}" cy="${y}" r="4" fill="#e5484d"/>`;
     body += `<text x="${x}" y="${y0 + 16}" text-anchor="middle" font-size="11" fill="#333" ${FONT}>${i + 1}</text>`;
-    body += `<text x="${x}" y="${y - 8}" text-anchor="middle" font-size="10" fill="#555" ${FONT}>${Math.round(values[i]!)}</text>`;
+    const v = values[i]!;
+    body += `<text x="${x}" y="${y - 8}" text-anchor="middle" font-size="10" fill="#555" ${FONT}>${Number.isInteger(v) ? v : v.toFixed(1)}</text>`;
   });
   body += `<text x="${f.w / 2}" y="${f.h - 8}" text-anchor="middle" font-size="11" fill="#555" ${FONT}>${esc(xLabel)}</text>`;
   return wrap(f, body);
