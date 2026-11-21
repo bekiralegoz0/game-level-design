@@ -31,7 +31,7 @@ export interface EndResult {
 }
 
 const EPS = 1e-9;
-const EXIT_THRESHOLD = 0.5;
+export const EXIT_THRESHOLD = 0.5;
 
 const isInt = (v: number): boolean => Math.abs(v - Math.round(v)) < EPS;
 const snapInt = (v: number): number => (isInt(v) ? Math.round(v) : v);
@@ -44,7 +44,7 @@ export function startDrag(state: GameState, blockId: string): Drag | null {
   return { blockId, startX: block.x, startY: block.y, fx: block.x, fy: block.y, touchedGhost: false };
 }
 
-interface Ctx {
+export interface Ctx {
   state: GameState;
   block: BlockState;
   /** Diğer katı blokların hücreleri. */
@@ -57,7 +57,7 @@ interface Ctx {
   exit: ExitDef | null;
 }
 
-function makeCtx(state: GameState, block: BlockState): Ctx {
+export function makeCtx(state: GameState, block: BlockState): Ctx {
   const solid = new Set<string>();
   const ghost = new Set<string>();
   for (const b of state.blocks) {
@@ -92,12 +92,12 @@ function passable(ctx: Ctx, c: Cell): boolean {
   return ctx.exit !== null && inExitSpace(ctx.exit, c);
 }
 
-function validAt(ctx: Ctx, fx: number, fy: number): boolean {
+export function validAt(ctx: Ctx, fx: number, fy: number): boolean {
   return coverCells(ctx.block, fx, fy).every((c) => passable(ctx, c));
 }
 
 /** Duruş konumu: zemin, boş ve ghost ile çakışmıyor. */
-function restingValid(ctx: Ctx, x: number, y: number): boolean {
+export function restingValid(ctx: Ctx, x: number, y: number): boolean {
   return blockCells({ ...ctx.block, x, y }).every((c) => {
     const key = cellKey(c.x, c.y);
     return isFloor(ctx.state.level, c.x, c.y) && !ctx.solid.has(key) && !ctx.covered.has(key) && !ctx.ghost.has(key);
@@ -109,7 +109,7 @@ function touchesGhost(ctx: Ctx, fx: number, fy: number): boolean {
 }
 
 /** Hareket yönünde, bloğun renginde, açık ve bloğun izdüşümünü tamamen kapsayan çıkış. */
-function findExit(ctx: Ctx, side: Side, fx: number, fy: number): ExitDef | null {
+export function findExit(ctx: Ctx, side: Side, fx: number, fy: number): ExitDef | null {
   const cover = coverCells(ctx.block, fx, fy);
   const horizontal = side === 'left' || side === 'right';
   const lanes = new Set(cover.map((c) => (horizontal ? c.y : c.x)));
@@ -124,7 +124,7 @@ function findExit(ctx: Ctx, side: Side, fx: number, fy: number): ExitDef | null 
 }
 
 /** Bloğun ön kenarının çıkış kenarını ne kadar geçtiği (hücre). */
-function exitProgress(block: BlockState, exit: ExitDef, fx: number, fy: number): number {
+export function exitProgress(block: BlockState, exit: ExitDef, fx: number, fy: number): number {
   const maxSX = Math.max(...block.shape.map((s) => s.x));
   const maxSY = Math.max(...block.shape.map((s) => s.y));
   switch (exit.side) {
@@ -170,7 +170,7 @@ function sweptTouchesGhost(ctx: Ctx, axis: 'x' | 'y', fx: number, fy: number, a:
   return false;
 }
 
-function commitExit(state: GameState, block: BlockState, ghostPass: boolean): GameState {
+export function commitExit(state: GameState, block: BlockState, ghostPass: boolean): GameState {
   const blocks = state.blocks.map((b) => (b.id === block.id ? { ...b, exited: true } : b));
   const allOut = blocks.every((b) => b.exited);
   return {
@@ -216,7 +216,7 @@ export function moveDrag(state: GameState, drag: Drag, tx: number, ty: number): 
 }
 
 /** Tam hücre konumlarında 4 komşulu BFS. passableAt duruma göre geçişi belirler. */
-function bfsPositions(
+export function bfsPositions(
   from: Cell,
   passableAt: (x: number, y: number) => boolean,
   visit: (x: number, y: number) => boolean,
@@ -244,7 +244,7 @@ function bfsPositions(
 }
 
 /** Geçiş konumu (ghost üstü dahil) olarak geçerli tam hücre konumu. */
-function transientValid(ctx: Ctx, x: number, y: number): boolean {
+export function transientValid(ctx: Ctx, x: number, y: number): boolean {
   return blockCells({ ...ctx.block, x, y }).every((c) => {
     const key = cellKey(c.x, c.y);
     return isFloor(ctx.state.level, c.x, c.y) && !ctx.solid.has(key) && !ctx.covered.has(key);
