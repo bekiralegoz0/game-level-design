@@ -5,11 +5,28 @@ import { Session } from './session';
 
 export type Outcome = 'playing' | 'won' | 'lost';
 
-export interface AppCallbacks {
-  onOutcome?: (outcome: 'won' | 'lost', session: Session) => void;
+export interface OverlayButton {
+  label: string;
+  primary?: boolean;
+  onClick: () => void;
 }
 
-function formatTime(ms: number): string {
+export interface OverlaySpec {
+  title: string;
+  text?: string;
+  /** Tanıtım resmi: verilen canvas'a çizer. */
+  image?: (ctx: CanvasRenderingContext2D, w: number, h: number) => void;
+  buttons: OverlayButton[];
+}
+
+export interface AppCallbacks {
+  /** Sonuç geldiğinde. Verilmezse varsayılan ekran (tekrar oyna) gösterilir. */
+  onOutcome?: (outcome: 'won' | 'lost', session: Session) => void;
+  /** Yeniden başlat düğmesine basıldığında, tahta sıfırlanmadan önce. */
+  onRestart?: (session: Session) => void;
+}
+
+export function formatTime(ms: number): string {
   const s = Math.ceil(ms / 1000);
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
@@ -23,20 +40,24 @@ export class GameApp {
   private readonly canvas: HTMLCanvasElement;
   private readonly timerEl: HTMLElement;
   private readonly overlay: HTMLElement;
+  private readonly overlayImage: HTMLCanvasElement;
   private readonly overlayTitle: HTMLElement;
   private readonly overlayText: HTMLElement;
-  private readonly overlayButton: HTMLButtonElement;
+  private readonly overlayButtons: HTMLElement;
 
   constructor(private readonly callbacks: AppCallbacks = {}) {
     this.canvas = document.getElementById('board') as HTMLCanvasElement;
     this.timerEl = document.getElementById('timer')!;
     this.overlay = document.getElementById('overlay')!;
+    this.overlayImage = document.getElementById('overlay-image') as HTMLCanvasElement;
     this.overlayTitle = document.getElementById('overlay-title')!;
     this.overlayText = document.getElementById('overlay-text')!;
-    this.overlayButton = document.getElementById('overlay-button') as HTMLButtonElement;
+    this.overlayButtons = document.getElementById('overlay-buttons')!;
     this.bindInput();
-    (document.getElementById('restart') as HTMLButtonElement).addEventListener('click', () => this.restart());
-    this.overlayButton.addEventListener('click', () => this.restart());
+    (document.getElementById('restart') as HTMLButtonElement).addEventListener('click', () => {
+      if (this.session && this.session.outcome === 'playing') this.callbacks.onRestart?.(this.session);
+      this.restart();
+    });
     window.addEventListener('resize', () => this.resize());
     requestAnimationFrame(() => this.frame());
   }
@@ -50,7 +71,7 @@ export class GameApp {
     this.anims = [];
     this.shownOutcome = 'playing';
     this.frozenRemaining = null;
-    this.overlay.classList.add('hidden');
+    this.hideOverlay();
     this.resize();
   }
 
@@ -60,6 +81,46 @@ export class GameApp {
     this.anims = [];
     this.shownOutcome = 'playing';
     this.frozenRemaining = null;
+    this.hideOverlay();
+  }
+
+  get frozenRemainingMs(): number {
+    return this.frozenRemaining ?? 0;
+  }
+
+  showOverlay(spec: OverlaySpec): void {
+    this.overlayTitle.textContent = spec.title;
+    this.overlayText.textContent = spec.text ?? '';
+    this.overlayText.classList.toggle('hidden', !spec.text);
+    if (spec.image) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = 220;
+      const h = 110;
+      this.overlayImage.width = w * dpr;
+      this.overlayImage.height = h * dpr;
+      this.overlayImage.style.width = `${w}px`;
+      this.overlayImage.style.height = `${h}px`;
+      const ctx = this.overlayImage.getContext('2d')!;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      spec.image(ctx, w, h);
+      this.overlayImage.classList.remove('hidden');
+    } else {
+      this.overlayImage.classList.add('hidden');
+    }
+    this.overlayButtons.innerHTML = '';
+    for (const b of spec.buttons) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = b.label;
+      btn.className = b.primary === false ? 'secondary' : 'primary';
+      btn.addEventListener('click', b.onClick);
+      this.overlayButtons.appendChild(btn);
+    }
+    this.overlay.classList.remove('hidden');
+  }
+
+  hideOverlay(): void {
     this.overlay.classList.add('hidden');
   }
 
@@ -93,7 +154,7 @@ export class GameApp {
     canvas.addEventListener('pointermove', (e) => {
       if (!this.session || !this.layout) return;
       const { cx, cy } = this.toCell(e);
-      this.session.pointerMove(e.pointerId, cx, cy);
+      this.session.pointerMove(e.pointerId, cx, cy, performance.now());
       for (const ev of this.session.exits.splice(0)) this.anims.push({ ...ev, startMs: performance.now() });
       e.preventDefault();
     });
@@ -108,13 +169,13 @@ export class GameApp {
     canvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
   }
 
-  private showOverlay(outcome: 'won' | 'lost'): void {
+  private defaultOverlay(outcome: 'won' | 'lost'): void {
     const s = this.session!;
-    this.overlayTitle.textContent = outcome === 'won' ? 'Tamamlandı' : 'Süre bitti';
-    this.overlayText.textContent =
-      outcome === 'won' ? `${s.state.moves} hamle, ${formatTime(this.frozenRemaining ?? 0)} kaldı.` : 'Tahtayı tekrar dene.';
-    this.overlayButton.textContent = outcome === 'won' ? 'Tekrar oyna' : 'Yeniden dene';
-    this.overlay.classList.remove('hidden');
+    this.showOverlay({
+      title: outcome === 'won' ? 'Tamamlandı' : 'Süre bitti',
+      text: outcome === 'won' ? `${s.state.moves} hamle, ${formatTime(this.frozenRemainingMs)} kaldı.` : 'Tahtayı tekrar dene.',
+      buttons: [{ label: outcome === 'won' ? 'Tekrar oyna' : 'Yeniden dene', onClick: () => this.restart() }],
+    });
   }
 
   private frame(): void {
@@ -129,8 +190,8 @@ export class GameApp {
     draw(this.canvas, s, this.layout, this.anims, now);
     if (s.outcome !== 'playing' && this.shownOutcome === 'playing' && this.anims.length === 0) {
       this.shownOutcome = s.outcome;
-      this.showOverlay(s.outcome);
-      this.callbacks.onOutcome?.(s.outcome, s);
+      if (this.callbacks.onOutcome) this.callbacks.onOutcome(s.outcome, s);
+      else this.defaultOverlay(s.outcome);
     }
   }
 }

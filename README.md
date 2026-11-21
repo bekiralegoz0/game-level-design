@@ -138,6 +138,24 @@ npm run levels:check
 
 `levels/levels.json` içindeki her level'ı çözer ve `levels/report.md` raporunu yazar. Çözülemeyen ya da hatalı level varsa durur.
 
+## Oyun akışı ve olay kaydı
+
+- Normal mod (`/`): açılışta tek cümle ve "Block Out ya da benzeri bir oyun oynadınız mı?" sorusu, sonra level'lar `order` sırasıyla. Kaybedince aynı level yeniden başlar; 5 başarısız denemeden sonra "Geç" düğmesi çıkar. Her engel ilk göründüğü level'ın başında tanıtım ekranıyla sunulur. İlerleme tarayıcıda saklanır.
+- Sheet'te `status` değeri `live` olan level varsa yalnızca onlar oynatılır; hiç `live` yoksa tüm level'lar (geliştirme için).
+- 7. level gibi birden fazla varyantı olan sıralarda oyuncu kimliğinden deterministik bir varyant seçilir; aynı oyuncu hep aynı varyantı görür.
+- Her deneme Sheet'in `events` sekmesine bir satır olarak gider (`level_start`, `level_end`, `session_start`). Gönderim başarısız olursa kuyruk tarayıcıda saklanır ve yeniden denenir. Sayfa kapanırken açık deneme `quit` olarak gönderilir.
+- `?test=1`: olaylar `isTest=true` ile yazılır, ekranın köşesinde TEST yazar. Kendi denemelerin için bunu kullan.
+- `?design=1`: tasarımcı modu, olay kaydı yapmaz.
+- Olaydaki `build` alanı yayın kimliğidir (git commit + tarih); hangi sürümde oynandığını gösterir.
+
+## Yayınlama
+
+```bash
+npm run deploy
+```
+
+Sırayla `levels:check`, tip kontrolü ve testler, derleme çalışır; `levels/` altındaki değişiklikler commit'lenir ve `main` dalı GitHub'a gönderilir. Yayını GitHub Actions yapar (1–2 dakika). Kod değişikliği commit'lenmemişse komut durur.
+
 ## Komutlar
 
 | Komut | Ne yapar |
@@ -149,9 +167,10 @@ npm run levels:check
 | `npm run build` | `dist/` altına yayın derlemesi |
 | `npm run preview` | Derlenmiş sürümü yerelde açar |
 | `npm run levels:pull` | Sheet'ten level'ları çeker, `levels/levels.json` yazar |
+| `npm run deploy` | Kontrol, derleme, levels commit'i ve push; GitHub Actions yayınlar |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
 
-3. aşamada: `npm run deploy`. 4. aşamada: `npm run analyze`.
+4. aşamada eklenecek: `npm run analyze`.
 
 ## Klasörler
 

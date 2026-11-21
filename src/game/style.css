@@ -104,6 +104,23 @@ body {
   color: var(--muted);
 }
 
+.card p {
+  white-space: pre-line;
+}
+
+.overlay-image {
+  display: block;
+  margin: 0 auto 12px;
+  background: #1b1f2a;
+  border-radius: 12px;
+}
+
+.overlay-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .card button {
   border: none;
   border-radius: 12px;
@@ -113,6 +130,21 @@ body {
   padding: 12px 28px;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+.card button.secondary {
+  background: #3a4152;
+  color: var(--fg);
+}
+
+body.test-mode .hud::after {
+  content: 'TEST';
+  position: fixed;
+  top: 4px;
+  left: 8px;
+  font-size: 11px;
+  color: #f5b82e;
+  letter-spacing: 1px;
 }
 
 .designer {

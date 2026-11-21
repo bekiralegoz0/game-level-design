@@ -37,5 +37,5 @@ Telefonda linkle açılan, 16 level'lık bir blok kaydırma bulmacası ve level'
 - `npm run build`: yayın derlemesi
 - `npm run levels:check`: level doğrulama, çözücü ve rapor
 - `npm run levels:pull`: Sheet'ten level'ları çeker
-- 3. aşamada: `npm run deploy`
+- `npm run deploy`: kontrol, derleme, push; GitHub Actions yayınlar
 - 4. aşamada: `npm run analyze`

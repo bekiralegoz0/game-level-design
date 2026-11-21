@@ -22,15 +22,29 @@ export class Session {
   outcome: Outcome = 'playing';
   /** Çıkış animasyonu için bekleyen olaylar. Çizim katmanı okuyup temizler. */
   exits: ExitEvent[] = [];
+  /** Olay alanları: ilk dokunuşa kadar inceleme süresi, çıkış zamanları, son kapının açıldığı an. */
+  preTouchMs: number | null = null;
+  exitTimesMs: number[] = [];
+  lastGateOpenMs: number | null = null;
   private pointerId: number | null = null;
   private downCx = 0;
   private downCy = 0;
   private startedAt: number | null = null;
+  private shownAtMs: number | null = null;
   private timeLimitMs: number;
+  /** Tüm kapıların (Ice Door, Shutter) açılması için gereken en büyük çıkış sayısı. */
+  private readonly lastGateCount: number;
 
   constructor(readonly level: LevelDef) {
     this.state = createGame(level);
     this.timeLimitMs = level.timeLimitSec * 1000;
+    const counts = [...level.exits.map((e) => e.iceCount ?? 0), ...(level.shutters ?? []).map((s) => s.count)];
+    this.lastGateCount = counts.length > 0 ? Math.max(...counts) : 0;
+  }
+
+  /** Tahta oyuncuya gösterildiği an (tanıtım ekranı kapandıktan sonra). */
+  shownAt(nowMs: number): void {
+    this.shownAtMs = nowMs;
   }
 
   get started(): boolean {
@@ -67,11 +81,14 @@ export class Session {
     this.pointerId = pointerId;
     this.downCx = cx;
     this.downCy = cy;
-    if (this.startedAt === null) this.startedAt = nowMs;
+    if (this.startedAt === null) {
+      this.startedAt = nowMs;
+      this.preTouchMs = this.shownAtMs === null ? null : Math.round(Math.max(0, nowMs - this.shownAtMs));
+    }
     return true;
   }
 
-  pointerMove(pointerId: number, cx: number, cy: number): void {
+  pointerMove(pointerId: number, cx: number, cy: number, nowMs = 0): void {
     if (this.drag === null || pointerId !== this.pointerId) return;
     const blockId = this.drag.blockId;
     const tx = this.drag.startX + (cx - this.downCx);
@@ -81,6 +98,9 @@ export class Session {
     this.drag = r.drag;
     if (r.exited) {
       this.pointerId = null;
+      const t = Math.round(this.elapsedMs(nowMs));
+      this.exitTimesMs.push(t);
+      if (this.lastGateCount > 0 && this.state.exitedCount === this.lastGateCount) this.lastGateOpenMs = t;
       if (r.exitInfo) {
         const block = this.state.blocks.find((b) => b.id === blockId)!;
         this.exits.push({ block, exit: r.exitInfo.exit, fx: r.exitInfo.fx, fy: r.exitInfo.fy });
@@ -109,11 +129,26 @@ export class Session {
     this.outcome = resolveTimeUp(this.state);
   }
 
+  /** Olay kaydı için deneme özeti. */
+  summary(nowMs: number): { durationMs: number; moves: number; timeLeftMs: number; blocksLeft: number; ghostPasses: number } {
+    return {
+      durationMs: Math.round(Math.min(this.elapsedMs(nowMs), this.timeLimitMs)),
+      moves: this.state.moves,
+      timeLeftMs: Math.round(this.remainingMs(nowMs)),
+      blocksLeft: this.state.blocks.filter((b) => !b.exited).length,
+      ghostPasses: this.state.ghostPasses,
+    };
+  }
+
   restart(): void {
     this.state = createGame(this.level);
     this.drag = null;
     this.pointerId = null;
     this.startedAt = null;
+    this.shownAtMs = null;
+    this.preTouchMs = null;
+    this.exitTimesMs = [];
+    this.lastGateOpenMs = null;
     this.outcome = 'playing';
     this.exits = [];
   }
