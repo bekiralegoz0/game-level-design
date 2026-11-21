@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#1b1f2a" />
+    <title>Ghost Block prototipi</title>
+    <link rel="stylesheet" href="/src/game/style.css" />
+  </head>
+  <body>
+    <header class="hud">
+      <div class="hud-spacer"></div>
+      <div id="timer" class="timer">0:00</div>
+      <button id="restart" class="restart" type="button" aria-label="Yeniden başlat">↻</button>
+    </header>
+    <main class="stage">
+      <canvas id="board" class="board"></canvas>
+    </main>
+    <div id="overlay" class="overlay hidden">
+      <div class="card">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <button id="overlay-button" type="button"></button>
+      </div>
+    </div>
+    <script type="module" src="/src/game/main.ts"></script>
+  </body>
+</html>

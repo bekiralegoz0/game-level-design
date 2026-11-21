@@ -30,11 +30,11 @@ Telefonda linkle açılan, 16 level'lık bir blok kaydırma bulmacası ve level'
 
 ## Komutlar
 
-1. aşamada kur, sonra bu listeyi güncelle.
-
-- `npm run dev`
-- `npm test`
-- `npm run levels:pull`
-- `npm run levels:check`
-- `npm run analyze`
-- `npm run deploy`
+- `npm run dev`: geliştirme sunucusu
+- `npm test`: birim testleri
+- `npm run typecheck`: tip kontrolü
+- `npm run check`: tip kontrolü ve testler
+- `npm run build`: yayın derlemesi
+- 2. aşamada: `npm run levels:pull`, `npm run levels:check`
+- 3. aşamada: `npm run deploy`
+- 4. aşamada: `npm run analyze`
