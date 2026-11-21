@@ -1,7 +1,7 @@
 // Çözücü: kural motorunun ayrık hamle API'sini kullanır. Açgözlü en-iyi-önce arama:
 // en çok bloğu çıkarmış durumlar önce genişletilir, eşitlikte az hamleli olan.
 import { createGame } from '../core/board';
-import { applyExit, applyMove, exitOptions, exitableBlocks, reachablePositions } from '../core/moves';
+import { applyExit, applyMove, blockMoves, exitableBlocks } from '../core/moves';
 import type { GameState, LevelDef } from '../core/types';
 
 export type SolveStatus = 'solved' | 'unsolvable' | 'unverified' | 'invalid';
@@ -35,9 +35,14 @@ export interface SolveResult {
 
 const DEFAULTS = { maxStates: 200_000, timeLimitMs: 10_000 };
 
+/** Aynı şekil ve renkteki bloklar eşdeğerdir: anahtar kimlikten bağımsızdır. */
 function stateKey(state: GameState): string {
   return state.blocks
-    .map((b) => (b.exited ? 'x' : `${b.x},${b.y}`))
+    .map((b) => {
+      const shape = b.shape.map((c) => `${c.x}.${c.y}`).join('');
+      return `${shape}${b.color[0]}${b.ghost ? 'g' : ''}:${b.exited ? 'x' : `${b.x},${b.y}`}`;
+    })
+    .sort()
     .join('|');
 }
 
@@ -93,16 +98,13 @@ function search(initial: GameState, opts: Required<Pick<SolveOptions, 'maxStates
     }
     const key = stateKey(node.state);
     const successors: { state: GameState; step: Step }[] = [];
-    for (const b of node.state.blocks) {
-      if (b.exited) continue;
-      if (exitOptions(node.state, b.id).length > 0) {
-        successors.push({ state: applyExit(node.state, b.id), step: { blockId: b.id, kind: 'exit' } });
-      }
+    const moves = node.state.blocks.filter((b) => !b.exited).map((b) => ({ id: b.id, ...blockMoves(node.state, b.id) }));
+    for (const m of moves) {
+      if (m.exits.length > 0) successors.push({ state: applyExit(node.state, m.id), step: { blockId: m.id, kind: 'exit' } });
     }
-    for (const b of node.state.blocks) {
-      if (b.exited) continue;
-      for (const p of reachablePositions(node.state, b.id)) {
-        successors.push({ state: applyMove(node.state, b.id, p.x, p.y), step: { blockId: b.id, kind: 'move', x: p.x, y: p.y } });
+    for (const m of moves) {
+      for (const p of m.positions) {
+        successors.push({ state: applyMove(node.state, m.id, p.x, p.y), step: { blockId: m.id, kind: 'move', x: p.x, y: p.y } });
       }
     }
     for (const s of successors) {

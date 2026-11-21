@@ -35,6 +35,7 @@ Telefonda linkle açılan, 16 level'lık bir blok kaydırma bulmacası ve level'
 - `npm run typecheck`: tip kontrolü
 - `npm run check`: tip kontrolü ve testler
 - `npm run build`: yayın derlemesi
-- 2. aşamada: `npm run levels:pull`, `npm run levels:check`
+- `npm run levels:check`: level doğrulama, çözücü ve rapor
+- 2. aşamada: `npm run levels:pull`
 - 3. aşamada: `npm run deploy`
 - 4. aşamada: `npm run analyze`

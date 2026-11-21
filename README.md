@@ -88,8 +88,9 @@ git push
 | `npm run check` | Tip kontrolü ve testler birlikte |
 | `npm run build` | `dist/` altına yayın derlemesi |
 | `npm run preview` | Derlenmiş sürümü yerelde açar |
+| `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
 
-2. aşamada eklenecek: `npm run levels:pull`, `npm run levels:check`. 3. aşamada: `npm run deploy`. 4. aşamada: `npm run analyze`.
+2. aşamada eklenecek: `npm run levels:pull`. 3. aşamada: `npm run deploy`. 4. aşamada: `npm run analyze`.
 
 ## Klasörler
 
