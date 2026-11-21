@@ -197,10 +197,32 @@ export function moveDrag(state: GameState, drag: Drag, tx: number, ty: number): 
       if (dir === 0) continue;
       const side: Side = axis === 'x' ? (dir > 0 ? 'right' : 'left') : dir > 0 ? 'bottom' : 'top';
       ctx.exit = findExit(ctx, side, fx, fy);
-      const next = slideAxis(ctx, axis, fx, fy, target);
+      let next = slideAxis(ctx, axis, fx, fy, target);
       if (!touchedGhost) touchedGhost = sweptTouchesGhost(ctx, axis, fx, fy, cur, next);
       if (axis === 'x') fx = next;
       else fy = next;
+      // Hizalama yardımı: eksende takıldıysa ve diğer eksendeki sapma küçükse en yakın hizaya çek, tekrar dene.
+      if (Math.abs(target - next) > EPS) {
+        const cross = axis === 'x' ? fy : fx;
+        const snapped = Math.round(cross);
+        const offset = Math.abs(snapped - cross);
+        if (offset > EPS && offset < 0.5 && Math.abs(target - next) > offset) {
+          const sx = axis === 'x' ? fx : snapped;
+          const sy = axis === 'x' ? snapped : fy;
+          ctx.exit = findExit(ctx, side, sx, sy);
+          const retry = slideAxis(ctx, axis, sx, sy, target);
+          if (Math.abs(retry - next) > EPS) {
+            fx = sx;
+            fy = sy;
+            if (!touchedGhost) touchedGhost = sweptTouchesGhost(ctx, axis, fx, fy, next, retry);
+            next = retry;
+            if (axis === 'x') fx = next;
+            else fy = next;
+          } else {
+            ctx.exit = findExit(ctx, side, fx, fy);
+          }
+        }
+      }
       if (ctx.exit && exitProgress(block, ctx.exit, fx, fy) >= EXIT_THRESHOLD - EPS) {
         return {
           state: commitExit(state, block, touchedGhost),
