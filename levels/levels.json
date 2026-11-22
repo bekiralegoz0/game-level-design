@@ -697,7 +697,7 @@
       "section": "isinma",
       "targetMedianAttempts": 1,
       "targetFirstTryPass": 0.85,
-      "intent": "Tam dolu tahtada iki Ice Door: sayаçların sırayı nasıl belirlediğini gösterir."
+      "intent": "Tam dolu tahtada iki Ice Door: sayaçların sırayı nasıl belirlediğini gösterir."
     }
   },
   {
@@ -871,8 +871,241 @@
     "width": 5,
     "height": 6,
     "walls": [],
-    "blocks": [],
-    "exits": [],
+    "blocks": [
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "y2",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "p1",
+        "color": "purple",
+        "cells": [
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 3
+          }
+        ],
+        "ghost": true
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "color": "purple",
+        "cells": [
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "color": "green",
+        "cells": [
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "g3",
+        "color": "green",
+        "cells": [
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "yellow",
+        "side": "top",
+        "x": 2,
+        "y": 0,
+        "length": 3,
+        "iceCount": 7
+      },
+      {
+        "id": "e2",
+        "color": "red",
+        "side": "right",
+        "x": 4,
+        "y": 1,
+        "length": 2
+      },
+      {
+        "id": "e3",
+        "color": "blue",
+        "side": "right",
+        "x": 4,
+        "y": 3,
+        "length": 2,
+        "iceCount": 3
+      },
+      {
+        "id": "e4",
+        "color": "purple",
+        "side": "bottom",
+        "x": 2,
+        "y": 5,
+        "length": 1,
+        "iceCount": 9
+      },
+      {
+        "id": "e5",
+        "color": "green",
+        "side": "bottom",
+        "x": 3,
+        "y": 5,
+        "length": 2,
+        "iceCount": 4
+      }
+    ],
     "shutters": [],
     "timeLimitSec": 120,
     "brief": {

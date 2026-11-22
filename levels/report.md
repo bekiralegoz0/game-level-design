@@ -1,6 +1,6 @@
 # Level raporu
 
-Üretim: 2026-11-22T20:24:55.111Z
+Üretim: 2026-11-22T20:28:09.839Z
 
 | Sıra | Level | Varyant | Sürüm | Durum | Sonuç | Hamle | Açılışta çıkabilen | Ghost zorunlu | Taranan durum |
 |---|---|---|---|---|---|---|---|---|---|
@@ -9,7 +9,7 @@
 | 3 | L03 | a | 1 | draft | çözülebilir | 4 | 3 | hayır | 4 |
 | 4 | L04 | a | 1 | draft | çözülebilir | 11 | 3 | hayır | 11 |
 | 5 | L05 | a | 1 | draft | çözülebilir | 4 | 2 | evet | 4 |
-| 6 | L06 | a | 1 | draft | ÇÖZÜLEMİYOR | - | 0 | hayır | 1 |
+| 6 | L06 | a | 1 | draft | çözülebilir | 11 | 1 | evet | 11 |
 | 75 | L75 | a | 1 | draft | çözülebilir | 24 | 1 | hayır | 34 |
 
 ## L01 (a)
@@ -36,6 +36,11 @@
 
 - Seçenek eğrisi (her hamleden önce çıkabilen blok): 2 → 1 → 1 → 1
 - Çözüm: b2↗, r1↗, b1↗, p1↗
+
+## L06 (a)
+
+- Seçenek eğrisi (her hamleden önce çıkabilen blok): 1 → 1 → 1 → 1 → 1 → 1 → 1 → 1 → 1 → 1 → 1
+- Çözüm: r2↗, r1↗, r3↗, b1↗, g3↗, g1↗, g2↗, y2↗, y1↗, p2↗, p1↗
 
 ## L75 (a)
 
