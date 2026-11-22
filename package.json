@@ -14,7 +14,8 @@
     "levels:check": "tsx tools/levels-check.ts",
     "levels:pull": "tsx tools/levels-pull.ts",
     "deploy": "tsx tools/deploy.ts",
-    "analyze": "tsx tools/analyze.ts"
+    "analyze": "tsx tools/analyze.ts",
+    "levels:to-sheet": "tsx tools/levels-to-sheet.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

@@ -106,6 +106,21 @@ Hücre kodları:
 | `#r>` | iç duvarda çıkış: `#` + renk (+ Ice Door sayısı) + yön oku (`^` `v` `<` `>`, bloğun gidiş yönü) |
 | `S2` | Shutter: hücreye ikinci kelime olarak, örn. `g3 S2`. Aynı kodlu hücreler bölgeyi oluşturur, dikdörtgen olmalı. Aynı sayılı iki örtü: `S2a`, `S2b` |
 
+### 3b. Hazır level dosyasını Sheet'e aktarma
+
+Elinde proje biçiminde (`levels.json` gibi) ya da `draft-1` şemasında bir level dosyası varsa elle çizmek yerine içe aktarabilirsin:
+
+```bash
+npm run levels:to-sheet -- levels/drafts/levels_draft.json
+```
+
+Komut `levels/import.json` yazar (draft-1 dosyalarında önce çözücü sonucunu dosyadaki `check` alanıyla karşılaştırır, uyuşmazsa durur). Sonra:
+
+1. Sheet'te `import` adlı bir sekme aç, `levels/import.json` içeriğinin tamamını A1 hücresine yapıştır.
+2. Apps Script editöründe `Code.gs` içeriğinin repodaki `tools/sheets/Code.gs` ile aynı olduğundan emin ol (fonksiyon listesinde `importLevels` görünmeli; görünmüyorsa dosyayı yeniden yapıştırıp kaydet).
+3. Fonksiyon listesinden `importLevels` seç ve **Çalıştır**. `index` satırları güncellenir ya da eklenir, level sekmeleri yazılır. Aynı adlı sekme varsa içeriği değiştirilir.
+4. `?design=1` ile kontrol et, sonra `npm run levels:pull`.
+
 ### 4. Tasarımcı modunda dene
 
 Oyunu `?design=1` ile aç (yerelde `http://localhost:5173/?design=1`, yayında `.../?design=1`). Sayfa level'ları doğrudan Sheet'ten okur, üstte level seçici ve brief alanları, altında çözücü sonucu görünür. Hatalı çizim varsa hücre adresiyle listelenir (örn. `L07b!C4: 'x9' bilinmeyen kod`). Sheet'i değiştirdikten sonra **Yenile**'ye bas. Bu modda olay kaydı yapılmaz.
@@ -177,6 +192,7 @@ Kendi test oyunlarını görmek için `npm run analyze -- --test` (yalnızca `is
 | `npm run levels:pull` | Sheet'ten level'ları çeker, `levels/levels.json` yazar |
 | `npm run deploy` | Kontrol, derleme, levels commit'i ve push; Netlify yayınlar |
 | `npm run analyze` | Olayları çeker, `analysis/` altına rapor, CSV ve grafik yazar |
+| `npm run levels:to-sheet -- dosya.json` | Level dosyasını Sheet içe aktarma JSON'una çevirir (`levels/import.json`) |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
 
 

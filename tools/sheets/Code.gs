@@ -119,6 +119,56 @@ function setupTemplate() {
   readme.getRange(2, 1, lines.length, 2).setValues(lines.map(function (l) { return [l[0] || '', l[1] || '']; }));
 }
 
+/**
+ * Level içe aktarma. 'import' sekmesinin A1 hücresindeki JSON'u okur:
+ * {"index":[{levelId,order,variant,version,status,sheet,width,height,timeLimitSec,section,...}], "sheets":{"L01":[["",...],...]}}
+ * index'te aynı levelId+variant varsa satır güncellenir, yoksa eklenir. Sekme varsa içeriği silinip yeniden yazılır.
+ * JSON'u 'npm run levels:to-sheet -- dosya.json' üretir. Editörden elle çalıştırılır.
+ */
+function importLevels() {
+  var ss = SpreadsheetApp.getActive();
+  var importSheet = ss.getSheetByName('import');
+  if (!importSheet) throw new Error("'import' adlı sekme yok. Oluşturup JSON'u A1 hücresine yapıştırın.");
+  var text = String(importSheet.getRange('A1').getValue() || '').trim();
+  if (!text) throw new Error("'import' sekmesinin A1 hücresi boş.");
+  var data = JSON.parse(text);
+  var idx = ensureSheet_(INDEX_SHEET, INDEX_FIELDS);
+  var header = idx.getRange(1, 1, 1, Math.max(idx.getLastColumn(), INDEX_FIELDS.length)).getValues()[0].map(function (h) { return String(h).trim(); });
+  var rows = idx.getLastRow() > 1 ? idx.getRange(2, 1, idx.getLastRow() - 1, header.length).getValues() : [];
+  var col = function (name) { return header.indexOf(name); };
+  var updated = 0, added = 0;
+  (data.index || []).forEach(function (row) {
+    var values = header.map(function (h) { return row[h] === undefined ? '' : row[h]; });
+    var found = -1;
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i][col('levelId')]) === String(row.levelId) && String(rows[i][col('variant')]) === String(row.variant)) { found = i; break; }
+    }
+    if (found >= 0) {
+      idx.getRange(found + 2, 1, 1, header.length).setValues([values]);
+      updated++;
+    } else {
+      idx.appendRow(values);
+      rows.push(values);
+      added++;
+    }
+  });
+  var sheetsWritten = 0;
+  Object.keys(data.sheets || {}).forEach(function (name) {
+    var grid = data.sheets[name];
+    var sheet = ss.getSheetByName(name);
+    if (!sheet) sheet = ss.insertSheet(name);
+    sheet.clearContents();
+    var cols = Math.max.apply(null, grid.map(function (r) { return r.length; }));
+    var padded = grid.map(function (r) { var c = r.slice(); while (c.length < cols) c.push(''); return c; });
+    if (padded.length > 0 && cols > 0) sheet.getRange(1, 1, padded.length, cols).setValues(padded);
+    sheetsWritten++;
+  });
+  var msg = 'index: ' + updated + ' güncellendi, ' + added + ' eklendi; ' + sheetsWritten + ' sekme yazıldı.';
+  Logger.log(msg);
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) { /* editörden çalışırken UI olmayabilir */ }
+  return msg;
+}
+
 function ensureSheet_(name, header) {
   var ss = SpreadsheetApp.getActive();
   var sheet = ss.getSheetByName(name);
