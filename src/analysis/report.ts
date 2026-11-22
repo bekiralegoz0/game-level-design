@@ -67,6 +67,30 @@ export function buildAnalysis(real: AnalysisEvent[], testCount: number, levels: 
   };
 }
 
+export interface VersionSet {
+  levelId: string;
+  variant: string;
+  versions: GroupRow[];
+}
+
+/** Aynı level ve varyantın birden fazla sürümü varsa yan yana. */
+export function versionComparison(groups: GroupRow[]): VersionSet[] {
+  const map = new Map<string, GroupRow[]>();
+  for (const g of groups) {
+    const k = `${g.levelId}|${g.variant}`;
+    const list = map.get(k) ?? [];
+    list.push(g);
+    map.set(k, list);
+  }
+  return [...map.values()]
+    .filter((list) => new Set(list.map((g) => g.version)).size > 1)
+    .map((list) => ({
+      levelId: list[0]!.levelId,
+      variant: list[0]!.variant,
+      versions: [...list].sort((a, b) => (a.version ?? 0) - (b.version ?? 0)),
+    }));
+}
+
 const fmt = (v: number | null, digits = 2): string => (v === null ? '–' : Number.isInteger(v) ? String(v) : v.toFixed(digits));
 const pct = (v: number | null): string => (v === null ? '–' : `${Math.round(v * 100)}%`);
 const sec = (v: number | null): string => (v === null ? '–' : `${(v / 1000).toFixed(1)} s`);
@@ -125,6 +149,17 @@ export function renderReport(a: Analysis, chartFiles: { tempo: Record<string, st
     for (const g of predicted) L.push(`| ${label(g)}${g.metrics.smallSample ? ' *' : ''} | ${g.brief!.predictedIndex} | ${fmt(g.metrics.medianAttempts, 1)} |`);
     L.push('');
     if (chartFiles.predicted) L.push(`![Tahmini zorluk](${chartFiles.predicted})`, '');
+  }
+  L.push('## Sürüm karşılaştırması', '');
+  const cmp = versionComparison(a.groups);
+  if (cmp.length === 0) L.push('Birden fazla sürümü oynanmış level yok.', '');
+  for (const set of cmp) {
+    L.push(`### ${set.levelId} ${set.variant}`, '', '| Sürüm | Oyuncu | Deneme | Medyan deneme | İlk denemede geçme | Geç oranı | Az kaldı kayıpları | Kazanırken kalan süre (medyan) |', '|---|---|---|---|---|---|---|---|');
+    for (const g of set.versions) {
+      const m = g.metrics;
+      L.push(`| v${g.version ?? '?'}${m.smallSample ? ' *' : ''} | ${m.players} | ${m.attempts} | ${fmt(m.medianAttempts, 1)} | ${pct(m.firstTryPass)} | ${pct(m.skipRate)} | ${pct(m.nearMissLossRate)} | ${sec(m.timeLeftOnWin.median)} |`);
+    }
+    L.push('');
   }
   L.push('## Huni', '');
   if (a.funnel.length === 0) L.push('Veri yok.', '');

@@ -1,5 +1,5 @@
 // Tarayıcıda saklanan ilerleme. Kişisel veri yok: yalnızca rastgele oyuncu kimliği.
-import type { Obstacle } from './flow';
+import type { Obstacle, Resolution } from './flow';
 
 export interface StorageLike {
   getItem(key: string): string | null;
@@ -10,8 +10,10 @@ export interface StorageLike {
 export interface ProgressData {
   playerId: string;
   experienced?: boolean;
-  /** Sıralı level listesindeki konum (0 tabanlı). */
+  /** Eski kayıt biçimi: sıralı listedeki konum. Yeni kayıtlarda 0 kalır, 'resolved' kullanılır. */
   currentIndex: number;
+  /** Kazanılan ya da geçilen level'lar, kimliğe göre. Sıra ve sürüm değişse de korunur. */
+  resolved: Record<string, Resolution>;
   attempts: Record<string, number>;
   failed: Record<string, number>;
   introsSeen: Obstacle[];
@@ -30,7 +32,7 @@ export class ProgressStore {
   data: ProgressData;
 
   constructor(private readonly storage: StorageLike, makeId: () => string = randomId) {
-    this.data = this.load() ?? { playerId: makeId(), currentIndex: 0, attempts: {}, failed: {}, introsSeen: [] };
+    this.data = this.load() ?? { playerId: makeId(), currentIndex: 0, resolved: {}, attempts: {}, failed: {}, introsSeen: [] };
     this.save();
   }
 
@@ -44,6 +46,7 @@ export class ProgressStore {
         playerId: d.playerId,
         experienced: d.experienced,
         currentIndex: typeof d.currentIndex === 'number' ? d.currentIndex : 0,
+        resolved: d.resolved ?? {},
         attempts: d.attempts ?? {},
         failed: d.failed ?? {},
         introsSeen: d.introsSeen ?? [],
@@ -81,8 +84,20 @@ export class ProgressStore {
     return this.data.failed[levelId] ?? 0;
   }
 
-  advance(): void {
-    this.data.currentIndex += 1;
+  /** Eski kayıtlardan gelen sıra: bu konuma kadarki level'lar çözülmüş sayılır. */
+  get pendingIndex(): number {
+    return this.data.currentIndex;
+  }
+
+  markResolved(levelId: string, how: Resolution): void {
+    this.data.resolved[levelId] = how;
+    this.save();
+  }
+
+  resetProgress(): void {
+    this.data.resolved = {};
+    this.data.currentIndex = 0;
+    this.data.finished = false;
     this.save();
   }
 

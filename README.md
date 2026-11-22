@@ -156,6 +156,14 @@ Sheet'teki `events` sekmesini çeker, `isTest` satırlarını ayırır ve şunla
 
 Kendi test oyunlarını görmek için `npm run analyze -- --test` (yalnızca `isTest=true` satırları). Yerel bir JSON dosyasından çalıştırmak için `npm run analyze -- --source dosya.json`.
 
+## Ayar turu
+
+1. `npm run analyze` çalıştır, `analysis/report.md` içindeki level tablosuna ve hedeflere bak.
+2. Değiştireceğin level'ı Sheet'te düzenle ve `version` değerini bir artır. Artırmazsan `levels:pull` durur.
+3. `docs/karar-gunlugu.md` dosyasına şablondaki alanlarla bir kayıt ekle: ne değişti, neden, beklenti, önceki sonuç.
+4. `npm run levels:pull` ve `npm run deploy`. Yeni oyuncular yalnızca yeni sürümü görür; eski oyuncuların ilerlemesi level kimliğine bağlı olduğu için bozulmaz, kaldıkları yerden devam ederler.
+5. Veri gelince tekrar `npm run analyze`: raporun "Sürüm karşılaştırması" bölümü eski ve yeni sürümü yan yana gösterir. Sonucu karar günlüğüne işle.
+
 ## Komutlar
 
 | Komut | Ne yapar |

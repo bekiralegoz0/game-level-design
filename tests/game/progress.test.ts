@@ -29,13 +29,13 @@ describe('ilerleme kaydı', () => {
     p.setExperienced(true);
     p.recordAttempt('L01', false);
     p.recordAttempt('L01', false);
-    p.advance();
+    p.markResolved('L01', 'win');
     p.markIntroSeen('ghost');
     const q = new ProgressStore(storage, () => 'x');
     expect(q.data.experienced).toBe(true);
     expect(q.failedAttempts('L01')).toBe(2);
     expect(q.attempts('L01')).toBe(2);
-    expect(q.data.currentIndex).toBe(1);
+    expect(q.data.resolved).toEqual({ L01: 'win' });
     expect(q.introSeen('ghost')).toBe(true);
     expect(q.introSeen('shutter')).toBe(false);
   });

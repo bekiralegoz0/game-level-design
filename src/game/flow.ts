@@ -58,3 +58,17 @@ export function firstObstacleLevels(ordered: LevelRecord[]): Partial<Record<Obst
   }
   return out;
 }
+
+export type Resolution = 'win' | 'skip';
+
+/**
+ * Sıralı listede oyuncunun açacağı level'ın konumu: çözülmemiş (kazanılmamış ya da geçilmemiş) ilk level.
+ * pendingIndex: eski kayıtlardan gelen sıra; o konuma kadarki level'lar çözülmüş sayılır.
+ */
+export function nextLevelIndex(levels: LevelRecord[], resolved: Record<string, Resolution>, pendingIndex = 0): number {
+  for (let i = 0; i < levels.length; i++) {
+    if (i < pendingIndex) continue;
+    if (!resolved[levels[i]!.levelId]) return i;
+  }
+  return levels.length;
+}

@@ -2,7 +2,7 @@
 import type { LevelRecord } from '../levels/schema';
 import { formatTime, type GameApp } from './app';
 import type { AttemptResult, EventLogger } from './events';
-import { canSkip, firstObstacleLevels, levelObstacles, type Obstacle } from './flow';
+import { canSkip, firstObstacleLevels, levelObstacles, nextLevelIndex, type Obstacle } from './flow';
 import { INTROS } from './intro';
 import type { ProgressStore } from './progress';
 import type { Session } from './session';
@@ -54,8 +54,12 @@ export class PlayFlow {
     this.startLevel();
   }
 
+  private get levelIndex(): number {
+    return nextLevelIndex(this.levels, this.progress.data.resolved, this.progress.pendingIndex);
+  }
+
   private get level(): LevelRecord | undefined {
-    return this.levels[this.progress.data.currentIndex];
+    return this.levels[this.levelIndex];
   }
 
   private startLevel(): void {
@@ -136,7 +140,7 @@ export class PlayFlow {
     if (!level) return;
     this.endAttempt(outcome === 'won' ? 'win' : 'fail_time', session);
     if (outcome === 'won') {
-      const last = this.progress.data.currentIndex >= this.levels.length - 1;
+      const last = this.levelIndex >= this.levels.length - 1;
       this.app.showOverlay({
         title: 'Tamamlandı',
         text: `${session.state.moves} hamle, ${formatTime(this.app.frozenRemainingMs)} kaldı.`,
@@ -144,7 +148,7 @@ export class PlayFlow {
           {
             label: last ? 'Bitir' : 'Sonraki level',
             onClick: () => {
-              this.progress.advance();
+              this.progress.markResolved(level.levelId, 'win');
               this.startLevel();
             },
           },
@@ -179,7 +183,7 @@ export class PlayFlow {
     const level = this.level;
     if (!level) return;
     this.logger.log({ ...this.levelFields(level), event: 'level_end', attemptNo: this.attemptNo + 1, result: 'skip', durationMs: 0, moves: 0, blocksLeft: session.state.blocks.filter((b) => !b.exited).length });
-    this.progress.advance();
+    this.progress.markResolved(level.levelId, 'skip');
     this.startLevel();
   }
 
@@ -193,9 +197,7 @@ export class PlayFlow {
           label: 'Baştan oyna',
           primary: false,
           onClick: () => {
-            this.progress.data.currentIndex = 0;
-            this.progress.data.finished = false;
-            this.progress.save();
+            this.progress.resetProgress();
             this.startLevel();
           },
         },
