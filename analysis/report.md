@@ -1,8 +1,8 @@
 # Analiz raporu
 
-Üretim: 2026-11-21T16:56:11.004Z
+Üretim: 2026-11-22T19:18:14.998Z
 
-Toplam 20 olay; 0 gerçek satırı ayrıldı. Analiz edilen oyuncu: 3.
+Toplam 40 olay; 14 gerçek satırı ayrıldı. Analiz edilen oyuncu: 4.
 
 `*` işareti küçük örneklem: level'a ulaşan oyuncu sayısı 10'un altında.
 
@@ -10,7 +10,7 @@ Toplam 20 olay; 0 gerçek satırı ayrıldı. Analiz edilen oyuncu: 3.
 
 | Sıra | Level | Oyuncu | Deneme | Medyan deneme | Hedef | İlk denemede geçme | Hedef | Kazanırken kalan süre (medyan / %10) | Orta faz payı | Az kaldı kayıpları | Ghost kullanımı | İnceleme süresi | Geç oranı |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | L01 a v1 * | 2 | 3 | 1 | – | 100% | – | 36.9 s / 34.6 s | – | 0% | 0% | 8.9 s | 50% |
+| 1 | L01 a v1 * | 3 | 3 | 1 | – | 67% | – | 36.9 s / 34.6 s | – | 0% | 0% | 8.9 s | 33% |
 
 Tanımlar: medyan deneme = oyuncu başına level'ı geçene ya da "geç" diyene kadarki deneme sayısının medyanı. İlk denemede geçme = ilk denemesi kazanç olan oyuncular / level'a başlayan oyuncular. Orta faz payı = son Ice Door ya da Shutter'ın açılma zamanı / deneme süresi. Az kaldı = 2 ya da daha az blok kalmış süre bitimi kayıpları / tüm kayıplar. Ghost kullanımı = en az bir ghost geçişi olan denemeler. İnceleme süresi = ilk dokunuştan önceki süre (medyan).
 
@@ -22,7 +22,7 @@ Tanımlar: medyan deneme = oyuncu başına level'ı geçene ya da "geç" diyene 
 
 | Sıra | Level | Oyuncu | Deneme | Medyan deneme | Hedef | İlk denemede geçme | Hedef | Kazanırken kalan süre (medyan / %10) | Orta faz payı | Az kaldı kayıpları | Ghost kullanımı | İnceleme süresi | Geç oranı |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | L01 a v1 * | 2 | 3 | 1 | – | 100% | – | 36.9 s / 34.6 s | – | 0% | 0% | 8.9 s | 50% |
+| 1 | L01 a v1 * | 3 | 3 | 1 | – | 67% | – | 36.9 s / 34.6 s | – | 0% | 0% | 8.9 s | 33% |
 
 ### Yeni oyuncular
 
@@ -40,7 +40,7 @@ Birden fazla varyantı olan level için henüz veri yok.
 
 | Sıra | Level | Ulaşan oyuncu |
 |---|---|---|
-| 1 | L01 | 2 |
+| 1 | L01 | 3 |
 
 ![Huni](charts/huni.svg)
 

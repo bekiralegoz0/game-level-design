@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   analyzeLevel,
+  dedupeEvents,
   funnel,
   groupKey,
   median,
@@ -30,6 +31,15 @@ describe('normalizeEvent', () => {
     const e = normalizeEvent({ isTest: true, experienced: false, event: 'session_start', playerId: 'p', sessionId: 's', ts: 1 });
     expect(e.isTest).toBe(true);
     expect(e.experienced).toBe(false);
+  });
+});
+
+describe('tekilleştirme', () => {
+  it('yeniden gönderimden gelen aynı olay bir kez sayılır', () => {
+    const a = ev({ playerId: 'p', sessionId: 's', ts: 100, event: 'session_start', result: undefined });
+    const b = ev({ playerId: 'p', sessionId: 's', ts: 100, event: 'session_start', result: undefined });
+    const c = ev({ playerId: 'p', sessionId: 's', ts: 101, event: 'level_start', result: undefined });
+    expect(dedupeEvents([a, b, c])).toHaveLength(2);
   });
 });
 

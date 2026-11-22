@@ -110,6 +110,19 @@ export function percentile(values: number[], p: number): number | null {
   return s[lo]! + (s[hi]! - s[lo]!) * (idx - lo);
 }
 
+/** Yeniden gönderim yüzünden çoğalan satırları atar: aynı oyuncu, oturum, olay ve zaman damgası tek satırdır. */
+export function dedupeEvents(events: AnalysisEvent[]): AnalysisEvent[] {
+  const seen = new Set<string>();
+  const out: AnalysisEvent[] = [];
+  for (const e of events) {
+    const key = `${e.playerId}|${e.sessionId}|${e.event}|${e.ts}|${e.levelId ?? ''}|${e.attemptNo ?? ''}|${e.result ?? ''}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(e);
+  }
+  return out;
+}
+
 export function splitTest(events: AnalysisEvent[]): { real: AnalysisEvent[]; test: AnalysisEvent[] } {
   return { real: events.filter((e) => !e.isTest), test: events.filter((e) => e.isTest) };
 }

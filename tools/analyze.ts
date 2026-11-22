@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { barChart, lineChart, scatterChart } from '../src/analysis/charts';
-import { normalizeEvent, splitTest, groupKey, type AnalysisEvent } from '../src/analysis/metrics';
+import { dedupeEvents, normalizeEvent, splitTest, groupKey, type AnalysisEvent } from '../src/analysis/metrics';
 import { buildAnalysis, eventsCsv, levelsCsv, renderReport } from '../src/analysis/report';
 import type { LevelRecord } from '../src/levels/schema';
 
@@ -41,7 +41,7 @@ async function main(): Promise<void> {
   const levelsPath = resolve('levels/levels.json');
   const levels = existsSync(levelsPath) ? (JSON.parse(readFileSync(levelsPath, 'utf8')) as LevelRecord[]) : [];
   const rawEvents = await loadEvents();
-  const events = rawEvents.map(normalizeEvent).filter((e) => e.playerId && e.event);
+  const events = dedupeEvents(rawEvents.map(normalizeEvent).filter((e) => e.playerId && e.event));
   const { real, test } = splitTest(events);
   const target: AnalysisEvent[] = useTest ? test : real;
   const analysis = buildAnalysis(target, useTest ? real.length : test.length, levels, new Date(), useTest ? 'gerçek' : 'test');
@@ -76,7 +76,7 @@ async function main(): Promise<void> {
   writeFileSync(resolve(OUT, 'report.md'), renderReport(analysis, chartFiles) + (useTest ? '\n\n> Bu rapor `--test` ile yalnızca test satırlarından üretildi.\n' : '\n'));
   writeFileSync(resolve(OUT, 'levels.csv'), levelsCsv(analysis));
   writeFileSync(resolve(OUT, 'events.csv'), eventsCsv(target));
-  console.log(`${events.length} olay okundu (${real.length} gerçek, ${test.length} test). ${useTest ? 'Test' : 'Gerçek'} satırlar analiz edildi: ${analysis.players} oyuncu, ${analysis.groups.length} level grubu.`);
+  console.log(`${rawEvents.length} satır okundu, ${events.length} tekil olay (${real.length} gerçek, ${test.length} test). ${useTest ? 'Test' : 'Gerçek'} satırlar analiz edildi: ${analysis.players} oyuncu, ${analysis.groups.length} level grubu.`);
   console.log('Yazıldı: analysis/report.md, analysis/levels.csv, analysis/events.csv, analysis/charts/');
 }
 
