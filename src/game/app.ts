@@ -208,7 +208,7 @@ export class GameApp {
     if (s.outcome === 'won' && !this.fx.confetti && this.shownOutcome === 'playing' && !effectsPending(this.fx)) {
       this.fx.confetti = makeConfetti(now);
     }
-    if (s.outcome !== 'playing' && this.shownOutcome === 'playing' && !effectsPending(this.fx) && (s.outcome === 'lost' || now - (this.fx.confetti?.startMs ?? now) > 600)) {
+    if (s.outcome !== 'playing' && this.shownOutcome === 'playing' && !effectsPending(this.fx) && (s.outcome === 'lost' || now - (this.fx.confetti?.startMs ?? now) > 1200)) {
       this.shownOutcome = s.outcome;
       if (this.callbacks.onOutcome) this.callbacks.onOutcome(s.outcome, s);
       else this.defaultOverlay(s.outcome);
