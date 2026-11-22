@@ -144,6 +144,9 @@ export interface LevelMetrics {
   nearMissLossRate: number | null;
   ghostUseRate: number | null;
   preTouchMedian: number | null;
+  /** Kazanılan denemelerde medyan süre ve hamle (varyant karşılaştırması için). */
+  winDurationMedian: number | null;
+  winMovesMedian: number | null;
   wins: number;
   smallSample: boolean;
 }
@@ -193,6 +196,8 @@ export function analyzeLevel(events: AnalysisEvent[]): LevelMetrics {
     nearMissLossRate: ratio(nearMiss.length, fails.length),
     ghostUseRate: ratio(ghostUse.length, attempts.length),
     preTouchMedian: median(preTouch),
+    winDurationMedian: median(wins.map((e) => e.durationMs ?? 0)),
+    winMovesMedian: median(wins.map((e) => e.moves ?? 0)),
     wins: wins.length,
     smallSample: n < SMALL_SAMPLE,
   };

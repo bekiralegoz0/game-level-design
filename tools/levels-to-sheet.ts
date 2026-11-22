@@ -14,8 +14,20 @@ interface Draft {
   width: number; height: number; walls: [number, number][];
   blocks: { id: string; color: string; cells: [number, number][]; ghost: boolean }[];
   doors: { side: Side; start: number; length: number; color: string; ice: number }[];
+  shutters?: { cells: [number, number][]; counter: number }[];
   notes?: string;
-  check?: { solvable: boolean; openingOptions: number; ghostRequired: boolean | null };
+  check?: { solvable: boolean; openingOptions: number; ghostRequired: boolean | null; repositions?: number };
+}
+
+function shutterFromCells(d: Draft, cells: [number, number][], counter: number, i: number) {
+  const xs = cells.map((c) => c[0]);
+  const ys = cells.map((c) => c[1]);
+  const x = Math.min(...xs);
+  const y = Math.min(...ys);
+  const w = Math.max(...xs) - x + 1;
+  const h = Math.max(...ys) - y + 1;
+  if (w * h !== cells.length) throw new Error(`${d.levelId}: Shutter ${i + 1} hücreleri dikdörtgen değil`);
+  return { id: `S${counter}${i > 0 ? String.fromCharCode(96 + i) : ''}`, x, y, w, h, count: counter };
 }
 
 function fromDraft(d: Draft): LevelRecord {
@@ -42,7 +54,7 @@ function fromDraft(d: Draft): LevelRecord {
     walls: d.walls.map(([x, y]) => ({ x, y })),
     blocks: d.blocks.map((b) => ({ id: b.id, color: b.color as ExitDef['color'], cells: b.cells.map(([x, y]) => ({ x, y })), ...(b.ghost ? { ghost: true } : {}) })),
     exits,
-    shutters: [],
+    shutters: (d.shutters ?? []).map((sh, i) => shutterFromCells(d, sh.cells, sh.counter, i)),
     timeLimitSec: d.timeLimitSec,
     brief: {
       section: d.section,
@@ -67,11 +79,14 @@ if (typeof raw === 'object' && raw !== null && (raw as { schema?: string }).sche
   console.log(`draft-1 şeması: ${levels.length} level çevrildi`);
   for (const d of (raw as { levels: Draft[] }).levels) {
     if (!d.check) continue;
-    const rec = levels.find((l) => l.levelId === d.levelId)!;
+    const rec = levels.find((l) => l.levelId === d.levelId && l.variant === (d.variant || 'a'))!;
     const s = solveLevel(rec, { maxStates: 300_000, timeLimitMs: 30_000 });
     const same = (s.status === 'solved') === d.check.solvable && s.openingExitable === d.check.openingOptions && (d.check.ghostRequired === null || s.ghostRequired === d.check.ghostRequired);
+    const label = `${d.levelId}${d.variant ? ' ' + d.variant : ''}`;
+    const repos = s.path.filter((p) => p.kind === 'move').length;
+    console.log(`${label}: ${s.status}, açılış ${s.openingExitable}, ghost ${s.ghostRequired}, ${s.path.length} hamle (${repos} yer değiştirme; taslak ${d.check.repositions ?? '-'})${same ? '' : ' → FARK'}`);
     if (!same) {
-      console.error(`${d.levelId}: çözücü sonucu taslaktaki check ile uyuşmuyor (bizim: ${s.status}, açılış ${s.openingExitable}, ghost ${s.ghostRequired}; taslak: ${d.check.solvable}, ${d.check.openingOptions}, ${d.check.ghostRequired}). Durduruldu.`);
+      console.error(`${label}: çözücü sonucu taslaktaki check ile uyuşmuyor (bizim: ${s.status}, açılış ${s.openingExitable}, ghost ${s.ghostRequired}; taslak: ${d.check.solvable}, ${d.check.openingOptions}, ${d.check.ghostRequired}). Durduruldu.`);
       process.exit(1);
     }
   }

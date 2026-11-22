@@ -104,6 +104,9 @@ describe('level metrikleri', () => {
     expect(m.ghostUseRate).toBeCloseTo(1 / 6);
     expect(m.preTouchMedian).toBe(1000);
     expect(m.attempts).toBe(6);
+    // Kazanan denemeler: p1 (10000 ms, 5 hamle) ve p2 (20000 ms, 5 hamle)
+    expect(m.winDurationMedian).toBe(15000);
+    expect(m.winMovesMedian).toBe(5);
   });
 
   it('tempo eğrisi: çıkış sırasına göre aralık medyanı', () => {

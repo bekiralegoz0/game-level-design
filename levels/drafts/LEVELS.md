@@ -1,13 +1,15 @@
 # LEVELS.md: level brief'leri ve taslaklar
 
-Bu dosya iki şey içerir: 16 level'ın brief planı ve ilk altı level'ın çizilmiş, doğrulanmış taslakları. Taslakların makine tarafından okunur hali `levels_draft.json` dosyasındadır.
+Bu dosya iki şey içerir: 16 level'ın brief planı ve ilk on level'ın çizilmiş, doğrulanmış taslakları. Taslakların makine tarafından okunur hali `levels_draft.json` dosyasındadır.
 
 ## Claude Code için
 
 - `levels_draft.json` içindeki level'ları projenin kendi level biçimine çevir ve Sheet'e ya da `levels.json` dosyasına ekle. Bu level'lar proje sahibinin onayıyla hazırlandı, yerleşimlerini değiştirme.
-- Koordinatlar: `x` soldan, `y` üstten sıfırdan başlar. Bir çıkışın `start` değeri, sol ve sağ kenarda satır, üst ve alt kenarda sütun numarasıdır. `ice` sıfırsa çıkış açıktır, sıfırdan büyükse o kadar çıkıştan sonra açılan bir Ice Door'dur.
-- Her level'ın `check` alanı bağımsız bir çözücünün sonucudur: çözülebilir mi, açılışta kaç blok çıkabiliyor, hayalet geçişi zorunlu mu. `npm run levels:check` sonucun bundan farklıysa dur ve farkı bildir. Fark, iki çözücüden birinin `RULES.md`'yi farklı yorumladığını gösterir.
+- Koordinatlar: `x` soldan, `y` üstten sıfırdan başlar. Bir çıkışın `start` değeri, sol ve sağ kenarda satır, üst ve alt kenarda sütun numarasıdır. `ice` sıfırsa çıkış açıktır, sıfırdan büyükse o kadar çıkıştan sonra açılan bir Ice Door'dur. Shutter'ın `cells` alanı örttüğü hücreleri, `counter` alanı sayacını verir.
+- 7. level'ın üç kaydı vardır: `variant` alanı a, b ve c. Üçünde tahta ve çıkışlar aynıdır, yalnızca hangi bloğun hayalet olduğu değişir.
+- Her level'ın `check` alanı bağımsız bir çözücünün sonucudur: çözülebilir mi, açılışta kaç blok çıkabiliyor, hayalet geçişi zorunlu mu, çözümde kaç yer değiştirme hamlesi gerekiyor. `npm run levels:check` sonucun bundan farklıysa dur ve farkı bildir. Fark, iki çözücüden birinin `RULES.md`'yi farklı yorumladığını gösterir.
 - `predictedIndex` boş bırakıldı. Proje sahibi dolduracak. Boş değeri raporda "tahmin yok" olarak göster.
+- 7. level'ın analizinde üç versiyonu yalnızca geçme oranıyla değil, medyan tamamlama süresi ve hamle sayısıyla da karşılaştır.
 
 ## Brief planı
 
@@ -19,31 +21,34 @@ Bu dosya iki şey içerir: 16 level'ın brief planı ve ilk altı level'ın çiz
 | L04 | Isınma | Tam dolu tahtada iki Ice Door | 1 | %85 | Hazır |
 | L05 | Tanıtım | Ghost: iki bölmeyi bağlayan tek geçit | 1 | %70 | Hazır |
 | L06 | Normal | Tam dolu tahtada hayalet koridoru ve beş Ice Door | 2 | %60 | Hazır |
-| L07 a/b/c | Konum testi | Aynı tahta: hayalet koridorda, köşede, hayaletsiz | Tahmini siz yazın | Tahmini siz yazın | Sırada |
-| L08 | Hard | Hayalet tek geçit değil: yanlış sıra süreyi yer | 3 | %30 | Sırada |
-| L09 | Nefes | Az blok, bol süre, açık çıkışlar | 1 | %90 | Sırada |
-| L10 | Normal | İki hayalet: hangi geçit hangi çıkışa | 2 | %55 | Sırada |
-| L11 | Normal | İki bölme, iki hayalet, çok Ice Door | 2 | %50 | Sırada |
-| L12 | Super Hard | Çok bölmeli tahta, yüksek sayaçlar, iki hayalet | 5 | %15 | Sırada |
-| L13 | Nefes ve tanıtım | Shutter, boşaltılmış tahta | 1 | %85 | Sırada |
-| L14 | Normal | Shutter ve Ice Door birlikte | 2 | %55 | Sırada |
-| L15 | Hard | Shutter altından çıkan hayalet | 4 | %25 | Sırada |
-| L16 | Super Hard | Üç engel birlikte, final | 6 | %10 | Sırada |
+| L07 a/b/c | Konum testi | Aynı tahta: hayalet koridorda, köşede, hayaletsiz | Tahmini siz yazın | Tahmini siz yazın | Hazır |
+| L08 | Hard | Borçlu sayaç: kapı ancak öbür bölmeden gelenler çıkınca açılır | 3 | %30 | Hazır |
+| L09 | Nefes ve tanıtım | Shutter, boşaltılmış tahta | 1 | %85 | Hazır |
+| L10 | Normal | Örtünün altındaki geçit | 2 | %55 | Hazır |
+| L11 | Normal | Çapraz hayaletler | 2 | %50 | Sırada |
+| L12 | Super Hard | Hayaletin ardındaki örtü ve sayaçlı kapı | 5 | %15 | Sırada |
+| L13 | Nefes | Az blok, bol süre | 1 | %90 | Sırada |
+| L14 | Normal | Örtünün altındaki takım | 2 | %55 | Sırada |
+| L15 | Hard | Sahte kısayol | 4 | %25 | Sırada |
+| L16 | Super Hard | Final: iki bölme, örtü altında geçit ve borçlu sayaç | 6 | %10 | Sırada |
 
 Hedefler öneridir. Medyan deneme aralıkları case'teki teşhis panelinden alındı: Normal 1–2, Hard 3–4, Super Hard 5–6. Tanıtım level'ının %70 hedefi de case'teki lansman ölçüm planından.
 
 ## Tasarım kuralı: hayaleti sabitle
 
-Hayalet de bir bloktur ve sürüklenebilir. Yanında boş yer açılırsa oyuncu onu kenara çekip yolu açar ve içinden hiç geçmeden level'ı bitirir. Geçişin gerçekten gerekli olması için hayaletin, geçiş yapılacağı sırada hareket edememesi gerekir. İki yöntem var:
+Hayalet de bir bloktur ve sürüklenebilir. Yanında boş yer açılırsa oyuncu onu kenara çekip yolu açar ve içinden hiç geçmeden level'ı bitirir. Geçişin gerçekten gerekli olması için hayaletin, geçiş yapılacağı sırada hareket edememesi gerekir. Üç yöntem var:
 
-- **Duvarla sabitleme:** Hayalet iki bölme arasındaki geçide oturur ve çevresi duvardır (L05).
+- **Duvarla sabitleme:** Hayalet iki bölme arasındaki geçide oturur, ucu duvarların arasındadır (L05, L08, L10).
 - **Komşuyla sabitleme:** Hayaletin yanındaki bloklar, çıkışları Ice Door olduğu için yerinden kalkamaz (L06).
+- **Örtüyle sabitleme:** Hayalet Shutter'ın altındadır, örtü kalkana kadar ne görünür ne oynar (L10).
 
-Her hayaletli level'da çözücü bunu sınar: hayalet katı blok sayıldığında level hâlâ çözülüyorsa geçiş zorunlu değildir.
+Dikkat: hayaletin altında ya da üstünde açılabilecek bir boşluk da onu serbest bırakır. L08'in ilk taslağında hayalet aşağı kayıp geçidi boşaltabiliyordu. Her hayaletli level'da çözücü bunu sınar: hayalet katı blok sayıldığında level hâlâ çözülüyorsa geçiş zorunlu değildir.
+
+Konum testinde (L07) geçiş bilerek zorunlu tutulmadı. Orada ölçülen şey hayaletin yerinin zorluğu nasıl değiştirdiğidir.
 
 ## Taslaklar
 
-Harfler blok kimliğidir. `g` hayalet, `#` duvar, `.` boş hücredir.
+Harfler blok kimliğidir. `#` duvar, `.` boş hücredir. Hayalet olan blok her level'ın blok listesinde belirtilir.
 
 ### L01 · Isınma
 
@@ -160,3 +165,87 @@ K K I L L
 - **Kontrol:** çözülebilir, açılışta 1 blok çıkabiliyor, hayalet geçişi zorunlu (geçiş olmadan en fazla 1 çıkış)
 - **Bir çözüm sırası:** D → B → E → F → L → J → K → C → A → I → g
 - **Not:** Hayalet komşu bloklarla sabitlenmiştir: sağındaki mavi blok ve üstündeki sarı blok Ice Door açılana kadar çıkamaz.
+
+### L07 · Konum testi (a, b, c)
+
+Üç versiyonda tahta, bloklar ve çıkışlar aynıdır. Yalnızca hangi bloğun hayalet olduğu değişir.
+
+```
+A A B B C C
+D D E E F F
+D D E E G G
+# # X X # #
+H H I I J J
+K K I I L L
+M M N N Z Z
+```
+
+- **Bloklar:** A kırmızı, B yeşil, C mavi, D kırmızı, E yeşil, F mavi, G mavi, X kırmızı, H yeşil, I mor, J sarı, K yeşil, L sarı, M yeşil, N mor, Z mavi
+- **Çıkışlar:** üst kenar 0–1, kırmızı; üst kenar 4–5, mavi; alt kenar 0–1, yeşil; alt kenar 2–3, mor; alt kenar 4–5, sarı; sağ kenar 6, mavi, Ice Door 6
+- **Süre:** 120 saniye, üç versiyonda aynı
+- **Düzen:** X, iki bölmeyi bağlayan koridoru dolduran kırmızı bloktur ve çıkışı üst bölmededir. Z, sarı çıkışın önünde duran mavi bloktur ve kendi çıkışı altı bloktan sonra açılır. Yeşil B ve E blokları üst bölmeden alt bölmeye geçmek zorundadır.
+- **Versiyon a, hayalet koridorda (X):** çözülebilir, açılışta 4 blok çıkabiliyor, çözümde 0 yer değiştirme hamlesi gerekiyor. Bir çözüm sırası: A → C → D → F → G → M → K → H → N → I → E → B → X → Z → J → L
+- **Versiyon b, hayalet köşede (Z):** çözülebilir, açılışta 5 blok çıkabiliyor, çözümde 1 yer değiştirme hamlesi gerekiyor. Bir çözüm sırası: A → C → D → F → G → L → J → M → K → H → N → I → Z → X → B → E
+- **Versiyon c, hayalet yok:** çözülebilir, açılışta 4 blok çıkabiliyor, çözümde 1 yer değiştirme hamlesi gerekiyor. Bir çözüm sırası: A → C → D → F → G → M → K → H → N → I → Z → J → L → X → B → E
+
+### L08 · Hard
+
+Borçlu sayaç: sol üstteki mor kapının sayacı 10, ama sol bölmede yalnızca dört blok var. Kapı ancak sağ bölme boşalıp soldaki bloklar hayaletten geçerek çıkınca açılır.
+
+```
+C C # D D D
+C C # E E F
+A A # H H F
+A A # I I F
+B B g G G J
+B B g G G J
+c # g # K K
+```
+
+- **Bloklar:** C mor, D kırmızı, E kırmızı, F sarı, A kırmızı, H sarı, I yeşil, B mavi, g mor (hayalet), G mavi, J mavi, c sarı, K yeşil
+- **Çıkışlar:** üst kenar 3–5, kırmızı; sağ kenar 1–3, sarı; sağ kenar 4–5, mavi; alt kenar 4–5, yeşil; sol kenar 0–1, mor, Ice Door 10; alt kenar 2, mor, Ice Door 12
+- **Süre:** 105 saniye
+- **Kontrol:** çözülebilir, açılışta 4 blok çıkabiliyor, hayalet geçişi zorunlu (geçiş olmadan en fazla 8 çıkış)
+- **Bir çözüm sırası:** D → E → F → H → J → G → B → c → K → I → C → A → g
+- **Not:** Hayalet duvarlarla sabitlenmiştir. Geçiş olmadan en fazla sekiz blok çıkabilir, mor kapı ise on ister.
+
+### L09 · Nefes ve tanıtım
+
+Nefes ve Shutter tanıtımı: iki blok çıkınca örtü kalkar ve altındaki iki blok görünür.
+
+```
+A A . . .
+. . . B B
+. . . . .
+. C C d .
+. C C d .
+. . . . .
+```
+
+- **Bloklar:** A kırmızı, B mavi, C yeşil, d sarı
+- **Çıkışlar:** üst kenar 0–1, kırmızı; sağ kenar 1, mavi; alt kenar 1–2, yeşil; alt kenar 3, sarı
+- **Shutter:** sütun 1–3, satır 3–4, sayaç 2
+- **Süre:** 60 saniye
+- **Kontrol:** çözülebilir, açılışta 2 blok çıkabiliyor
+- **Bir çözüm sırası:** A → B → C → d
+
+### L10 · Normal
+
+Örtünün altındaki geçit: iki bölme ayrı oynanır. Dört blok çıkınca örtü kalkar, altından hayalet çıkar ve bölmeleri bağlar.
+
+```
+A A # D D
+B B # D D
+B B # E E
+C C g F F
+C C g G G
+# # g # #
+```
+
+- **Bloklar:** A kırmızı, D sarı, B mavi, E kırmızı, C yeşil, g mor (hayalet), F mavi, G mavi
+- **Çıkışlar:** üst kenar 0–1, kırmızı; sol kenar 3–4, yeşil; üst kenar 3–4, sarı; sağ kenar 3–4, mavi; alt kenar 2, mor, Ice Door 7
+- **Shutter:** sütun 2–2, satır 3–5, sayaç 4
+- **Süre:** 75 saniye
+- **Kontrol:** çözülebilir, açılışta 5 blok çıkabiliyor, hayalet geçişi zorunlu (geçiş olmadan en fazla 5 çıkış)
+- **Bir çözüm sırası:** A → D → C → F → G → B → E → g
+- **Not:** Örtü kalkana kadar geçit kapalıdır. Hayalet duvarlarla sabitlenmiştir.

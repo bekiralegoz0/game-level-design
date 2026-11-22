@@ -140,6 +140,12 @@ export function renderReport(a: Analysis, chartFiles: { tempo: Record<string, st
   if (variantSets.length === 0) L.push('Birden fazla varyantı olan level için henüz veri yok.', '');
   for (const [order, rows] of variantSets) {
     L.push(`Sıra ${order}:`, '', ...metricsTable(rows), '');
+    L.push('| Varyant | Oyuncu | İlk denemede geçme | Medyan deneme | Kazanırken medyan süre | Kazanırken medyan hamle |', '|---|---|---|---|---|---|');
+    for (const g of rows) {
+      const m = g.metrics;
+      L.push(`| ${g.variant}${m.smallSample ? ' *' : ''} | ${m.players} | ${pct(m.firstTryPass)} | ${fmt(m.medianAttempts, 1)} | ${sec(m.winDurationMedian)} | ${fmt(m.winMovesMedian, 1)} |`);
+    }
+    L.push('');
   }
   L.push('### Tahmini zorluk ve medyan deneme', '');
   const predicted = a.groups.filter((g) => g.brief?.predictedIndex !== undefined && g.metrics.medianAttempts !== null);
@@ -185,10 +191,10 @@ const csvCell = (v: unknown): string => {
 };
 
 export function levelsCsv(a: Analysis): string {
-  const head = ['order', 'levelId', 'variant', 'version', 'players', 'attempts', 'medianAttempts', 'targetMedianAttempts', 'firstTryPass', 'targetFirstTryPass', 'timeLeftMedianMs', 'timeLeftP10Ms', 'midPhaseShare', 'nearMissLossRate', 'ghostUseRate', 'preTouchMedianMs', 'skipRate', 'predictedIndex', 'smallSample'];
+  const head = ['order', 'levelId', 'variant', 'version', 'players', 'attempts', 'medianAttempts', 'targetMedianAttempts', 'firstTryPass', 'targetFirstTryPass', 'timeLeftMedianMs', 'timeLeftP10Ms', 'winDurationMedianMs', 'winMovesMedian', 'midPhaseShare', 'nearMissLossRate', 'ghostUseRate', 'preTouchMedianMs', 'skipRate', 'predictedIndex', 'smallSample'];
   const rows = a.groups.map((g) => [
     g.order, g.levelId, g.variant, g.version, g.metrics.players, g.metrics.attempts, g.metrics.medianAttempts, g.brief?.targetMedianAttempts, g.metrics.firstTryPass, g.brief?.targetFirstTryPass,
-    g.metrics.timeLeftOnWin.median, g.metrics.timeLeftOnWin.p10, g.metrics.midPhaseShare, g.metrics.nearMissLossRate, g.metrics.ghostUseRate, g.metrics.preTouchMedian, g.metrics.skipRate, g.brief?.predictedIndex, g.metrics.smallSample,
+    g.metrics.timeLeftOnWin.median, g.metrics.timeLeftOnWin.p10, g.metrics.winDurationMedian, g.metrics.winMovesMedian, g.metrics.midPhaseShare, g.metrics.nearMissLossRate, g.metrics.ghostUseRate, g.metrics.preTouchMedian, g.metrics.skipRate, g.brief?.predictedIndex, g.metrics.smallSample,
   ]);
   return [head.join(','), ...rows.map((r) => r.map(csvCell).join(','))].join('\n') + '\n';
 }

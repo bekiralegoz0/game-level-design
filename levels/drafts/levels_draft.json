@@ -100,7 +100,8 @@
      "A",
      "B",
      "C"
-    ]
+    ],
+    "repositions": 0
    }
   },
   {
@@ -380,7 +381,8 @@
      "K",
      "G",
      "I"
-    ]
+    ],
+    "repositions": 0
    }
   },
   {
@@ -517,7 +519,8 @@
      "A",
      "C",
      "D"
-    ]
+    ],
+    "repositions": 0
    }
   },
   {
@@ -797,7 +800,8 @@
      "K",
      "H",
      "G"
-    ]
+    ],
+    "repositions": 0
    }
   },
   {
@@ -976,7 +980,8 @@
      "B",
      "A",
      "g"
-    ]
+    ],
+    "repositions": 0
    }
   },
   {
@@ -1256,7 +1261,1940 @@
      "A",
      "I",
      "g"
+    ],
+    "repositions": 0
+   }
+  },
+  {
+   "levelId": "L07",
+   "order": 7,
+   "variant": "a",
+   "version": 1,
+   "status": "draft",
+   "section": "normal",
+   "intent": "Konum testi. Üç versiyonda tahta ve çıkışlar aynıdır, yalnızca hayaletin yeri değişir. Bu versiyonda hayalet iki bölmeyi bağlayan koridordadır (X).",
+   "targetMedianAttempts": null,
+   "targetFirstTryPass": null,
+   "predictedIndex": null,
+   "timeLimitSec": 120,
+   "width": 6,
+   "height": 7,
+   "walls": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
     ]
+   ],
+   "blocks": [
+    {
+     "id": "A",
+     "color": "red",
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "B",
+     "color": "green",
+     "cells": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "C",
+     "color": "blue",
+     "cells": [
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "D",
+     "color": "red",
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "E",
+     "color": "green",
+     "cells": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "F",
+     "color": "blue",
+     "cells": [
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "G",
+     "color": "blue",
+     "cells": [
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "X",
+     "color": "red",
+     "cells": [
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ghost": true
+    },
+    {
+     "id": "H",
+     "color": "green",
+     "cells": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "I",
+     "color": "purple",
+     "cells": [
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "J",
+     "color": "yellow",
+     "cells": [
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "K",
+     "color": "green",
+     "cells": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "L",
+     "color": "yellow",
+     "cells": [
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       5
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "M",
+     "color": "green",
+     "cells": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "N",
+     "color": "purple",
+     "cells": [
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "Z",
+     "color": "blue",
+     "cells": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "ghost": false
+    }
+   ],
+   "doors": [
+    {
+     "side": "top",
+     "start": 0,
+     "length": 2,
+     "color": "red",
+     "ice": 0
+    },
+    {
+     "side": "top",
+     "start": 4,
+     "length": 2,
+     "color": "blue",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 0,
+     "length": 2,
+     "color": "green",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 2,
+     "length": 2,
+     "color": "purple",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 4,
+     "length": 2,
+     "color": "yellow",
+     "ice": 0
+    },
+    {
+     "side": "right",
+     "start": 6,
+     "length": 1,
+     "color": "blue",
+     "ice": 6
+    }
+   ],
+   "shutters": [],
+   "notes": "",
+   "ascii": [
+    "A A B B C C",
+    "D D E E F F",
+    "D D E E G G",
+    "# # X X # #",
+    "H H I I J J",
+    "K K I I L L",
+    "M M N N Z Z"
+   ],
+   "check": {
+    "solvable": true,
+    "openingOptions": 4,
+    "ghostRequired": false,
+    "exitOrder": [
+     "A",
+     "C",
+     "D",
+     "F",
+     "G",
+     "M",
+     "K",
+     "H",
+     "N",
+     "I",
+     "E",
+     "B",
+     "X",
+     "Z",
+     "J",
+     "L"
+    ],
+    "repositions": 0
+   }
+  },
+  {
+   "levelId": "L07",
+   "order": 7,
+   "variant": "b",
+   "version": 1,
+   "status": "draft",
+   "section": "normal",
+   "intent": "Konum testi. Üç versiyonda tahta ve çıkışlar aynıdır, yalnızca hayaletin yeri değişir. Bu versiyonda hayalet sağ alt köşede, sarı çıkışın önündedir (Z).",
+   "targetMedianAttempts": null,
+   "targetFirstTryPass": null,
+   "predictedIndex": null,
+   "timeLimitSec": 120,
+   "width": 6,
+   "height": 7,
+   "walls": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "blocks": [
+    {
+     "id": "A",
+     "color": "red",
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "B",
+     "color": "green",
+     "cells": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "C",
+     "color": "blue",
+     "cells": [
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "D",
+     "color": "red",
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "E",
+     "color": "green",
+     "cells": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "F",
+     "color": "blue",
+     "cells": [
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "G",
+     "color": "blue",
+     "cells": [
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "X",
+     "color": "red",
+     "cells": [
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "H",
+     "color": "green",
+     "cells": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "I",
+     "color": "purple",
+     "cells": [
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "J",
+     "color": "yellow",
+     "cells": [
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "K",
+     "color": "green",
+     "cells": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "L",
+     "color": "yellow",
+     "cells": [
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       5
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "M",
+     "color": "green",
+     "cells": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "N",
+     "color": "purple",
+     "cells": [
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "Z",
+     "color": "blue",
+     "cells": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "ghost": true
+    }
+   ],
+   "doors": [
+    {
+     "side": "top",
+     "start": 0,
+     "length": 2,
+     "color": "red",
+     "ice": 0
+    },
+    {
+     "side": "top",
+     "start": 4,
+     "length": 2,
+     "color": "blue",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 0,
+     "length": 2,
+     "color": "green",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 2,
+     "length": 2,
+     "color": "purple",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 4,
+     "length": 2,
+     "color": "yellow",
+     "ice": 0
+    },
+    {
+     "side": "right",
+     "start": 6,
+     "length": 1,
+     "color": "blue",
+     "ice": 6
+    }
+   ],
+   "shutters": [],
+   "notes": "",
+   "ascii": [
+    "A A B B C C",
+    "D D E E F F",
+    "D D E E G G",
+    "# # X X # #",
+    "H H I I J J",
+    "K K I I L L",
+    "M M N N Z Z"
+   ],
+   "check": {
+    "solvable": true,
+    "openingOptions": 5,
+    "ghostRequired": false,
+    "exitOrder": [
+     "A",
+     "C",
+     "D",
+     "F",
+     "G",
+     "L",
+     "J",
+     "M",
+     "K",
+     "H",
+     "N",
+     "I",
+     "Z",
+     "X",
+     "B",
+     "E"
+    ],
+    "repositions": 1
+   }
+  },
+  {
+   "levelId": "L07",
+   "order": 7,
+   "variant": "c",
+   "version": 1,
+   "status": "draft",
+   "section": "normal",
+   "intent": "Konum testi. Üç versiyonda tahta ve çıkışlar aynıdır, yalnızca hayaletin yeri değişir. Bu versiyonda hayalet yoktur.",
+   "targetMedianAttempts": null,
+   "targetFirstTryPass": null,
+   "predictedIndex": null,
+   "timeLimitSec": 120,
+   "width": 6,
+   "height": 7,
+   "walls": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "blocks": [
+    {
+     "id": "A",
+     "color": "red",
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "B",
+     "color": "green",
+     "cells": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "C",
+     "color": "blue",
+     "cells": [
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "D",
+     "color": "red",
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "E",
+     "color": "green",
+     "cells": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "F",
+     "color": "blue",
+     "cells": [
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "G",
+     "color": "blue",
+     "cells": [
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "X",
+     "color": "red",
+     "cells": [
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "H",
+     "color": "green",
+     "cells": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "I",
+     "color": "purple",
+     "cells": [
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "J",
+     "color": "yellow",
+     "cells": [
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "K",
+     "color": "green",
+     "cells": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "L",
+     "color": "yellow",
+     "cells": [
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       5
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "M",
+     "color": "green",
+     "cells": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "N",
+     "color": "purple",
+     "cells": [
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "Z",
+     "color": "blue",
+     "cells": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "ghost": false
+    }
+   ],
+   "doors": [
+    {
+     "side": "top",
+     "start": 0,
+     "length": 2,
+     "color": "red",
+     "ice": 0
+    },
+    {
+     "side": "top",
+     "start": 4,
+     "length": 2,
+     "color": "blue",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 0,
+     "length": 2,
+     "color": "green",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 2,
+     "length": 2,
+     "color": "purple",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 4,
+     "length": 2,
+     "color": "yellow",
+     "ice": 0
+    },
+    {
+     "side": "right",
+     "start": 6,
+     "length": 1,
+     "color": "blue",
+     "ice": 6
+    }
+   ],
+   "shutters": [],
+   "notes": "",
+   "ascii": [
+    "A A B B C C",
+    "D D E E F F",
+    "D D E E G G",
+    "# # X X # #",
+    "H H I I J J",
+    "K K I I L L",
+    "M M N N Z Z"
+   ],
+   "check": {
+    "solvable": true,
+    "openingOptions": 4,
+    "ghostRequired": null,
+    "exitOrder": [
+     "A",
+     "C",
+     "D",
+     "F",
+     "G",
+     "M",
+     "K",
+     "H",
+     "N",
+     "I",
+     "Z",
+     "J",
+     "L",
+     "X",
+     "B",
+     "E"
+    ],
+    "repositions": 1
+   }
+  },
+  {
+   "levelId": "L08",
+   "order": 8,
+   "variant": "",
+   "version": 1,
+   "status": "draft",
+   "section": "hard",
+   "intent": "Borçlu sayaç: sol üstteki mor kapının sayacı 10, ama sol bölmede yalnızca dört blok var. Kapı ancak sağ bölme boşalıp soldaki bloklar hayaletten geçerek çıkınca açılır.",
+   "targetMedianAttempts": 3,
+   "targetFirstTryPass": 0.3,
+   "predictedIndex": null,
+   "timeLimitSec": 105,
+   "width": 6,
+   "height": 7,
+   "walls": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "blocks": [
+    {
+     "id": "C",
+     "color": "purple",
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "D",
+     "color": "red",
+     "cells": [
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "E",
+     "color": "red",
+     "cells": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "F",
+     "color": "yellow",
+     "cells": [
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "A",
+     "color": "red",
+     "cells": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "H",
+     "color": "yellow",
+     "cells": [
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "I",
+     "color": "green",
+     "cells": [
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "B",
+     "color": "blue",
+     "cells": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "g",
+     "color": "purple",
+     "cells": [
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "ghost": true
+    },
+    {
+     "id": "G",
+     "color": "blue",
+     "cells": [
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "J",
+     "color": "blue",
+     "cells": [
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       5
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "c",
+     "color": "yellow",
+     "cells": [
+      [
+       0,
+       6
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "K",
+     "color": "green",
+     "cells": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "ghost": false
+    }
+   ],
+   "doors": [
+    {
+     "side": "top",
+     "start": 3,
+     "length": 3,
+     "color": "red",
+     "ice": 0
+    },
+    {
+     "side": "right",
+     "start": 1,
+     "length": 3,
+     "color": "yellow",
+     "ice": 0
+    },
+    {
+     "side": "right",
+     "start": 4,
+     "length": 2,
+     "color": "blue",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 4,
+     "length": 2,
+     "color": "green",
+     "ice": 0
+    },
+    {
+     "side": "left",
+     "start": 0,
+     "length": 2,
+     "color": "purple",
+     "ice": 10
+    },
+    {
+     "side": "bottom",
+     "start": 2,
+     "length": 1,
+     "color": "purple",
+     "ice": 12
+    }
+   ],
+   "shutters": [],
+   "notes": "Hayalet duvarlarla sabitlenmiştir. Geçiş olmadan en fazla sekiz blok çıkabilir, mor kapı ise on ister.",
+   "ascii": [
+    "C C # D D D",
+    "C C # E E F",
+    "A A # H H F",
+    "A A # I I F",
+    "B B g G G J",
+    "B B g G G J",
+    "c # g # K K"
+   ],
+   "check": {
+    "solvable": true,
+    "openingOptions": 4,
+    "ghostRequired": true,
+    "exitOrder": [
+     "D",
+     "E",
+     "F",
+     "H",
+     "J",
+     "G",
+     "B",
+     "c",
+     "K",
+     "I",
+     "C",
+     "A",
+     "g"
+    ],
+    "repositions": 0
+   }
+  },
+  {
+   "levelId": "L09",
+   "order": 9,
+   "variant": "",
+   "version": 1,
+   "status": "draft",
+   "section": "nefes",
+   "intent": "Nefes ve Shutter tanıtımı: iki blok çıkınca örtü kalkar ve altındaki iki blok görünür.",
+   "targetMedianAttempts": 1,
+   "targetFirstTryPass": 0.85,
+   "predictedIndex": null,
+   "timeLimitSec": 60,
+   "width": 5,
+   "height": 6,
+   "walls": [],
+   "blocks": [
+    {
+     "id": "A",
+     "color": "red",
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "B",
+     "color": "blue",
+     "cells": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "C",
+     "color": "green",
+     "cells": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "d",
+     "color": "yellow",
+     "cells": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "ghost": false
+    }
+   ],
+   "doors": [
+    {
+     "side": "top",
+     "start": 0,
+     "length": 2,
+     "color": "red",
+     "ice": 0
+    },
+    {
+     "side": "right",
+     "start": 1,
+     "length": 1,
+     "color": "blue",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 1,
+     "length": 2,
+     "color": "green",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 3,
+     "length": 1,
+     "color": "yellow",
+     "ice": 0
+    }
+   ],
+   "shutters": [
+    {
+     "cells": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "counter": 2
+    }
+   ],
+   "notes": "",
+   "ascii": [
+    "A A . . .",
+    ". . . B B",
+    ". . . . .",
+    ". C C d .",
+    ". C C d .",
+    ". . . . ."
+   ],
+   "check": {
+    "solvable": true,
+    "openingOptions": 2,
+    "ghostRequired": null,
+    "exitOrder": [
+     "A",
+     "B",
+     "C",
+     "d"
+    ],
+    "repositions": 0
+   }
+  },
+  {
+   "levelId": "L10",
+   "order": 10,
+   "variant": "",
+   "version": 1,
+   "status": "draft",
+   "section": "normal",
+   "intent": "Örtünün altındaki geçit: iki bölme ayrı oynanır. Dört blok çıkınca örtü kalkar, altından hayalet çıkar ve bölmeleri bağlar.",
+   "targetMedianAttempts": 2,
+   "targetFirstTryPass": 0.55,
+   "predictedIndex": null,
+   "timeLimitSec": 75,
+   "width": 5,
+   "height": 6,
+   "walls": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "blocks": [
+    {
+     "id": "A",
+     "color": "red",
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "D",
+     "color": "yellow",
+     "cells": [
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "B",
+     "color": "blue",
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "E",
+     "color": "red",
+     "cells": [
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "C",
+     "color": "green",
+     "cells": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "g",
+     "color": "purple",
+     "cells": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "ghost": true
+    },
+    {
+     "id": "F",
+     "color": "blue",
+     "cells": [
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "ghost": false
+    },
+    {
+     "id": "G",
+     "color": "blue",
+     "cells": [
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       4
+      ]
+     ],
+     "ghost": false
+    }
+   ],
+   "doors": [
+    {
+     "side": "top",
+     "start": 0,
+     "length": 2,
+     "color": "red",
+     "ice": 0
+    },
+    {
+     "side": "left",
+     "start": 3,
+     "length": 2,
+     "color": "green",
+     "ice": 0
+    },
+    {
+     "side": "top",
+     "start": 3,
+     "length": 2,
+     "color": "yellow",
+     "ice": 0
+    },
+    {
+     "side": "right",
+     "start": 3,
+     "length": 2,
+     "color": "blue",
+     "ice": 0
+    },
+    {
+     "side": "bottom",
+     "start": 2,
+     "length": 1,
+     "color": "purple",
+     "ice": 7
+    }
+   ],
+   "shutters": [
+    {
+     "cells": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "counter": 4
+    }
+   ],
+   "notes": "Örtü kalkana kadar geçit kapalıdır. Hayalet duvarlarla sabitlenmiştir.",
+   "ascii": [
+    "A A # D D",
+    "B B # D D",
+    "B B # E E",
+    "C C g F F",
+    "C C g G G",
+    "# # g # #"
+   ],
+   "check": {
+    "solvable": true,
+    "openingOptions": 5,
+    "ghostRequired": true,
+    "exitOrder": [
+     "A",
+     "D",
+     "C",
+     "F",
+     "G",
+     "B",
+     "E",
+     "g"
+    ],
+    "repositions": 0
    }
   }
  ]

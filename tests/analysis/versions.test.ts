@@ -25,6 +25,21 @@ const events: AnalysisEvent[] = [
   ev({ playerId: 'c', levelVersion: 2, attemptNo: 1, result: 'win' }),
 ];
 
+describe('varyant karşılaştırması: süre ve hamle', () => {
+  it('7. level varyantları için kazanırken medyan süre ve hamle tablosu yazılır', () => {
+    const v = [
+      ev({ playerId: 'a', levelId: 'L07', order: 7, variant: 'a', event: 'level_start', result: undefined }),
+      ev({ playerId: 'a', levelId: 'L07', order: 7, variant: 'a', result: 'win', durationMs: 30000, moves: 12 }),
+      ev({ playerId: 'b', levelId: 'L07', order: 7, variant: 'b', event: 'level_start', result: undefined }),
+      ev({ playerId: 'b', levelId: 'L07', order: 7, variant: 'b', result: 'win', durationMs: 50000, moves: 17 }),
+    ];
+    const md = renderReport(buildAnalysis(v, 0, []), { tempo: {} });
+    expect(md).toContain('Kazanırken medyan süre');
+    expect(md).toMatch(/\| a( \*)? \| 1 \| 100% \| 1 \| 30\.0 s \| 12 \|/);
+    expect(md).toMatch(/\| b( \*)? \| 1 \| 100% \| 1 \| 50\.0 s \| 17 \|/);
+  });
+});
+
 describe('sürüm karşılaştırması (5. aşama)', () => {
   it('aynı level ve varyantın sürümleri yan yana gelir', () => {
     const a = buildAnalysis(events, 0, []);

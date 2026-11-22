@@ -16,13 +16,12 @@ Projenin amacı oyunun kendisi değil, level tasarımı ve zorluk ayarı süreci
 | 5 | Tanıtım | Ghost Block |
 | 6 | Tırmanış | Ghost ve Ice Door, normal |
 | 7 | Konum testi | Üç varyant: ghost koridorda, ghost köşede, ghost yok |
-| 8 | Zirve | İlk Hard |
-| 9 | Nefes | Kolay, bol süreli |
-| 10–11 | Kombinasyon | İki ghost, artan Ice Door sayısı |
-| 12 | Zirve | Super Hard |
-| 13 | Nefes ve tanıtım | Shutter, boşaltılmış tahtada |
-| 14 | Kombinasyon | Shutter ve Ice Door |
-| 15 | Zirve | Shutter altından çıkan ghost, Hard |
+| 8 | Zirve | Hard: Ghost ve Ice Door, iki bölme |
+| 9 | Nefes ve tanıtım | Shutter, boşaltılmış tahtada |
+| 10–11 | İç içe | Shutter altında Ghost, iki Ghost |
+| 12 | Zirve | Super Hard: Ghost, Shutter ve Ice Door iç içe |
+| 13 | Nefes | Kolay, bol süreli |
+| 14–15 | İç içe | Shutter altında bloklar ve Ghost, Hard |
 | 16 | Final | Üç engel birlikte, Super Hard |
 
 Level içeriğini proje sahibi tasarlar. Bu tablo yalnızca sıra ve varyant yapısını bildirir.
@@ -168,7 +167,7 @@ Bitti ölçütü: sürüm 2 yayında ve rapor sürüm karşılaştırmasını ü
 
 Şu sırayla çıkar:
 
-1. Shutter modülü ve 13–16. level'lar. Paket 12 level'da biter.
+1. 14–16. level'lar. Paket 13 level'da biter. Shutter 9. level'da tanıtıldığı için modül artık çıkarılamaz.
 2. `predictedIndex` grafiği.
 3. Tasarımcı modundaki çözücü göstergesi.
 
