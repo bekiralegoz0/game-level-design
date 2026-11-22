@@ -1,6 +1,6 @@
 // Oyun çalışma zamanı: bir level'ı canvas'ta oynatır, süreyi ve sonuç ekranını yönetir.
 import type { LevelDef } from '../core/types';
-import { computeLayout, draw, pruneAnims, type ExitAnim, type Layout } from './render';
+import { computeLayout, draw, effectsPending, gateRects, makeConfetti, pruneEffects, type Effects, type Layout } from './render';
 import { Session } from './session';
 
 export type Outcome = 'playing' | 'won' | 'lost';
@@ -34,11 +34,13 @@ export function formatTime(ms: number): string {
 export class GameApp {
   private session: Session | null = null;
   private layout: Layout | null = null;
-  private anims: ExitAnim[] = [];
+  private fx: Effects = { exits: [], gates: [], confetti: null };
+  private lastExited = 0;
   private shownOutcome: Outcome = 'playing';
   private frozenRemaining: number | null = null;
   private readonly canvas: HTMLCanvasElement;
   private readonly timerEl: HTMLElement;
+  private readonly labelEl: HTMLElement;
   private readonly overlay: HTMLElement;
   private readonly overlayImage: HTMLCanvasElement;
   private readonly overlayTitle: HTMLElement;
@@ -48,6 +50,7 @@ export class GameApp {
   constructor(private readonly callbacks: AppCallbacks = {}) {
     this.canvas = document.getElementById('board') as HTMLCanvasElement;
     this.timerEl = document.getElementById('timer')!;
+    this.labelEl = document.getElementById('level-label')!;
     this.overlay = document.getElementById('overlay')!;
     this.overlayImage = document.getElementById('overlay-image') as HTMLCanvasElement;
     this.overlayTitle = document.getElementById('overlay-title')!;
@@ -66,9 +69,15 @@ export class GameApp {
     return this.session;
   }
 
+  /** Üst çubuktaki level etiketi, örn. "Level 3 / 16". */
+  setLabel(text: string): void {
+    this.labelEl.textContent = text;
+  }
+
   load(level: LevelDef): void {
     this.session = new Session(level);
-    this.anims = [];
+    this.fx = { exits: [], gates: [], confetti: null };
+    this.lastExited = 0;
     this.shownOutcome = 'playing';
     this.frozenRemaining = null;
     this.hideOverlay();
@@ -78,7 +87,8 @@ export class GameApp {
   restart(): void {
     if (!this.session) return;
     this.session.restart();
-    this.anims = [];
+    this.fx = { exits: [], gates: [], confetti: null };
+    this.lastExited = 0;
     this.shownOutcome = 'playing';
     this.frozenRemaining = null;
     this.hideOverlay();
@@ -155,7 +165,7 @@ export class GameApp {
       if (!this.session || !this.layout) return;
       const { cx, cy } = this.toCell(e);
       this.session.pointerMove(e.pointerId, cx, cy, performance.now());
-      for (const ev of this.session.exits.splice(0)) this.anims.push({ ...ev, startMs: performance.now() });
+      for (const ev of this.session.exits.splice(0)) this.fx.exits.push({ ...ev, startMs: performance.now() });
       e.preventDefault();
     });
     const release = (e: PointerEvent): void => {
@@ -184,11 +194,21 @@ export class GameApp {
     if (!s || !this.layout) return;
     const now = performance.now();
     s.tick(now);
-    this.anims = pruneAnims(this.anims, now);
+    this.fx = pruneEffects(this.fx, now);
+    if (s.state.exitedCount !== this.lastExited) {
+      // Yeni açılan Ice Door ya da Shutter için parıltı
+      for (let n = this.lastExited + 1; n <= s.state.exitedCount; n++) {
+        for (const g of gateRects(s.state, this.layout, n)) this.fx.gates.push({ ...g, startMs: now });
+      }
+      this.lastExited = s.state.exitedCount;
+    }
     if (s.outcome !== 'playing' && this.frozenRemaining === null) this.frozenRemaining = s.remainingMs(now);
     this.timerEl.textContent = formatTime(this.frozenRemaining ?? s.remainingMs(now));
-    draw(this.canvas, s, this.layout, this.anims, now);
-    if (s.outcome !== 'playing' && this.shownOutcome === 'playing' && this.anims.length === 0) {
+    draw(this.canvas, s, this.layout, this.fx, now);
+    if (s.outcome === 'won' && !this.fx.confetti && this.shownOutcome === 'playing' && !effectsPending(this.fx)) {
+      this.fx.confetti = makeConfetti(now);
+    }
+    if (s.outcome !== 'playing' && this.shownOutcome === 'playing' && !effectsPending(this.fx) && (s.outcome === 'lost' || now - (this.fx.confetti?.startMs ?? now) > 600)) {
       this.shownOutcome = s.outcome;
       if (this.callbacks.onOutcome) this.callbacks.onOutcome(s.outcome, s);
       else this.defaultOverlay(s.outcome);

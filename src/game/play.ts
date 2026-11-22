@@ -69,6 +69,7 @@ export class PlayFlow {
       return;
     }
     this.app.load(level);
+    this.app.setLabel(`Level ${this.levelIndex + 1} / ${this.levels.length}`);
     const intros = levelObstacles(level).filter((o) => this.firstObstacle[o] === level.levelId && !this.progress.introSeen(o));
     this.showIntros(intros, () => this.beginAttempt());
   }

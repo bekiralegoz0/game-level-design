@@ -75,6 +75,7 @@ export class Designer {
     const level = this.levels.find((l) => `${l.levelId}/${l.variant}` === this.select.value);
     if (!level) return;
     this.app.load(level);
+    this.app.setLabel(`${level.levelId} ${level.variant} v${level.version}`);
     const b = level.brief ?? {};
     const rows: [string, string | number | undefined][] = [
       ['Bölüm', b.section],
