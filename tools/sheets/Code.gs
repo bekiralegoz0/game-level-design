@@ -163,9 +163,9 @@ function importLevels() {
     if (padded.length > 0 && cols > 0) sheet.getRange(1, 1, padded.length, cols).setValues(padded);
     sheetsWritten++;
   });
+  SpreadsheetApp.flush();
   var msg = 'index: ' + updated + ' güncellendi, ' + added + ' eklendi; ' + sheetsWritten + ' sekme yazıldı.';
   Logger.log(msg);
-  try { SpreadsheetApp.getUi().alert(msg); } catch (e) { /* editörden çalışırken UI olmayabilir */ }
   return msg;
 }
 

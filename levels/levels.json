@@ -14,11 +14,466 @@
         "color": "red",
         "cells": [
           {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 0,
+            "y": 5
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "red",
+        "side": "top",
+        "x": 1,
+        "y": 0,
+        "length": 2
+      },
+      {
+        "id": "e2",
+        "color": "yellow",
+        "side": "top",
+        "x": 4,
+        "y": 0,
+        "length": 1
+      },
+      {
+        "id": "e3",
+        "color": "blue",
+        "side": "right",
+        "x": 4,
+        "y": 3,
+        "length": 2
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 60,
+    "brief": {
+      "section": "isinma",
+      "targetMedianAttempts": 1,
+      "targetFirstTryPass": 0.95,
+      "intent": "Sürüklemeyi, köşe dönmeyi ve bloğu kendi rengindeki çıkışa itmeyi öğretir."
+    }
+  },
+  {
+    "levelId": "L02",
+    "order": 2,
+    "variant": "a",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
             "x": 0,
             "y": 0
           },
           {
             "x": 1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "p1",
+        "color": "purple",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "y2",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "color": "green",
+        "cells": [
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "color": "purple",
+        "cells": [
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "g3",
+        "color": "green",
+        "cells": [
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "red",
+        "side": "left",
+        "x": 0,
+        "y": 0,
+        "length": 2
+      },
+      {
+        "id": "e2",
+        "color": "blue",
+        "side": "top",
+        "x": 2,
+        "y": 0,
+        "length": 2
+      },
+      {
+        "id": "e3",
+        "color": "yellow",
+        "side": "right",
+        "x": 4,
+        "y": 0,
+        "length": 3
+      },
+      {
+        "id": "e4",
+        "color": "purple",
+        "side": "bottom",
+        "x": 0,
+        "y": 5,
+        "length": 2
+      },
+      {
+        "id": "e5",
+        "color": "green",
+        "side": "bottom",
+        "x": 2,
+        "y": 5,
+        "length": 3
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 90,
+    "brief": {
+      "section": "isinma",
+      "targetMedianAttempts": 1,
+      "targetFirstTryPass": 0.9,
+      "intent": "Tam dolu tahtada sıra fikrini öğretir: önce çıkışa komşu bloklar, sonra arkadakiler."
+    }
+  },
+  {
+    "levelId": "L03",
+    "order": 3,
+    "variant": "a",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "blue",
+        "side": "top",
+        "x": 2,
+        "y": 0,
+        "length": 2
+      },
+      {
+        "id": "e2",
+        "color": "red",
+        "side": "left",
+        "x": 0,
+        "y": 1,
+        "length": 2
+      },
+      {
+        "id": "e3",
+        "color": "yellow",
+        "side": "right",
+        "x": 4,
+        "y": 2,
+        "length": 2
+      },
+      {
+        "id": "e4",
+        "color": "green",
+        "side": "bottom",
+        "x": 1,
+        "y": 5,
+        "length": 2,
+        "iceCount": 3
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 60,
+    "brief": {
+      "section": "isinma",
+      "targetMedianAttempts": 1,
+      "targetFirstTryPass": 0.9,
+      "intent": "Ice Door tanıtımı: boşaltılmış tahtada, üç blok çıkınca açılan tek bir Ice Door."
+    }
+  },
+  {
+    "levelId": "L04",
+    "order": 4,
+    "variant": "a",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
             "y": 0
           }
         ]
@@ -32,7 +487,15 @@
             "y": 0
           },
           {
+            "x": 4,
+            "y": 0
+          },
+          {
             "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
             "y": 1
           }
         ]
@@ -43,7 +506,25 @@
         "cells": [
           {
             "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
             "y": 2
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
           },
           {
             "x": 1,
@@ -56,15 +537,65 @@
         ]
       },
       {
-        "id": "y1",
-        "color": "yellow",
+        "id": "r2",
+        "color": "red",
         "cells": [
           {
-            "x": 1,
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "color": "green",
+        "cells": [
+          {
+            "x": 0,
             "y": 3
           },
           {
             "x": 1,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "y2",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 4,
             "y": 4
           }
         ]
@@ -74,12 +605,44 @@
         "color": "purple",
         "cells": [
           {
-            "x": 4,
-            "y": 3
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "color": "purple",
+        "cells": [
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "y3",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 3,
+            "y": 5
           },
           {
             "x": 4,
-            "y": 4
+            "y": 5
           }
         ]
       }
@@ -91,7 +654,7 @@
         "side": "top",
         "x": 0,
         "y": 0,
-        "length": 2
+        "length": 3
       },
       {
         "id": "e2",
@@ -106,30 +669,218 @@
         "color": "green",
         "side": "left",
         "x": 0,
-        "y": 2,
-        "length": 1
+        "y": 1,
+        "length": 2,
+        "iceCount": 3
       },
       {
         "id": "e4",
         "color": "purple",
+        "side": "bottom",
+        "x": 0,
+        "y": 5,
+        "length": 3,
+        "iceCount": 2
+      },
+      {
+        "id": "e5",
+        "color": "yellow",
+        "side": "bottom",
+        "x": 3,
+        "y": 5,
+        "length": 2
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 90,
+    "brief": {
+      "section": "isinma",
+      "targetMedianAttempts": 1,
+      "targetFirstTryPass": 0.85,
+      "intent": "Tam dolu tahtada iki Ice Door: sayаçların sırayı nasıl belirlediğini gösterir."
+    }
+  },
+  {
+    "levelId": "L05",
+    "order": 5,
+    "variant": "a",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [
+      {
+        "x": 2,
+        "y": 0
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 0,
+        "y": 5
+      },
+      {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 3,
+        "y": 5
+      },
+      {
+        "x": 4,
+        "y": 5
+      }
+    ],
+    "blocks": [
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "p1",
+        "color": "purple",
+        "cells": [
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          }
+        ],
+        "ghost": true
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "blue",
+        "side": "right",
+        "x": 4,
+        "y": 0,
+        "length": 2
+      },
+      {
+        "id": "e2",
+        "color": "red",
         "side": "right",
         "x": 4,
         "y": 3,
         "length": 2
       },
       {
-        "id": "e5",
-        "color": "yellow",
+        "id": "e3",
+        "color": "purple",
         "side": "bottom",
         "x": 2,
         "y": 5,
-        "length": 1
+        "length": 1,
+        "iceCount": 3
       }
     ],
     "shutters": [],
-    "timeLimitSec": 40,
+    "timeLimitSec": 60,
     "brief": {
-      "section": "warmup"
+      "section": "tanitim",
+      "targetMedianAttempts": 1,
+      "targetFirstTryPass": 0.7,
+      "intent": "Ghost tanıtımı: iki bölmeyi yalnızca hayalet bağlar. Soldaki kırmızı blok tek sürüklemeyle hayaletin içinden geçip sağdaki çıkıştan çıkar.",
+      "notes": "Boşaltılmış tanıtım tahtası. Hayalet duvarlarla sabitlenmiştir, yana çekilemez: geçiş zorunludur."
+    }
+  },
+  {
+    "levelId": "L06",
+    "order": 6,
+    "variant": "a",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [],
+    "exits": [],
+    "shutters": [],
+    "timeLimitSec": 120,
+    "brief": {
+      "section": "normal",
+      "targetMedianAttempts": 2,
+      "targetFirstTryPass": 0.6,
+      "intent": "Tam dolu tahtada hayalet koridoru: sol taraftaki bloklar sağdaki çıkışlara ancak orta sütundaki hayaletin içinden geçerek ulaşır. Sırayı beş Ice Door belirler.",
+      "notes": "Hayalet komşu bloklarla sabitlenmiştir: sağındaki mavi blok ve üstündeki sarı blok Ice Door açılana kadar çıkamaz."
     }
   },
   {

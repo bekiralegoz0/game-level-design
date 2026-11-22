@@ -1,16 +1,41 @@
 # Level raporu
 
-Üretim: 2026-11-21T16:31:54.900Z
+Üretim: 2026-11-22T20:24:55.111Z
 
 | Sıra | Level | Varyant | Sürüm | Durum | Sonuç | Hamle | Açılışta çıkabilen | Ghost zorunlu | Taranan durum |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | L01 | a | 1 | draft | çözülebilir | 5 | 5 | hayır | 5 |
+| 1 | L01 | a | 1 | draft | çözülebilir | 3 | 3 | hayır | 3 |
+| 2 | L02 | a | 1 | draft | çözülebilir | 11 | 5 | hayır | 11 |
+| 3 | L03 | a | 1 | draft | çözülebilir | 4 | 3 | hayır | 4 |
+| 4 | L04 | a | 1 | draft | çözülebilir | 11 | 3 | hayır | 11 |
+| 5 | L05 | a | 1 | draft | çözülebilir | 4 | 2 | evet | 4 |
+| 6 | L06 | a | 1 | draft | ÇÖZÜLEMİYOR | - | 0 | hayır | 1 |
 | 75 | L75 | a | 1 | draft | çözülebilir | 24 | 1 | hayır | 34 |
 
 ## L01 (a)
 
-- Seçenek eğrisi (her hamleden önce çıkabilen blok): 5 → 4 → 3 → 2 → 1
-- Çözüm: r1↗, b1↗, g1↗, y1↗, p1↗
+- Seçenek eğrisi (her hamleden önce çıkabilen blok): 3 → 2 → 1
+- Çözüm: r1↗, b1↗, y1↗
+
+## L02 (a)
+
+- Seçenek eğrisi (her hamleden önce çıkabilen blok): 5 → 4 → 5 → 4 → 4 → 3 → 2 → 2 → 1 → 2 → 1
+- Çözüm: r1↗, b1↗, y1↗, r2↗, b2↗, y2↗, p2↗, p1↗, g3↗, g1↗, g2↗
+
+## L03 (a)
+
+- Seçenek eğrisi (her hamleden önce çıkabilen blok): 3 → 2 → 1 → 1
+- Çözüm: b1↗, r1↗, y1↗, g1↗
+
+## L04 (a)
+
+- Seçenek eğrisi (her hamleden önce çıkabilen blok): 3 → 2 → 4 → 4 → 4 → 3 → 2 → 2 → 1 → 1 → 1
+- Çözüm: r1↗, b1↗, b2↗, g1↗, r2↗, g2↗, p2↗, p1↗, y3↗, y2↗, y1↗
+
+## L05 (a)
+
+- Seçenek eğrisi (her hamleden önce çıkabilen blok): 2 → 1 → 1 → 1
+- Çözüm: b2↗, r1↗, b1↗, p1↗
 
 ## L75 (a)
 
