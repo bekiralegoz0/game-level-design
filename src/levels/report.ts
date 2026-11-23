@@ -1,5 +1,7 @@
 // levels:check raporu. Çözücü sonuçlarını Markdown tabloya döker.
+import type { GateReport } from '../solver/gates';
 import type { OptimalResult } from '../solver/optimal';
+import type { OrderGraph } from '../solver/orders';
 import type { SolveResult } from '../solver/solve';
 import type { LevelRecord, ValidationResult } from './schema';
 
@@ -13,6 +15,16 @@ export interface LevelReport {
   solve: SolveResult | null;
   /** levels:check --difficulty ile dolar. */
   optimal?: OptimalResult | null;
+  orders?: OrderGraph | null;
+  gates?: GateReport | null;
+}
+
+const COLOR_TR: Record<string, string> = { red: 'kırmızı', blue: 'mavi', green: 'yeşil', yellow: 'sarı', purple: 'mor' };
+const fmtList = (ids: string[]): string => (ids.length === 0 ? 'yok' : ids.join(', '));
+
+/** Sınırsız tam taramada ölü uç: teorem ihlali, motor hatası. */
+export function orderLock(r: LevelReport): boolean {
+  return !!r.orders && r.orders.fullScan && r.orders.deadEnds.length > 0;
 }
 
 /** Açgözlü çözücü ile en kısa çözücü çözülebilirlikte uyuşmuyor (ikisi de kesin sonuç verdiyse). */
@@ -69,19 +81,23 @@ export function renderReport(reports: LevelReport[], generatedAt: Date): string 
   lines.push(`Üretim: ${generatedAt.toISOString()}`);
   lines.push('');
   const withOptimal = reports.some((r) => r.optimal);
+  const withOrders = reports.some((r) => r.orders);
   lines.push(
     '| Sıra | Level | Varyant | Sürüm | Durum | Sonuç | Hamle | Açılışta çıkabilen | Ghost zorunlu | Taranan durum |' +
-      (withOptimal ? ' En kısa (hamle / yer değ.) | Karar adımı |' : ''),
+      (withOptimal ? ' En kısa (hamle / yer değ.) | Karar adımı |' : '') +
+      (withOrders ? ' Sıra serbestliği | Ölü uç |' : ''),
   );
-  lines.push('|---|---|---|---|---|---|---|---|---|---|' + (withOptimal ? '---|---|' : ''));
+  lines.push('|---|---|---|---|---|---|---|---|---|---|' + (withOptimal ? '---|---|' : '') + (withOrders ? '---|---|' : ''));
   for (const r of reports) {
     const s = r.solve;
     const o = r.optimal;
+    const g = r.orders;
     lines.push(
       `| ${r.order ?? '-'} | ${r.levelId} | ${r.variant} | ${r.version ?? '-'} | ${r.status} | ${statusText(r)} | ${
         s?.status === 'solved' ? s.path.length : '-'
       } | ${s ? s.openingExitable : '-'} | ${s ? yesNo(s.ghostRequired) : '-'} | ${s ? s.statesExplored : '-'} |` +
-        (withOptimal ? ` ${optimalCell(o)} | ${o?.status === 'solved' ? o.decisionSteps : '-'} |` : ''),
+        (withOptimal ? ` ${optimalCell(o)} | ${o?.status === 'solved' ? o.decisionSteps : '-'} |` : '') +
+        (withOrders ? ` ${g ? fmtShare(g.orderFreedom) : '-'} | ${g ? (g.status === 'complete' ? g.deadEnds.length : '?') : '-'} |` : ''),
     );
   }
   const fmtStep = (p: { blockId: string; kind: string; x?: number; y?: number }): string => (p.kind === 'exit' ? `${p.blockId}↗` : `${p.blockId}→(${p.x},${p.y})`);
@@ -111,6 +127,41 @@ export function renderReport(reports: LevelReport[], generatedAt: Date): string 
     }
     if (o?.status === 'unverified') details.push(`- En kısa çözüm doğrulanamadı: en az ${o.lowerBound} hamle (${o.statesExpanded} durum).`);
     if (o?.status === 'invalid') details.push(`- HATA: en kısa çözücü: ${o.error ?? ''}`);
+    const g = r.orders;
+    if (g && g.status !== 'invalid') {
+      const scope = g.fullScan ? 'tam tarama' : `adım başına en fazla ${g.maxRepos} yer değiştirme`;
+      const total = g.exitOrdersTotal === null ? 'tarama eksik' : g.exitOrdersTotal >= 1e12 ? '≥ 1e12' : String(g.exitOrdersTotal);
+      details.push(
+        `- Çıkış sıraları (${scope}): ${total} farklı sıra / en fazla ${g.maxExitOrders}; sıra serbestliği ${fmtShare(g.orderFreedom)}; tek seçenekli adım ${g.forcedSteps}; makro durum ${g.macroStates}, mikro durum ${g.microStates}${g.status === 'partial' ? ' (bütçe aşıldı, sayılar eksik)' : ''}.`,
+      );
+      if (g.mustPrecede.length > 0) {
+        const shown = g.mustPrecede.slice(0, 30).map(([a, b]) => `${a} → ${b}`);
+        details.push(`- Zorunlu öncelikler (her sırada): ${shown.join(', ')}${g.mustPrecede.length > 30 ? ` … (${g.mustPrecede.length})` : ''}`);
+      }
+      const late = g.blockIds
+        .map((id, i) => ({ id, e: g.earliestExit[i] ?? null }))
+        .filter((x) => x.e === null || x.e > 0)
+        .sort((p, q) => (p.e ?? 999) - (q.e ?? 999));
+      if (late.length > 0) {
+        details.push(`- En erken çıkış (önce kaç blok çıkmalı): ${late.map((x) => `${x.id} ${x.e === null ? 'çıkamıyor' : x.e}`).join(', ')}`);
+      }
+      if (g.deadEnds.length > 0) {
+        const shown = g.deadEnds.slice(0, 5).map((set) => `{${set.join(', ')}}`);
+        if (g.fullScan) details.push(`- HATA: kilit (tam taramada ölü uç): ${shown.join(' ')}; teorem gereği olmamalı, kural motoru ya da çözücü hatası.`);
+        else details.push(`- uyarı: ${g.deadEnds.length} durumda ${g.maxRepos}'den çok yer değiştirme gerekiyor: ${shown.join(' ')}${g.deadEnds.length > 5 ? ' …' : ''}`);
+      }
+    }
+    const gates = r.gates;
+    if (gates && gates.gates.length > 0) {
+      details.push(`- Kapılar (bölge sayısı ${gates.regions.length}):`);
+      for (const k of gates.gates) {
+        const name = k.kind === 'ice' ? `Ice Door, ${COLOR_TR[k.color ?? ''] ?? k.color}` : 'Shutter';
+        const debt = k.debt > 0 ? `borç ${k.debt} (borçlu sayaç: başka bölgeden en az ${k.debt} çıkış gerekir)` : 'borç 0';
+        details.push(
+          `  - ${k.id} (${name}, sayaç ${k.count}): bölge ${k.region < 0 ? '?' : k.region + 1}, bölgede arz ${k.regionSupply.length} (${fmtList(k.regionSupply)}), ${debt}, açılabilir: ${k.reachable ? 'evet' : 'HAYIR'}; ardında: ${fmtList(k.blocksBehind)}; açıldığı anda her sırada çıkmış: ${fmtList(k.mustExitBefore)}; çıkmış olabilir: ${fmtList(k.mayExitBefore)}`,
+        );
+      }
+    }
     if (details.length > 0) {
       lines.push('');
       lines.push(`## ${r.levelId} (${r.variant})`);
@@ -130,7 +181,8 @@ export function reportHasBlockingProblem(reports: LevelReport[]): boolean {
       r.solve?.status === 'invalid' ||
       r.optimal?.status === 'unsolvable' ||
       r.optimal?.status === 'invalid' ||
-      solverMismatch(r),
+      solverMismatch(r) ||
+      orderLock(r),
   );
 }
 

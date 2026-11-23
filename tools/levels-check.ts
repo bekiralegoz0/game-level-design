@@ -6,7 +6,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { validateLevel } from '../src/levels/schema';
 import { renderReport, reportHasBlockingProblem, type LevelReport } from '../src/levels/report';
+import { gateStructure } from '../src/solver/gates';
 import { solveOptimal } from '../src/solver/optimal';
+import { scanOrders } from '../src/solver/orders';
 import { solveLevel } from '../src/solver/solve';
 
 const args = process.argv.slice(2);
@@ -50,6 +52,17 @@ for (const rec of records) {
             ? `doğrulanamadı, en az ${o.lowerBound} hamle`
             : o.status;
       console.log(`  en kısa: ${summary} (${o.statesExpanded}+${o.scanStates} durum, ${Math.round(o.elapsedMs)} ms)`);
+      let orders = scanOrders(validation.level, { maxRepos: 2, maxMicro: 6_000_000, timeLimitMs: 30_000 });
+      if (orders.status === 'partial') {
+        const narrower = scanOrders(validation.level, { maxRepos: 1, maxMicro: 6_000_000, timeLimitMs: 30_000 });
+        if (narrower.status === 'complete') orders = narrower;
+      }
+      report.orders = orders;
+      report.gates = gateStructure(validation.level, orders);
+      const freedom = orders.orderFreedom === null ? '?' : `${Math.round(orders.orderFreedom * 100)}%`;
+      console.log(
+        `  sıra: ${orders.status === 'complete' ? `${orders.exitOrdersTotal} sıra` : 'tarama eksik'}, serbestlik ${freedom}, R=${orders.maxRepos}, ölü uç ${orders.deadEnds.length}, kapı ${report.gates.gates.length} (${orders.macroStates} makro, ${orders.microStates} mikro, ${Math.round(orders.elapsedMs)} ms)`,
+      );
     }
   } else {
     console.log(`${report.levelId} ${report.variant}: HATALI`);
