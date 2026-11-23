@@ -76,3 +76,26 @@ describe('ayrık hamleler (çözücü için)', () => {
     expect(game.status).toBe('won');
   });
 });
+
+describe('iç duvar çıkışı ve ayrık hamleler', () => {
+  it('öbür bölmedeki aynı renkli blok için çıkış seçeneği yoktur', () => {
+    const level = board(['A.', '#.', 'B.'], { A: 'red', B: 'red' }, { exits: [exit('e', 'red', 'bottom', 0, 0)] });
+    const game = createGame(level);
+    expect(exitOptions(game, 'A').map((o) => o.exit.id)).toEqual(['e']);
+    expect(exitOptions(game, 'B')).toEqual([]);
+    expect(exitableBlocks(game)).toEqual(['A']);
+  });
+});
+
+describe('aynı şeritte iki çıkış ve ayrık hamleler', () => {
+  it('çıkış seçeneği en yakın çıkışı verir, level sırası gölgelemez', () => {
+    const exits = [exit('e_frame', 'blue', 'bottom', 0, 2), exit('e_inner', 'blue', 'bottom', 0, 0)];
+    const describe = (o: { exit: { id: string }; from: { x: number; y: number } }) => `${o.exit.id}@${o.from.x},${o.from.y}`;
+    const top = createGame(board(['A.', '#.', '..'], { A: 'blue' }, { exits }));
+    expect(exitOptions(top, 'A').map(describe).sort()).toEqual(['e_frame@0,2', 'e_inner@0,0']);
+    const walled = createGame(board(['A#', '#.', '..'], { A: 'blue' }, { exits }));
+    expect(exitOptions(walled, 'A').map(describe)).toEqual(['e_inner@0,0']);
+    const bottom = createGame(board(['.#', '#.', 'A.'], { A: 'blue' }, { exits }));
+    expect(exitOptions(bottom, 'A').map(describe)).toEqual(['e_frame@0,2']);
+  });
+});

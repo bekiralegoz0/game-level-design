@@ -124,3 +124,49 @@ describe('çıkışlar (RULES 4)', () => {
     expect(() => createGame(level)).toThrow(/e/);
   });
 });
+
+describe('iç duvar çıkışı (RULES 12)', () => {
+  // Kırmızı çıkış iç duvarın üstünde, sağ tarafa (bottom): A çıkışın gerisinde, B öbür bölmede.
+  const level = board(['A.', '#.', 'B.'], { A: 'red', B: 'red' }, { exits: [exit('e', 'red', 'bottom', 0, 0)] });
+
+  it('çıkışın gerisindeki blok çıkar', () => {
+    const r = push(level, 'A', 0, 1);
+    expect(r.exited).toBe(true);
+  });
+
+  it('çıkışın öbür tarafındaki aynı renkli blok o çıkıştan çıkamaz, yerinde kalır', () => {
+    const r = push(level, 'B', 0, 3);
+    expect(r.exited).toBe(false);
+    expect(r.drag!.fy).toBeCloseTo(2);
+    expect(getBlock(r.state, 'B').exited).toBe(false);
+  });
+});
+
+describe('aynı şeritte iki çıkış (frame ve iç duvar)', () => {
+  // Mavi A üstte, altındaki iç duvarın üstünde iç çıkış (e_inner); aynı sütunun en altında frame çıkışı (e_frame).
+  // Level sırasında frame çıkışı önce gelse de blok en yakın çıkıştan çıkar.
+  const exits = [exit('e_frame', 'blue', 'bottom', 0, 2), exit('e_inner', 'blue', 'bottom', 0, 0)];
+
+  it('iç duvar çıkışının üstündeki blok ondan çıkar, frame çıkışı onu gölgelemez', () => {
+    const level = board(['A.', '#.', '..'], { A: 'blue' }, { exits });
+    const r = push(level, 'A', 0, 1);
+    expect(r.exited).toBe(true);
+    expect(r.exitInfo?.exit.id).toBe('e_inner');
+  });
+
+  it('altta kalan blok frame çıkışından çıkar', () => {
+    const level = board(['..', '#.', 'A.'], { A: 'blue' }, { exits });
+    const r = push(level, 'A', 0, 3);
+    expect(r.exited).toBe(true);
+    expect(r.exitInfo?.exit.id).toBe('e_frame');
+  });
+
+  it('kapalı Ice Door öndeyse arkadaki açık çıkışa doğru kayar ama iç duvar engeller', () => {
+    const level = board(['A.', '#.', '..'], { A: 'blue' }, {
+      exits: [exit('e_frame', 'blue', 'bottom', 0, 2), exit('e_inner', 'blue', 'bottom', 0, 0, 1, 1)],
+    });
+    const r = push(level, 'A', 0, 3);
+    expect(r.exited).toBe(false);
+    expect(r.drag!.fy).toBeCloseTo(0);
+  });
+});

@@ -108,19 +108,32 @@ function touchesGhost(ctx: Ctx, fx: number, fy: number): boolean {
   return coverCells(ctx.block, fx, fy).some((c) => ctx.ghost.has(cellKey(c.x, c.y)));
 }
 
-/** Hareket yönünde, bloğun renginde, açık ve bloğun izdüşümünü tamamen kapsayan çıkış. */
+/**
+ * Hareket yönünde, bloğun renginde, açık ve bloğun izdüşümünü tamamen kapsayan çıkış.
+ * Blok çıkış kenarının gerisinde olmalı: iç duvar çıkışının öbür tarafındaki blok o çıkıştan çıkamaz.
+ * Aynı yönde birden çok uyan çıkış varsa (frame çıkışı ve iç duvar çıkışı aynı şeritte) hareket yönünde
+ * en yakın olan seçilir; eşitlikte level'daki ilk çıkış.
+ */
 export function findExit(ctx: Ctx, side: Side, fx: number, fy: number): ExitDef | null {
   const cover = coverCells(ctx.block, fx, fy);
   const horizontal = side === 'left' || side === 'right';
   const lanes = new Set(cover.map((c) => (horizontal ? c.y : c.x)));
+  let best: ExitDef | null = null;
+  let bestProgress = -Infinity;
   for (const exit of ctx.state.level.exits) {
     if (exit.side !== side || exit.color !== ctx.block.color) continue;
     if (!isExitOpen(ctx.state, exit)) continue;
     const start = horizontal ? exit.y : exit.x;
     const fits = [...lanes].every((l) => l >= start && l < start + exit.length);
-    if (fits) return exit;
+    if (!fits) continue;
+    const progress = exitProgress(ctx.block, exit, fx, fy);
+    if (progress > EXIT_THRESHOLD + EPS) continue;
+    if (progress > bestProgress + EPS) {
+      best = exit;
+      bestProgress = progress;
+    }
   }
-  return null;
+  return best;
 }
 
 /** Bloğun ön kenarının çıkış kenarını ne kadar geçtiği (hücre). */
