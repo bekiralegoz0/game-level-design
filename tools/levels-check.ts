@@ -10,6 +10,7 @@ import { gateStructure } from '../src/solver/gates';
 import { solveOptimal } from '../src/solver/optimal';
 import { scanOrders } from '../src/solver/orders';
 import { solveLevel } from '../src/solver/solve';
+import { runAllAgents } from '../src/sim/run';
 
 const args = process.argv.slice(2);
 let input = 'levels/levels.json';
@@ -63,6 +64,9 @@ for (const rec of records) {
       console.log(
         `  sıra: ${orders.status === 'complete' ? `${orders.exitOrdersTotal} sıra` : 'tarama eksik'}, serbestlik ${freedom}, R=${orders.maxRepos}, ölü uç ${orders.deadEnds.length}, kapı ${report.gates.gates.length} (${orders.macroStates} makro, ${orders.microStates} mikro, ${Math.round(orders.elapsedMs)} ms)`,
       );
+      const simStart = Date.now();
+      report.sims = runAllAgents(validation.level, { runs: 200, seed: 1, optimalMoves: o.status === 'solved' ? o.moves : null });
+      console.log(`  sim: ${report.sims.map((x) => `${x.label} ${Math.round(x.passRate * 100)}%`).join(', ')} (${Date.now() - simStart} ms)`);
     }
   } else {
     console.log(`${report.levelId} ${report.variant}: HATALI`);

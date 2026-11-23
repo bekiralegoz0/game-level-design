@@ -5,6 +5,7 @@ import { gateStructure } from '../../src/solver/gates';
 import { solveOptimal, type OptimalResult } from '../../src/solver/optimal';
 import { scanOrders } from '../../src/solver/orders';
 import { solveLevel } from '../../src/solver/solve';
+import { runAllAgents } from '../../src/sim/run';
 import { board, exit } from '../helpers';
 
 function reportFor(level: ReturnType<typeof board>, withOptimal: boolean, withOrders = false): LevelReport {
@@ -55,6 +56,16 @@ describe('levels:check raporu ve en kısa çözüm', () => {
     const bounded: LevelReport = { ...r, orders: { ...r.orders!, deadEnds: [['B']] } };
     expect(reportHasBlockingProblem([bounded])).toBe(false);
     expect(renderReport([bounded], new Date(0))).toContain("uyarı: 1 durumda 2'den çok yer değiştirme gerekiyor: {B}");
+  });
+
+  it('simüle oyuncu özetleri tabloya ve ayrıntılara girer', () => {
+    const r = reportFor(level, true);
+    r.sims = runAllAgents(level, { runs: 10, seed: 1, optimalMoves: 3 });
+    const md = renderReport([r], new Date(0));
+    expect(md).toContain('| Sim geçme (açgözlü / dalgın 25% / rastgele / ileri bakış 2 / temkinli) |');
+    expect(md).toMatch(/\| 100% \/ \d+% \/ \d+% \/ 100% \/ 100% \|/);
+    expect(md).toContain('- Simüle oyuncular (10 koşu, süre modeli varsayılan):');
+    expect(md).toContain('  - açgözlü: geçme 100%, medyan hamle 3 (en kısadan +0), medyan süre');
   });
 
   it('doğrulanamayan en kısa çözüm uyarıdır, engellemez; uyuşmazlık engeller', () => {
