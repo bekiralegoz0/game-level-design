@@ -175,7 +175,7 @@ export function renderReport(reports: LevelReport[], generatedAt: Date): string 
         if (x.stuckRuns > 0) parts.push(`takılma ${x.stuckRuns}`);
         if (x.medianExitedOnLoss !== null) parts.push(`kayıpta medyan çıkan ${x.medianExitedOnLoss}`);
         details.push(`  - ${x.label}: ${parts.join(', ')}; ilk dokunuş ${fmtHist(x.firstTouch, x.runs)}; ilk çıkış ${fmtHist(x.firstExit, x.runs)}`);
-        if (x.stuckPoints.length > 0) details.push(`    takılma noktaları (çıkmışken): ${x.stuckPoints.map((p) => `{${p.exited.join(', ')}} ×${p.count}`).join(', ')}`);
+        if (x.stuckPoints.length > 0) details.push(`    takılma noktaları (çıkmışken): ${x.stuckPoints.map((p) => `{${p.exited.length === 0 ? 'başlangıç' : p.exited.join(', ')}} ×${p.count}`).join(', ')}`);
       }
     }
     const gates = r.gates;

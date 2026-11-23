@@ -4,7 +4,7 @@ import { parseLevels, type IndexRow, type SheetData } from '../levels/parse';
 import type { LevelRecord } from '../levels/schema';
 import type { OptimalResult } from '../solver/optimal';
 import type { GameApp } from './app';
-import { sheetUrl } from './levels';
+import { bundledDifficulty, sheetUrl } from './levels';
 import type { SolverMessage } from './solver.worker';
 
 interface SheetPayload {
@@ -22,6 +22,7 @@ export class Designer {
   private readonly brief: HTMLElement;
   private readonly solverEl: HTMLElement;
   private readonly optimalEl: HTMLElement;
+  private readonly difficultyEl: HTMLElement;
   private readonly errorsEl: HTMLElement;
   private readonly statusEl: HTMLElement;
   private readonly url: string | null;
@@ -33,6 +34,7 @@ export class Designer {
     this.brief = document.getElementById('design-brief')!;
     this.solverEl = document.getElementById('design-solver')!;
     this.optimalEl = document.getElementById('design-optimal')!;
+    this.difficultyEl = document.getElementById('design-difficulty')!;
     this.errorsEl = document.getElementById('design-errors')!;
     this.statusEl = document.getElementById('design-status')!;
     this.panel.classList.remove('hidden');
@@ -93,6 +95,7 @@ export class Designer {
       .filter(([, v]) => v !== undefined && v !== '')
       .map(([k, v]) => `<div><span>${k}</span>${String(v)}</div>`)
       .join('');
+    this.difficultyEl.textContent = difficultySummary(level);
     this.solve(level);
   }
 
@@ -142,3 +145,21 @@ export function optimalSummary(r: OptimalResult): string {
   if (r.status === 'unsolvable') return 'En kısa: çözüm yok.';
   return `En kısa: hata (${r.error ?? ''}).`;
 }
+
+/** Gömülü levels/difficulty.json'dan seçili level'ın indeks satırı. */
+export function difficultySummary(level: LevelRecord): string {
+  const data = bundledDifficulty();
+  if (!data) return 'Zorluk raporu yok: npm run levels:difficulty';
+  const entry = data.levels.find((l) => l.levelId === level.levelId && l.variant === level.variant);
+  if (!entry) return 'Zorluk raporunda bu level yok.';
+  const stale = entry.version !== level.version ? ` (eski veri: v${entry.version}, şimdi v${level.version})` : '';
+  if (entry.index === null) return `Zorluk indeksi: hesaplanamadı${entry.flags.length ? ` (${entry.flags.join('; ')})` : ''}${stale}`;
+  const top = Object.entries(entry.contributions ?? {})
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([k, v]) => `${k} ${v.toFixed(1)}`)
+    .join(', ');
+  const target = level.brief?.targetMedianAttempts;
+  return `Zorluk indeksi ${entry.index.toFixed(1)} / 10${target !== undefined ? ` (hedef medyan deneme ${target})` : ''}; en büyük katkılar ${top}${stale}.`;
+}
+
