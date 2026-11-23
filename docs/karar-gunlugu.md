@@ -22,3 +22,25 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 ## Kayıtlar
 
 (henüz yok)
+
+---
+
+## Motor notları
+
+### 2026-11-24 — Hızlı kural aynası (`src/engine`)
+
+- **Karar:** Analiz araçları için `src/core`'un typed array aynası yazıldı. Durum = blok başına sol üst köşe hücresi; aynı şekil, renk ve ghost bayrağındaki bloklar bir "sınıf"tır ve değiştirilebilir; karma Zobrist toplamıdır. `src/core` değişmedi, kuralların tek tanımı olmaya devam ediyor.
+- **Neden:** Core'un ayrık hamle API'si saniyede 15–40 bin durum işliyordu; en kısa çözüm ve sıra taraması için yetersiz. Motor aynı level'larda 350 bin–1 milyon durum/s (`npm run bench:engine`).
+- **Sigorta:** `tests/engine` her tahtada motor ile core'un aynı hamle kümesini ürettiğini doğrular: elle yazılmış tahtalar, `levels.json` üzerinde rastgele yürüyüş ve 300 rastgele küçük tahta. Kural değişikliği önce core'a girer; bu testler kırılınca motor güncellenir.
+
+### 2026-11-24 — Çekirdek düzeltmesi: iç duvar çıkışının öbür tarafı
+
+- **Hata:** `findExit` çıkış kenarının ötesindeki her hücreyi çıkış alanı sayıyordu. İç duvar çıkışının (`#r>`) öbür bölmesindeki aynı renkli blok, çıkışa doğru dokunulduğunda yerinden oynamadan "çıkmış" sayılabiliyordu. L75'te kırmızı alt/üst iç çıkışların ötesinde kırmızı bloklar var; motor aynası yazılırken fark edildi.
+- **Düzeltme:** Çıkış yalnızca bloğun ön kenarı çıkış kenarında ya da gerisindeyken bulunur. Test: `tests/core/exits.test.ts` "iç duvar çıkışı".
+- **Etki:** 13 level'ın çözülebilirlik sonucu değişmedi.
+
+### 2026-11-24 — Çekirdek düzeltmesi: aynı şeritte iki çıkış
+
+- **Hata:** Aynı renk ve yönde, şeritleri çakışan iki çıkış varken (frame çıkışı ve iç duvar çıkışı aynı sütunda) `findExit` level sırasındaki ilkini seçiyordu. Blok öndeki çıkışın kenarında olsa bile sıradaki çıkış onu gölgeliyor, oyuncu oradan hiç çıkamıyordu. Rastgele tahta fuzz testi buldu; mevcut level'larda böyle bir çift yok.
+- **Düzeltme:** Uyan açık çıkışlar arasında hareket yönünde en yakın olan seçilir; eşitlikte level'daki ilk. Test: `tests/core/exits.test.ts` "aynı şeritte iki çıkış".
+

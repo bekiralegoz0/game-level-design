@@ -44,6 +44,12 @@ npm run typecheck
 npm run check
 ```
 
+Analiz araçları `src/engine` altındaki hızlı motoru kullanır. Bu motor `src/core`'un aynasıdır; `tests/engine` ikisinin her tahtada aynı hamleleri ürettiğini doğrular (300 rastgele tahta dahil). Hızını ölçmek ve eşitliği level'lar üzerinde görmek için:
+
+```bash
+npm run bench:engine
+```
+
 ## Yayın (Netlify)
 
 Yayın Netlify ile yapılır: repo bir kez Netlify'a bağlanır, sonra `main` dalına her push otomatik derlenir ve yayınlanır. Repo özel kalabilir.
@@ -194,12 +200,15 @@ Kendi test oyunlarını görmek için `npm run analyze -- --test` (yalnızca `is
 | `npm run analyze` | Olayları çeker, `analysis/` altına rapor, CSV ve grafik yazar |
 | `npm run levels:to-sheet -- dosya.json` | Level dosyasını Sheet içe aktarma JSON'una çevirir (`levels/import.json`) |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
+| `npm run bench:engine` | Hızlı motorla her level'da düz arama yapar, saniyede işlenen durum sayısını yazar ve core ile hamle eşitliğini doğrular. `-- --core` ile core hızını da ölçer |
 
 
 ## Klasörler
 
 ```
-src/core/      Kural motoru. Saf TypeScript, DOM yok.
+src/core/      Kural motoru. Saf TypeScript, DOM yok. Kuralların tek tanımı.
+src/engine/    Hızlı kural aynası (typed array). Yalnız analiz araçları; oyun kullanmaz.
+src/sim/       Tohumlu rastgele sayı üreteci ve (ileride) ölçüm amaçlı oyuncu modelleri.
 src/game/      Arayüz, giriş, süre, çizim.
 tests/         Birim testleri. tests/fixtures/ altında test level'ları.
 levels/        2. aşamadan itibaren levels.json ve rapor.

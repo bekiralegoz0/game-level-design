@@ -9,14 +9,14 @@ Telefonda linkle açılan, 16 level'lık bir blok kaydırma bulmacası ve level'
 
 ## Değişmez kurallar
 
-1. Tek kural motoru. `src/core` saf TypeScript'tir, DOM, saat ya da rastgelelik içermez. Oyun, çözücü ve testler yalnızca bu motoru kullanır.
+1. Tek kural motoru. `src/core` saf TypeScript'tir, DOM, saat ya da rastgelelik içermez; kuralların tek tanımı budur ve oyun yalnızca bunu kullanır. `src/engine` aynı kuralların yalnız analiz araçları (çözücü, sıra taraması, simülasyon) için yazılmış hızlı aynasıdır: kural değişikliği önce `src/core`'a girer, `tests/engine` kırılmadan `src/engine` değiştirilmez. Oyun `src/engine`'i kullanmaz.
 2. Level'lar veridir. Kodda level tanımı olmaz. Kaynak Google Sheet, çıktı `levels/levels.json`.
 3. Level tasarımı proje sahibine aittir. Level yerleşimi üretme, değiştirme ya da iyileştirme. Yalnızca `tests/fixtures` altında, test amaçlı birkaç küçük level yazabilirsin.
 4. Her olay kaydı `levelId`, `levelVersion` ve `variant` taşır.
 5. Önce mobil. Dikey ekran, Pointer Events, oyun alanında `touch-action: none`. Tarayıcının hazır sürükle-bırak özelliğini kullanma.
 6. Kişisel veri yok. Yalnızca tarayıcıda üretilen rastgele bir kimlik.
 7. Görseller sade ve özgündür. Block Out'un ya da başka bir oyunun logosunu, dokularını, desenlerini ve ekran düzenini taklit etme.
-8. Kapsam dışı: booster, can, mağaza, reklam, ses, hesap, level üretici, bot, `RULES.md`'de olmayan engeller.
+8. Kapsam dışı: booster, can, mağaza, reklam, ses, hesap, level üretici, oyunun içinde bot, `RULES.md`'de olmayan engeller. `tests/helpers.ts` içindeki küçük rastgele test tahtaları kapsam içindedir: level üretmez, `levels/` altına yazmaz, yalnız motoru doğrular.
 
 ## Çalışma şekli
 
@@ -36,6 +36,7 @@ Telefonda linkle açılan, 16 level'lık bir blok kaydırma bulmacası ve level'
 - `npm run check`: tip kontrolü ve testler
 - `npm run build`: yayın derlemesi
 - `npm run levels:check`: level doğrulama, çözücü ve rapor
+- `npm run bench:engine`: hızlı motorun hızını ölçer, core ile hamle eşitliğini doğrular
 - `npm run levels:pull`: Sheet'ten level'ları çeker
 - `npm run levels:to-sheet -- dosya.json`: level dosyasını Sheet içe aktarma JSON'una çevirir
 - `npm run deploy`: kontrol, derleme, push; Netlify yayınlar
