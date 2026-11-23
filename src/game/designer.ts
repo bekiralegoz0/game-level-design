@@ -2,9 +2,10 @@
 // çözücü sonucunu yazar. Olay kaydı yapmaz.
 import { parseLevels, type IndexRow, type SheetData } from '../levels/parse';
 import type { LevelRecord } from '../levels/schema';
-import type { SolveResult } from '../solver/solve';
+import type { OptimalResult } from '../solver/optimal';
 import type { GameApp } from './app';
 import { sheetUrl } from './levels';
+import type { SolverMessage } from './solver.worker';
 
 interface SheetPayload {
   error?: string;
@@ -20,6 +21,7 @@ export class Designer {
   private readonly select: HTMLSelectElement;
   private readonly brief: HTMLElement;
   private readonly solverEl: HTMLElement;
+  private readonly optimalEl: HTMLElement;
   private readonly errorsEl: HTMLElement;
   private readonly statusEl: HTMLElement;
   private readonly url: string | null;
@@ -30,6 +32,7 @@ export class Designer {
     this.select = document.getElementById('design-level') as HTMLSelectElement;
     this.brief = document.getElementById('design-brief')!;
     this.solverEl = document.getElementById('design-solver')!;
+    this.optimalEl = document.getElementById('design-optimal')!;
     this.errorsEl = document.getElementById('design-errors')!;
     this.statusEl = document.getElementById('design-status')!;
     this.panel.classList.remove('hidden');
@@ -96,20 +99,46 @@ export class Designer {
   private solve(level: LevelRecord): void {
     this.worker?.terminate();
     this.solverEl.textContent = 'Çözücü çalışıyor…';
+    this.optimalEl.textContent = '';
     this.worker = new Worker(new URL('./solver.worker.ts', import.meta.url), { type: 'module' });
-    this.worker.onmessage = (e: MessageEvent<SolveResult>) => {
-      const r = e.data;
+    this.worker.onmessage = (e: MessageEvent<SolverMessage>) => {
+      const msg = e.data;
+      if (msg.kind === 'optimal') {
+        this.optimalEl.textContent = optimalSummary(msg.result);
+        return;
+      }
+      const r = msg.result;
       const ghost = r.ghostRequired === null ? 'doğrulanamadı' : r.ghostRequired ? 'evet' : 'hayır';
       if (r.status === 'solved') {
         this.solverEl.textContent = `Çözülebilir: ${r.path.length} hamle. Açılışta çıkabilen ${r.openingExitable}. Ghost zorunlu: ${ghost}. Seçenek eğrisi: ${r.optionCurve.join(' → ')}`;
+        this.optimalEl.textContent = 'En kısa çözüm aranıyor…';
       } else if (r.status === 'unsolvable') {
         this.solverEl.textContent = 'ÇÖZÜLEMİYOR. Açılışta çıkabilen ' + r.openingExitable + '.';
       } else if (r.status === 'unverified') {
         this.solverEl.textContent = `Doğrulanamadı: çözücü sınırı aşıldı (${r.statesExplored} durum).`;
+        this.optimalEl.textContent = 'En kısa çözüm aranıyor…';
       } else {
         this.solverEl.textContent = `Hatalı level: ${r.error ?? ''}`;
       }
     };
     this.worker.postMessage({ level });
   }
+}
+
+/** Tasarımcı paneli için tek satırlık en kısa çözüm özeti. */
+export function optimalSummary(r: OptimalResult): string {
+  if (r.status === 'solved') {
+    const parts = [`En kısa: ${r.moves} hamle (${r.repositions} yer değiştirme)`, `karar adımı ${r.decisionSteps}`];
+    if (r.scanComplete) {
+      parts.push(`zorunlu hamle ${Math.round((r.forcedShare ?? 0) * 100)}%`);
+      if (r.minGhostPasses !== null) parts.push(`en az ghost geçişi ${r.minGhostPasses}`);
+      if (r.orderFreedom !== null) parts.push(`sıra serbestliği ${Math.round(r.orderFreedom * 100)}%`);
+    } else {
+      parts.push('tarama eksik');
+    }
+    return parts.join(', ') + '.';
+  }
+  if (r.status === 'unverified') return `En kısa: doğrulanamadı, en az ${r.lowerBound} hamle (${r.statesExpanded} durum).`;
+  if (r.status === 'unsolvable') return 'En kısa: çözüm yok.';
+  return `En kısa: hata (${r.error ?? ''}).`;
 }
