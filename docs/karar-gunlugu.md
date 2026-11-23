@@ -44,3 +44,10 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **Hata:** Aynı renk ve yönde, şeritleri çakışan iki çıkış varken (frame çıkışı ve iç duvar çıkışı aynı sütunda) `findExit` level sırasındaki ilkini seçiyordu. Blok öndeki çıkışın kenarında olsa bile sıradaki çıkış onu gölgeliyor, oyuncu oradan hiç çıkamıyordu. Rastgele tahta fuzz testi buldu; mevcut level'larda böyle bir çift yok.
 - **Düzeltme:** Uyan açık çıkışlar arasında hareket yönünde en yakın olan seçilir; eşitlikte level'daki ilk. Test: `tests/core/exits.test.ts` "aynı şeritte iki çıkış".
 
+### 2026-11-24 — Teorem: çıkışlar her zaman güvenlidir
+
+- **İddia:** Çözülebilir bir tahtada, o an çıkabilen herhangi bir bloğu hemen çıkarmak en kısa çözümü hiçbir zaman uzatmaz. Dolayısıyla en kısa çözüm = blok sayısı + en az yer değiştirme (k*), ve "yanlış sırada çıkarma" diye bir maliyet yoktur.
+- **Kanıt (kurallardan):** Çıkan blok yalnız hücre boşaltır; Ice Door ve Shutter sayaçları yalnız artar, kapılar yalnız açılır; ghost'un çıkması durulamayan hücreleri durulabilir yapar. Herhangi bir en kısa çözüm dizisinin başına bu çıkışı alıp dizideki aynı bloğun hamlelerini silince kalan her hamle hâlâ geçerlidir (daha çok boş hücre, daha erken açılan kapılar) ve dizi en az bir hamle kısalır ya da aynı kalır.
+- **Sonuçlar:** (1) Çözücü yalnız çıkış olmayan durumlarda dallanır; L08 açgözlüde 3,5 s, en kısa çözücüde 4 ms. (2) Karar noktası = çıkış yokken yer değiştirme adımı; rapordaki "Karar adımı" budur. (3) Plan'daki "yanlış çıkış cezası" ve "pahalı sıra taraması" (Bölüm A4) kaldırıldı; yerine karar adımlarında seçenek sayısı / en kısa çözümde kalan seçenek oranı ve sıra serbestliği (farklı çıkış sırası sayısı) ölçülür. (4) RULES §5'teki cümle ("yanlış sıra kilitlemez") daha güçlü haliyle doğru: yanlış sıra hiçbir bedel de getirmez; bedel yalnız gereksiz ya da yanlış yer değiştirmelerden ve süreden gelir.
+- **Ölçüm notu:** `optimalExitOrders` blok sınıfı dizileri üstünden makro sayımdır; yer değiştirme varsa ya da aynı sınıftan birden çok blok varsa üst sınırdır, raporda "(üst sınır)" yazar.
+

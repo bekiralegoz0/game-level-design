@@ -129,7 +129,7 @@ Komut `levels/import.json` yazar (draft-1 dosyalarında önce çözücü sonucun
 
 ### 4. Tasarımcı modunda dene
 
-Oyunu `?design=1` ile aç (yerelde `http://localhost:5173/?design=1`, yayında `.../?design=1`). Sayfa level'ları doğrudan Sheet'ten okur, üstte level seçici ve brief alanları, altında çözücü sonucu görünür. Hatalı çizim varsa hücre adresiyle listelenir (örn. `L07b!C4: 'x9' bilinmeyen kod`). Sheet'i değiştirdikten sonra **Yenile**'ye bas. Bu modda olay kaydı yapılmaz.
+Oyunu `?design=1` ile aç (yerelde `http://localhost:5173/?design=1`, yayında `.../?design=1`). Sayfa level'ları doğrudan Sheet'ten okur, üstte level seçici ve brief alanları, altında çözücü sonucu ve bir satır sonra en kısa çözüm (hamle, yer değiştirme, karar adımı, zorunlu hamle payı, en az ghost geçişi, çıkış sırası sayısı) görünür; en kısa çözüm için 5 saniyelik bütçe vardır, aşılırsa "doğrulanamadı" yazar. Hatalı çizim varsa hücre adresiyle listelenir (örn. `L07b!C4: 'x9' bilinmeyen kod`). Sheet'i değiştirdikten sonra **Yenile**'ye bas. Bu modda olay kaydı yapılmaz.
 
 ### 5. Level'ları projeye çek
 
@@ -142,6 +142,14 @@ Sheet'i okur, doğrular ve `levels/levels.json` dosyasını yazar. Yayındaki (`
 ```bash
 npm run levels:check
 ```
+
+En kısa çözüm ve karar adımlarını da görmek için:
+
+```bash
+npm run levels:check -- --difficulty
+```
+
+Rapordaki "Karar adımı" sütunu, çözüm boyunca hiçbir bloğun çıkamadığı ve oyuncunun doğru yer değiştirmeyi bulması gereken an sayısıdır. Kurallar gereği mevcut bir çıkışı almak çözümü hiçbir zaman uzatmaz; zorluk yalnız bu yer değiştirme anlarından, seçeneklerin çokluğundan ve süreden gelir.
 
 `levels/levels.json` içindeki her level'ı çözer ve `levels/report.md` raporunu yazar. Çözülemeyen ya da hatalı level varsa durur.
 
@@ -200,6 +208,7 @@ Kendi test oyunlarını görmek için `npm run analyze -- --test` (yalnızca `is
 | `npm run analyze` | Olayları çeker, `analysis/` altına rapor, CSV ve grafik yazar |
 | `npm run levels:to-sheet -- dosya.json` | Level dosyasını Sheet içe aktarma JSON'una çevirir (`levels/import.json`) |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
+| `npm run levels:check -- --difficulty` | Ek olarak en kısa çözümü (A*) bulur: hamle ve yer değiştirme sayısı, karar adımları, zorunlu hamle payı, en az ghost geçişi, farklı çıkış sırası sayısı. Rapora "En kısa" ve "Karar adımı" sütunları eklenir |
 | `npm run bench:engine` | Hızlı motorla her level'da düz arama yapar, saniyede işlenen durum sayısını yazar ve core ile hamle eşitliğini doğrular. `-- --core` ile core hızını da ölçer |
 
 
