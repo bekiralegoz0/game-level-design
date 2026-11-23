@@ -1,17 +1,21 @@
-// npm run levels:check [dosya] [--report dosya]
+// npm run levels:check [dosya] [--report dosya] [--difficulty]
 // levels.json'daki her level'ı doğrular ve çözer, levels/report.md yazar.
+// --difficulty: en kısa çözümü (A*) ve karar adımlarını da hesaplar, rapora ekler.
 // Hatalı ya da çözülemeyen level varsa 1 ile çıkar.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { validateLevel } from '../src/levels/schema';
 import { renderReport, reportHasBlockingProblem, type LevelReport } from '../src/levels/report';
+import { solveOptimal } from '../src/solver/optimal';
 import { solveLevel } from '../src/solver/solve';
 
 const args = process.argv.slice(2);
 let input = 'levels/levels.json';
 let output = 'levels/report.md';
+let difficulty = false;
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--report') output = args[++i] ?? output;
+  else if (args[i] === '--difficulty') difficulty = true;
   else input = args[i]!;
 }
 
@@ -36,6 +40,17 @@ for (const rec of records) {
     report.solve = solveLevel(validation.level, { maxStates: 300_000, timeLimitMs: 20_000 });
     const ms = Date.now() - started;
     console.log(`${report.levelId} ${report.variant}: ${report.solve.status} (${report.solve.statesExplored} durum, ${ms} ms)`);
+    if (difficulty) {
+      const o = solveOptimal(validation.level, { maxStates: 2_000_000, scanMaxStates: 1_000_000, timeLimitMs: 30_000 });
+      report.optimal = o;
+      const summary =
+        o.status === 'solved'
+          ? `${o.moves} hamle, ${o.repositions} yer değiştirme, ${o.decisionSteps} karar adımı${o.scanComplete ? '' : ', tarama eksik'}`
+          : o.status === 'unverified'
+            ? `doğrulanamadı, en az ${o.lowerBound} hamle`
+            : o.status;
+      console.log(`  en kısa: ${summary} (${o.statesExpanded}+${o.scanStates} durum, ${Math.round(o.elapsedMs)} ms)`);
+    }
   } else {
     console.log(`${report.levelId} ${report.variant}: HATALI`);
     for (const e of validation.errors) console.log(`  - ${e}`);
