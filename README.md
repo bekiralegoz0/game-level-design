@@ -151,6 +151,8 @@ npm run levels:check -- --difficulty
 
 Rapordaki "Karar adımı" sütunu, çözüm boyunca hiçbir bloğun çıkamadığı ve oyuncunun doğru yer değiştirmeyi bulması gereken an sayısıdır. Kurallar gereği mevcut bir çıkışı almak çözümü hiçbir zaman uzatmaz; zorluk yalnız bu yer değiştirme anlarından, seçeneklerin çokluğundan ve süreden gelir.
 
+"Sim geçme" sütunu beş simüle oyuncunun 200 koşudaki geçme oranıdır: açgözlü (çıkış varsa alır, yoksa rastgele yer değiştirir), dalgın (dörtte bir olasılıkla rastgele hamle), rastgele, ileri bakış 2 (yer değiştirme gerekince iki hamle ileriyi tarar), temkinli (çıkabilen blok sayısını düşürmeyen yer değiştirmeyi seçer). Kusursuz ajanlar çoğu level'ı %100 geçer; ayrıştıran sütunlar dalgın ve rastgeledir. Süre modeli (çıkış 0,9 s, yer değiştirme 1,2 s, seçenek başına 0,25 s düşünme) ilk tahmindir ve gerçek veriyle ayarlanır. Level bölümünde ajan başına medyan hamle, en kısadan fazlası, medyan süre, süre aşımı, takılma noktaları ve ilk dokunulan blok dağılımı yazar.
+
 "Sıra serbestliği" tüm oyun boyunca mümkün farklı çıkış sırası sayısının logaritmik oranıdır: %0 tek bir sıra var demektir, %100 her sıra mümkün. Tarama adım başına en fazla 2 yer değiştirme varsayar (tamamlanamazsa 1); "Ölü uç" bu sınır içinde hiçbir bloğun çıkamadığı durum sayısıdır, bir uyarıdır. Level bölümünde "Zorunlu öncelikler" (a → b: a her sırada b'den önce çıkar), "En erken çıkış" ve "Kapılar" listelenir. Kapı satırındaki **borç**, sayacın aynı bölmeden karşılanamayan kısmıdır: borç varsa sayaç başka bölmenin çıkışlarına muhtaçtır (L08 deseni); "açılabilir: HAYIR" ise level çözümsüzdür.
 
 `levels/levels.json` içindeki her level'ı çözer ve `levels/report.md` raporunu yazar. Çözülemeyen ya da hatalı level varsa durur.
@@ -219,7 +221,7 @@ Kendi test oyunlarını görmek için `npm run analyze -- --test` (yalnızca `is
 ```
 src/core/      Kural motoru. Saf TypeScript, DOM yok. Kuralların tek tanımı.
 src/engine/    Hızlı kural aynası (typed array). Yalnız analiz araçları; oyun kullanmaz.
-src/sim/       Tohumlu rastgele sayı üreteci ve (ileride) ölçüm amaçlı oyuncu modelleri.
+src/sim/       Ölçüm amaçlı simüle oyuncular, zaman modeli, tohumlu üreteç. Oyuna girmez.
 src/game/      Arayüz, giriş, süre, çizim.
 tests/         Birim testleri. tests/fixtures/ altında test level'ları.
 levels/        2. aşamadan itibaren levels.json ve rapor.

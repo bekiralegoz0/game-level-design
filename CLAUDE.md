@@ -16,7 +16,7 @@ Telefonda linkle açılan, 16 level'lık bir blok kaydırma bulmacası ve level'
 5. Önce mobil. Dikey ekran, Pointer Events, oyun alanında `touch-action: none`. Tarayıcının hazır sürükle-bırak özelliğini kullanma.
 6. Kişisel veri yok. Yalnızca tarayıcıda üretilen rastgele bir kimlik.
 7. Görseller sade ve özgündür. Block Out'un ya da başka bir oyunun logosunu, dokularını, desenlerini ve ekran düzenini taklit etme.
-8. Kapsam dışı: booster, can, mağaza, reklam, ses, hesap, level üretici, oyunun içinde bot, `RULES.md`'de olmayan engeller. `tests/helpers.ts` içindeki küçük rastgele test tahtaları kapsam içindedir: level üretmez, `levels/` altına yazmaz, yalnız motoru doğrular.
+8. Kapsam dışı: booster, can, mağaza, reklam, ses, hesap, level üretici, oyunun içinde bot, `RULES.md`'de olmayan engeller. `src/sim` altındaki ölçüm amaçlı simüle oyuncular ve `tests/helpers.ts` içindeki küçük rastgele test tahtaları kapsam içindedir: ikisi de level üretmez, `levels/` altına yazmaz, oyuna girmez; yalnız analiz araçlarında çalışır.
 
 ## Çalışma şekli
 

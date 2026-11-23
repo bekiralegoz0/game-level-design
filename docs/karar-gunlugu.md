@@ -59,3 +59,10 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **Ölü uç:** Sınırlı taramada "bu sırada R'den çok yer değiştirme gerekir" uyarısıdır; sınırsız taramada teorem ihlali sayılır ve rapor durur.
 - **Kapı borcu:** Ice Door sayacı − aynı bölmeden kapı açılmadan çıkabilen blok sayısı. Borç > 0 ve kapı açılabilir ise "borçlu sayaç" deseni (L08); açılamıyorsa çözümsüz.
 
+### 2026-11-24 — Simüle oyuncular
+
+- **Ne:** `src/sim` altında beş ajan: açgözlü, dalgın (%25 rastgele), rastgele, ileri bakış 2, temkinli. Tohumlu üreteç; hamle listesi iki motorda da aynı kanonik sırada olduğu için core ve hızlı motor birebir aynı izi verir (test). 13 level × 5 ajan × 200 koşu ≈ 4 s.
+- **Gözlem:** Çıkışlar her zaman güvenli olduğundan ve ajanlar her çıkışı anında gördüğünden açgözlü, ileri bakış ve temkinli ajanlar on level'ın hepsini %100 geçiyor; yalnız L75'te açgözlü %88. Ayrıştıran ajanlar dalgın ve rastgele. Zorluk indeksinde (D5) `f_sim` dalgın ajanın geçme oranından türetilecek; rastgele ajanın oranı "şans payı" olarak ayrıca raporlanacak.
+- **Zaman modeli:** çıkış 0,9 s, yer değiştirme 1,2 s, seçenek başına 0,25 s düşünme (en çok 12), yer değiştirme kararına +0,3 s; süre ilk dokunuşla başlar, ilk hamlenin düşünmesi sayılmaz. Sınırı aşan hamle çıkışsa sayılır (RULES §12). Sabitler ilk tahmin; gerçek verinin level içi tempo eğrileriyle ayarlanacak.
+- **Takılma:** aynı durum üçüncü kez görülünce takılma sayılır, o anki çıkmış küme kaydedilir ve bir kez rastgele hamle zorlanır; 300 hamle sınırı.
+
