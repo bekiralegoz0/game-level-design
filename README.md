@@ -151,6 +151,8 @@ npm run levels:check -- --difficulty
 
 Rapordaki "Karar adımı" sütunu, çözüm boyunca hiçbir bloğun çıkamadığı ve oyuncunun doğru yer değiştirmeyi bulması gereken an sayısıdır. Kurallar gereği mevcut bir çıkışı almak çözümü hiçbir zaman uzatmaz; zorluk yalnız bu yer değiştirme anlarından, seçeneklerin çokluğundan ve süreden gelir.
 
+"Sıra serbestliği" tüm oyun boyunca mümkün farklı çıkış sırası sayısının logaritmik oranıdır: %0 tek bir sıra var demektir, %100 her sıra mümkün. Tarama adım başına en fazla 2 yer değiştirme varsayar (tamamlanamazsa 1); "Ölü uç" bu sınır içinde hiçbir bloğun çıkamadığı durum sayısıdır, bir uyarıdır. Level bölümünde "Zorunlu öncelikler" (a → b: a her sırada b'den önce çıkar), "En erken çıkış" ve "Kapılar" listelenir. Kapı satırındaki **borç**, sayacın aynı bölmeden karşılanamayan kısmıdır: borç varsa sayaç başka bölmenin çıkışlarına muhtaçtır (L08 deseni); "açılabilir: HAYIR" ise level çözümsüzdür.
+
 `levels/levels.json` içindeki her level'ı çözer ve `levels/report.md` raporunu yazar. Çözülemeyen ya da hatalı level varsa durur.
 
 ## Oyun akışı ve olay kaydı
@@ -208,7 +210,7 @@ Kendi test oyunlarını görmek için `npm run analyze -- --test` (yalnızca `is
 | `npm run analyze` | Olayları çeker, `analysis/` altına rapor, CSV ve grafik yazar |
 | `npm run levels:to-sheet -- dosya.json` | Level dosyasını Sheet içe aktarma JSON'una çevirir (`levels/import.json`) |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
-| `npm run levels:check -- --difficulty` | Ek olarak en kısa çözümü (A*) bulur: hamle ve yer değiştirme sayısı, karar adımları, zorunlu hamle payı, en az ghost geçişi, farklı çıkış sırası sayısı. Rapora "En kısa" ve "Karar adımı" sütunları eklenir |
+| `npm run levels:check -- --difficulty` | Ek olarak en kısa çözümü (A*) bulur: hamle ve yer değiştirme sayısı, karar adımları, zorunlu hamle payı, en az ghost geçişi. Çıkış sırası grafiğini tarar: kaç farklı sıra mümkün, hangi blok hangisinden önce çıkmak zorunda, her bloğun en erken çıkışı. Kapıları (Ice Door, Shutter) bölge, arz ve borç olarak çözümler. Rapora "En kısa", "Karar adımı", "Sıra serbestliği" ve "Ölü uç" sütunları eklenir |
 | `npm run bench:engine` | Hızlı motorla her level'da düz arama yapar, saniyede işlenen durum sayısını yazar ve core ile hamle eşitliğini doğrular. `-- --core` ile core hızını da ölçer |
 
 

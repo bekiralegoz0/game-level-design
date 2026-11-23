@@ -51,3 +51,11 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **Sonuçlar:** (1) Çözücü yalnız çıkış olmayan durumlarda dallanır; L08 açgözlüde 3,5 s, en kısa çözücüde 4 ms. (2) Karar noktası = çıkış yokken yer değiştirme adımı; rapordaki "Karar adımı" budur. (3) Plan'daki "yanlış çıkış cezası" ve "pahalı sıra taraması" (Bölüm A4) kaldırıldı; yerine karar adımlarında seçenek sayısı / en kısa çözümde kalan seçenek oranı ve sıra serbestliği (farklı çıkış sırası sayısı) ölçülür. (4) RULES §5'teki cümle ("yanlış sıra kilitlemez") daha güçlü haliyle doğru: yanlış sıra hiçbir bedel de getirmez; bedel yalnız gereksiz ya da yanlış yer değiştirmelerden ve süreden gelir.
 - **Ölçüm notu:** `optimalExitOrders` blok sınıfı dizileri üstünden makro sayımdır; yer değiştirme varsa ya da aynı sınıftan birden çok blok varsa üst sınırdır, raporda "(üst sınır)" yazar.
 
+### 2026-11-24 — Çıkış sırası grafiği ve kapı yapısı
+
+- **Yardımcı önerme (tekdüzelik):** b bloğu S kümesi çıkmışken çıkabiliyorsa, S'yi kapsayan her kümede de çıkabilir; aynı kanıt (daha çok boş hücre, daha erken açılan kapı). Tarama bunu kullanır: üst kümelerde yalnız yeni çıkabilen bloklar aranır.
+- **Tek bileşen:** Yer değiştirme tersinir olduğundan S çıkmışken ulaşılabilen tüm yerleşimler tek bileşendir ve "başlangıç eksi S" o bileşendedir. Bileşen oradan taranır; test rastgele yürüyüşle doğrular.
+- **Sınır:** Bir bloğun S'den çıkamadığını kanıtlamak bileşenin tamamını (sürgülü bulmaca uzayı, 6x7 tahtada yüz binlerce durum) gerektirir; büyük level'larda olanaksız. Bu yüzden grafik adım başına en fazla R yer değiştirmeyle sınırlıdır (varsayılan 2, tamamlanamazsa 1). Ölçüm: R=1 her level'da 0,4 s altında; R=2 L07 b dışında 3 s altında. Sınırsız tam tarama yalnız testlerde (küçük tahtalar) ve teorem sağlaması için.
+- **Ölü uç:** Sınırlı taramada "bu sırada R'den çok yer değiştirme gerekir" uyarısıdır; sınırsız taramada teorem ihlali sayılır ve rapor durur.
+- **Kapı borcu:** Ice Door sayacı − aynı bölmeden kapı açılmadan çıkabilen blok sayısı. Borç > 0 ve kapı açılabilir ise "borçlu sayaç" deseni (L08); açılamıyorsa çözümsüz.
+
