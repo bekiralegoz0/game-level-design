@@ -16,7 +16,8 @@
     "deploy": "tsx tools/deploy.ts",
     "analyze": "tsx tools/analyze.ts",
     "levels:to-sheet": "tsx tools/levels-to-sheet.ts",
-    "bench:engine": "tsx tools/engine-bench.ts"
+    "bench:engine": "tsx tools/engine-bench.ts",
+    "levels:difficulty": "tsx tools/levels-difficulty.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

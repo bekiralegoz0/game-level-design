@@ -1,0 +1,143 @@
+// Tek level için tam hat: doğrulama → açgözlü çözücü → en kısa çözüm → sıra grafiği → kapılar → simülasyon →
+// metrikler → özellikler → indeks. Araç (levels:difficulty) ve testler bunu kullanır.
+import type { RealLevelStats } from '../analysis/csv';
+import type { Brief, LevelRecord } from '../levels/schema';
+import { runAllAgents, type SimSummary } from '../sim/run';
+import { DEFAULT_TIME_MODEL, type TimeModel } from '../sim/timeModel';
+import { gateStructure, type GateReport } from '../solver/gates';
+import { solveOptimal, type OptimalResult } from '../solver/optimal';
+import { scanOrders, type OrderGraph } from '../solver/orders';
+import { solveLevel, type SolveResult, type Step } from '../solver/solve';
+import { featurize, type FeatureName, type Features } from './features';
+import { DEFAULT_WEIGHTS, predictIndex, type Weights } from './index';
+import { computeLevelMetrics, type LevelMetrics } from './metrics';
+
+export interface EngineInfo {
+  greedyStatus: string;
+  optimalStatus: string;
+  optimalExpanded: number;
+  scanComplete: boolean;
+  ordersStatus: string;
+  orderMacro: number;
+  orderMicro: number;
+  simRuns: number;
+  optimalMs: number;
+  ordersMs: number;
+  simMs: number;
+}
+
+export interface DifficultyEntry {
+  levelId: string;
+  variant: string;
+  version: number;
+  order: number;
+  status: string;
+  brief: Brief | null;
+  index: number | null;
+  contributions: Record<FeatureName, number> | null;
+  features: Features | null;
+  metrics: LevelMetrics | null;
+  real: RealLevelStats | null;
+  /** 'HATALI: …', 'çözümsüz', 'doğrulanamadı', 'tarama eksik' gibi işaretler. */
+  flags: string[];
+  path: Step[];
+  gates: GateReport | null;
+  sims: SimSummary[] | null;
+  engine: EngineInfo | null;
+}
+
+export interface PipelineOptions {
+  weights?: Weights;
+  simRuns?: number;
+  seed?: number;
+  sim?: boolean;
+  maxStates?: number;
+  scanMaxStates?: number;
+  timeLimitMs?: number;
+  orderMaxRepos?: number;
+  timeModel?: TimeModel;
+  now?: () => number;
+}
+
+export function analyzeDifficulty(level: LevelRecord, options: PipelineOptions = {}): DifficultyEntry {
+  const now = options.now ?? Date.now;
+  const weights = options.weights ?? DEFAULT_WEIGHTS;
+  const base: DifficultyEntry = {
+    levelId: level.levelId,
+    variant: level.variant,
+    version: level.version,
+    order: level.order,
+    status: level.status,
+    brief: level.brief ?? null,
+    index: null,
+    contributions: null,
+    features: null,
+    metrics: null,
+    real: null,
+    flags: [],
+    path: [],
+    gates: null,
+    sims: null,
+    engine: null,
+  };
+  const greedy: SolveResult = solveLevel(level, { maxStates: 300_000, timeLimitMs: 20_000, now });
+  if (greedy.status === 'invalid') return { ...base, flags: [`HATALI: ${greedy.error ?? ''}`] };
+  const t1 = now();
+  const optimal: OptimalResult = solveOptimal(level, {
+    maxStates: options.maxStates ?? 2_000_000,
+    scanMaxStates: options.scanMaxStates ?? 1_000_000,
+    timeLimitMs: options.timeLimitMs ?? 30_000,
+    now,
+  });
+  const optimalMs = now() - t1;
+  const t2 = now();
+  let orders: OrderGraph | null = null;
+  if (optimal.status === 'solved') {
+    orders = scanOrders(level, { maxRepos: options.orderMaxRepos ?? 2, maxMicro: 6_000_000, timeLimitMs: 30_000, now });
+    if (orders.status === 'partial' && (options.orderMaxRepos ?? 2) > 1) {
+      const narrower = scanOrders(level, { maxRepos: 1, maxMicro: 6_000_000, timeLimitMs: 30_000, now });
+      if (narrower.status === 'complete') orders = narrower;
+    }
+  }
+  const ordersMs = now() - t2;
+  const gates = orders ? gateStructure(level, orders) : null;
+  const t3 = now();
+  const simRuns = options.sim === false ? 0 : (options.simRuns ?? 200);
+  const sims = simRuns > 0 && optimal.status !== 'invalid' ? runAllAgents(level, { runs: simRuns, seed: options.seed ?? 1, optimalMoves: optimal.moves, timeModel: options.timeModel }) : null;
+  const simMs = now() - t3;
+  const metrics = computeLevelMetrics(level, { greedy, optimal, orders, gates, sims, timeModel: options.timeModel ?? DEFAULT_TIME_MODEL });
+  const features = featurize(metrics);
+  const { index, contributions } = predictIndex(features, weights);
+  const flags: string[] = [];
+  if (optimal.status === 'unsolvable' || greedy.status === 'unsolvable') flags.push('çözümsüz');
+  if (optimal.status === 'unverified') flags.push('doğrulanamadı');
+  if (optimal.status === 'invalid') flags.push(`HATALI: ${optimal.error ?? ''}`);
+  if (optimal.status === 'solved' && !optimal.scanComplete) flags.push('optimal tarama eksik');
+  if (orders && orders.status === 'partial') flags.push('sıra taraması eksik');
+  if (orders && orders.fullScan && orders.deadEnds.length > 0) flags.push('HATALI: kilit');
+  if (gates && gates.gates.some((g) => !g.reachable)) flags.push('açılamayan kapı');
+  return {
+    ...base,
+    index: optimal.status === 'solved' ? index : null,
+    contributions,
+    features,
+    metrics,
+    flags,
+    path: optimal.path,
+    gates,
+    sims,
+    engine: {
+      greedyStatus: greedy.status,
+      optimalStatus: optimal.status,
+      optimalExpanded: optimal.statesExpanded,
+      scanComplete: optimal.scanComplete,
+      ordersStatus: orders?.status ?? '-',
+      orderMacro: orders?.macroStates ?? 0,
+      orderMicro: orders?.microStates ?? 0,
+      simRuns,
+      optimalMs,
+      ordersMs,
+      simMs,
+    },
+  };
+}
