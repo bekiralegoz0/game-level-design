@@ -66,3 +66,10 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **Zaman modeli:** çıkış 0,9 s, yer değiştirme 1,2 s, seçenek başına 0,25 s düşünme (en çok 12), yer değiştirme kararına +0,3 s; süre ilk dokunuşla başlar, ilk hamlenin düşünmesi sayılmaz. Sınırı aşan hamle çıkışsa sayılır (RULES §12). Sabitler ilk tahmin; gerçek verinin level içi tempo eğrileriyle ayarlanacak.
 - **Takılma:** aynı durum üçüncü kez görülünce takılma sayılır, o anki çıkmış küme kaydedilir ve bir kez rastgele hamle zorlanır; 300 hamle sınırı.
 
+### 2026-11-24 — Zorluk indeksi (ilk sürüm)
+
+- **Formül:** indeks = 10 × Σ ağırlık × özellik; 11 özellik, hepsi 0–1: en kısa çözüm uzunluğu, yer değiştirme, açılışta çıkabilen azlığı, karar adımı, karar adımında yanlış seçenek payı, sıra kısıtlılığı, kapı sayısı ve borcu, ghost zorunluluğu, süre baskısı, dalgın oyuncu kaybı, rastgele oyuncu kaybı. Varsayılan ağırlıklar `src/difficulty/index.ts`; ilk tahmindir.
+- **Plandan sapma:** "yanlış çıkış cezası" özellikleri teorem gereği kaldırıldı; yerine karar adımındaki seçenek payı ve iki simüle oyuncu (dalgın, rastgele) girdi.
+- **Kalibrasyon:** hedef 10 × log2(gerçek medyan deneme) / 3; ridge regresyon, negatifler kırpılıp toplam 1'e normalize. 30 level-sürümden az veride üç özellikli uyum önerilir. Ağırlıklar `levels/difficulty.weights.json`'da sürümlenir.
+- **İlk sonuçlar (varsayılan ağırlıklar):** L01 1,0 → L04 1,7 → L05 2,9 → L06 4,0 → L07 a/b/c 1,9–2,8 → L08 3,0 → L10 2,3 → L75 6,5. Dikkat: L06 ("normal", hedef 2 deneme) L08'den ("hard", hedef 3) yüksek çıkıyor: tek sıra, dört zorunlu ghost geçişi, açılışta tek çıkabilen blok. Gerçek veri bunu doğrular ya da ağırlıkları düzeltir.
+

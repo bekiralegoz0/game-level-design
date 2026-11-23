@@ -189,6 +189,32 @@ Sheet'teki `events` sekmesini çeker, `isTest` satırlarını ayırır ve şunla
 
 Kendi test oyunlarını görmek için `npm run analyze -- --test` (yalnızca `isTest=true` satırları). Yerel bir JSON dosyasından çalıştırmak için `npm run analyze -- --source dosya.json`.
 
+## Zorluk raporu
+
+```bash
+npm run levels:difficulty
+```
+
+Yaklaşık yarım dakika sürer ve `levels/difficulty.md` yazar. Özet tabloda her level için tahmini zorluk indeksi (0–10), hedef ve varsa gerçek medyan deneme, en kısa çözüm, açılışta çıkabilen blok, sıra serbestliği, karar adımı, ghost zorunluluğu, süre oranı ve simüle oyuncuların geçme oranı bulunur. Level bölümlerinde özelliklerin katkıları, en kısa yol, karar adımları, kapılar, simülasyon özeti ve gerçek veri yazar.
+
+İndeks on bir özelliğin ağırlıklı toplamıdır; ağırlıklar ilk tahmindir. Gerçek veri geldikçe (`npm run analyze` → `analysis/levels.csv`) şu komut ağırlıkları gerçek medyan denemeye uydurur ve sıra korelasyonunu basar:
+
+```bash
+npm run levels:difficulty -- --calibrate
+```
+
+Sonuç ikna ediciyse `-- --write-weights` ile kaydedilir; 30 level-sürümden az veride yalnız üç özellikli (dalgın oyuncu, yer değiştirme, açılışta çıkabilen) uyum önerilir. Tasarımcı modunda (`?design=1`) seçili level'ın indeksi ve en büyük üç katkısı görünür; level sürümü rapordan yeniyse "eski veri" uyarısı çıkar.
+
+### Level cila döngüsü
+
+1. Sheet'te level'ı çiz ya da düzelt, `version` artır.
+2. `npm run levels:pull`.
+3. `npm run levels:check -- --difficulty`: çözülebilirlik, en kısa çözüm, sıra ve kapılar. Hata varsa Sheet'e dön.
+4. `npm run levels:difficulty`: indeks ve bölüm hedefiyle karşılaştır (Normal 1–2 deneme, Hard 3–4, Super Hard 5–6). Uyarılar işarettir, karar sana ait.
+5. `?design=1` ile telefonda oyna.
+6. `npm run deploy`; test oyuncularına link.
+7. Veri gelince `npm run analyze`, ardından `npm run levels:difficulty -- --calibrate`.
+
 ## Ayar turu
 
 1. `npm run analyze` çalıştır, `analysis/report.md` içindeki level tablosuna ve hedeflere bak.
@@ -212,6 +238,7 @@ Kendi test oyunlarını görmek için `npm run analyze -- --test` (yalnızca `is
 | `npm run analyze` | Olayları çeker, `analysis/` altına rapor, CSV ve grafik yazar |
 | `npm run levels:to-sheet -- dosya.json` | Level dosyasını Sheet içe aktarma JSON'una çevirir (`levels/import.json`) |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
+| `npm run levels:difficulty` | Zorluk raporu: her level için en kısa çözüm, sıra grafiği, kapılar, simüle oyuncular, 11 özellik ve 0–10 zorluk indeksi. `levels/difficulty.md`, `levels/difficulty.json` ve `levels/charts/` yazar. Seçenekler: `-- --sim-runs 50` hızlı tur, `-- --no-sim`, `-- --calibrate` (gerçek medyan denemeyle ağırlık uyumu), `-- --write-weights` (uyarlanan ağırlıkları `levels/difficulty.weights.json`'a yazar; sonraki koşular onu kullanır) |
 | `npm run levels:check -- --difficulty` | Ek olarak en kısa çözümü (A*) bulur: hamle ve yer değiştirme sayısı, karar adımları, zorunlu hamle payı, en az ghost geçişi. Çıkış sırası grafiğini tarar: kaç farklı sıra mümkün, hangi blok hangisinden önce çıkmak zorunda, her bloğun en erken çıkışı. Kapıları (Ice Door, Shutter) bölge, arz ve borç olarak çözümler. Rapora "En kısa", "Karar adımı", "Sıra serbestliği" ve "Ölü uç" sütunları eklenir |
 | `npm run bench:engine` | Hızlı motorla her level'da düz arama yapar, saniyede işlenen durum sayısını yazar ve core ile hamle eşitliğini doğrular. `-- --core` ile core hızını da ölçer |
 
@@ -222,6 +249,8 @@ Kendi test oyunlarını görmek için `npm run analyze -- --test` (yalnızca `is
 src/core/      Kural motoru. Saf TypeScript, DOM yok. Kuralların tek tanımı.
 src/engine/    Hızlı kural aynası (typed array). Yalnız analiz araçları; oyun kullanmaz.
 src/sim/       Ölçüm amaçlı simüle oyuncular, zaman modeli, tohumlu üreteç. Oyuna girmez.
+src/solver/    Açgözlü çözücü, en kısa çözüm (A*), çıkış sırası grafiği, kapı yapısı.
+src/difficulty/ Metrikler, özellikler, zorluk indeksi, kalibrasyon, zorluk raporu.
 src/game/      Arayüz, giriş, süre, çizim.
 tests/         Birim testleri. tests/fixtures/ altında test level'ları.
 levels/        2. aşamadan itibaren levels.json ve rapor.
