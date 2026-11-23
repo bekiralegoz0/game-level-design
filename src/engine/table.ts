@@ -95,6 +95,13 @@ export class StateTable {
     }
   }
 
+  /** Tüm girdileri siler; kapasite korunur. */
+  clear(): void {
+    this.size = 0;
+    this.slots.fill(-1);
+    this.exact?.clear();
+  }
+
   /** Yaklaşık bellek (bayt). */
   get bytes(): number {
     return this.hi.length * (4 + 4 + 4 + 4 + 1 + 1) + this.slots.length * 4;

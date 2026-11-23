@@ -69,16 +69,24 @@ export const encodeMove = (block: number, to: number): number => (block << 16) |
 export const moveBlock = (code: number): number => code >>> 16;
 export const moveTo = (code: number): number => (code & 0xffff) - 1;
 
-/** Tablodaki bir girdinin durumunu ebeveyn zincirini kökten oynatarak kurar. Kök girdinin ebeveyni -1 ve durumu başlangıçtır. */
-export function restoreState(cl: CompiledLevel, table: StateTable, idx: number, out: FastState): void {
+/**
+ * Tablodaki bir girdinin durumunu ebeveyn zincirini kökten oynatarak kurar. Kök girdinin ebeveyni -1'dir;
+ * durumu `base` (verilmezse level başlangıcı).
+ */
+export function restoreState(cl: CompiledLevel, table: StateTable, idx: number, out: FastState, base?: FastState): void {
   const chain: number[] = [];
   let cur = idx;
   while (table.parent[cur]! >= 0) {
     chain.push(table.move[cur]!);
     cur = table.parent[cur]!;
   }
-  out.pos.set(cl.startPos);
-  out.exitedCount = 0;
+  if (base) {
+    out.pos.set(base.pos);
+    out.exitedCount = base.exitedCount;
+  } else {
+    out.pos.set(cl.startPos);
+    out.exitedCount = 0;
+  }
   for (let i = chain.length - 1; i >= 0; i--) {
     const code = chain[i]!;
     const to = moveTo(code);
