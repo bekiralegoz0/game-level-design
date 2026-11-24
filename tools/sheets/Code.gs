@@ -16,8 +16,12 @@ var INDEX_FIELDS = [
 var EVENT_FIELDS = [
   'ts', 'playerId', 'sessionId', 'build', 'isTest', 'experienced', 'event', 'levelId', 'levelVersion',
   'variant', 'order', 'attemptNo', 'result', 'preTouchMs', 'durationMs', 'moves', 'timeLeftMs',
-  'blocksLeft', 'exitTimesMs', 'lastGateOpenMs', 'ghostPasses', 'device', 'receivedAt',
+  'blocksLeft', 'exitTimesMs', 'lastGateOpenMs', 'ghostPasses', 'device', 'schemaVersion', 'moveLog', 'moveLogDropped',
+  'receivedAt',
 ];
+
+// Sheets hücre sınırı 50 000 karakter; uzun hamle kaydı kırpılır ve işaretlenir.
+var MAX_CELL_CHARS = 49000;
 
 function doGet(e) {
   var action = (e && e.parameter && e.parameter.action) || 'levels';
@@ -35,18 +39,21 @@ function doPost(e) {
     var data = JSON.parse(e.postData.contents);
     var events = Array.isArray(data) ? data : data.events ? data.events : [data];
     var sheet = ensureSheet_(EVENTS_SHEET, EVENT_FIELDS);
+    // Sütun sırası sekmedeki başlıktan okunur: eski sekmelere yeni sütunlar sona eklenmiş olabilir.
+    var header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); });
     var now = new Date().toISOString();
     var rows = events.map(function (ev) {
-      return EVENT_FIELDS.map(function (f) {
+      return header.map(function (f) {
         if (f === 'receivedAt') return now;
         var v = ev[f];
         if (v === undefined || v === null) return '';
-        if (typeof v === 'object') return JSON.stringify(v);
+        if (typeof v === 'object') v = JSON.stringify(v);
+        if (typeof v === 'string' && v.length > MAX_CELL_CHARS) v = v.slice(0, MAX_CELL_CHARS) + '…#truncated';
         return v;
       });
     });
     if (rows.length > 0) {
-      sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, EVENT_FIELDS.length).setValues(rows);
+      sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, header.length).setValues(rows);
     }
     return json_({ ok: true, added: rows.length });
   } catch (err) {
@@ -169,15 +176,23 @@ function importLevels() {
   return msg;
 }
 
+/** Sekmeyi ve başlığı garantiler. Başlık varsa eksik sütunlar sona eklenir (elle düzeltme gerekmez). */
 function ensureSheet_(name, header) {
   var ss = SpreadsheetApp.getActive();
   var sheet = ss.getSheetByName(name);
   if (!sheet) sheet = ss.insertSheet(name);
-  var first = sheet.getRange(1, 1, 1, header.length).getValues()[0];
-  var hasHeader = first.some(function (v) { return String(v).trim() !== ''; });
+  var width = Math.max(sheet.getLastColumn(), 1);
+  var first = sheet.getRange(1, 1, 1, width).getValues()[0].map(function (v) { return String(v).trim(); });
+  var hasHeader = first.some(function (v) { return v !== ''; });
   if (!hasHeader) {
     sheet.getRange(1, 1, 1, header.length).setValues([header]);
     sheet.setFrozenRows(1);
+    return sheet;
+  }
+  var existing = first.filter(function (v) { return v !== ''; });
+  var missing = header.filter(function (h) { return existing.indexOf(h) < 0; });
+  if (missing.length > 0) {
+    sheet.getRange(1, existing.length + 1, 1, missing.length).setValues([missing]);
   }
   return sheet;
 }
