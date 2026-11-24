@@ -65,7 +65,7 @@ Taslaktır. Kesin alanları `RULES.md`'ye göre belirle ve proje sahibine onayla
 
 **Brief (level ile aynı satırda):** `section` (ısınma, tanıtım, normal, hard, superHard, nefes), `targetMedianAttempts`, `targetFirstTryPass`, `predictedIndex` (proje sahibinin zorluk indeksi), `intent` (tek cümle), `notes`.
 
-**Olay:** `ts`, `playerId`, `sessionId`, `build`, `isTest`, `experienced`, `event` (session_start, level_start, level_end), `levelId`, `levelVersion`, `variant`, `order`, `attemptNo`, `result` (win, fail_time, skip, quit), `preTouchMs` (level açıldıktan ilk dokunuşa kadar geçen süre), `durationMs`, `moves`, `timeLeftMs`, `blocksLeft`, `exitTimesMs` (her çıkışın zamanı), `lastGateOpenMs` (son Ice Door ya da Shutter'ın açılma zamanı), `ghostPasses` (ghost içinden geçiş sayısı), `device`.
+**Olay:** `ts`, `playerId`, `sessionId`, `build`, `isTest`, `experienced`, `event` (session_start, level_start, level_end), `levelId`, `levelVersion`, `variant`, `order`, `attemptNo`, `result` (win, fail_time, skip, quit, restart), `preTouchMs` (level açıldıktan ilk dokunuşa kadar geçen süre), `durationMs`, `moves`, `timeLeftMs`, `blocksLeft`, `exitTimesMs` (her çıkışın zamanı), `lastGateOpenMs` (son Ice Door ya da Shutter'ın açılma zamanı), `ghostPasses` (ghost içinden geçiş sayısı), `device`, `schemaVersion` (olay şeması sürümü, eksikse 1), `moveLog` (hamle kaydı: her bırakma ve çıkış için zaman, blok, tür, başlangıç ve bitiş konumu, ghost geçişi, çıkış kimliği; deneme başına en çok 200 giriş, aşınca en eski düşer), `moveLogDropped` (düşen giriş sayısı). Tam alan listesi ve sürüm günlüğü: `docs/olay-semasi.md`.
 
 ## 7. Google Sheet düzeni
 

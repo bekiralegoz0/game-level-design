@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-24T09:05:57.936Z",
+  "generatedAt": "2026-11-24T10:54:10.996Z",
   "subset": "real",
-  "rows": 70,
-  "events": 68,
-  "analyzed": 38,
+  "rows": 78,
+  "events": 76,
+  "analyzed": 40,
   "findings": [
     {
       "name": "schema.required",
       "title": "Zorunlu alanlar",
       "severity": "error",
       "count": 0,
-      "total": 38,
+      "total": 40,
       "examples": []
     },
     {
@@ -18,7 +18,7 @@
       "title": "Sabit değer alanları",
       "severity": "error",
       "count": 0,
-      "total": 70,
+      "total": 78,
       "examples": []
     },
     {
@@ -45,9 +45,17 @@
       "title": "Olay şeması sürümü",
       "severity": "error",
       "count": 0,
-      "total": 38,
+      "total": 40,
       "examples": [],
-      "note": "38 satırda sürüm yok, v1 sayıldı."
+      "note": "40 satırda sürüm yok, v1 sayıldı."
+    },
+    {
+      "name": "movelog.consistency",
+      "title": "Hamle kaydı tutarlı",
+      "severity": "warn",
+      "count": 0,
+      "total": 0,
+      "examples": []
     },
     {
       "name": "sequence.attemptNo",
@@ -71,8 +79,8 @@
       "name": "orphan.levelStart",
       "title": "Bitişi olmayan başlangıç",
       "severity": "info",
-      "count": 8,
-      "total": 18,
+      "count": 9,
+      "total": 19,
       "examples": [
         "8bdd8b9c L75a#2 ts=1795374860627 (level_end yok)",
         "8bdd8b9c L75a#2 ts=1795374934041 (level_end yok)",
@@ -87,7 +95,7 @@
       "title": "session_start olmayan oturum",
       "severity": "info",
       "count": 0,
-      "total": 13,
+      "total": 14,
       "examples": []
     },
     {
@@ -95,16 +103,16 @@
       "title": "Yinelenen satır oranı",
       "severity": "info",
       "count": 2,
-      "total": 70,
+      "total": 78,
       "examples": [],
-      "note": "%2.9; %5 üstü yeniden gönderim sorunu demektir."
+      "note": "%2.6; %5 üstü yeniden gönderim sorunu demektir."
     },
     {
       "name": "levels.unknown",
       "title": "levels.json ve history'de olmayan level",
       "severity": "error",
       "count": 0,
-      "total": 25,
+      "total": 26,
       "examples": []
     },
     {
@@ -120,7 +128,7 @@
       "title": "Zaman damgaları makul",
       "severity": "warn",
       "count": 0,
-      "total": 38,
+      "total": 40,
       "examples": []
     },
     {
@@ -128,7 +136,7 @@
       "title": "Gönderim gecikmesi",
       "severity": "info",
       "count": 0,
-      "total": 38,
+      "total": 40,
       "examples": [],
       "note": "medyan 3 s, %95 10 s; 1 günden geç gelen satır sayısı."
     },
@@ -147,17 +155,17 @@
       "title": "Geliştirme derlemesinden gerçek satır",
       "severity": "warn",
       "count": 0,
-      "total": 38,
+      "total": 40,
       "examples": []
     },
     {
       "name": "build.mix",
       "title": "Derleme dağılımı",
       "severity": "info",
-      "count": 6,
-      "total": 68,
+      "count": 7,
+      "total": 76,
       "examples": [],
-      "note": "4bf8120-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 19ffff4-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 9936701-2026-11-22: 29 satır, 2026-11-22 – 2026-11-22; 9936701-2026-11-21: 13 satır, 2026-11-21 – 2026-11-22; 31797f6-2026-11-21: 14 satır, 2026-11-21 – 2026-11-21; test: 8 satır, 1970-07-27 – 1970-07-27"
+      "note": "3506acf-2026-11-24: 8 satır, 2026-11-24 – 2026-11-24; 4bf8120-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 19ffff4-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 9936701-2026-11-22: 29 satır, 2026-11-22 – 2026-11-22; 9936701-2026-11-21: 13 satır, 2026-11-21 – 2026-11-22; 31797f6-2026-11-21: 14 satır, 2026-11-21 – 2026-11-21; test: 8 satır, 1970-07-27 – 1970-07-27"
     }
   ]
 }

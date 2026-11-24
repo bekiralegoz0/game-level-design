@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-11-24T10:54:10.996Z",
+  "groups": [
+    {
+      "levelId": "L01",
+      "variant": "a",
+      "version": 1,
+      "order": 1,
+      "metrics": {
+        "players": 2,
+        "resolvedPlayers": 2,
+        "attempts": 2,
+        "medianAttempts": 1,
+        "firstTryPass": 0.5,
+        "skipRate": 0,
+        "timeLeftOnWin": {
+          "median": 35751.5,
+          "p10": 35287.9
+        },
+        "midPhaseShare": null,
+        "nearMissLossRate": null,
+        "ghostUseRate": 0,
+        "preTouchMedian": 54671.5,
+        "winDurationMedian": 4248.5,
+        "winMovesMedian": 5,
+        "wins": 2,
+        "smallSample": true
+      },
+      "movelog": null
+    },
+    {
+      "levelId": "L02",
+      "variant": "a",
+      "version": 1,
+      "order": 2,
+      "metrics": {
+        "players": 1,
+        "resolvedPlayers": 0,
+        "attempts": 0,
+        "medianAttempts": null,
+        "firstTryPass": 0,
+        "skipRate": 0,
+        "timeLeftOnWin": {
+          "median": null,
+          "p10": null
+        },
+        "midPhaseShare": null,
+        "nearMissLossRate": null,
+        "ghostUseRate": null,
+        "preTouchMedian": null,
+        "winDurationMedian": null,
+        "winMovesMedian": null,
+        "wins": 0,
+        "smallSample": true
+      },
+      "movelog": null
+    },
+    {
+      "levelId": "L75",
+      "variant": "a",
+      "version": 1,
+      "order": 75,
+      "metrics": {
+        "players": 2,
+        "resolvedPlayers": 0,
+        "attempts": 5,
+        "medianAttempts": null,
+        "firstTryPass": 0,
+        "skipRate": 0,
+        "timeLeftOnWin": {
+          "median": null,
+          "p10": null
+        },
+        "midPhaseShare": 0.29262233263830356,
+        "nearMissLossRate": 0,
+        "ghostUseRate": 0,
+        "preTouchMedian": 2392,
+        "winDurationMedian": null,
+        "winMovesMedian": null,
+        "wins": 0,
+        "smallSample": true
+      },
+      "movelog": null
+    }
+  ]
+}

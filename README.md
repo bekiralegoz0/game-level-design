@@ -90,7 +90,7 @@ Level'lar tek bir Google Sheet'te tutulur. Sheet'e bağlı bir Apps Script web u
 4. **Dağıt**'a bas, çıkan **Web uygulaması URL'sini** kopyala (`https://script.google.com/macros/s/.../exec` biçiminde).
 5. Repodaki `levels/source.json` dosyasını aç, `url` değerine bu adresi yaz.
 
-Kodu sonradan değiştirirsen **Dağıt → Dağıtımları yönet → kalem simgesi → Sürüm: Yeni sürüm → Dağıt** ile güncelle. URL değişmez.
+Kodu sonradan değiştirirsen **Dağıt → Dağıtımları yönet → kalem simgesi → Sürüm: Yeni sürüm → Dağıt** ile güncelle. URL değişmez. `events` sekmesinin başlığına yeni sütunlar (`schemaVersion`, `moveLog`, `moveLogDropped`) ilk olayda kendiliğinden eklenir; elle düzeltme gerekmez.
 
 Kontrol: tarayıcıda `URL?action=levels` adresini aç; `{"index":[],"sheets":{}...}` gibi bir JSON görmelisin.
 
@@ -166,6 +166,11 @@ Rapordaki "Karar adımı" sütunu, çözüm boyunca hiçbir bloğun çıkamadı�
 - `?test=1`: olaylar `isTest=true` ile yazılır, ekranın köşesinde TEST yazar. Kendi denemelerin için bunu kullan.
 - `?design=1`: tasarımcı modu, olay kaydı yapmaz.
 - Olaydaki `build` alanı yayın kimliğidir (git commit + tarih); hangi sürümde oynandığını gösterir.
+- Her `level_end` satırı hamle kaydı taşır (`moveLog`): oyuncunun hangi bloğu ne zaman nereye bıraktığı ve çıkardığı. Deneme başına en çok 200 giriş; alan listesi `docs/olay-semasi.md`.
+
+### Hamle kaydı için Apps Script'i yeniden dağıt
+
+Hamle kaydı Sheet'e üç yeni sütunla gider. `tools/sheets/Code.gs` içeriğini Apps Script editörüne yapıştırıp **Dağıt → Dağıtımları yönet → kalem → Sürüm: Yeni sürüm → Dağıt** yap (URL değişmez). İlk olay geldiğinde `events` başlığına `schemaVersion`, `moveLog`, `moveLogDropped` sütunları sona eklenir. Eski dağıtım çalışmaya devam eder ama yeni sütunları yazmaz; eski satırlar analizde v1 olarak geçerli kalır.
 
 ## Yayınlama
 
@@ -184,7 +189,7 @@ npm run analyze
 Sheet'teki `events` sekmesini çeker, veri kalite kontrollerini çalıştırır, `isTest` satırlarını ayırır ve şunları yazar:
 
 - `analysis/report.md`: önce **Veri kalitesi** (aşağıda), sonra level, sürüm ve varyant bazında tablo (medyan deneme, ilk denemede geçme, kazanırken kalan süre, orta faz payı, "az kaldı" kayıpları, ghost kullanımı, inceleme süresi, geç oranı), deneyimli / yeni oyuncu kesitleri, varyantlar yan yana, `predictedIndex` ile medyan deneme, **Varyant karşılaştırması** ve **Sürüm karşılaştırması** (istatistik blokları, aşağıda), huni ve level içi tempo. Oyuncu sayısı 10'un altındaki satırlar `*` ile işaretlenir.
-- `analysis/stats.json`: karşılaştırma bloklarının sayısal hali; `analysis/checks.json`: veri kalite bulguları.
+- `analysis/stats.json`: karşılaştırma bloklarının sayısal hali; `analysis/checks.json`: veri kalite bulguları; `analysis/analysis.json`: grup başına metrikler ve hamle kaydı özetleri.
 - `analysis/levels.csv` ve `analysis/events.csv`.
 - `analysis/charts/*.svg`: medyan deneme, huni, tahmini zorluk, level başına tempo eğrisi.
 
@@ -213,6 +218,19 @@ Gözlem birimi oyuncudur: ilk denemede geçme, çözüme kadar deneme, ilk kazan
 - Gerekli oyuncu sayısı: bugünkü oyuncu sayısıyla saptanabilir en küçük fark; 10, 15 ve 20 puanlık fark ve brief'teki hedef için grup başına gereken oyuncu.
 
 Katmanlar: en küçük grupta 10 oyuncudan azsa yalnız betimleyici değerler yazılır (aralık ve p yok); 10–29 "ön sonuç"; 30 ve üstü tam. Varyant karşılaştırması her varyantın oynanan en yeni sürümünü alır; sürüm karşılaştırması en eski ve en yeni sürümü. Her blok sıralı bakma uyarısıyla biter: p değerine her bakış bir testtir, kararı önceden belirlenen oyuncu sayısına ulaşınca ver.
+
+### Hamle günlüğü
+
+Raporun "Hamle günlüğü" bölümü hamle kaydı olan denemelerden (olay şeması v2) level başına şunları verir:
+
+- İlk dokunulan blok dağılımı ve açıcı olup olmadığı (açılışta çıkabilen bloklar `src/core` ile hesaplanır).
+- Boşa hamle payı (yerinde bırakma, çıkıştan uzaklaşan hamle, daha önce durulan hücreye dönüş; yanal hamle nötr), kazanan ve kaybedenlerde ayrı.
+- Hamle / en kısa çözüm ve fazla yer değiştirme (`levels/difficulty.json` varsa).
+- İlk çıkışa kadar süre ve yer değiştirme sayısı.
+- Takılma noktaları: kayıplarda bir bloğu bıraktıktan sonraki en uzun beklemeler (`blok@konum`, "(son)" süre bitene kadar) ve "dondu" payı.
+- Blok başına deneme başına dokunuş.
+
+Kırpılmış kayıtlar (200 giriş sınırı) yalnız sayılır, hamle dizisi metriklerine girmez.
 
 ## Zorluk raporu
 

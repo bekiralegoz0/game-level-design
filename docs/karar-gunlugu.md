@@ -83,3 +83,11 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **Veri kalite kontrolleri:** on yedi adlı kontrol (`src/analysis/checks.ts`), her biri `try/catch` içinde; yalnız `error` önemli ve sayısı sıfırdan büyük bulgu `--strict`'te engeller (çıkış kodu 2, rapor yine yazılır). CI sentetik fixture (`tests/fixtures/events-sample.json`) üzerinde `--strict` çalıştırır.
 - **Şema sürümü:** `schemaVersion` eksikse v1 sayılır; desteklenenden (`SUPPORTED_SCHEMA_VERSION`) büyükse hata. Hamle kaydı (V2) bu sayıyı 2'ye çıkaracak.
 
+### 2026-11-24 — Hamle kaydı (olay şeması v2)
+
+- **Ne:** Her `level_end` satırı `moveLog` taşır: her bırakma (hamle ya da yerinde bırakma) ve çıkış için zaman, blok, tür, başlangıç ve bitiş konumu, ghost geçişi, çıkış kimliği. Tek toplama noktası `Session` (sürükleme bitişi ve çıkış anı); `PlayFlow` yalnız olaya ekler. Tel biçimi kısa anahtarlı, giriş ≈ 40 bayt.
+- **Sınırlar:** Deneme başına 200 giriş, aşınca en eski düşer (`moveLogDropped`); kayıp anına yakın hamleler daha değerli olduğu için eskiler feda edilir. Sheet hücresi 49 000 karakterde kırpılır ve `…#truncated` işaretlenir. Tarayıcı kuyruğu 300 kayda indi (≈ 2,4 MB); depolama kotası dolarsa en eski yarının hamle kaydı silinir (`moveLogDropped = -1`), olay yine gider.
+- **Geriye uyum:** `schemaVersion` eksik satırlar v1; analizör ikisini birlikte okur, hamle kaydı metrikleri yalnız v2'de. Apps Script `events` başlığına eksik sütunları sona ekler ve satırları başlık sırasına göre yazar; proje sahibi yeni sürüm dağıtır.
+- **Metrikler (`src/analysis/movelog.ts`):** ilk dokunulan blok (açıcı mı), boşa hamle payı (yerinde bırakma + çıkıştan uzaklaşma + geri dönüş; yanal nötr, tam dolu tahtayı cezalandırmamak için), hamle / en kısa, fazla yer değiştirme, ilk çıkışa kadar süre ve hamle, takılma noktaları (`blok@konum`, son bekleme "(son)"), dondu payı (son bekleme > sürenin %25'i), dokunuş ve park ısısı. Çıkış uzaklığı eksenel + yanal hücre, engeller yok sayılır: açıklanabilirlik seçildi.
+- **Doğrulama:** Tarayıcıda bir çıkış ve bir yerinde bırakma sonrası yeniden başlatma; gönderilen gövdede `schemaVersion: 2`, iki girişli `moveLog`, `moves` = hamle + çıkış.
+

@@ -1,8 +1,8 @@
 # Analiz raporu
 
-Üretim: 2026-11-24T09:05:57.936Z
+Üretim: 2026-11-24T10:54:10.996Z
 
-Toplam 68 olay; 30 test satırı ayrıldı. Analiz edilen oyuncu: 2.
+Toplam 76 olay; 36 test satırı ayrıldı. Analiz edilen oyuncu: 2.
 
 `*` işareti küçük örneklem: level'a ulaşan oyuncu sayısı 10'un altında.
 
@@ -12,23 +12,24 @@ Toplam 68 olay; 30 test satırı ayrıldı. Analiz edilen oyuncu: 2.
 
 | Kontrol | Durum | Sayı | Not ve örnekler |
 |---|---|---|---|
-| Zorunlu alanlar (`schema.required`) | temiz | 0 / 38 |  |
-| Sabit değer alanları (`schema.enum`) | temiz | 0 / 70 |  |
+| Zorunlu alanlar (`schema.required`) | temiz | 0 / 40 |  |
+| Sabit değer alanları (`schema.enum`) | temiz | 0 / 78 |  |
 | Sayısal alan aralıkları (`schema.range`) | temiz | 0 / 7 |  |
 | Çıkış zamanları (`schema.exitTimes`) | **HATA** | 2 / 7 | örnek: 8bdd8b9c L01a#1 ts=1795280641774 (blok sayısından çok, win ama 5/3 çıkış); a54ebbf2 L01a#2 ts=1795374954661 (blok sayısından çok, win ama 5/3 çıkış) |
-| Olay şeması sürümü (`schema.version`) | temiz | 0 / 38 | 38 satırda sürüm yok, v1 sayıldı. |
+| Olay şeması sürümü (`schema.version`) | temiz | 0 / 40 | 40 satırda sürüm yok, v1 sayıldı. |
+| Hamle kaydı tutarlı (`movelog.consistency`) | temiz | 0 / 0 |  |
 | Deneme numaraları ardışık (`sequence.attemptNo`) | uyarı | 1 / 4 | örnek: a54ebbf2 L01a#2 ts=1795374954661 (sıra: 2) |
 | Başlangıcı olmayan bitiş (`orphan.levelEnd`) | temiz | 0 / 7 |  |
-| Bitişi olmayan başlangıç (`orphan.levelStart`) | bilgi | 8 / 18 | Sekmeyi kapatan oyuncular; çok ise beacon gönderimi incelenmeli. örnek: 8bdd8b9c L75a#2 ts=1795374860627 (level_end yok); 8bdd8b9c L75a#2 ts=1795374934041 (level_end yok); a54ebbf2 L75a#5 ts=1795378782381 (level_end yok); a54ebbf2 L02a#1 ts=1795379095136 (level_end yok); a54ebbf2 L02a#1 ts=1795379290240 (level_end yok) |
-| session_start olmayan oturum (`session.noStart`) | bilgi | 0 / 13 |  |
-| Yinelenen satır oranı (`dedupe.rate`) | bilgi | 2 / 70 | %2.9; %5 üstü yeniden gönderim sorunu demektir. |
-| levels.json ve history'de olmayan level (`levels.unknown`) | temiz | 0 / 25 |  |
+| Bitişi olmayan başlangıç (`orphan.levelStart`) | bilgi | 9 / 19 | Sekmeyi kapatan oyuncular; çok ise beacon gönderimi incelenmeli. örnek: 8bdd8b9c L75a#2 ts=1795374860627 (level_end yok); 8bdd8b9c L75a#2 ts=1795374934041 (level_end yok); a54ebbf2 L75a#5 ts=1795378782381 (level_end yok); a54ebbf2 L02a#1 ts=1795379095136 (level_end yok); a54ebbf2 L02a#1 ts=1795379290240 (level_end yok) |
+| session_start olmayan oturum (`session.noStart`) | bilgi | 0 / 14 |  |
+| Yinelenen satır oranı (`dedupe.rate`) | bilgi | 2 / 78 | %2.6; %5 üstü yeniden gönderim sorunu demektir. |
+| levels.json ve history'de olmayan level (`levels.unknown`) | temiz | 0 / 26 |  |
 | Oyuncu başına tek varyant (`variant.sticky`) | temiz | 0 / 5 |  |
-| Zaman damgaları makul (`clock.sanity`) | temiz | 0 / 38 |  |
-| Gönderim gecikmesi (`received.lag`) | bilgi | 0 / 38 | medyan 3 s, %95 10 s; 1 günden geç gelen satır sayısı. |
+| Zaman damgaları makul (`clock.sanity`) | temiz | 0 / 40 |  |
+| Gönderim gecikmesi (`received.lag`) | bilgi | 0 / 40 | medyan 3 s, %95 10 s; 1 günden geç gelen satır sayısı. |
 | Hem test hem gerçek oyuncu (`test.leakage`) | **HATA** | 1 / 6 | örnek: a54ebbf2 ts=1795279399495 |
-| Geliştirme derlemesinden gerçek satır (`test.devBuild`) | temiz | 0 / 38 |  |
-| Derleme dağılımı (`build.mix`) | bilgi | 6 / 68 | 4bf8120-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 19ffff4-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 9936701-2026-11-22: 29 satır, 2026-11-22 – 2026-11-22; 9936701-2026-11-21: 13 satır, 2026-11-21 – 2026-11-22; 31797f6-2026-11-21: 14 satır, 2026-11-21 – 2026-11-21; test: 8 satır, 1970-07-27 – 1970-07-27 |
+| Geliştirme derlemesinden gerçek satır (`test.devBuild`) | temiz | 0 / 40 |  |
+| Derleme dağılımı (`build.mix`) | bilgi | 7 / 76 | 3506acf-2026-11-24: 8 satır, 2026-11-24 – 2026-11-24; 4bf8120-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 19ffff4-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 9936701-2026-11-22: 29 satır, 2026-11-22 – 2026-11-22; 9936701-2026-11-21: 13 satır, 2026-11-21 – 2026-11-22; 31797f6-2026-11-21: 14 satır, 2026-11-21 – 2026-11-21; test: 8 satır, 1970-07-27 – 1970-07-27 |
 
 Önem: HATA satırları analizi bozar (şema, bilinmeyen level, test sızıntısı, varyant kayması); uyarı satırları eksik ya da şüpheli veri; bilgi satırları yalnız sayım. Örnek biçimi: oyuncu kimliğinin ilk 8 hanesi, level ve deneme, zaman damgası.
 
@@ -75,6 +76,12 @@ Birden fazla varyantı oynanmış level yok.
 ## Sürüm karşılaştırması
 
 Birden fazla sürümü oynanmış level yok.
+
+## Hamle günlüğü
+
+Hamle kaydı olan denemelerden (olay şeması v2). Boşa hamle = yerinde bırakma, çıkıştan uzaklaşan hamle ve daha önce durulan hücreye dönüş / tüm girişler; yanal hamle nötr. Hamle / en kısa = kazananlarda (hamle + çıkış) / en kısa çözüm. Takılma noktası = kayıplarda bir bloğu bıraktıktan sonraki uzun bekleme; "(son)" süre bitene kadar bekleme. Dondu = son beklemesi sürenin dörtte birini aşan kayıplar.
+
+Hamle kaydı olan deneme yok (Apps Script dağıtımı ve istemci sürümü v2 olmalı).
 
 ## Huni
 
