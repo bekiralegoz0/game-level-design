@@ -41,4 +41,4 @@ Telefonda linkle açılan, 16 level'lık bir blok kaydırma bulmacası ve level'
 - `npm run levels:pull`: Sheet'ten level'ları çeker
 - `npm run levels:to-sheet -- dosya.json`: level dosyasını Sheet içe aktarma JSON'una çevirir
 - `npm run deploy`: kontrol, derleme, push; Netlify yayınlar
-- `npm run analyze`: olay analizi, rapor ve grafikler
+- `npm run analyze`: olay analizi, veri kalite kontrolleri, istatistik, rapor ve grafikler; `-- --strict` hata varsa 2 ile çıkar

@@ -181,13 +181,38 @@ Sırayla `levels:check`, tip kontrolü ve testler, derleme çalışır; `levels/
 npm run analyze
 ```
 
-Sheet'teki `events` sekmesini çeker, `isTest` satırlarını ayırır ve şunları yazar:
+Sheet'teki `events` sekmesini çeker, veri kalite kontrollerini çalıştırır, `isTest` satırlarını ayırır ve şunları yazar:
 
-- `analysis/report.md`: level, sürüm ve varyant bazında tablo (medyan deneme, ilk denemede geçme, kazanırken kalan süre, orta faz payı, "az kaldı" kayıpları, ghost kullanımı, inceleme süresi, geç oranı), deneyimli / yeni oyuncu kesitleri, varyantlar yan yana, `predictedIndex` ile medyan deneme, huni ve level içi tempo. Oyuncu sayısı 10'un altındaki satırlar `*` ile işaretlenir.
+- `analysis/report.md`: önce **Veri kalitesi** (aşağıda), sonra level, sürüm ve varyant bazında tablo (medyan deneme, ilk denemede geçme, kazanırken kalan süre, orta faz payı, "az kaldı" kayıpları, ghost kullanımı, inceleme süresi, geç oranı), deneyimli / yeni oyuncu kesitleri, varyantlar yan yana, `predictedIndex` ile medyan deneme, **Varyant karşılaştırması** ve **Sürüm karşılaştırması** (istatistik blokları, aşağıda), huni ve level içi tempo. Oyuncu sayısı 10'un altındaki satırlar `*` ile işaretlenir.
+- `analysis/stats.json`: karşılaştırma bloklarının sayısal hali; `analysis/checks.json`: veri kalite bulguları.
 - `analysis/levels.csv` ve `analysis/events.csv`.
 - `analysis/charts/*.svg`: medyan deneme, huni, tahmini zorluk, level başına tempo eğrisi.
 
 Kendi test oyunlarını görmek için `npm run analyze -- --test` (yalnızca `isTest=true` satırları). Yerel bir JSON dosyasından çalıştırmak için `npm run analyze -- --source dosya.json`.
+
+### Veri kalitesi
+
+Raporun ilk bölümü on yedi kontrolün tablosudur: zorunlu alanlar, sabit değerler, sayısal aralıklar (süre sınırı, blok sayısı, `win` ise `blocksLeft` 0), çıkış zamanları, şema sürümü, deneme numaralarının ardışıklığı, başlangıcı olmayan bitiş, bitişi olmayan başlangıç, `session_start` olmayan oturum, yinelenen satır oranı, `levels.json` ve `levels/history` dışındaki level sürümleri, oyuncu başına tek varyant, zaman damgaları, gönderim gecikmesi, hem test hem gerçek görünen oyuncu, `dev` derlemesinden gelen gerçek satır, derleme dağılımı. Her satır durum (temiz, bilgi, uyarı, HATA), sayı ve en fazla beş örnek verir; örnek biçimi oyuncu kimliğinin ilk sekiz hanesi, level ve deneme numarası, zaman damgasıdır.
+
+HATA satırları analizi bozar: önce Sheet'te o satırları bul ve düzelt ya da sil (çoğu zaman eski bir derlemeden gelen ya da elle girilmiş satırlardır). Uyarılar eksik ya da şüpheli veridir; bilgi satırları yalnız sayımdır.
+
+```bash
+npm run analyze -- --strict
+```
+
+`--strict` ile rapor yine yazılır ama HATA varsa komut 2 ile çıkar. CI aynı komutu `tests/fixtures/events-sample.json` üzerinde çalıştırır; o dosya gerçek veri değil, sentetik ve temiz bir örnektir.
+
+### Varyant ve sürüm karşılaştırması
+
+Gözlem birimi oyuncudur: ilk denemede geçme, çözüme kadar deneme, ilk kazançtaki süre ve hamle. Her blokta:
+
+- Grup tablosu: oyuncu sayısı, ilk denemede geçme oranı ve %95 güven aralığı (Wilson), medyanlar.
+- İlk denemede geçme için gruplar arası test (ki-kare; iki grup ve seyrek hücrede Fisher kesin testi), ikili farklar (Newcombe aralığı, Fisher p, Holm düzeltmesi).
+- Deneme, süre ve hamle için Mann-Whitney testi: A (ilk gruptan rastgele bir oyuncunun ikinciden büyük değer alma olasılığı; 0.5 fark yok), Hodges-Lehmann farkı ve bootstrap aralığı, Holm düzeltmeli p.
+- Varyantlarda atama dengesi (SRM): oyuncu sayıları eşit paylara uymuyorsa (p < 0.001) kayıt hattında kayıp vardır, karşılaştırmaya güvenme.
+- Gerekli oyuncu sayısı: bugünkü oyuncu sayısıyla saptanabilir en küçük fark; 10, 15 ve 20 puanlık fark ve brief'teki hedef için grup başına gereken oyuncu.
+
+Katmanlar: en küçük grupta 10 oyuncudan azsa yalnız betimleyici değerler yazılır (aralık ve p yok); 10–29 "ön sonuç"; 30 ve üstü tam. Varyant karşılaştırması her varyantın oynanan en yeni sürümünü alır; sürüm karşılaştırması en eski ve en yeni sürümü. Her blok sıralı bakma uyarısıyla biter: p değerine her bakış bir testtir, kararı önceden belirlenen oyuncu sayısına ulaşınca ver.
 
 ## Zorluk raporu
 
@@ -221,7 +246,7 @@ Sonuç ikna ediciyse `-- --write-weights` ile kaydedilir; 30 level-sürümden az
 2. Değiştireceğin level'ı Sheet'te düzenle ve `version` değerini bir artır. Artırmazsan `levels:pull` durur.
 3. `docs/karar-gunlugu.md` dosyasına şablondaki alanlarla bir kayıt ekle: ne değişti, neden, beklenti, önceki sonuç.
 4. `npm run levels:pull` ve `npm run deploy`. Yeni oyuncular yalnızca yeni sürümü görür; eski oyuncuların ilerlemesi level kimliğine bağlı olduğu için bozulmaz, kaldıkları yerden devam ederler.
-5. Veri gelince tekrar `npm run analyze`: raporun "Sürüm karşılaştırması" bölümü eski ve yeni sürümü yan yana gösterir. Sonucu karar günlüğüne işle.
+5. Veri gelince tekrar `npm run analyze`: önce "Veri kalitesi" temiz mi bak; sonra "Sürüm karşılaştırması" bölümü eski ve yeni sürümü yan yana, güven aralığı ve p değeriyle gösterir; "Gerekli oyuncu sayısı" satırı daha kaç oyuncu gerektiğini söyler. Sonucu karar günlüğüne işle.
 
 ## Komutlar
 
@@ -235,7 +260,7 @@ Sonuç ikna ediciyse `-- --write-weights` ile kaydedilir; 30 level-sürümden az
 | `npm run preview` | Derlenmiş sürümü yerelde açar |
 | `npm run levels:pull` | Sheet'ten level'ları çeker, `levels/levels.json` yazar |
 | `npm run deploy` | Kontrol, derleme, levels commit'i ve push; Netlify yayınlar |
-| `npm run analyze` | Olayları çeker, `analysis/` altına rapor, CSV ve grafik yazar |
+| `npm run analyze` | Olayları çeker, veri kalite kontrollerini çalıştırır, `analysis/` altına rapor, `stats.json`, `checks.json`, CSV ve grafik yazar. `-- --strict` ile veri kalitesinde HATA varsa 2 ile çıkar; `-- --source dosya.json` yerel dosyadan okur |
 | `npm run levels:to-sheet -- dosya.json` | Level dosyasını Sheet içe aktarma JSON'una çevirir (`levels/import.json`) |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
 | `npm run levels:difficulty` | Zorluk raporu: her level için en kısa çözüm, sıra grafiği, kapılar, simüle oyuncular, 11 özellik ve 0–10 zorluk indeksi. `levels/difficulty.md`, `levels/difficulty.json` ve `levels/charts/` yazar. Seçenekler: `-- --sim-runs 50` hızlı tur, `-- --no-sim`, `-- --calibrate` (gerçek medyan denemeyle ağırlık uyumu), `-- --write-weights` (uyarlanan ağırlıkları `levels/difficulty.weights.json`'a yazar; sonraki koşular onu kullanır) |
@@ -251,6 +276,7 @@ src/engine/    Hızlı kural aynası (typed array). Yalnız analiz araçları; o
 src/sim/       Ölçüm amaçlı simüle oyuncular, zaman modeli, tohumlu üreteç. Oyuna girmez.
 src/solver/    Açgözlü çözücü, en kısa çözüm (A*), çıkış sırası grafiği, kapı yapısı.
 src/difficulty/ Metrikler, özellikler, zorluk indeksi, kalibrasyon, zorluk raporu.
+src/analysis/  Olay analizi: metrikler, veri kalite kontrolleri, istatistik, karşılaştırma, rapor, grafikler.
 src/game/      Arayüz, giriş, süre, çizim.
 tests/         Birim testleri. tests/fixtures/ altında test level'ları.
 levels/        2. aşamadan itibaren levels.json ve rapor.

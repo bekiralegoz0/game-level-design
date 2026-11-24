@@ -1,16 +1,44 @@
 # Analiz raporu
 
-Üretim: 2026-11-22T19:18:14.998Z
+Üretim: 2026-11-24T09:05:57.936Z
 
-Toplam 40 olay; 14 gerçek satırı ayrıldı. Analiz edilen oyuncu: 4.
+Toplam 68 olay; 30 test satırı ayrıldı. Analiz edilen oyuncu: 2.
 
 `*` işareti küçük örneklem: level'a ulaşan oyuncu sayısı 10'un altında.
+
+## Veri kalitesi
+
+2 hata, 1 uyarı. `npm run analyze -- --strict` bu durumda 2 ile çıkar; hata satırları düzelene ya da ayıklanana kadar karşılaştırma bölümlerine güvenme.
+
+| Kontrol | Durum | Sayı | Not ve örnekler |
+|---|---|---|---|
+| Zorunlu alanlar (`schema.required`) | temiz | 0 / 38 |  |
+| Sabit değer alanları (`schema.enum`) | temiz | 0 / 70 |  |
+| Sayısal alan aralıkları (`schema.range`) | temiz | 0 / 7 |  |
+| Çıkış zamanları (`schema.exitTimes`) | **HATA** | 2 / 7 | örnek: 8bdd8b9c L01a#1 ts=1795280641774 (blok sayısından çok, win ama 5/3 çıkış); a54ebbf2 L01a#2 ts=1795374954661 (blok sayısından çok, win ama 5/3 çıkış) |
+| Olay şeması sürümü (`schema.version`) | temiz | 0 / 38 | 38 satırda sürüm yok, v1 sayıldı. |
+| Deneme numaraları ardışık (`sequence.attemptNo`) | uyarı | 1 / 4 | örnek: a54ebbf2 L01a#2 ts=1795374954661 (sıra: 2) |
+| Başlangıcı olmayan bitiş (`orphan.levelEnd`) | temiz | 0 / 7 |  |
+| Bitişi olmayan başlangıç (`orphan.levelStart`) | bilgi | 8 / 18 | Sekmeyi kapatan oyuncular; çok ise beacon gönderimi incelenmeli. örnek: 8bdd8b9c L75a#2 ts=1795374860627 (level_end yok); 8bdd8b9c L75a#2 ts=1795374934041 (level_end yok); a54ebbf2 L75a#5 ts=1795378782381 (level_end yok); a54ebbf2 L02a#1 ts=1795379095136 (level_end yok); a54ebbf2 L02a#1 ts=1795379290240 (level_end yok) |
+| session_start olmayan oturum (`session.noStart`) | bilgi | 0 / 13 |  |
+| Yinelenen satır oranı (`dedupe.rate`) | bilgi | 2 / 70 | %2.9; %5 üstü yeniden gönderim sorunu demektir. |
+| levels.json ve history'de olmayan level (`levels.unknown`) | temiz | 0 / 25 |  |
+| Oyuncu başına tek varyant (`variant.sticky`) | temiz | 0 / 5 |  |
+| Zaman damgaları makul (`clock.sanity`) | temiz | 0 / 38 |  |
+| Gönderim gecikmesi (`received.lag`) | bilgi | 0 / 38 | medyan 3 s, %95 10 s; 1 günden geç gelen satır sayısı. |
+| Hem test hem gerçek oyuncu (`test.leakage`) | **HATA** | 1 / 6 | örnek: a54ebbf2 ts=1795279399495 |
+| Geliştirme derlemesinden gerçek satır (`test.devBuild`) | temiz | 0 / 38 |  |
+| Derleme dağılımı (`build.mix`) | bilgi | 6 / 68 | 4bf8120-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 19ffff4-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 9936701-2026-11-22: 29 satır, 2026-11-22 – 2026-11-22; 9936701-2026-11-21: 13 satır, 2026-11-21 – 2026-11-22; 31797f6-2026-11-21: 14 satır, 2026-11-21 – 2026-11-21; test: 8 satır, 1970-07-27 – 1970-07-27 |
+
+Önem: HATA satırları analizi bozar (şema, bilinmeyen level, test sızıntısı, varyant kayması); uyarı satırları eksik ya da şüpheli veri; bilgi satırları yalnız sayım. Örnek biçimi: oyuncu kimliğinin ilk 8 hanesi, level ve deneme, zaman damgası.
 
 ## Level bazında
 
 | Sıra | Level | Oyuncu | Deneme | Medyan deneme | Hedef | İlk denemede geçme | Hedef | Kazanırken kalan süre (medyan / %10) | Orta faz payı | Az kaldı kayıpları | Ghost kullanımı | İnceleme süresi | Geç oranı |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | L01 a v1 * | 3 | 3 | 1 | – | 67% | – | 36.9 s / 34.6 s | – | 0% | 0% | 8.9 s | 33% |
+| 1 | L01 a v1 * | 2 | 2 | 1 | 1 | 50% | 95% | 35.8 s / 35.3 s | – | – | 0% | 54.7 s | 0% |
+| 2 | L02 a v1 * | 1 | 0 | – | 1 | 0% | 90% | – / – | – | – | – | – | 0% |
+| 75 | L75 a v1 * | 2 | 5 | – | – | 0% | – | – / – | 29% | 0% | 0% | 2.4 s | 0% |
 
 Tanımlar: medyan deneme = oyuncu başına level'ı geçene ya da "geç" diyene kadarki deneme sayısının medyanı. İlk denemede geçme = ilk denemesi kazanç olan oyuncular / level'a başlayan oyuncular. Orta faz payı = son Ice Door ya da Shutter'ın açılma zamanı / deneme süresi. Az kaldı = 2 ya da daha az blok kalmış süre bitimi kayıpları / tüm kayıplar. Ghost kullanımı = en az bir ghost geçişi olan denemeler. İnceleme süresi = ilk dokunuştan önceki süre (medyan).
 
@@ -22,7 +50,9 @@ Tanımlar: medyan deneme = oyuncu başına level'ı geçene ya da "geç" diyene 
 
 | Sıra | Level | Oyuncu | Deneme | Medyan deneme | Hedef | İlk denemede geçme | Hedef | Kazanırken kalan süre (medyan / %10) | Orta faz payı | Az kaldı kayıpları | Ghost kullanımı | İnceleme süresi | Geç oranı |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | L01 a v1 * | 3 | 3 | 1 | – | 67% | – | 36.9 s / 34.6 s | – | 0% | 0% | 8.9 s | 33% |
+| 1 | L01 a v1 * | 2 | 2 | 1 | 1 | 50% | 95% | 35.8 s / 35.3 s | – | – | 0% | 54.7 s | 0% |
+| 2 | L02 a v1 * | 1 | 0 | – | 1 | 0% | 90% | – / – | – | – | – | – | 0% |
+| 75 | L75 a v1 * | 2 | 5 | – | – | 0% | – | – / – | 29% | 0% | 0% | 2.4 s | 0% |
 
 ### Yeni oyuncular
 
@@ -36,11 +66,23 @@ Birden fazla varyantı olan level için henüz veri yok.
 
 `predictedIndex` ve medyan deneme birlikte olan level yok.
 
+## Varyant karşılaştırması
+
+Gözlem birimi oyuncu: ilk denemede geçme, çözüme kadar deneme, ilk kazançtaki süre ve hamle. Her varyant için oynanan en yeni sürüm alınır. Güven aralığı %95, çoklu karşılaştırmada Holm. 10 oyuncu altı yalnız betimleyici, 30 altı ön sonuç.
+
+Birden fazla varyantı oynanmış level yok.
+
+## Sürüm karşılaştırması
+
+Birden fazla sürümü oynanmış level yok.
+
 ## Huni
 
 | Sıra | Level | Ulaşan oyuncu |
 |---|---|---|
-| 1 | L01 | 3 |
+| 1 | L01 | 2 |
+| 2 | L02 | 1 |
+| 75 | L75 | 2 |
 
 ![Huni](charts/huni.svg)
 
@@ -50,9 +92,7 @@ Kazanılan denemelerde çıkış sırasına göre çıkışlar arası medyan sü
 
 ### L01 a v1
 
-Aralıklar (s): 0.2 → 0.7 → 0.5 → 1.0 → 0.5
+Aralıklar (s): 0.2 → 1.1 → 1.0 → 0.8 → 0.9
 
 ![Tempo L01 a v1](charts/tempo-L01-a-v1.svg)
 
-
-> Bu rapor `--test` ile yalnızca test satırlarından üretildi.

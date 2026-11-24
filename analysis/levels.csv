@@ -1,2 +1,4 @@
-order,levelId,variant,version,players,attempts,medianAttempts,targetMedianAttempts,firstTryPass,targetFirstTryPass,timeLeftMedianMs,timeLeftP10Ms,midPhaseShare,nearMissLossRate,ghostUseRate,preTouchMedianMs,skipRate,predictedIndex,smallSample
-1,L01,a,1,3,3,1,,0.6666666666666666,,36855.85000014305,34585.33000025749,,0,0,8939,0.3333333333333333,,true
+order,levelId,variant,version,players,attempts,medianAttempts,targetMedianAttempts,firstTryPass,targetFirstTryPass,timeLeftMedianMs,timeLeftP10Ms,winDurationMedianMs,winMovesMedian,midPhaseShare,nearMissLossRate,ghostUseRate,preTouchMedianMs,skipRate,predictedIndex,smallSample
+1,L01,a,1,2,2,1,1,0.5,0.95,35751.5,35287.9,4248.5,5,,,0,54671.5,0,,true
+2,L02,a,1,1,0,,1,0,0.9,,,,,,,,,0,,true
+75,L75,a,1,2,5,,,0,,,,,,0.29262233263830356,0,0,2392,0,,true

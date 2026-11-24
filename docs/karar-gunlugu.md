@@ -73,3 +73,13 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **Kalibrasyon:** hedef 10 × log2(gerçek medyan deneme) / 3; ridge regresyon, negatifler kırpılıp toplam 1'e normalize. 30 level-sürümden az veride üç özellikli uyum önerilir. Ağırlıklar `levels/difficulty.weights.json`'da sürümlenir.
 - **İlk sonuçlar (varsayılan ağırlıklar):** L01 1,0 → L04 1,7 → L05 2,9 → L06 4,0 → L07 a/b/c 1,9–2,8 → L08 3,0 → L10 2,3 → L75 6,5. Dikkat: L06 ("normal", hedef 2 deneme) L08'den ("hard", hedef 3) yüksek çıkıyor: tek sıra, dört zorunlu ghost geçişi, açılışta tek çıkabilen blok. Gerçek veri bunu doğrular ya da ağırlıkları düzeltir.
 
+### 2026-11-24 — İstatistik politikası ve veri kalite kontrolleri
+
+- **Gözlem birimi oyuncu:** ilk denemede geçme, çözüme kadar deneme, ilk kazançtaki süre ve hamle. Deneme düzeyinde karşılaştırma yapılmaz (aynı oyuncunun denemeleri bağımsız değildir).
+- **Testler:** oranlar için Wilson aralığı, Newcombe fark aralığı, ki-kare (iki grup ve beklenen hücre 5 altında Fisher kesin testi); sıralı ölçüler için Mann-Whitney (bağ düzeltmeli), Vargha-Delaney A, Hodges-Lehmann farkı ve tohumlu yüzdelik bootstrap. Çoklu karşılaştırmada Holm. Atama dengesi (SRM) için uyum iyiliği ki-kare, bayrak p < 0.001. Hepsi `src/analysis/stats.ts`, bağımlılıksız, bilinen cevaplarla test edilmiş.
+- **Katmanlar:** en küçük grupta 10 oyuncudan az ise yalnız betimleyici (aralık ve p yazılmaz), 10–29 ön sonuç, 30 ve üstü tam. Eşikler `TIER_THRESHOLDS`; ilk tahmindir.
+- **Sıralı bakma:** her rapor koşusu bir test sayılır; bloklar bunu yazar ve "gerekli oyuncu sayısı" (α 0.05, güç 0.8, 10/15/20 puan ve brief hedefi) verir. Karar önceden belirlenen n'e ulaşınca.
+- **Varyant karşılaştırması** her varyantın oynanan en yeni sürümünü alır (sürümler karıştırılmaz); **sürüm karşılaştırması** en eski ve en yeni sürümü, taban oran eski sürüm.
+- **Veri kalite kontrolleri:** on yedi adlı kontrol (`src/analysis/checks.ts`), her biri `try/catch` içinde; yalnız `error` önemli ve sayısı sıfırdan büyük bulgu `--strict`'te engeller (çıkış kodu 2, rapor yine yazılır). CI sentetik fixture (`tests/fixtures/events-sample.json`) üzerinde `--strict` çalıştırır.
+- **Şema sürümü:** `schemaVersion` eksikse v1 sayılır; desteklenenden (`SUPPORTED_SCHEMA_VERSION`) büyükse hata. Hamle kaydı (V2) bu sayıyı 2'ye çıkaracak.
+

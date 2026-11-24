@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-11-24T09:05:57.936Z",
+  "policy": {
+    "unit": "oyuncu",
+    "alpha": 0.05,
+    "power": 0.8,
+    "confidence": 0.95,
+    "multipleComparisons": "Holm",
+    "tiers": {
+      "preliminary": 10,
+      "full": 30
+    },
+    "srmAlpha": 0.001,
+    "bootstrapSeed": 20261124,
+    "plannedDiffs": [
+      0.1,
+      0.15,
+      0.2
+    ]
+  },
+  "variants": [],
+  "versions": []
+}

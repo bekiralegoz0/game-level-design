@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-11-24T09:05:57.936Z",
+  "subset": "real",
+  "rows": 70,
+  "events": 68,
+  "analyzed": 38,
+  "findings": [
+    {
+      "name": "schema.required",
+      "title": "Zorunlu alanlar",
+      "severity": "error",
+      "count": 0,
+      "total": 38,
+      "examples": []
+    },
+    {
+      "name": "schema.enum",
+      "title": "Sabit değer alanları",
+      "severity": "error",
+      "count": 0,
+      "total": 70,
+      "examples": []
+    },
+    {
+      "name": "schema.range",
+      "title": "Sayısal alan aralıkları",
+      "severity": "error",
+      "count": 0,
+      "total": 7,
+      "examples": []
+    },
+    {
+      "name": "schema.exitTimes",
+      "title": "Çıkış zamanları",
+      "severity": "error",
+      "count": 2,
+      "total": 7,
+      "examples": [
+        "8bdd8b9c L01a#1 ts=1795280641774 (blok sayısından çok, win ama 5/3 çıkış)",
+        "a54ebbf2 L01a#2 ts=1795374954661 (blok sayısından çok, win ama 5/3 çıkış)"
+      ]
+    },
+    {
+      "name": "schema.version",
+      "title": "Olay şeması sürümü",
+      "severity": "error",
+      "count": 0,
+      "total": 38,
+      "examples": [],
+      "note": "38 satırda sürüm yok, v1 sayıldı."
+    },
+    {
+      "name": "sequence.attemptNo",
+      "title": "Deneme numaraları ardışık",
+      "severity": "warn",
+      "count": 1,
+      "total": 4,
+      "examples": [
+        "a54ebbf2 L01a#2 ts=1795374954661 (sıra: 2)"
+      ]
+    },
+    {
+      "name": "orphan.levelEnd",
+      "title": "Başlangıcı olmayan bitiş",
+      "severity": "warn",
+      "count": 0,
+      "total": 7,
+      "examples": []
+    },
+    {
+      "name": "orphan.levelStart",
+      "title": "Bitişi olmayan başlangıç",
+      "severity": "info",
+      "count": 8,
+      "total": 18,
+      "examples": [
+        "8bdd8b9c L75a#2 ts=1795374860627 (level_end yok)",
+        "8bdd8b9c L75a#2 ts=1795374934041 (level_end yok)",
+        "a54ebbf2 L75a#5 ts=1795378782381 (level_end yok)",
+        "a54ebbf2 L02a#1 ts=1795379095136 (level_end yok)",
+        "a54ebbf2 L02a#1 ts=1795379290240 (level_end yok)"
+      ],
+      "note": "Sekmeyi kapatan oyuncular; çok ise beacon gönderimi incelenmeli."
+    },
+    {
+      "name": "session.noStart",
+      "title": "session_start olmayan oturum",
+      "severity": "info",
+      "count": 0,
+      "total": 13,
+      "examples": []
+    },
+    {
+      "name": "dedupe.rate",
+      "title": "Yinelenen satır oranı",
+      "severity": "info",
+      "count": 2,
+      "total": 70,
+      "examples": [],
+      "note": "%2.9; %5 üstü yeniden gönderim sorunu demektir."
+    },
+    {
+      "name": "levels.unknown",
+      "title": "levels.json ve history'de olmayan level",
+      "severity": "error",
+      "count": 0,
+      "total": 25,
+      "examples": []
+    },
+    {
+      "name": "variant.sticky",
+      "title": "Oyuncu başına tek varyant",
+      "severity": "error",
+      "count": 0,
+      "total": 5,
+      "examples": []
+    },
+    {
+      "name": "clock.sanity",
+      "title": "Zaman damgaları makul",
+      "severity": "warn",
+      "count": 0,
+      "total": 38,
+      "examples": []
+    },
+    {
+      "name": "received.lag",
+      "title": "Gönderim gecikmesi",
+      "severity": "info",
+      "count": 0,
+      "total": 38,
+      "examples": [],
+      "note": "medyan 3 s, %95 10 s; 1 günden geç gelen satır sayısı."
+    },
+    {
+      "name": "test.leakage",
+      "title": "Hem test hem gerçek oyuncu",
+      "severity": "error",
+      "count": 1,
+      "total": 6,
+      "examples": [
+        "a54ebbf2 ts=1795279399495"
+      ]
+    },
+    {
+      "name": "test.devBuild",
+      "title": "Geliştirme derlemesinden gerçek satır",
+      "severity": "warn",
+      "count": 0,
+      "total": 38,
+      "examples": []
+    },
+    {
+      "name": "build.mix",
+      "title": "Derleme dağılımı",
+      "severity": "info",
+      "count": 6,
+      "total": 68,
+      "examples": [],
+      "note": "4bf8120-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 19ffff4-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 9936701-2026-11-22: 29 satır, 2026-11-22 – 2026-11-22; 9936701-2026-11-21: 13 satır, 2026-11-21 – 2026-11-22; 31797f6-2026-11-21: 14 satır, 2026-11-21 – 2026-11-21; test: 8 satır, 1970-07-27 – 1970-07-27"
+    }
+  ]
+}
