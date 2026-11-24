@@ -26,6 +26,10 @@ export interface AnalysisEvent {
   lastGateOpenMs?: number | null;
   ghostPasses?: number;
   device?: string;
+  /** Olay şeması sürümü; eski satırlarda yok (v1 sayılır). */
+  schemaVersion?: number;
+  /** Apps Script'in satırı aldığı an (ms). */
+  receivedAt?: number;
 }
 
 const num = (v: unknown): number | undefined => {
@@ -89,6 +93,14 @@ export function normalizeEvent(raw: Record<string, unknown>): AnalysisEvent {
   const gp = num(raw.ghostPasses);
   if (gp !== undefined) e.ghostPasses = gp;
   if (raw.device !== undefined) e.device = String(raw.device);
+  const sv = num(raw.schemaVersion);
+  if (sv !== undefined) e.schemaVersion = sv;
+  const received = raw.receivedAt;
+  if (typeof received === 'number' && Number.isFinite(received)) e.receivedAt = received;
+  else if (typeof received === 'string' && received.trim() !== '') {
+    const t = Date.parse(received);
+    if (Number.isFinite(t)) e.receivedAt = t;
+  }
   return e;
 }
 
