@@ -51,7 +51,7 @@ export interface Check {
 }
 
 /** Analizörün anladığı en büyük olay şeması sürümü. Eksik alan v1 sayılır. */
-export const SUPPORTED_SCHEMA_VERSION = 1;
+export const SUPPORTED_SCHEMA_VERSION = 2;
 export const MAX_EXAMPLES = 5;
 const DAY_MS = 24 * 3600 * 1000;
 const EVENTS: EventName[] = ['session_start', 'level_start', 'level_end'];
@@ -204,6 +204,25 @@ export const CHECKS: Check[] = [
       const legacy = ctx.events.filter((e) => e.schemaVersion === undefined).length;
       return { ...out, note: legacy > 0 ? `${legacy} satırda sürüm yok, v1 sayıldı.` : undefined };
     },
+  },
+  {
+    name: 'movelog.consistency',
+    title: 'Hamle kaydı tutarlı',
+    severity: 'warn',
+    run: (ctx) =>
+      collect(ctx.events.filter((e) => e.event === 'level_end' && e.moveLog !== undefined), (e) => {
+        const log = e.moveLog;
+        if (!log) return 'kayıt bozuk ya da kırpılmış';
+        const bad: string[] = [];
+        for (let i = 1; i < log.length; i++) if (log[i]!.t < log[i - 1]!.t) bad.push('zaman azalıyor');
+        if ((e.moveLogDropped ?? 0) === 0) {
+          const moves = log.filter((m) => m.k === 'move' || m.k === 'exit').length;
+          const exits = log.filter((m) => m.k === 'exit').length;
+          if (e.moves !== undefined && moves !== e.moves) bad.push(`kayıtta ${moves} hamle, moves=${e.moves}`);
+          if (exits !== (e.exitTimesMs?.length ?? 0)) bad.push(`kayıtta ${exits} çıkış, exitTimesMs ${e.exitTimesMs?.length ?? 0}`);
+        }
+        return bad.length ? [...new Set(bad)].join(', ') : null;
+      }),
   },
   {
     name: 'sequence.attemptNo',

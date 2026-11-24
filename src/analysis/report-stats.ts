@@ -1,6 +1,7 @@
 // Raporun istatistik bölümleri: veri kalitesi tablosu ve varyant/sürüm karşılaştırma blokları (Markdown).
 import { findingStatus, hasBlocking, type Finding } from './checks';
 import { POLICY, type ComparisonBlock, type PairOrdinal, type SampleSizePlan } from './compare';
+import type { MoveLogStats } from './movelog';
 import type { Interval } from './stats';
 
 const pct = (v: number | null | undefined): string => (v === null || v === undefined ? '–' : `${Math.round(v * 100)}%`);
@@ -100,3 +101,34 @@ export function renderComparisonBlock(block: ComparisonBlock, opts: { heading?: 
   L.push('> Sıralı bakma uyarısı: her rapor koşusu yeni bir test sayılır; p değeri 0.05 altına ilk düştüğünde durmak yanlış pozitif oranını yükseltir. Kararı önceden belirlenen oyuncu sayısına ulaşınca ver.', '');
   return L;
 }
+
+/** "## Hamle günlüğü" bölümü; anahtar grup etiketi (ör. "L07 b v1"). */
+export function renderMoveLogSection(groups: { label: string; stats: MoveLogStats | null }[]): string[] {
+  const L: string[] = ['## Hamle günlüğü', ''];
+  L.push('Hamle kaydı olan denemelerden (olay şeması v2). Boşa hamle = yerinde bırakma, çıkıştan uzaklaşan hamle ve daha önce durulan hücreye dönüş / tüm girişler; yanal hamle nötr. Hamle / en kısa = kazananlarda (hamle + çıkış) / en kısa çözüm. Takılma noktası = kayıplarda bir bloğu bıraktıktan sonraki uzun bekleme; "(son)" süre bitene kadar bekleme. Dondu = son beklemesi sürenin dörtte birini aşan kayıplar.', '');
+  const withLogs = groups.filter((g) => g.stats !== null);
+  if (withLogs.length === 0) {
+    L.push('Hamle kaydı olan deneme yok (Apps Script dağıtımı ve istemci sürümü v2 olmalı).', '');
+    return L;
+  }
+  for (const { label, stats: s } of withLogs) {
+    const st = s!;
+    L.push(`### ${label}`, '');
+    L.push(`Kayıtlı deneme ${st.attempts} (tam ${st.complete}, kırpılmış ${st.truncated}${st.shed ? `, kota yüzünden silinmiş ${st.shed}` : ''}). Açılışta çıkabilen: ${st.openers.join(', ') || '–'}.`, '');
+    if (st.firstTouch.length > 0) {
+      L.push('| İlk dokunulan blok | Deneme | Pay | Açıcı |', '|---|---|---|---|');
+      for (const f of st.firstTouch) L.push(`| ${f.block} | ${f.count} | ${pct(f.share)} | ${f.opener ? 'evet' : 'hayır'} |`);
+      L.push('');
+    }
+    L.push(`Boşa hamle: kazananlarda ${pct(st.wastedWin)}, kaybedenlerde ${pct(st.wastedLoss)}. Hamle / en kısa: ${st.excessMoves === null ? '–' : st.excessMoves.toFixed(2)}; fazla yer değiştirme: ${num(st.repositionExcess)}. İlk çıkışa kadar: ${sec(st.timeToFirstExitMs)}, ${num(st.movesBeforeFirstExit)} yer değiştirme.`, '');
+    if (st.stuckPoints.length > 0) {
+      L.push(`Takılma noktaları (kayıplar; dondu payı ${pct(st.frozenShare)}):`, '', '| Nokta | Kayıp | Medyan bekleme |', '|---|---|---|');
+      for (const p of st.stuckPoints) L.push(`| ${p.key} | ${p.count} | ${sec(p.medianWaitMs)} |`);
+      L.push('');
+    }
+    const heat = Object.entries(st.touchHeat).sort((a, b) => b[1] - a[1]).map(([b, v]) => `${b} ${v.toFixed(1)}`).join(', ');
+    if (heat) L.push(`Dokunuş / deneme: ${heat}.`, '');
+  }
+  return L;
+}
+

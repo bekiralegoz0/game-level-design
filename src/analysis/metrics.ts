@@ -1,4 +1,5 @@
 // Analiz metrikleri. Saf fonksiyonlar; olaylar Sheet'ten normalize edilerek gelir.
+import { decodeMoveLog, type MoveLogEntry } from '../game/movelog';
 
 export type EventName = 'session_start' | 'level_start' | 'level_end';
 export type AttemptResult = 'win' | 'fail_time' | 'skip' | 'quit' | 'restart';
@@ -30,6 +31,10 @@ export interface AnalysisEvent {
   schemaVersion?: number;
   /** Apps Script'in satırı aldığı an (ms). */
   receivedAt?: number;
+  /** Hamle kaydı (v2). Alan yoksa undefined; alan var ama bozuksa null. */
+  moveLog?: MoveLogEntry[] | null;
+  /** Düşen giriş sayısı; -1 kuyruk kotası yüzünden kayıt silindi demektir. */
+  moveLogDropped?: number;
 }
 
 const num = (v: unknown): number | undefined => {
@@ -95,6 +100,12 @@ export function normalizeEvent(raw: Record<string, unknown>): AnalysisEvent {
   if (raw.device !== undefined) e.device = String(raw.device);
   const sv = num(raw.schemaVersion);
   if (sv !== undefined) e.schemaVersion = sv;
+  if (raw.moveLog !== undefined && raw.moveLog !== null && raw.moveLog !== '') {
+    const text = typeof raw.moveLog === 'string' ? raw.moveLog : undefined;
+    e.moveLog = text !== undefined && text.endsWith('#truncated') ? null : decodeMoveLog(raw.moveLog);
+  }
+  const dropped = num(raw.moveLogDropped);
+  if (dropped !== undefined) e.moveLogDropped = dropped;
   const received = raw.receivedAt;
   if (typeof received === 'number' && Number.isFinite(received)) e.receivedAt = received;
   else if (typeof received === 'string' && received.trim() !== '') {

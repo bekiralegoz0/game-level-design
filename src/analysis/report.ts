@@ -3,13 +3,16 @@ import type { LevelRecord } from '../levels/schema';
 import type { Finding } from './checks';
 import type { StatsJson } from './compare';
 import { analyzeLevel, funnel, groupKey, tempoCurve, type AnalysisEvent, type LevelMetrics } from './metrics';
-import { renderChecksSection, renderComparisonBlock } from './report-stats';
+import type { MoveLogStats } from './movelog';
+import { renderChecksSection, renderComparisonBlock, renderMoveLogSection } from './report-stats';
 
 export interface ReportExtras {
   /** Veri kalitesi bulguları; verilirse rapor bu bölümle başlar. */
   checks?: Finding[];
   /** Varyant ve sürüm karşılaştırma istatistikleri. */
   stats?: StatsJson;
+  /** Grup anahtarına (groupKey) göre hamle kaydı metrikleri. */
+  movelog?: Record<string, MoveLogStats | null>;
 }
 
 export interface GroupRow {
@@ -185,6 +188,9 @@ export function renderReport(a: Analysis, chartFiles: { tempo: Record<string, st
     L.push('');
     const block = extras.stats?.versions.find((b) => b.levelId === set.levelId && b.variant === set.variant);
     if (block) L.push(`En eski (v${block.groups[0]?.version ?? '?'}) ve en yeni (v${block.groups[1]?.version ?? '?'}) sürüm:`, '', ...renderComparisonBlock(block, { heading: false }));
+  }
+  if (extras.movelog) {
+    L.push(...renderMoveLogSection(a.groups.map((g) => ({ label: label(g), stats: extras.movelog![groupKey({ levelId: g.levelId, levelVersion: g.version ?? undefined, variant: g.variant } as AnalysisEvent)] ?? null }))));
   }
   L.push('## Huni', '');
   if (a.funnel.length === 0) L.push('Veri yok.', '');

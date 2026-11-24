@@ -113,6 +113,32 @@ describe('şema kontrolleri', () => {
   });
 });
 
+describe('hamle kaydı kontrolü', () => {
+  const log = [{ t: 1000, b: 'A', k: 'm', f: [0, 0], o: [0, 1] }, { t: 3000, b: 'A', k: 'x', f: [0, 1], o: [0, 1], e: 'ea' }, { t: 7000, b: 'B', k: 'x', f: [1, 0], o: [1, 0], e: 'eb' }];
+    const ok = () => [...cleanRows().slice(0, 2), row({ ts: T0 + 9000, moves: 3, schemaVersion: 2, moveLog: JSON.stringify(log), moveLogDropped: 0 })];
+
+  it('tutarlı kayıt temiz; v1 satırlar kontrole girmez', () => {
+    expect(finding(ok(), 'movelog.consistency').count).toBe(0);
+    expect(finding(cleanRows(), 'movelog.consistency').total).toBe(0);
+  });
+
+  it('hamle ve çıkış sayısı uyuşmazlığı, bozuk kayıt, azalan zaman uyarı', () => {
+    const rows = [
+      ...ok(),
+      row({ ts: T0 + 20_000, attemptNo: 2, moves: 5, schemaVersion: 2, moveLog: JSON.stringify(log), moveLogDropped: 0 }),
+      row({ ts: T0 + 21_000, attemptNo: 3, moves: 3, schemaVersion: 2, moveLog: '[{"t":1,…#truncated', moveLogDropped: 0 }),
+      row({ ts: T0 + 22_000, attemptNo: 4, moves: 3, schemaVersion: 2, moveLog: JSON.stringify([log[1], log[0], log[2]]), moveLogDropped: 0 }),
+      row({ ts: T0 + 23_000, attemptNo: 5, moves: 9, schemaVersion: 2, moveLog: JSON.stringify(log), moveLogDropped: 6 }),
+    ];
+    const f = finding(rows, 'movelog.consistency');
+    expect(f.count).toBe(3);
+    expect(f.total).toBe(5);
+    expect(f.examples[0]).toContain('kayıtta 3 hamle, moves=5');
+    expect(f.examples[1]).toContain('bozuk');
+    expect(f.examples[2]).toContain('zaman azalıyor');
+  });
+});
+
 describe('sıra ve eşleşme kontrolleri', () => {
   it('sequence.attemptNo: boşluklu deneme numarası uyarı', () => {
     const f = finding([...cleanRows(), row({ ts: T0 + 20_000, attemptNo: 3, result: 'fail_time', timeLeftMs: 0, blocksLeft: 1, exitTimesMs: [3000] })], 'sequence.attemptNo');
