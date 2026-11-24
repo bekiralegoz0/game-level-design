@@ -1,0 +1,415 @@
+{
+ "note": "Sentetik, temiz olay örneği: CI `npm run analyze -- --source tests/fixtures/events-sample.json --strict` ile kullanır. Gerçek veri değildir.",
+ "levels": [
+  {
+   "levelId": "L01",
+   "order": 1,
+   "variant": "a",
+   "version": 1,
+   "status": "live",
+   "width": 3,
+   "height": 2,
+   "walls": [],
+   "blocks": [
+    {
+     "id": "A",
+     "color": "red",
+     "cells": [
+      {
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "color": "blue",
+     "cells": [
+      {
+       "x": 2,
+       "y": 1
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "ea",
+     "color": "red",
+     "side": "left",
+     "x": 0,
+     "y": 0,
+     "length": 1
+    },
+    {
+     "id": "eb",
+     "color": "blue",
+     "side": "right",
+     "x": 2,
+     "y": 1,
+     "length": 1
+    }
+   ],
+   "timeLimitSec": 30,
+   "brief": {
+    "section": "ısınma",
+    "targetMedianAttempts": 1,
+    "targetFirstTryPass": 0.9
+   }
+  },
+  {
+   "levelId": "L01",
+   "order": 1,
+   "variant": "a",
+   "version": 2,
+   "status": "live",
+   "width": 3,
+   "height": 2,
+   "walls": [],
+   "blocks": [
+    {
+     "id": "A",
+     "color": "red",
+     "cells": [
+      {
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "color": "blue",
+     "cells": [
+      {
+       "x": 2,
+       "y": 1
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "ea",
+     "color": "red",
+     "side": "left",
+     "x": 0,
+     "y": 0,
+     "length": 1
+    },
+    {
+     "id": "eb",
+     "color": "blue",
+     "side": "right",
+     "x": 2,
+     "y": 1,
+     "length": 1
+    }
+   ],
+   "timeLimitSec": 30,
+   "brief": {
+    "section": "ısınma",
+    "targetMedianAttempts": 1,
+    "targetFirstTryPass": 0.9
+   }
+  },
+  {
+   "levelId": "L02",
+   "order": 2,
+   "variant": "a",
+   "version": 1,
+   "status": "live",
+   "width": 3,
+   "height": 2,
+   "walls": [],
+   "blocks": [
+    {
+     "id": "A",
+     "color": "red",
+     "cells": [
+      {
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "color": "blue",
+     "cells": [
+      {
+       "x": 2,
+       "y": 1
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "ea",
+     "color": "red",
+     "side": "left",
+     "x": 0,
+     "y": 0,
+     "length": 1
+    },
+    {
+     "id": "eb",
+     "color": "blue",
+     "side": "right",
+     "x": 2,
+     "y": 1,
+     "length": 1
+    }
+   ],
+   "timeLimitSec": 30,
+   "brief": {
+    "section": "normal",
+    "targetMedianAttempts": 2,
+    "targetFirstTryPass": 0.6
+   }
+  },
+  {
+   "levelId": "L02",
+   "order": 2,
+   "variant": "b",
+   "version": 1,
+   "status": "live",
+   "width": 3,
+   "height": 2,
+   "walls": [],
+   "blocks": [
+    {
+     "id": "A",
+     "color": "red",
+     "cells": [
+      {
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "color": "blue",
+     "cells": [
+      {
+       "x": 2,
+       "y": 1
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "ea",
+     "color": "red",
+     "side": "left",
+     "x": 0,
+     "y": 0,
+     "length": 1
+    },
+    {
+     "id": "eb",
+     "color": "blue",
+     "side": "right",
+     "x": 2,
+     "y": 1,
+     "length": 1
+    }
+   ],
+   "timeLimitSec": 30,
+   "brief": {
+    "section": "normal",
+    "targetMedianAttempts": 2,
+    "targetFirstTryPass": 0.6,
+    "notes": "b: ghost"
+   }
+  }
+ ],
+ "events": [
+  {"playerId":"ae3779b1-0000-4000-8000-000000000001","sessionId":"18b35dd2-0000-4000-8000-000000001000","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"android;375x812","event":"session_start","ts":1795165200001,"receivedAt":"2026-11-20T09:00:01.501Z"},
+  {"playerId":"ae3779b1-0000-4000-8000-000000000001","sessionId":"18b35dd2-0000-4000-8000-000000001000","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795165200002,"receivedAt":"2026-11-20T09:00:01.502Z"},
+  {"playerId":"ae3779b1-0000-4000-8000-000000000001","sessionId":"18b35dd2-0000-4000-8000-000000001000","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1696,"durationMs":11409,"moves":4,"timeLeftMs":18591,"blocksLeft":0,"exitTimesMs":[4563,10909],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795165200003,"receivedAt":"2026-11-20T09:00:01.503Z"},
+  {"playerId":"ae3779b1-0000-4000-8000-000000000001","sessionId":"18b35dd2-0000-4000-8000-000000001000","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":1,"ts":1795165202004,"receivedAt":"2026-11-20T09:00:03.504Z"},
+  {"playerId":"ae3779b1-0000-4000-8000-000000000001","sessionId":"18b35dd2-0000-4000-8000-000000001000","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":1524,"durationMs":30000,"moves":3,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[19046],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795165202005,"receivedAt":"2026-11-20T09:00:03.505Z"},
+  {"playerId":"ae3779b1-0000-4000-8000-000000000001","sessionId":"18b35dd2-0000-4000-8000-000000001000","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":2,"ts":1795165204006,"receivedAt":"2026-11-20T09:00:05.506Z"},
+  {"playerId":"ae3779b1-0000-4000-8000-000000000001","sessionId":"18b35dd2-0000-4000-8000-000000001000","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":2,"result":"win","preTouchMs":2874,"durationMs":9732,"moves":4,"timeLeftMs":20268,"blocksLeft":0,"exitTimesMs":[4866,9332],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795165204007,"receivedAt":"2026-11-20T09:00:05.507Z"},
+  {"playerId":"4c6ef363-0000-4000-8000-000000000002","sessionId":"b6ead783-0000-4000-8000-000000001001","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","event":"session_start","ts":1795168800001,"receivedAt":"2026-11-20T10:00:01.501Z"},
+  {"playerId":"4c6ef363-0000-4000-8000-000000000002","sessionId":"b6ead783-0000-4000-8000-000000001001","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795168800002,"receivedAt":"2026-11-20T10:00:01.502Z"},
+  {"playerId":"4c6ef363-0000-4000-8000-000000000002","sessionId":"b6ead783-0000-4000-8000-000000001001","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1299,"durationMs":10250,"moves":4,"timeLeftMs":19750,"blocksLeft":0,"exitTimesMs":[4100,9750],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795168800003,"receivedAt":"2026-11-20T10:00:01.503Z"},
+  {"playerId":"4c6ef363-0000-4000-8000-000000000002","sessionId":"b6ead783-0000-4000-8000-000000001001","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":1,"ts":1795168802004,"receivedAt":"2026-11-20T10:00:03.504Z"},
+  {"playerId":"4c6ef363-0000-4000-8000-000000000002","sessionId":"b6ead783-0000-4000-8000-000000001001","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1921,"durationMs":19457,"moves":3,"timeLeftMs":10543,"blocksLeft":0,"exitTimesMs":[9728,19057],"lastGateOpenMs":null,"ghostPasses":1,"ts":1795168802005,"receivedAt":"2026-11-20T10:00:03.505Z"},
+  {"playerId":"eaa66d14-0000-4000-8000-000000000003","sessionId":"55225135-0000-4000-8000-000000001002","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","event":"session_start","ts":1795172400001,"receivedAt":"2026-11-20T11:00:01.501Z"},
+  {"playerId":"eaa66d14-0000-4000-8000-000000000003","sessionId":"55225135-0000-4000-8000-000000001002","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795172400002,"receivedAt":"2026-11-20T11:00:01.502Z"},
+  {"playerId":"eaa66d14-0000-4000-8000-000000000003","sessionId":"55225135-0000-4000-8000-000000001002","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":1801,"durationMs":30000,"moves":3,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[18000],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795172400003,"receivedAt":"2026-11-20T11:00:01.503Z"},
+  {"playerId":"eaa66d14-0000-4000-8000-000000000003","sessionId":"55225135-0000-4000-8000-000000001002","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":2,"ts":1795172402004,"receivedAt":"2026-11-20T11:00:03.504Z"},
+  {"playerId":"eaa66d14-0000-4000-8000-000000000003","sessionId":"55225135-0000-4000-8000-000000001002","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":2,"result":"win","preTouchMs":807,"durationMs":11495,"moves":3,"timeLeftMs":18505,"blocksLeft":0,"exitTimesMs":[4598,10995],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795172402005,"receivedAt":"2026-11-20T11:00:03.505Z"},
+  {"playerId":"eaa66d14-0000-4000-8000-000000000003","sessionId":"55225135-0000-4000-8000-000000001002","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":1,"ts":1795172404006,"receivedAt":"2026-11-20T11:00:05.506Z"},
+  {"playerId":"eaa66d14-0000-4000-8000-000000000003","sessionId":"55225135-0000-4000-8000-000000001002","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1153,"durationMs":15373,"moves":3,"timeLeftMs":14627,"blocksLeft":0,"exitTimesMs":[7686,14973],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795172404007,"receivedAt":"2026-11-20T11:00:05.507Z"},
+  {"playerId":"88dde6c6-0000-4000-8000-000000000004","sessionId":"f359cae6-0000-4000-8000-000000001003","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","event":"session_start","ts":1795176000001,"receivedAt":"2026-11-20T12:00:01.501Z"},
+  {"playerId":"88dde6c6-0000-4000-8000-000000000004","sessionId":"f359cae6-0000-4000-8000-000000001003","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795176000002,"receivedAt":"2026-11-20T12:00:01.502Z"},
+  {"playerId":"88dde6c6-0000-4000-8000-000000000004","sessionId":"f359cae6-0000-4000-8000-000000001003","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1333,"durationMs":6283,"moves":2,"timeLeftMs":23717,"blocksLeft":0,"exitTimesMs":[2513,5783],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795176000003,"receivedAt":"2026-11-20T12:00:01.503Z"},
+  {"playerId":"88dde6c6-0000-4000-8000-000000000004","sessionId":"f359cae6-0000-4000-8000-000000001003","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":1,"ts":1795176002004,"receivedAt":"2026-11-20T12:00:03.504Z"},
+  {"playerId":"88dde6c6-0000-4000-8000-000000000004","sessionId":"f359cae6-0000-4000-8000-000000001003","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":3350,"durationMs":30000,"moves":5,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[11785],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795176002005,"receivedAt":"2026-11-20T12:00:03.505Z"},
+  {"playerId":"88dde6c6-0000-4000-8000-000000000004","sessionId":"f359cae6-0000-4000-8000-000000001003","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":2,"ts":1795176004006,"receivedAt":"2026-11-20T12:00:05.506Z"},
+  {"playerId":"88dde6c6-0000-4000-8000-000000000004","sessionId":"f359cae6-0000-4000-8000-000000001003","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":2,"result":"fail_time","preTouchMs":1519,"durationMs":30000,"moves":7,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[9406],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795176004007,"receivedAt":"2026-11-20T12:00:05.507Z"},
+  {"playerId":"88dde6c6-0000-4000-8000-000000000004","sessionId":"f359cae6-0000-4000-8000-000000001003","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":3,"ts":1795176006008,"receivedAt":"2026-11-20T12:00:07.508Z"},
+  {"playerId":"88dde6c6-0000-4000-8000-000000000004","sessionId":"f359cae6-0000-4000-8000-000000001003","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":3,"result":"win","preTouchMs":3427,"durationMs":16877,"moves":3,"timeLeftMs":13123,"blocksLeft":0,"exitTimesMs":[8438,16477],"lastGateOpenMs":null,"ghostPasses":1,"ts":1795176006009,"receivedAt":"2026-11-20T12:00:07.509Z"},
+  {"playerId":"27156078-0000-4000-8000-000000000005","sessionId":"91914498-0000-4000-8000-000000001004","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","event":"session_start","ts":1795179600001,"receivedAt":"2026-11-20T13:00:01.501Z"},
+  {"playerId":"27156078-0000-4000-8000-000000000005","sessionId":"91914498-0000-4000-8000-000000001004","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795179600002,"receivedAt":"2026-11-20T13:00:01.502Z"},
+  {"playerId":"27156078-0000-4000-8000-000000000005","sessionId":"91914498-0000-4000-8000-000000001004","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":874,"durationMs":10049,"moves":2,"timeLeftMs":19951,"blocksLeft":0,"exitTimesMs":[4019,9549],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795179600003,"receivedAt":"2026-11-20T13:00:01.503Z"},
+  {"playerId":"27156078-0000-4000-8000-000000000005","sessionId":"91914498-0000-4000-8000-000000001004","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":1,"ts":1795179602004,"receivedAt":"2026-11-20T13:00:03.504Z"},
+  {"playerId":"27156078-0000-4000-8000-000000000005","sessionId":"91914498-0000-4000-8000-000000001004","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":2790,"durationMs":30000,"moves":2,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[17348],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795179602005,"receivedAt":"2026-11-20T13:00:03.505Z"},
+  {"playerId":"27156078-0000-4000-8000-000000000005","sessionId":"91914498-0000-4000-8000-000000001004","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":2,"ts":1795179604006,"receivedAt":"2026-11-20T13:00:05.506Z"},
+  {"playerId":"27156078-0000-4000-8000-000000000005","sessionId":"91914498-0000-4000-8000-000000001004","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":2,"result":"win","preTouchMs":1628,"durationMs":13456,"moves":2,"timeLeftMs":16544,"blocksLeft":0,"exitTimesMs":[6728,13056],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795179604007,"receivedAt":"2026-11-20T13:00:05.507Z"},
+  {"playerId":"c54cda29-0000-4000-8000-000000000006","sessionId":"2fc8be4a-0000-4000-8000-000000001005","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","event":"session_start","ts":1795183200001,"receivedAt":"2026-11-20T14:00:01.501Z"},
+  {"playerId":"c54cda29-0000-4000-8000-000000000006","sessionId":"2fc8be4a-0000-4000-8000-000000001005","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795183200002,"receivedAt":"2026-11-20T14:00:01.502Z"},
+  {"playerId":"c54cda29-0000-4000-8000-000000000006","sessionId":"2fc8be4a-0000-4000-8000-000000001005","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":2277,"durationMs":30000,"moves":4,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[18000],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795183200003,"receivedAt":"2026-11-20T14:00:01.503Z"},
+  {"playerId":"c54cda29-0000-4000-8000-000000000006","sessionId":"2fc8be4a-0000-4000-8000-000000001005","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":2,"ts":1795183202004,"receivedAt":"2026-11-20T14:00:03.504Z"},
+  {"playerId":"c54cda29-0000-4000-8000-000000000006","sessionId":"2fc8be4a-0000-4000-8000-000000001005","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":2,"result":"win","preTouchMs":1208,"durationMs":10571,"moves":2,"timeLeftMs":19429,"blocksLeft":0,"exitTimesMs":[4228,10071],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795183202005,"receivedAt":"2026-11-20T14:00:03.505Z"},
+  {"playerId":"c54cda29-0000-4000-8000-000000000006","sessionId":"2fc8be4a-0000-4000-8000-000000001005","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":1,"ts":1795183204006,"receivedAt":"2026-11-20T14:00:05.506Z"},
+  {"playerId":"c54cda29-0000-4000-8000-000000000006","sessionId":"2fc8be4a-0000-4000-8000-000000001005","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":1224,"durationMs":30000,"moves":5,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[13394],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795183204007,"receivedAt":"2026-11-20T14:00:05.507Z"},
+  {"playerId":"c54cda29-0000-4000-8000-000000000006","sessionId":"2fc8be4a-0000-4000-8000-000000001005","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":2,"ts":1795183206008,"receivedAt":"2026-11-20T14:00:07.508Z"},
+  {"playerId":"c54cda29-0000-4000-8000-000000000006","sessionId":"2fc8be4a-0000-4000-8000-000000001005","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":2,"result":"fail_time","preTouchMs":3079,"durationMs":30000,"moves":7,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[19211],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795183206009,"receivedAt":"2026-11-20T14:00:07.509Z"},
+  {"playerId":"c54cda29-0000-4000-8000-000000000006","sessionId":"2fc8be4a-0000-4000-8000-000000001005","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":3,"ts":1795183208010,"receivedAt":"2026-11-20T14:00:09.510Z"},
+  {"playerId":"c54cda29-0000-4000-8000-000000000006","sessionId":"2fc8be4a-0000-4000-8000-000000001005","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":3,"result":"win","preTouchMs":3831,"durationMs":12879,"moves":4,"timeLeftMs":17121,"blocksLeft":0,"exitTimesMs":[6439,12479],"lastGateOpenMs":null,"ghostPasses":1,"ts":1795183208011,"receivedAt":"2026-11-20T14:00:09.511Z"},
+  {"playerId":"638453db-0000-4000-8000-000000000007","sessionId":"ce0037fb-0000-4000-8000-000000001006","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"android;375x812","event":"session_start","ts":1795186800001,"receivedAt":"2026-11-20T15:00:01.501Z"},
+  {"playerId":"638453db-0000-4000-8000-000000000007","sessionId":"ce0037fb-0000-4000-8000-000000001006","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795186800002,"receivedAt":"2026-11-20T15:00:01.502Z"},
+  {"playerId":"638453db-0000-4000-8000-000000000007","sessionId":"ce0037fb-0000-4000-8000-000000001006","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1074,"durationMs":14480,"moves":2,"timeLeftMs":15520,"blocksLeft":0,"exitTimesMs":[5792,13980],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795186800003,"receivedAt":"2026-11-20T15:00:01.503Z"},
+  {"playerId":"638453db-0000-4000-8000-000000000007","sessionId":"ce0037fb-0000-4000-8000-000000001006","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":1,"ts":1795186802004,"receivedAt":"2026-11-20T15:00:03.504Z"},
+  {"playerId":"638453db-0000-4000-8000-000000000007","sessionId":"ce0037fb-0000-4000-8000-000000001006","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":2081,"durationMs":7158,"moves":3,"timeLeftMs":22842,"blocksLeft":0,"exitTimesMs":[3579,6758],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795186802005,"receivedAt":"2026-11-20T15:00:03.505Z"},
+  {"playerId":"101bbcd8-0000-4000-8000-000000000008","sessionId":"6c37b1ad-0000-4000-8000-000000001007","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","event":"session_start","ts":1795190400001,"receivedAt":"2026-11-20T16:00:01.501Z"},
+  {"playerId":"101bbcd8-0000-4000-8000-000000000008","sessionId":"6c37b1ad-0000-4000-8000-000000001007","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795190400002,"receivedAt":"2026-11-20T16:00:01.502Z"},
+  {"playerId":"101bbcd8-0000-4000-8000-000000000008","sessionId":"6c37b1ad-0000-4000-8000-000000001007","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":2599,"durationMs":11507,"moves":2,"timeLeftMs":18493,"blocksLeft":0,"exitTimesMs":[4602,11007],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795190400003,"receivedAt":"2026-11-20T16:00:01.503Z"},
+  {"playerId":"101bbcd8-0000-4000-8000-000000000008","sessionId":"6c37b1ad-0000-4000-8000-000000001007","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":1,"ts":1795190402004,"receivedAt":"2026-11-20T16:00:03.504Z"},
+  {"playerId":"101bbcd8-0000-4000-8000-000000000008","sessionId":"6c37b1ad-0000-4000-8000-000000001007","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":3804,"durationMs":30000,"moves":3,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[19793],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795190402005,"receivedAt":"2026-11-20T16:00:03.505Z"},
+  {"playerId":"101bbcd8-0000-4000-8000-000000000008","sessionId":"6c37b1ad-0000-4000-8000-000000001007","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":2,"ts":1795190404006,"receivedAt":"2026-11-20T16:00:05.506Z"},
+  {"playerId":"101bbcd8-0000-4000-8000-000000000008","sessionId":"6c37b1ad-0000-4000-8000-000000001007","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":2,"result":"fail_time","preTouchMs":1538,"durationMs":30000,"moves":5,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[19598],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795190404007,"receivedAt":"2026-11-20T16:00:05.507Z"},
+  {"playerId":"101bbcd8-0000-4000-8000-000000000008","sessionId":"6c37b1ad-0000-4000-8000-000000001007","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":3,"ts":1795190406008,"receivedAt":"2026-11-20T16:00:07.508Z"},
+  {"playerId":"101bbcd8-0000-4000-8000-000000000008","sessionId":"6c37b1ad-0000-4000-8000-000000001007","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":3,"result":"fail_time","preTouchMs":1361,"durationMs":30000,"moves":7,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[21328],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795190406009,"receivedAt":"2026-11-20T16:00:07.509Z"},
+  {"playerId":"101bbcd8-0000-4000-8000-000000000008","sessionId":"6c37b1ad-0000-4000-8000-000000001007","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":4,"result":"skip","preTouchMs":null,"durationMs":0,"moves":0,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795190408010,"receivedAt":"2026-11-20T16:00:09.510Z"},
+  {"playerId":"9ff3473e-0000-4000-8000-000000000009","sessionId":"10a6f2b5-0000-4000-8000-000000001008","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","event":"session_start","ts":1795194000001,"receivedAt":"2026-11-20T17:00:01.501Z"},
+  {"playerId":"9ff3473e-0000-4000-8000-000000000009","sessionId":"10a6f2b5-0000-4000-8000-000000001008","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795194000002,"receivedAt":"2026-11-20T17:00:01.502Z"},
+  {"playerId":"9ff3473e-0000-4000-8000-000000000009","sessionId":"10a6f2b5-0000-4000-8000-000000001008","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":1925,"durationMs":30000,"moves":4,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[18000],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795194000003,"receivedAt":"2026-11-20T17:00:01.503Z"},
+  {"playerId":"9ff3473e-0000-4000-8000-000000000009","sessionId":"10a6f2b5-0000-4000-8000-000000001008","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":2,"ts":1795194002004,"receivedAt":"2026-11-20T17:00:03.504Z"},
+  {"playerId":"9ff3473e-0000-4000-8000-000000000009","sessionId":"10a6f2b5-0000-4000-8000-000000001008","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":2,"result":"win","preTouchMs":1956,"durationMs":9905,"moves":3,"timeLeftMs":20095,"blocksLeft":0,"exitTimesMs":[3962,9405],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795194002005,"receivedAt":"2026-11-20T17:00:03.505Z"},
+  {"playerId":"9ff3473e-0000-4000-8000-000000000009","sessionId":"10a6f2b5-0000-4000-8000-000000001008","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":1,"ts":1795194004006,"receivedAt":"2026-11-20T17:00:05.506Z"},
+  {"playerId":"9ff3473e-0000-4000-8000-000000000009","sessionId":"10a6f2b5-0000-4000-8000-000000001008","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":1968,"durationMs":30000,"moves":4,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[17943],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795194004007,"receivedAt":"2026-11-20T17:00:05.507Z"},
+  {"playerId":"9ff3473e-0000-4000-8000-000000000009","sessionId":"10a6f2b5-0000-4000-8000-000000001008","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":2,"ts":1795194006008,"receivedAt":"2026-11-20T17:00:07.508Z"},
+  {"playerId":"9ff3473e-0000-4000-8000-000000000009","sessionId":"10a6f2b5-0000-4000-8000-000000001008","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":2,"result":"win","preTouchMs":2349,"durationMs":9952,"moves":4,"timeLeftMs":20048,"blocksLeft":0,"exitTimesMs":[4976,9552],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795194006009,"receivedAt":"2026-11-20T17:00:07.509Z"},
+  {"playerId":"3e2ac0f0-0000-4000-8000-000000000010","sessionId":"a8a6a510-0000-4000-8000-000000001009","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","event":"session_start","ts":1795197600001,"receivedAt":"2026-11-20T18:00:01.501Z"},
+  {"playerId":"3e2ac0f0-0000-4000-8000-000000000010","sessionId":"a8a6a510-0000-4000-8000-000000001009","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795197600002,"receivedAt":"2026-11-20T18:00:01.502Z"},
+  {"playerId":"3e2ac0f0-0000-4000-8000-000000000010","sessionId":"a8a6a510-0000-4000-8000-000000001009","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":2788,"durationMs":12255,"moves":4,"timeLeftMs":17745,"blocksLeft":0,"exitTimesMs":[4902,11755],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795197600003,"receivedAt":"2026-11-20T18:00:01.503Z"},
+  {"playerId":"3e2ac0f0-0000-4000-8000-000000000010","sessionId":"a8a6a510-0000-4000-8000-000000001009","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":1,"ts":1795197602004,"receivedAt":"2026-11-20T18:00:03.504Z"},
+  {"playerId":"3e2ac0f0-0000-4000-8000-000000000010","sessionId":"a8a6a510-0000-4000-8000-000000001009","build":"fix1234-2026-11-18","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":2635,"durationMs":16318,"moves":3,"timeLeftMs":13682,"blocksLeft":0,"exitTimesMs":[8159,15918],"lastGateOpenMs":null,"ghostPasses":1,"ts":1795197602005,"receivedAt":"2026-11-20T18:00:03.505Z"},
+  {"playerId":"dc623aa1-0000-4000-8000-000000000011","sessionId":"46de1ec2-0000-4000-8000-000000001010","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","event":"session_start","ts":1795201200001,"receivedAt":"2026-11-20T19:00:01.501Z"},
+  {"playerId":"dc623aa1-0000-4000-8000-000000000011","sessionId":"46de1ec2-0000-4000-8000-000000001010","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795201200002,"receivedAt":"2026-11-20T19:00:01.502Z"},
+  {"playerId":"dc623aa1-0000-4000-8000-000000000011","sessionId":"46de1ec2-0000-4000-8000-000000001010","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":2193,"durationMs":6907,"moves":2,"timeLeftMs":23093,"blocksLeft":0,"exitTimesMs":[2762,6407],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795201200003,"receivedAt":"2026-11-20T19:00:01.503Z"},
+  {"playerId":"dc623aa1-0000-4000-8000-000000000011","sessionId":"46de1ec2-0000-4000-8000-000000001010","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":1,"ts":1795201202004,"receivedAt":"2026-11-20T19:00:03.504Z"},
+  {"playerId":"dc623aa1-0000-4000-8000-000000000011","sessionId":"46de1ec2-0000-4000-8000-000000001010","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":3714,"durationMs":14859,"moves":2,"timeLeftMs":15141,"blocksLeft":0,"exitTimesMs":[7429,14459],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795201202005,"receivedAt":"2026-11-20T19:00:03.505Z"},
+  {"playerId":"7a99b453-0000-4000-8000-000000000012","sessionId":"e5159873-0000-4000-8000-000000001011","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","event":"session_start","ts":1795204800001,"receivedAt":"2026-11-20T20:00:01.501Z"},
+  {"playerId":"7a99b453-0000-4000-8000-000000000012","sessionId":"e5159873-0000-4000-8000-000000001011","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795204800002,"receivedAt":"2026-11-20T20:00:01.502Z"},
+  {"playerId":"7a99b453-0000-4000-8000-000000000012","sessionId":"e5159873-0000-4000-8000-000000001011","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":1750,"durationMs":30000,"moves":4,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[18000],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795204800003,"receivedAt":"2026-11-20T20:00:01.503Z"},
+  {"playerId":"7a99b453-0000-4000-8000-000000000012","sessionId":"e5159873-0000-4000-8000-000000001011","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_start","attemptNo":2,"ts":1795204802004,"receivedAt":"2026-11-20T20:00:03.504Z"},
+  {"playerId":"7a99b453-0000-4000-8000-000000000012","sessionId":"e5159873-0000-4000-8000-000000001011","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":1,"variant":"a","order":1,"event":"level_end","attemptNo":2,"result":"win","preTouchMs":2745,"durationMs":7169,"moves":2,"timeLeftMs":22831,"blocksLeft":0,"exitTimesMs":[2867,6669],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795204802005,"receivedAt":"2026-11-20T20:00:03.505Z"},
+  {"playerId":"7a99b453-0000-4000-8000-000000000012","sessionId":"e5159873-0000-4000-8000-000000001011","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":1,"ts":1795204804006,"receivedAt":"2026-11-20T20:00:05.506Z"},
+  {"playerId":"7a99b453-0000-4000-8000-000000000012","sessionId":"e5159873-0000-4000-8000-000000001011","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":3099,"durationMs":30000,"moves":3,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[19641],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795204804007,"receivedAt":"2026-11-20T20:00:05.507Z"},
+  {"playerId":"7a99b453-0000-4000-8000-000000000012","sessionId":"e5159873-0000-4000-8000-000000001011","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":2,"ts":1795204806008,"receivedAt":"2026-11-20T20:00:07.508Z"},
+  {"playerId":"7a99b453-0000-4000-8000-000000000012","sessionId":"e5159873-0000-4000-8000-000000001011","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":2,"result":"fail_time","preTouchMs":1490,"durationMs":30000,"moves":5,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[15192],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795204806009,"receivedAt":"2026-11-20T20:00:07.509Z"},
+  {"playerId":"7a99b453-0000-4000-8000-000000000012","sessionId":"e5159873-0000-4000-8000-000000001011","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":3,"ts":1795204808010,"receivedAt":"2026-11-20T20:00:09.510Z"},
+  {"playerId":"7a99b453-0000-4000-8000-000000000012","sessionId":"e5159873-0000-4000-8000-000000001011","build":"fix1234-2026-11-18","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":3,"result":"win","preTouchMs":1620,"durationMs":15359,"moves":5,"timeLeftMs":14641,"blocksLeft":0,"exitTimesMs":[7679,14959],"lastGateOpenMs":null,"ghostPasses":1,"ts":1795204808011,"receivedAt":"2026-11-20T20:00:09.511Z"},
+  {"playerId":"18d12e05-0000-4000-8000-000000000013","sessionId":"834d1225-0000-4000-8000-000000001012","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"android;375x812","event":"session_start","ts":1795208400001,"receivedAt":"2026-11-20T21:00:01.501Z"},
+  {"playerId":"18d12e05-0000-4000-8000-000000000013","sessionId":"834d1225-0000-4000-8000-000000001012","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795208400002,"receivedAt":"2026-11-20T21:00:01.502Z"},
+  {"playerId":"18d12e05-0000-4000-8000-000000000013","sessionId":"834d1225-0000-4000-8000-000000001012","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1452,"durationMs":13981,"moves":4,"timeLeftMs":16019,"blocksLeft":0,"exitTimesMs":[5592,13481],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795208400003,"receivedAt":"2026-11-20T21:00:01.503Z"},
+  {"playerId":"18d12e05-0000-4000-8000-000000000013","sessionId":"834d1225-0000-4000-8000-000000001012","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":1,"ts":1795208402004,"receivedAt":"2026-11-20T21:00:03.504Z"},
+  {"playerId":"18d12e05-0000-4000-8000-000000000013","sessionId":"834d1225-0000-4000-8000-000000001012","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":1394,"durationMs":30000,"moves":4,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[14894],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795208402005,"receivedAt":"2026-11-20T21:00:03.505Z"},
+  {"playerId":"18d12e05-0000-4000-8000-000000000013","sessionId":"834d1225-0000-4000-8000-000000001012","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":2,"ts":1795208404006,"receivedAt":"2026-11-20T21:00:05.506Z"},
+  {"playerId":"18d12e05-0000-4000-8000-000000000013","sessionId":"834d1225-0000-4000-8000-000000001012","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":2,"result":"win","preTouchMs":1028,"durationMs":10697,"moves":4,"timeLeftMs":19303,"blocksLeft":0,"exitTimesMs":[5348,10297],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795208404007,"receivedAt":"2026-11-20T21:00:05.507Z"},
+  {"playerId":"b708a7b6-0000-4000-8000-000000000014","sessionId":"21848bd7-0000-4000-8000-000000001013","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","event":"session_start","ts":1795212000001,"receivedAt":"2026-11-20T22:00:01.501Z"},
+  {"playerId":"b708a7b6-0000-4000-8000-000000000014","sessionId":"21848bd7-0000-4000-8000-000000001013","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795212000002,"receivedAt":"2026-11-20T22:00:01.502Z"},
+  {"playerId":"b708a7b6-0000-4000-8000-000000000014","sessionId":"21848bd7-0000-4000-8000-000000001013","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":2551,"durationMs":11717,"moves":4,"timeLeftMs":18283,"blocksLeft":0,"exitTimesMs":[4686,11217],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795212000003,"receivedAt":"2026-11-20T22:00:01.503Z"},
+  {"playerId":"b708a7b6-0000-4000-8000-000000000014","sessionId":"21848bd7-0000-4000-8000-000000001013","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":1,"ts":1795212002004,"receivedAt":"2026-11-20T22:00:03.504Z"},
+  {"playerId":"b708a7b6-0000-4000-8000-000000000014","sessionId":"21848bd7-0000-4000-8000-000000001013","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":2811,"durationMs":30000,"moves":4,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[12134],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795212002005,"receivedAt":"2026-11-20T22:00:03.505Z"},
+  {"playerId":"b708a7b6-0000-4000-8000-000000000014","sessionId":"21848bd7-0000-4000-8000-000000001013","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":2,"ts":1795212004006,"receivedAt":"2026-11-20T22:00:05.506Z"},
+  {"playerId":"b708a7b6-0000-4000-8000-000000000014","sessionId":"21848bd7-0000-4000-8000-000000001013","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":2,"result":"fail_time","preTouchMs":1142,"durationMs":30000,"moves":6,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[11760],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795212004007,"receivedAt":"2026-11-20T22:00:05.507Z"},
+  {"playerId":"b708a7b6-0000-4000-8000-000000000014","sessionId":"21848bd7-0000-4000-8000-000000001013","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":3,"ts":1795212006008,"receivedAt":"2026-11-20T22:00:07.508Z"},
+  {"playerId":"b708a7b6-0000-4000-8000-000000000014","sessionId":"21848bd7-0000-4000-8000-000000001013","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":3,"result":"win","preTouchMs":1874,"durationMs":19083,"moves":3,"timeLeftMs":10917,"blocksLeft":0,"exitTimesMs":[9541,18683],"lastGateOpenMs":null,"ghostPasses":1,"ts":1795212006009,"receivedAt":"2026-11-20T22:00:07.509Z"},
+  {"playerId":"55402168-0000-4000-8000-000000000015","sessionId":"bfbc0588-0000-4000-8000-000000001014","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","event":"session_start","ts":1795215600001,"receivedAt":"2026-11-20T23:00:01.501Z"},
+  {"playerId":"55402168-0000-4000-8000-000000000015","sessionId":"bfbc0588-0000-4000-8000-000000001014","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795215600002,"receivedAt":"2026-11-20T23:00:01.502Z"},
+  {"playerId":"55402168-0000-4000-8000-000000000015","sessionId":"bfbc0588-0000-4000-8000-000000001014","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":858,"durationMs":9029,"moves":2,"timeLeftMs":20971,"blocksLeft":0,"exitTimesMs":[3611,8529],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795215600003,"receivedAt":"2026-11-20T23:00:01.503Z"},
+  {"playerId":"55402168-0000-4000-8000-000000000015","sessionId":"bfbc0588-0000-4000-8000-000000001014","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":1,"ts":1795215602004,"receivedAt":"2026-11-20T23:00:03.504Z"},
+  {"playerId":"55402168-0000-4000-8000-000000000015","sessionId":"bfbc0588-0000-4000-8000-000000001014","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":2717,"durationMs":16935,"moves":4,"timeLeftMs":13065,"blocksLeft":0,"exitTimesMs":[8467,16535],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795215602005,"receivedAt":"2026-11-20T23:00:03.505Z"},
+  {"playerId":"f3779b19-0000-4000-8000-000000000016","sessionId":"5df37f3a-0000-4000-8000-000000001015","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","event":"session_start","ts":1795219200001,"receivedAt":"2026-11-21T00:00:01.501Z"},
+  {"playerId":"f3779b19-0000-4000-8000-000000000016","sessionId":"5df37f3a-0000-4000-8000-000000001015","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795219200002,"receivedAt":"2026-11-21T00:00:01.502Z"},
+  {"playerId":"f3779b19-0000-4000-8000-000000000016","sessionId":"5df37f3a-0000-4000-8000-000000001015","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1141,"durationMs":7474,"moves":3,"timeLeftMs":22526,"blocksLeft":0,"exitTimesMs":[2989,6974],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795219200003,"receivedAt":"2026-11-21T00:00:01.503Z"},
+  {"playerId":"f3779b19-0000-4000-8000-000000000016","sessionId":"5df37f3a-0000-4000-8000-000000001015","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":1,"ts":1795219202004,"receivedAt":"2026-11-21T00:00:03.504Z"},
+  {"playerId":"f3779b19-0000-4000-8000-000000000016","sessionId":"5df37f3a-0000-4000-8000-000000001015","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":2183,"durationMs":30000,"moves":4,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[13387],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795219202005,"receivedAt":"2026-11-21T00:00:03.505Z"},
+  {"playerId":"f3779b19-0000-4000-8000-000000000016","sessionId":"5df37f3a-0000-4000-8000-000000001015","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":2,"ts":1795219204006,"receivedAt":"2026-11-21T00:00:05.506Z"},
+  {"playerId":"f3779b19-0000-4000-8000-000000000016","sessionId":"5df37f3a-0000-4000-8000-000000001015","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":2,"result":"fail_time","preTouchMs":3058,"durationMs":30000,"moves":4,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[15275],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795219204007,"receivedAt":"2026-11-21T00:00:05.507Z"},
+  {"playerId":"f3779b19-0000-4000-8000-000000000016","sessionId":"5df37f3a-0000-4000-8000-000000001015","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":3,"ts":1795219206008,"receivedAt":"2026-11-21T00:00:07.508Z"},
+  {"playerId":"f3779b19-0000-4000-8000-000000000016","sessionId":"5df37f3a-0000-4000-8000-000000001015","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":3,"result":"fail_time","preTouchMs":3686,"durationMs":30000,"moves":3,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[14041],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795219206009,"receivedAt":"2026-11-21T00:00:07.509Z"},
+  {"playerId":"f3779b19-0000-4000-8000-000000000016","sessionId":"5df37f3a-0000-4000-8000-000000001015","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":4,"result":"skip","preTouchMs":null,"durationMs":0,"moves":0,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795219208010,"receivedAt":"2026-11-21T00:00:09.510Z"},
+  {"playerId":"91af14cb-0000-4000-8000-000000000017","sessionId":"fc2af8eb-0000-4000-8000-000000001016","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","event":"session_start","ts":1795222800001,"receivedAt":"2026-11-21T01:00:01.501Z"},
+  {"playerId":"91af14cb-0000-4000-8000-000000000017","sessionId":"fc2af8eb-0000-4000-8000-000000001016","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795222800002,"receivedAt":"2026-11-21T01:00:01.502Z"},
+  {"playerId":"91af14cb-0000-4000-8000-000000000017","sessionId":"fc2af8eb-0000-4000-8000-000000001016","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":2021,"durationMs":10457,"moves":3,"timeLeftMs":19543,"blocksLeft":0,"exitTimesMs":[4182,9957],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795222800003,"receivedAt":"2026-11-21T01:00:01.503Z"},
+  {"playerId":"91af14cb-0000-4000-8000-000000000017","sessionId":"fc2af8eb-0000-4000-8000-000000001016","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":1,"ts":1795222802004,"receivedAt":"2026-11-21T01:00:03.504Z"},
+  {"playerId":"91af14cb-0000-4000-8000-000000000017","sessionId":"fc2af8eb-0000-4000-8000-000000001016","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":1706,"durationMs":30000,"moves":2,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[17839],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795222802005,"receivedAt":"2026-11-21T01:00:03.505Z"},
+  {"playerId":"91af14cb-0000-4000-8000-000000000017","sessionId":"fc2af8eb-0000-4000-8000-000000001016","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":2,"ts":1795222804006,"receivedAt":"2026-11-21T01:00:05.506Z"},
+  {"playerId":"91af14cb-0000-4000-8000-000000000017","sessionId":"fc2af8eb-0000-4000-8000-000000001016","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":2,"result":"win","preTouchMs":1961,"durationMs":9987,"moves":4,"timeLeftMs":20013,"blocksLeft":0,"exitTimesMs":[4993,9587],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795222804007,"receivedAt":"2026-11-21T01:00:05.507Z"},
+  {"playerId":"2fe68e7d-0000-4000-8000-000000000018","sessionId":"9a62729d-0000-4000-8000-000000001017","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","event":"session_start","ts":1795226400001,"receivedAt":"2026-11-21T02:00:01.501Z"},
+  {"playerId":"2fe68e7d-0000-4000-8000-000000000018","sessionId":"9a62729d-0000-4000-8000-000000001017","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795226400002,"receivedAt":"2026-11-21T02:00:01.502Z"},
+  {"playerId":"2fe68e7d-0000-4000-8000-000000000018","sessionId":"9a62729d-0000-4000-8000-000000001017","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":1241,"durationMs":30000,"moves":1,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[18000],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795226400003,"receivedAt":"2026-11-21T02:00:01.503Z"},
+  {"playerId":"2fe68e7d-0000-4000-8000-000000000018","sessionId":"9a62729d-0000-4000-8000-000000001017","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":2,"ts":1795226402004,"receivedAt":"2026-11-21T02:00:03.504Z"},
+  {"playerId":"2fe68e7d-0000-4000-8000-000000000018","sessionId":"9a62729d-0000-4000-8000-000000001017","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":2,"result":"win","preTouchMs":1428,"durationMs":12254,"moves":2,"timeLeftMs":17746,"blocksLeft":0,"exitTimesMs":[4901,11754],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795226402005,"receivedAt":"2026-11-21T02:00:03.505Z"},
+  {"playerId":"2fe68e7d-0000-4000-8000-000000000018","sessionId":"9a62729d-0000-4000-8000-000000001017","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":1,"ts":1795226404006,"receivedAt":"2026-11-21T02:00:05.506Z"},
+  {"playerId":"2fe68e7d-0000-4000-8000-000000000018","sessionId":"9a62729d-0000-4000-8000-000000001017","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1127,"durationMs":15137,"moves":5,"timeLeftMs":14863,"blocksLeft":0,"exitTimesMs":[7568,14737],"lastGateOpenMs":null,"ghostPasses":1,"ts":1795226404007,"receivedAt":"2026-11-21T02:00:05.507Z"},
+  {"playerId":"ce1e082e-0000-4000-8000-000000000019","sessionId":"3899ec4f-0000-4000-8000-000000001018","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"android;375x812","event":"session_start","ts":1795230000001,"receivedAt":"2026-11-21T03:00:01.501Z"},
+  {"playerId":"ce1e082e-0000-4000-8000-000000000019","sessionId":"3899ec4f-0000-4000-8000-000000001018","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795230000002,"receivedAt":"2026-11-21T03:00:01.502Z"},
+  {"playerId":"ce1e082e-0000-4000-8000-000000000019","sessionId":"3899ec4f-0000-4000-8000-000000001018","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1763,"durationMs":7869,"moves":3,"timeLeftMs":22131,"blocksLeft":0,"exitTimesMs":[3147,7369],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795230000003,"receivedAt":"2026-11-21T03:00:01.503Z"},
+  {"playerId":"ce1e082e-0000-4000-8000-000000000019","sessionId":"3899ec4f-0000-4000-8000-000000001018","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":1,"ts":1795230002004,"receivedAt":"2026-11-21T03:00:03.504Z"},
+  {"playerId":"ce1e082e-0000-4000-8000-000000000019","sessionId":"3899ec4f-0000-4000-8000-000000001018","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":3737,"durationMs":14120,"moves":4,"timeLeftMs":15880,"blocksLeft":0,"exitTimesMs":[7060,13720],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795230002005,"receivedAt":"2026-11-21T03:00:03.505Z"},
+  {"playerId":"6c5581e0-0000-4000-8000-000000000020","sessionId":"d6d16600-0000-4000-8000-000000001019","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","event":"session_start","ts":1795233600001,"receivedAt":"2026-11-21T04:00:01.501Z"},
+  {"playerId":"6c5581e0-0000-4000-8000-000000000020","sessionId":"d6d16600-0000-4000-8000-000000001019","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795233600002,"receivedAt":"2026-11-21T04:00:01.502Z"},
+  {"playerId":"6c5581e0-0000-4000-8000-000000000020","sessionId":"d6d16600-0000-4000-8000-000000001019","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1108,"durationMs":9954,"moves":4,"timeLeftMs":20046,"blocksLeft":0,"exitTimesMs":[3981,9454],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795233600003,"receivedAt":"2026-11-21T04:00:01.503Z"},
+  {"playerId":"6c5581e0-0000-4000-8000-000000000020","sessionId":"d6d16600-0000-4000-8000-000000001019","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":1,"ts":1795233602004,"receivedAt":"2026-11-21T04:00:03.504Z"},
+  {"playerId":"6c5581e0-0000-4000-8000-000000000020","sessionId":"d6d16600-0000-4000-8000-000000001019","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":3521,"durationMs":30000,"moves":7,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[16885],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795233602005,"receivedAt":"2026-11-21T04:00:03.505Z"},
+  {"playerId":"6c5581e0-0000-4000-8000-000000000020","sessionId":"d6d16600-0000-4000-8000-000000001019","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":2,"ts":1795233604006,"receivedAt":"2026-11-21T04:00:05.506Z"},
+  {"playerId":"6c5581e0-0000-4000-8000-000000000020","sessionId":"d6d16600-0000-4000-8000-000000001019","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":2,"result":"fail_time","preTouchMs":1439,"durationMs":30000,"moves":5,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[15751],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795233604007,"receivedAt":"2026-11-21T04:00:05.507Z"},
+  {"playerId":"6c5581e0-0000-4000-8000-000000000020","sessionId":"d6d16600-0000-4000-8000-000000001019","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":3,"ts":1795233606008,"receivedAt":"2026-11-21T04:00:07.508Z"},
+  {"playerId":"6c5581e0-0000-4000-8000-000000000020","sessionId":"d6d16600-0000-4000-8000-000000001019","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":3,"result":"win","preTouchMs":1625,"durationMs":20075,"moves":4,"timeLeftMs":9925,"blocksLeft":0,"exitTimesMs":[10037,19675],"lastGateOpenMs":null,"ghostPasses":1,"ts":1795233606009,"receivedAt":"2026-11-21T04:00:07.509Z"},
+  {"playerId":"10a8cfb9-0000-4000-8000-000000000021","sessionId":"7508dfb2-0000-4000-8000-000000001020","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","event":"session_start","ts":1795237200001,"receivedAt":"2026-11-21T05:00:01.501Z"},
+  {"playerId":"10a8cfb9-0000-4000-8000-000000000021","sessionId":"7508dfb2-0000-4000-8000-000000001020","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795237200002,"receivedAt":"2026-11-21T05:00:01.502Z"},
+  {"playerId":"10a8cfb9-0000-4000-8000-000000000021","sessionId":"7508dfb2-0000-4000-8000-000000001020","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":2768,"durationMs":10910,"moves":3,"timeLeftMs":19090,"blocksLeft":0,"exitTimesMs":[4364,10410],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795237200003,"receivedAt":"2026-11-21T05:00:01.503Z"},
+  {"playerId":"10a8cfb9-0000-4000-8000-000000000021","sessionId":"7508dfb2-0000-4000-8000-000000001020","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":1,"ts":1795237202004,"receivedAt":"2026-11-21T05:00:03.504Z"},
+  {"playerId":"10a8cfb9-0000-4000-8000-000000000021","sessionId":"7508dfb2-0000-4000-8000-000000001020","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":3529,"durationMs":30000,"moves":4,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[21892],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795237202005,"receivedAt":"2026-11-21T05:00:03.505Z"},
+  {"playerId":"10a8cfb9-0000-4000-8000-000000000021","sessionId":"7508dfb2-0000-4000-8000-000000001020","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":2,"ts":1795237204006,"receivedAt":"2026-11-21T05:00:05.506Z"},
+  {"playerId":"10a8cfb9-0000-4000-8000-000000000021","sessionId":"7508dfb2-0000-4000-8000-000000001020","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":2,"result":"win","preTouchMs":1208,"durationMs":7535,"moves":2,"timeLeftMs":22465,"blocksLeft":0,"exitTimesMs":[3767,7135],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795237204007,"receivedAt":"2026-11-21T05:00:05.507Z"},
+  {"playerId":"a8c47543-0000-4000-8000-000000000022","sessionId":"13405964-0000-4000-8000-000000001021","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","event":"session_start","ts":1795240800001,"receivedAt":"2026-11-21T06:00:01.501Z"},
+  {"playerId":"a8c47543-0000-4000-8000-000000000022","sessionId":"13405964-0000-4000-8000-000000001021","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795240800002,"receivedAt":"2026-11-21T06:00:01.502Z"},
+  {"playerId":"a8c47543-0000-4000-8000-000000000022","sessionId":"13405964-0000-4000-8000-000000001021","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":2153,"durationMs":10558,"moves":4,"timeLeftMs":19442,"blocksLeft":0,"exitTimesMs":[4223,10058],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795240800003,"receivedAt":"2026-11-21T06:00:01.503Z"},
+  {"playerId":"a8c47543-0000-4000-8000-000000000022","sessionId":"13405964-0000-4000-8000-000000001021","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":1,"ts":1795240802004,"receivedAt":"2026-11-21T06:00:03.504Z"},
+  {"playerId":"a8c47543-0000-4000-8000-000000000022","sessionId":"13405964-0000-4000-8000-000000001021","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":3447,"durationMs":30000,"moves":5,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[23871],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795240802005,"receivedAt":"2026-11-21T06:00:03.505Z"},
+  {"playerId":"a8c47543-0000-4000-8000-000000000022","sessionId":"13405964-0000-4000-8000-000000001021","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":2,"ts":1795240804006,"receivedAt":"2026-11-21T06:00:05.506Z"},
+  {"playerId":"a8c47543-0000-4000-8000-000000000022","sessionId":"13405964-0000-4000-8000-000000001021","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":2,"result":"fail_time","preTouchMs":3558,"durationMs":30000,"moves":5,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[21554],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795240804007,"receivedAt":"2026-11-21T06:00:05.507Z"},
+  {"playerId":"a8c47543-0000-4000-8000-000000000022","sessionId":"13405964-0000-4000-8000-000000001021","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":3,"ts":1795240806008,"receivedAt":"2026-11-21T06:00:07.508Z"},
+  {"playerId":"a8c47543-0000-4000-8000-000000000022","sessionId":"13405964-0000-4000-8000-000000001021","build":"fix5678-2026-11-20","isTest":false,"experienced":false,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":3,"result":"win","preTouchMs":2340,"durationMs":15510,"moves":7,"timeLeftMs":14490,"blocksLeft":0,"exitTimesMs":[7755,15110],"lastGateOpenMs":null,"ghostPasses":1,"ts":1795240806009,"receivedAt":"2026-11-21T06:00:07.509Z"},
+  {"playerId":"46fbeef5-0000-4000-8000-000000000023","sessionId":"b177d315-0000-4000-8000-000000001022","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","event":"session_start","ts":1795244400001,"receivedAt":"2026-11-21T07:00:01.501Z"},
+  {"playerId":"46fbeef5-0000-4000-8000-000000000023","sessionId":"b177d315-0000-4000-8000-000000001022","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795244400002,"receivedAt":"2026-11-21T07:00:01.502Z"},
+  {"playerId":"46fbeef5-0000-4000-8000-000000000023","sessionId":"b177d315-0000-4000-8000-000000001022","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1498,"durationMs":12128,"moves":4,"timeLeftMs":17872,"blocksLeft":0,"exitTimesMs":[4851,11628],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795244400003,"receivedAt":"2026-11-21T07:00:01.503Z"},
+  {"playerId":"46fbeef5-0000-4000-8000-000000000023","sessionId":"b177d315-0000-4000-8000-000000001022","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_start","attemptNo":1,"ts":1795244402004,"receivedAt":"2026-11-21T07:00:03.504Z"},
+  {"playerId":"46fbeef5-0000-4000-8000-000000000023","sessionId":"b177d315-0000-4000-8000-000000001022","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"android;375x812","levelId":"L02","levelVersion":1,"variant":"a","order":2,"event":"level_end","attemptNo":1,"result":"win","preTouchMs":1987,"durationMs":13259,"moves":4,"timeLeftMs":16741,"blocksLeft":0,"exitTimesMs":[6629,12859],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795244402005,"receivedAt":"2026-11-21T07:00:03.505Z"},
+  {"playerId":"e53368a6-0000-4000-8000-000000000024","sessionId":"4faf4cc7-0000-4000-8000-000000001023","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","event":"session_start","ts":1795248000001,"receivedAt":"2026-11-21T08:00:01.501Z"},
+  {"playerId":"e53368a6-0000-4000-8000-000000000024","sessionId":"4faf4cc7-0000-4000-8000-000000001023","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":1,"ts":1795248000002,"receivedAt":"2026-11-21T08:00:01.502Z"},
+  {"playerId":"e53368a6-0000-4000-8000-000000000024","sessionId":"4faf4cc7-0000-4000-8000-000000001023","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":1103,"durationMs":30000,"moves":2,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[18000],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795248000003,"receivedAt":"2026-11-21T08:00:01.503Z"},
+  {"playerId":"e53368a6-0000-4000-8000-000000000024","sessionId":"4faf4cc7-0000-4000-8000-000000001023","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_start","attemptNo":2,"ts":1795248002004,"receivedAt":"2026-11-21T08:00:03.504Z"},
+  {"playerId":"e53368a6-0000-4000-8000-000000000024","sessionId":"4faf4cc7-0000-4000-8000-000000001023","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L01","levelVersion":2,"variant":"a","order":1,"event":"level_end","attemptNo":2,"result":"win","preTouchMs":971,"durationMs":6179,"moves":3,"timeLeftMs":23821,"blocksLeft":0,"exitTimesMs":[2471,5679],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795248002005,"receivedAt":"2026-11-21T08:00:03.505Z"},
+  {"playerId":"e53368a6-0000-4000-8000-000000000024","sessionId":"4faf4cc7-0000-4000-8000-000000001023","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":1,"ts":1795248004006,"receivedAt":"2026-11-21T08:00:05.506Z"},
+  {"playerId":"e53368a6-0000-4000-8000-000000000024","sessionId":"4faf4cc7-0000-4000-8000-000000001023","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":1,"result":"fail_time","preTouchMs":3867,"durationMs":30000,"moves":7,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[19895],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795248004007,"receivedAt":"2026-11-21T08:00:05.507Z"},
+  {"playerId":"e53368a6-0000-4000-8000-000000000024","sessionId":"4faf4cc7-0000-4000-8000-000000001023","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":2,"ts":1795248006008,"receivedAt":"2026-11-21T08:00:07.508Z"},
+  {"playerId":"e53368a6-0000-4000-8000-000000000024","sessionId":"4faf4cc7-0000-4000-8000-000000001023","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":2,"result":"fail_time","preTouchMs":3122,"durationMs":30000,"moves":2,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[15993],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795248006009,"receivedAt":"2026-11-21T08:00:07.509Z"},
+  {"playerId":"e53368a6-0000-4000-8000-000000000024","sessionId":"4faf4cc7-0000-4000-8000-000000001023","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_start","attemptNo":3,"ts":1795248008010,"receivedAt":"2026-11-21T08:00:09.510Z"},
+  {"playerId":"e53368a6-0000-4000-8000-000000000024","sessionId":"4faf4cc7-0000-4000-8000-000000001023","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":3,"result":"fail_time","preTouchMs":1417,"durationMs":30000,"moves":2,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[13096],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795248008011,"receivedAt":"2026-11-21T08:00:09.511Z"},
+  {"playerId":"e53368a6-0000-4000-8000-000000000024","sessionId":"4faf4cc7-0000-4000-8000-000000001023","build":"fix5678-2026-11-20","isTest":false,"experienced":true,"device":"ios;390x844","levelId":"L02","levelVersion":1,"variant":"b","order":2,"event":"level_end","attemptNo":4,"result":"skip","preTouchMs":null,"durationMs":0,"moves":0,"timeLeftMs":0,"blocksLeft":1,"exitTimesMs":[],"lastGateOpenMs":null,"ghostPasses":0,"ts":1795248010012,"receivedAt":"2026-11-21T08:00:11.512Z"}
+ ]
+}

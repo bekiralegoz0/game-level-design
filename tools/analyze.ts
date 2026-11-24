@@ -1,15 +1,19 @@
-// npm run analyze [--test] [--source olaylar.json]
-// Olayları Sheet'ten (ya da yerel JSON'dan) çeker, isTest satırlarını ayırır,
-// analysis/report.md, CSV'ler ve analysis/charts/*.svg üretir. --test: test satırlarını analiz eder.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// npm run analyze [--test] [--source olaylar.json] [--strict]
+// Olayları Sheet'ten (ya da yerel JSON'dan) çeker, veri kalite kontrollerini çalıştırır, isTest satırlarını
+// ayırır, analysis/report.md, stats.json, checks.json, CSV'ler ve analysis/charts/*.svg üretir.
+// --test: test satırlarını analiz eder. --strict: veri kalitesinde hata varsa rapor yazılır ve çıkış kodu 2 olur.
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { barChart, lineChart, scatterChart } from '../src/analysis/charts';
-import { dedupeEvents, normalizeEvent, splitTest, groupKey, type AnalysisEvent } from '../src/analysis/metrics';
+import { buildCheckContext, hasBlocking, runChecks } from '../src/analysis/checks';
+import { buildStats } from '../src/analysis/compare';
+import { splitTest, groupKey, type AnalysisEvent } from '../src/analysis/metrics';
 import { buildAnalysis, eventsCsv, levelsCsv, renderReport } from '../src/analysis/report';
 import type { LevelRecord } from '../src/levels/schema';
 
 const args = process.argv.slice(2);
 const useTest = args.includes('--test');
+const strict = args.includes('--strict');
 const srcIdx = args.indexOf('--source');
 const source = srcIdx >= 0 ? args[srcIdx + 1] : undefined;
 const OUT = resolve('analysis');
@@ -23,10 +27,18 @@ function sheetUrl(): string {
   return u;
 }
 
-async function loadEvents(): Promise<Record<string, unknown>[]> {
+interface Source {
+  events: Record<string, unknown>[];
+  /** Yerel dosya kendi level listesini taşıyabilir (test fixture'ı); yoksa levels/ kullanılır. */
+  levels?: LevelRecord[];
+}
+
+async function loadSource(): Promise<Source> {
   if (source) {
     const raw = JSON.parse(readFileSync(resolve(source), 'utf8')) as unknown;
-    return Array.isArray(raw) ? (raw as Record<string, unknown>[]) : ((raw as { events?: Record<string, unknown>[] }).events ?? []);
+    if (Array.isArray(raw)) return { events: raw as Record<string, unknown>[] };
+    const obj = raw as { events?: Record<string, unknown>[]; levels?: LevelRecord[] };
+    return { events: obj.events ?? [], levels: obj.levels };
   }
   const url = sheetUrl();
   const sep = url.includes('?') ? '&' : '?';
@@ -34,17 +46,34 @@ async function loadEvents(): Promise<Record<string, unknown>[]> {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = (await res.json()) as { events?: Record<string, unknown>[]; error?: string };
   if (data.error) throw new Error(data.error);
-  return data.events ?? [];
+  return { events: data.events ?? [] };
+}
+
+/** levels/levels.json ile levels/history altındaki yayınlanmış sürümlerin birleşimi. */
+function loadLevels(): LevelRecord[] {
+  const levelsPath = resolve('levels/levels.json');
+  const current = existsSync(levelsPath) ? (JSON.parse(readFileSync(levelsPath, 'utf8')) as LevelRecord[]) : [];
+  const historyDir = resolve('levels/history');
+  const history = existsSync(historyDir)
+    ? readdirSync(historyDir)
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => JSON.parse(readFileSync(resolve(historyDir, f), 'utf8')) as LevelRecord)
+    : [];
+  const key = (l: LevelRecord): string => `${l.levelId}|${l.variant}|${l.version}`;
+  const seen = new Set(current.map(key));
+  return [...current, ...history.filter((l) => !seen.has(key(l)))];
 }
 
 async function main(): Promise<void> {
-  const levelsPath = resolve('levels/levels.json');
-  const levels = existsSync(levelsPath) ? (JSON.parse(readFileSync(levelsPath, 'utf8')) as LevelRecord[]) : [];
-  const rawEvents = await loadEvents();
-  const events = dedupeEvents(rawEvents.map(normalizeEvent).filter((e) => e.playerId && e.event));
-  const { real, test } = splitTest(events);
+  const src = await loadSource();
+  const levels = src.levels ?? loadLevels();
+  const now = new Date();
+  const ctx = buildCheckContext(src.events, levels, now.getTime(), useTest ? 'test' : 'real');
+  const findings = runChecks(ctx);
+  const { real, test } = splitTest(ctx.everything);
   const target: AnalysisEvent[] = useTest ? test : real;
-  const analysis = buildAnalysis(target, useTest ? real.length : test.length, levels, new Date(), useTest ? 'gerçek' : 'test');
+  const analysis = buildAnalysis(target, useTest ? real.length : test.length, levels, now, useTest ? 'gerçek' : 'test');
+  const stats = buildStats(target, levels, now);
   mkdirSync(CHARTS, { recursive: true });
 
   const chartFiles: { tempo: Record<string, string>; attempts?: string; funnel?: string; predicted?: string } = { tempo: {} };
@@ -73,11 +102,21 @@ async function main(): Promise<void> {
     const key = groupKey({ levelId: g.levelId, levelVersion: g.version ?? undefined, variant: g.variant } as AnalysisEvent);
     chartFiles.tempo[key] = write(`tempo-${g.levelId}-${g.variant}-v${g.version ?? 0}.svg`, lineChart(`Tempo ${g.levelId} ${g.variant}`, g.tempo.map((v) => v / 1000), 'çıkış sırası', 'saniye'));
   }
-  writeFileSync(resolve(OUT, 'report.md'), renderReport(analysis, chartFiles) + (useTest ? '\n\n> Bu rapor `--test` ile yalnızca test satırlarından üretildi.\n' : '\n'));
+  writeFileSync(resolve(OUT, 'report.md'), renderReport(analysis, chartFiles, { checks: findings, stats }) + (useTest ? '\n\n> Bu rapor `--test` ile yalnızca test satırlarından üretildi.\n' : '\n'));
   writeFileSync(resolve(OUT, 'levels.csv'), levelsCsv(analysis));
   writeFileSync(resolve(OUT, 'events.csv'), eventsCsv(target));
-  console.log(`${rawEvents.length} satır okundu, ${events.length} tekil olay (${real.length} gerçek, ${test.length} test). ${useTest ? 'Test' : 'Gerçek'} satırlar analiz edildi: ${analysis.players} oyuncu, ${analysis.groups.length} level grubu.`);
-  console.log('Yazıldı: analysis/report.md, analysis/levels.csv, analysis/events.csv, analysis/charts/');
+  writeFileSync(resolve(OUT, 'checks.json'), JSON.stringify({ generatedAt: now.toISOString(), subset: ctx.subset, rows: src.events.length, events: ctx.everything.length, analyzed: ctx.events.length, findings }, null, 2) + '\n');
+  writeFileSync(resolve(OUT, 'stats.json'), JSON.stringify(stats, null, 2) + '\n');
+  const errors = findings.filter((f) => f.severity === 'error' && f.count > 0);
+  const warns = findings.filter((f) => f.severity === 'warn' && f.count > 0);
+  console.log(`${src.events.length} satır okundu, ${ctx.everything.length} tekil olay (${real.length} gerçek, ${test.length} test). ${useTest ? 'Test' : 'Gerçek'} satırlar analiz edildi: ${analysis.players} oyuncu, ${analysis.groups.length} level grubu.`);
+  console.log(`Veri kalitesi: ${errors.length} hata, ${warns.length} uyarı.${errors.length ? ' ' + errors.map((f) => `${f.name} (${f.count})`).join(', ') : ''}`);
+  console.log(`Karşılaştırma: ${stats.variants.length} varyant bloğu, ${stats.versions.length} sürüm bloğu.`);
+  console.log('Yazıldı: analysis/report.md, analysis/stats.json, analysis/checks.json, analysis/levels.csv, analysis/events.csv, analysis/charts/');
+  if (strict && hasBlocking(findings)) {
+    console.error('--strict: veri kalitesinde hata var, çıkış kodu 2.');
+    process.exit(2);
+  }
 }
 
 main().catch((err) => {

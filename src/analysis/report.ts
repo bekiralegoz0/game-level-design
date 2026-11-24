@@ -1,6 +1,16 @@
 // Analiz raporu: level/sürüm/varyant tabloları, kesitler, huni; Markdown ve CSV.
 import type { LevelRecord } from '../levels/schema';
+import type { Finding } from './checks';
+import type { StatsJson } from './compare';
 import { analyzeLevel, funnel, groupKey, tempoCurve, type AnalysisEvent, type LevelMetrics } from './metrics';
+import { renderChecksSection, renderComparisonBlock } from './report-stats';
+
+export interface ReportExtras {
+  /** Veri kalitesi bulguları; verilirse rapor bu bölümle başlar. */
+  checks?: Finding[];
+  /** Varyant ve sürüm karşılaştırma istatistikleri. */
+  stats?: StatsJson;
+}
 
 export interface GroupRow {
   levelId: string;
@@ -111,11 +121,12 @@ function metricsTable(rows: GroupRow[]): string[] {
   return out;
 }
 
-export function renderReport(a: Analysis, chartFiles: { tempo: Record<string, string>; attempts?: string; funnel?: string; predicted?: string }): string {
+export function renderReport(a: Analysis, chartFiles: { tempo: Record<string, string>; attempts?: string; funnel?: string; predicted?: string }, extras: ReportExtras = {}): string {
   const L: string[] = [];
   L.push('# Analiz raporu', '', `Üretim: ${a.generatedAt}`, '');
   L.push(`Toplam ${a.totalEvents} olay; ${a.testEvents} ${a.excludedLabel} satırı ayrıldı. Analiz edilen oyuncu: ${a.players}.`, '');
   L.push("`*` işareti küçük örneklem: level'a ulaşan oyuncu sayısı 10'un altında.", '');
+  if (extras.checks) L.push(...renderChecksSection(extras.checks));
   L.push('## Level bazında', '');
   if (a.groups.length === 0) L.push('Henüz gerçek olay yok.', '');
   else L.push(...metricsTable(a.groups), '');
@@ -156,6 +167,12 @@ export function renderReport(a: Analysis, chartFiles: { tempo: Record<string, st
     L.push('');
     if (chartFiles.predicted) L.push(`![Tahmini zorluk](${chartFiles.predicted})`, '');
   }
+  if (extras.stats) {
+    L.push('## Varyant karşılaştırması', '');
+    L.push(`Gözlem birimi oyuncu: ilk denemede geçme, çözüme kadar deneme, ilk kazançtaki süre ve hamle. Her varyant için oynanan en yeni sürüm alınır. Güven aralığı %${Math.round(extras.stats.policy.confidence * 100)}, çoklu karşılaştırmada ${extras.stats.policy.multipleComparisons}. ${extras.stats.policy.tiers.preliminary} oyuncu altı yalnız betimleyici, ${extras.stats.policy.tiers.full} altı ön sonuç.`, '');
+    if (extras.stats.variants.length === 0) L.push('Birden fazla varyantı oynanmış level yok.', '');
+    for (const block of extras.stats.variants) L.push(...renderComparisonBlock(block));
+  }
   L.push('## Sürüm karşılaştırması', '');
   const cmp = versionComparison(a.groups);
   if (cmp.length === 0) L.push('Birden fazla sürümü oynanmış level yok.', '');
@@ -166,6 +183,8 @@ export function renderReport(a: Analysis, chartFiles: { tempo: Record<string, st
       L.push(`| v${g.version ?? '?'}${m.smallSample ? ' *' : ''} | ${m.players} | ${m.attempts} | ${fmt(m.medianAttempts, 1)} | ${pct(m.firstTryPass)} | ${pct(m.skipRate)} | ${pct(m.nearMissLossRate)} | ${sec(m.timeLeftOnWin.median)} |`);
     }
     L.push('');
+    const block = extras.stats?.versions.find((b) => b.levelId === set.levelId && b.variant === set.variant);
+    if (block) L.push(`En eski (v${block.groups[0]?.version ?? '?'}) ve en yeni (v${block.groups[1]?.version ?? '?'}) sürüm:`, '', ...renderComparisonBlock(block, { heading: false }));
   }
   L.push('## Huni', '');
   if (a.funnel.length === 0) L.push('Veri yok.', '');
