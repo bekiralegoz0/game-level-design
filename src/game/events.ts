@@ -1,6 +1,10 @@
 // Olay kaydı: kuyruk tarayıcıda saklanır, Apps Script'e text/plain gövdeyle POST edilir (ön kontrol isteği yok).
 // Başarısız gönderim kuyrukta kalır ve yeniden denenir. Sayfa kapanırken kalanlar sendBeacon ile gider.
+import type { WireMove } from './movelog';
 import type { StorageLike } from './progress';
+
+/** Olay şeması sürümü; alan listesi docs/olay-semasi.md. v2: schemaVersion, moveLog, moveLogDropped. */
+export const EVENT_SCHEMA_VERSION = 2;
 
 export type EventName = 'session_start' | 'level_start' | 'level_end';
 export type AttemptResult = 'win' | 'fail_time' | 'skip' | 'quit' | 'restart';
@@ -30,9 +34,13 @@ export interface EventInput {
   exitTimesMs?: number[];
   lastGateOpenMs?: number | null;
   ghostPasses?: number;
+  /** Hamle kaydı (tel biçimi); yalnız level_end. */
+  moveLog?: WireMove[];
+  /** Sınır yüzünden düşen giriş sayısı; -1 = kuyruk dolunca kayıt silindi. */
+  moveLogDropped?: number;
 }
 
-export type EventRecord = CommonFields & EventInput & { ts: number };
+export type EventRecord = CommonFields & EventInput & { ts: number; schemaVersion: number };
 
 export interface LoggerOptions {
   url: string | null;
@@ -46,7 +54,7 @@ export interface LoggerOptions {
 }
 
 const QUEUE_KEY = 'gb.events.queue';
-const MAX_QUEUE = 500;
+const MAX_QUEUE = 300;
 
 export class EventLogger {
   private queue: EventRecord[] = [];
@@ -90,12 +98,32 @@ export class EventLogger {
     try {
       this.storage.setItem(QUEUE_KEY, JSON.stringify(this.queue));
     } catch {
-      // Depolama yoksa kuyruk bellekte kalır.
+      // Kota dolduysa en eski kayıtların hamle kaydını silip bir kez daha dener; yine olmazsa kuyruk bellekte kalır.
+      if (!this.shedMoveLogs()) return;
+      try {
+        this.storage.setItem(QUEUE_KEY, JSON.stringify(this.queue));
+      } catch {
+        // Depolama yoksa kuyruk bellekte kalır.
+      }
     }
   }
 
+  /** En eski yarıdaki kayıtların moveLog'unu siler; bir şey silindiyse true. */
+  private shedMoveLogs(): boolean {
+    let shed = false;
+    const upto = Math.max(1, Math.ceil(this.queue.length / 2));
+    for (let i = 0; i < upto; i++) {
+      const r = this.queue[i]!;
+      if (r.moveLog === undefined) continue;
+      delete r.moveLog;
+      r.moveLogDropped = -1;
+      shed = true;
+    }
+    return shed;
+  }
+
   log(input: EventInput): void {
-    const record: EventRecord = { ...this.common, ...input, ts: this.now() };
+    const record: EventRecord = { ...this.common, ...input, ts: this.now(), schemaVersion: EVENT_SCHEMA_VERSION };
     this.queue.push(record);
     if (this.queue.length > MAX_QUEUE) this.queue.splice(0, this.queue.length - MAX_QUEUE);
     this.save();

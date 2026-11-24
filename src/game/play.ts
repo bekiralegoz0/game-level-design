@@ -4,6 +4,7 @@ import { formatTime, type GameApp } from './app';
 import type { AttemptResult, EventLogger } from './events';
 import { canSkip, firstObstacleLevels, levelObstacles, nextLevelIndex, type Obstacle } from './flow';
 import { INTROS } from './intro';
+import { encodeMoveLog } from './movelog';
 import type { ProgressStore } from './progress';
 import type { Session } from './session';
 
@@ -131,6 +132,8 @@ export class PlayFlow {
       exitTimesMs: session.exitTimesMs,
       lastGateOpenMs: session.lastGateOpenMs,
       ghostPasses: sum.ghostPasses,
+      moveLog: encodeMoveLog(session.moveLog),
+      moveLogDropped: session.moveLogDropped,
     });
     this.progress.recordAttempt(level.levelId, result === 'win');
   }

@@ -169,7 +169,7 @@ export class GameApp {
       e.preventDefault();
     });
     const release = (e: PointerEvent): void => {
-      this.session?.pointerUp(e.pointerId);
+      this.session?.pointerUp(e.pointerId, performance.now());
       if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
     };
     canvas.addEventListener('pointerup', release);

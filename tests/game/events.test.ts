@@ -130,3 +130,35 @@ describe('olay kaydı', () => {
     expect(sent[0]!.events[0]!.isTest).toBe(true);
   });
 });
+
+describe('olay şeması v2', () => {
+  it('her kayıt schemaVersion taşır, hamle kaydı gövdede kısa anahtarlıdır', async () => {
+    const { logger, sent } = make();
+    logger.log({ ...levelEnd, moveLog: [{ t: 600, b: 'A', k: 'm', f: [0, 0], o: [0, 1] }], moveLogDropped: 0 });
+    await logger.flush();
+    const body = sent[0] as { events: Record<string, unknown>[] };
+    expect(body.events[0]!.schemaVersion).toBe(2);
+    expect(body.events[0]!.moveLog).toEqual([{ t: 600, b: 'A', k: 'm', f: [0, 0], o: [0, 1] }]);
+    expect(body.events[0]!.moveLogDropped).toBe(0);
+  });
+
+  it('depolama kotası dolunca en eski kayıtların hamle kaydı silinir ve tekrar denenir', () => {
+    const { logger, storage } = make({ ok: false });
+    let fail = false;
+    const original = storage.setItem.bind(storage);
+    storage.setItem = (k: string, v: string): void => {
+      if (fail && v.includes('"moveLog"')) throw new Error('QuotaExceededError');
+      original(k, v);
+    };
+    logger.log({ ...levelEnd, attemptNo: 1, moveLog: [{ t: 1, b: 'A', k: 'm', f: [0, 0], o: [0, 1] }] });
+    logger.log({ ...levelEnd, attemptNo: 2, moveLog: [{ t: 2, b: 'B', k: 'n', f: [0, 0], o: [0, 0] }] });
+    fail = true;
+    logger.log({ ...levelEnd, attemptNo: 3 });
+    const saved = JSON.parse(storage.getItem('gb.events.queue')!) as Record<string, unknown>[];
+    expect(saved).toHaveLength(3);
+    expect(saved[0]!.moveLog).toBeUndefined();
+    expect(saved[0]!.moveLogDropped).toBe(-1);
+    expect(saved[1]!.moveLog).toBeUndefined();
+    expect(logger.pending).toBe(3);
+  });
+});

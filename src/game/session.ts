@@ -2,6 +2,7 @@ import { blockCells, createGame } from '../core/board';
 import { endDrag, moveDrag, startDrag, type Drag } from '../core/drag';
 import { resolveTimeUp } from '../core/game';
 import type { BlockState, ExitDef, GameState, LevelDef } from '../core/types';
+import { MOVE_LOG_LIMIT, type MoveLogEntry } from './movelog';
 
 export type Outcome = 'playing' | 'won' | 'lost';
 
@@ -26,6 +27,11 @@ export class Session {
   preTouchMs: number | null = null;
   exitTimesMs: number[] = [];
   lastGateOpenMs: number | null = null;
+  /** Hamle kaydı: her bırakma (hamle ya da yerinde bırakma) ve çıkış; en çok MOVE_LOG_LIMIT giriş. */
+  moveLog: MoveLogEntry[] = [];
+  /** Sınır yüzünden düşen en eski giriş sayısı. */
+  moveLogDropped = 0;
+  private lastNowMs = 0;
   private pointerId: number | null = null;
   private downCx = 0;
   private downCy = 0;
@@ -90,10 +96,13 @@ export class Session {
 
   pointerMove(pointerId: number, cx: number, cy: number, nowMs = 0): void {
     if (this.drag === null || pointerId !== this.pointerId) return;
-    const blockId = this.drag.blockId;
-    const tx = this.drag.startX + (cx - this.downCx);
-    const ty = this.drag.startY + (cy - this.downCy);
-    const r = moveDrag(this.state, this.drag, tx, ty);
+    this.lastNowMs = nowMs;
+    const drag = this.drag;
+    const blockId = drag.blockId;
+    const tx = drag.startX + (cx - this.downCx);
+    const ty = drag.startY + (cy - this.downCy);
+    const ghostBefore = this.state.ghostPasses;
+    const r = moveDrag(this.state, drag, tx, ty);
     this.state = r.state;
     this.drag = r.drag;
     if (r.exited) {
@@ -101,6 +110,16 @@ export class Session {
       const t = Math.round(this.elapsedMs(nowMs));
       this.exitTimesMs.push(t);
       if (this.lastGateCount > 0 && this.state.exitedCount === this.lastGateCount) this.lastGateOpenMs = t;
+      const entry: MoveLogEntry = {
+        t,
+        b: blockId,
+        k: 'exit',
+        from: [drag.startX, drag.startY],
+        to: r.exitInfo ? [Math.round(r.exitInfo.fx), Math.round(r.exitInfo.fy)] : [drag.startX, drag.startY],
+      };
+      if (this.state.ghostPasses > ghostBefore) entry.ghostPass = true;
+      if (r.exitInfo) entry.exitId = r.exitInfo.exit.id;
+      this.pushMove(entry);
       if (r.exitInfo) {
         const block = this.state.blocks.find((b) => b.id === blockId)!;
         this.exits.push({ block, exit: r.exitInfo.exit, fx: r.exitInfo.fx, fy: r.exitInfo.fy });
@@ -109,23 +128,38 @@ export class Session {
     }
   }
 
-  pointerUp(pointerId: number): void {
+  /** nowMs verilmezse son parmak hareketinin zamanı kullanılır. */
+  pointerUp(pointerId: number, nowMs = this.lastNowMs): void {
     if (this.drag === null || pointerId !== this.pointerId) return;
-    this.finishDrag();
+    this.finishDrag(nowMs);
   }
 
-  private finishDrag(): void {
+  private finishDrag(nowMs: number): void {
     if (this.drag === null) return;
-    this.state = endDrag(this.state, this.drag).state;
+    const drag = this.drag;
+    const r = endDrag(this.state, drag);
+    this.state = r.state;
     this.drag = null;
     this.pointerId = null;
+    const block = this.state.blocks.find((b) => b.id === drag.blockId)!;
+    const entry: MoveLogEntry = { t: Math.round(this.elapsedMs(nowMs)), b: drag.blockId, k: r.moved ? 'move' : 'noop', from: [drag.startX, drag.startY], to: [block.x, block.y] };
+    if (r.ghostPass) entry.ghostPass = true;
+    this.pushMove(entry);
+  }
+
+  private pushMove(entry: MoveLogEntry): void {
+    this.moveLog.push(entry);
+    if (this.moveLog.length > MOVE_LOG_LIMIT) {
+      this.moveLog.shift();
+      this.moveLogDropped++;
+    }
   }
 
   /** Her karede çağrılır. Süre bittiyse sonucu belirler. */
   tick(nowMs: number): void {
     if (this.outcome !== 'playing' || this.startedAt === null) return;
     if (this.remainingMs(nowMs) > 0) return;
-    this.finishDrag();
+    this.finishDrag(nowMs);
     this.outcome = resolveTimeUp(this.state);
   }
 
@@ -149,6 +183,9 @@ export class Session {
     this.preTouchMs = null;
     this.exitTimesMs = [];
     this.lastGateOpenMs = null;
+    this.moveLog = [];
+    this.moveLogDropped = 0;
+    this.lastNowMs = 0;
     this.outcome = 'playing';
     this.exits = [];
   }
