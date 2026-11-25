@@ -183,7 +183,7 @@ Asla çıkarma: dokunmatik kontrol kalitesi, Ghost Block, olay kaydı, olaylarda
 
 ## 11. Kapsam dışı
 
-Booster, can sistemi, mağaza, reklam, ses, hesap ve giriş, level üretici, otomatik oynayan bot, diğer Block Out engelleri.
+Booster, can sistemi, mağaza, reklam, ses, hesap ve giriş, otomatik oynayan bot, RULES.md'de olmayan engeller (üretici ve planlanan engeller için 6. tur).
 
 ## 6. tur: üretici ve yeni engeller
 
