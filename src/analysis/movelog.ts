@@ -242,3 +242,54 @@ export function levelMoveLogStats(events: AnalysisEvent[], level: LevelDef, opti
     parkHeat,
   };
 }
+
+export interface AttemptStats {
+  /** Hamle + çıkış sayısı. */
+  moves: number;
+  repositions: number;
+  exits: number;
+  /** moves / en kısa çözüm; en kısa bilinmiyorsa null. */
+  ratio: number | null;
+  wasted: WastedBreakdown;
+  timeToFirstExitMs: number | null;
+  /** Girişler arası ve (süre biliniyorsa) son girişten bitişe kadarki en uzun bekleme. */
+  longestWaitMs: number | null;
+  longestWaitAt: string | null;
+  ghostPasses: number;
+}
+
+/** Tek bir denemenin hamle kaydından canlı özet (tasarımcı modu). */
+export function attemptStats(level: LevelDef, log: MoveLogEntry[], optimalMoves: number | null, durationMs: number | null = null): AttemptStats {
+  const exits = log.filter((e) => e.k === 'exit').length;
+  const repositions = log.filter((e) => e.k === 'move').length;
+  const moves = exits + repositions;
+  const first = log.find((e) => e.k === 'exit');
+  let longest: number | null = null;
+  let at: string | null = null;
+  for (let i = 1; i < log.length; i++) {
+    const gap = log[i]!.t - log[i - 1]!.t;
+    if (longest === null || gap > longest) {
+      longest = gap;
+      at = `${log[i - 1]!.b}@${log[i - 1]!.to[0]},${log[i - 1]!.to[1]}`;
+    }
+  }
+  const last = log[log.length - 1];
+  if (last && durationMs !== null) {
+    const tail = durationMs - last.t;
+    if (longest === null || tail > longest) {
+      longest = tail;
+      at = `${last.b}@${last.to[0]},${last.to[1]} (son)`;
+    }
+  }
+  return {
+    moves,
+    repositions,
+    exits,
+    ratio: optimalMoves ? moves / optimalMoves : null,
+    wasted: wastedMoves(level, log),
+    timeToFirstExitMs: first ? first.t : null,
+    longestWaitMs: longest,
+    longestWaitAt: at,
+    ghostPasses: log.filter((e) => e.ghostPass).length,
+  };
+}

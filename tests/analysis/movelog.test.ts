@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AnalysisEvent } from '../../src/analysis/metrics';
-import { attemptLogs, exitDistance, levelMoveLogStats, wastedMoves } from '../../src/analysis/movelog';
+import { attemptLogs, attemptStats, exitDistance, levelMoveLogStats, wastedMoves } from '../../src/analysis/movelog';
 import { normalizeEvent } from '../../src/analysis/metrics';
 import type { MoveLogEntry } from '../../src/game/movelog';
 import { board, exit } from '../helpers';
@@ -122,5 +122,20 @@ describe('olay normalizasyonu', () => {
     expect(normalizeEvent({ playerId: 'p', sessionId: 's', event: 'level_end', ts: 1, moveLog: '[{"t":5…#truncated' }).moveLog).toBeNull();
     expect(normalizeEvent({ playerId: 'p', sessionId: 's', event: 'level_end', ts: 1, moveLog: '' }).moveLog).toBeUndefined();
     expect(normalizeEvent({ playerId: 'p', sessionId: 's', event: 'level_end', ts: 1 }).moveLog).toBeUndefined();
+  });
+});
+
+describe('tek deneme özeti (tasarımcı modu)', () => {
+  it('hamle / en kısa, boşa hamle, ilk çıkış, en uzun bekleme', () => {
+    const log: MoveLogEntry[] = [m(500, 'B', [0, 2], [3, 2]), m(900, 'B', [3, 2], [3, 1]), x(1200, 'B', [3, 1], 'eb'), x(4000, 'A', [0, 0], 'ea')];
+    const s = attemptStats(level, log, 3);
+    expect(s).toMatchObject({ moves: 4, repositions: 2, exits: 2, timeToFirstExitMs: 1200, longestWaitMs: 2800, longestWaitAt: 'B@3,1', ghostPasses: 0 });
+    expect(s.ratio).toBeCloseTo(4 / 3, 10);
+    expect(s.wasted.ratio).toBe(0);
+    const lost = attemptStats(level, log, null, 30000);
+    expect(lost.ratio).toBeNull();
+    expect(lost.longestWaitMs).toBe(26000);
+    expect(lost.longestWaitAt).toBe('A@0,0 (son)');
+    expect(attemptStats(level, [], 3).longestWaitMs).toBeNull();
   });
 });
