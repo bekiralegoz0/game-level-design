@@ -17,7 +17,8 @@
     "analyze": "tsx tools/analyze.ts",
     "levels:to-sheet": "tsx tools/levels-to-sheet.ts",
     "bench:engine": "tsx tools/engine-bench.ts",
-    "levels:difficulty": "tsx tools/levels-difficulty.ts"
+    "levels:difficulty": "tsx tools/levels-difficulty.ts",
+    "levels:cards": "tsx tools/levels-cards.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

@@ -110,3 +110,70 @@ export function scatterChart(title: string, points: ScatterPoint[], xLabel: stri
   body += `<text x="${f.w / 2}" y="${f.h - 8}" text-anchor="middle" font-size="11" fill="#555" ${FONT}>${esc(xLabel)}</text>`;
   return wrap(f, body);
 }
+
+export interface CurvePoint {
+  order: number;
+  label: string;
+  section: string | null;
+  /** Tahmini zorluk indeksi (0–10). */
+  index: number | null;
+  /** Hedef medyan deneme. */
+  target: number | null;
+  /** Gerçek medyan deneme; küçük örneklem soluk. */
+  real: number | null;
+  faded?: boolean;
+}
+
+/** Zorluk eğrisi: x = sıra, bölüm bantları, üç seri (indeks, hedef deneme, gerçek deneme). */
+export function curveChart(title: string, points: CurvePoint[]): string {
+  const f = frame(720, 340);
+  const sorted = [...points].sort((a, b) => a.order - b.order);
+  const xMax = Math.max(16, ...sorted.map((p) => p.order));
+  const yMax = Math.max(10, ...sorted.map((p) => Math.max(p.target ?? 0, p.real ?? 0))) * 1.1;
+  const x0 = f.left;
+  const y0 = f.h - f.bottom;
+  const plotW = f.w - f.left - f.right;
+  const slot = plotW / xMax;
+  // Aynı sıradaki varyantlar yan yana küçük kaydırmayla çizilir, etiket sıraya bir kez yazılır.
+  const byOrder = new Map<number, CurvePoint[]>();
+  for (const p of sorted) byOrder.set(p.order, [...(byOrder.get(p.order) ?? []), p]);
+  const offset = (p: CurvePoint): number => {
+    const group = byOrder.get(p.order)!;
+    return group.length > 1 ? (group.indexOf(p) - (group.length - 1) / 2) * slot * 0.3 : 0;
+  };
+  const xAt = (order: number): number => x0 + slot * (order - 0.5);
+  const yAt = (v: number): number => y0 - ((y0 - f.top) * v) / yMax;
+  let body = '';
+  // Bölüm bantları
+  const bandColors: Record<string, string> = { isinma: '#eef6ff', tanitim: '#eefbf3', nefes: '#fffbe8', normal: '#f3f0ff', hard: '#fff0f0', superHard: '#ffe4e4' };
+  let i = 0;
+  while (i < sorted.length) {
+    let j = i;
+    while (j + 1 < sorted.length && sorted[j + 1]!.section === sorted[i]!.section) j++;
+    const sec = sorted[i]!.section;
+    if (sec && bandColors[sec]) {
+      const xa = xAt(sorted[i]!.order) - plotW / xMax / 2;
+      const xb = xAt(sorted[j]!.order) + plotW / xMax / 2;
+      body += `<rect x="${xa}" y="${f.top}" width="${xb - xa}" height="${y0 - f.top}" fill="${bandColors[sec]}"/>`;
+      body += `<text x="${(xa + xb) / 2}" y="${f.top + 12}" text-anchor="middle" font-size="10" fill="#777" ${FONT}>${esc(sec)}</text>`;
+    }
+    i = j + 1;
+  }
+  body += axes(f, title, yMax, 'indeks / deneme');
+  const series: { key: 'index' | 'target' | 'real'; color: string; label: string }[] = [
+    { key: 'index', color: '#3e7bfa', label: 'tahmini indeks (0–10)' },
+    { key: 'target', color: '#e5484d', label: 'hedef medyan deneme' },
+    { key: 'real', color: '#2aa86b', label: 'gerçek medyan deneme' },
+  ];
+  series.forEach((s, si) => {
+    const pts = sorted.filter((p) => p[s.key] !== null).map((p) => ({ x: xAt(p.order) + offset(p), y: yAt(p[s.key] as number), faded: p.faded && s.key === 'real' }));
+    if (pts.length > 1) body += `<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${pts.map((p) => `${p.x},${p.y}`).join(' ')}"/>`;
+    for (const p of pts) body += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${s.color}" fill-opacity="${p.faded ? 0.35 : 1}"/>`;
+    body += `<rect x="${f.w - 190}" y="${f.top + 6 + si * 14}" width="10" height="10" fill="${s.color}"/><text x="${f.w - 176}" y="${f.top + 15 + si * 14}" font-size="10" fill="#333" ${FONT}>${esc(s.label)}</text>`;
+  });
+  for (const [order, group] of byOrder) {
+    const label = group.length > 1 ? `${group[0]!.label.replace(/[a-z]$/, '')} ${group.map((p) => p.label.slice(-1)).join('')}` : group[0]!.label;
+    body += `<text x="${xAt(order)}" y="${y0 + 16}" text-anchor="middle" font-size="10" fill="#333" ${FONT}>${esc(label)}</text>`;
+  }
+  return wrap(f, body);
+}
