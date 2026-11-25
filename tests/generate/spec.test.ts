@@ -23,6 +23,11 @@ describe('parseSpec', () => {
     expect(parseSpec({ ...base, section: 'yok' }).errors.length).toBeGreaterThan(0);
     expect(parseSpec({ ...base, section: 'reference' }).errors.length).toBeGreaterThan(0);
   });
+  it('tahtaya sığmayan blok aralığı hata', () => {
+    // 6x8 = 48 hücre, parça başına en çok 6 hücre → en az 8 blok gerekir.
+    const { errors } = parseSpec({ ...base, width: 6, height: 8, blocks: [5, 7] });
+    expect(errors).toContain('blocks: 6x8 tahta için en az 8 blok gerekir (parça başına en çok 6 hücre)');
+  });
   it('hedefler bölümü ezer', () => {
     const { spec } = parseSpec({ ...base, targets: { openersMax: 5, simNoisyPass: [0.5, 0.6] } });
     expect(spec!.targets.openersMax).toBe(5);

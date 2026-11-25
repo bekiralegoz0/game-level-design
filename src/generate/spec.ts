@@ -4,6 +4,8 @@ import { COLORS } from '../levels/schema';
 import { SECTIONS, normalizeSection, type SectionKey } from '../levels/sections';
 
 export type Range = [number, number];
+/** Birleştirilmiş parça üst sınırı (place.ts ile aynı). */
+export const MAX_CELLS_PER_BLOCK = 6;
 
 export const OBSTACLE_KEYS = ['ghost', 'counterGhost', 'ice', 'shutter', 'arrow', 'lockKey', 'fixed'] as const;
 export type ObstacleKey = (typeof OBSTACLE_KEYS)[number];
@@ -95,6 +97,11 @@ export function parseSpec(input: unknown): { spec: ResolvedSpec | null; errors: 
   if (!isInt(height) || height < 6 || height > 9) errors.push("'height' 6–9 olmalı");
   const blocks = range(o.blocks, 'blocks', errors, [8, 12]);
   const colors = range(o.colors, 'colors', errors, [3, 5]);
+  if (isInt(width) && isInt(height)) {
+    const floorCells = width * height - (o.walls === 'corridor' ? width - 1 : 0);
+    const minBlocks = Math.ceil(floorCells / MAX_CELLS_PER_BLOCK);
+    if (blocks[1] < minBlocks) errors.push(`blocks: ${width}x${height} tahta için en az ${minBlocks} blok gerekir (parça başına en çok ${MAX_CELLS_PER_BLOCK} hücre)`);
+  }
   if (colors[1] > COLORS.length) errors.push(`'colors' üst sınırı ${COLORS.length}`);
   if (colors[0] < 1) errors.push("'colors' alt sınırı 1");
   const walls = o.walls === undefined ? 'none' : o.walls;

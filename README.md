@@ -254,6 +254,45 @@ npm run levels:difficulty -- --calibrate
 
 Sonuç ikna ediciyse `-- --write-weights` ile kaydedilir; 30 level-sürümden az veride yalnız üç özellikli (dalgın oyuncu, yer değiştirme, açılışta çıkabilen) uyum önerilir. Tasarımcı modunda (`?design=1`) seçili level'ın indeksi ve en büyük üç katkısı görünür; level sürümü rapordan yeniyse "eski veri" uyarısı çıkar.
 
+## Level üretici
+
+```bash
+npm run levels:generate -- --spec levels/specs/<ad>.json
+```
+
+Brief dosyasından aday level üretir, çözücü ve simülasyonla eler, en iyi adayları kartlarıyla yazar. Üretici `levels/levels.json`'a ve Sheet'e yazmaz; seçimi sen yaparsın, son söz sende.
+
+**Brief dosyası** (`levels/specs/<ad>.json`): zorunlu alanlar `name`, `section`, `levelId`, `order`. Diğerleri bölümden dolar:
+
+| Alan | Anlam | Varsayılan |
+|---|---|---|
+| `width`, `height` | Tahta boyutu (5–6 × 6–9) | 6 × 8 |
+| `blocks` | Blok sayısı aralığı `[en az, en çok]`; parça en çok 6 hücre, tahta sığmazsa araç söyler | `[8, 12]` |
+| `colors` | Renk sayısı aralığı (1–5) | `[3, 5]` |
+| `walls` | `none` ya da `corridor` (iki bölme, 1 hücrelik geçit) | `none` |
+| `singleMax` | 1x1 blok payı üst sınırı | `0.25` |
+| `obstacles` | `ghost`, `ice`, `shutter` aralıkları; `counterGhost`, `arrow`, `lockKey`, `fixed` motora girene kadar `[0, 0]` | ghost `[0, 1]`, diğerleri `[0, 0]` |
+| `targets.repositions` | En kısa çözümdeki yer değiştirme bandı | `[0, 2]` |
+| `targets.ghostRequired` | Ghost geçişi zorunlu olsun mu (`true`/`false`; yoksa serbest) | serbest |
+| `targets.openersMax` | Açılışta çıkabilen üst sınırı | bölümden (tanıtım 3, normal 4, hard 3, super hard 2) |
+| `targets.simNoisyPass` | Dalgın simüle oyuncunun geçme bandı | bölümden (ısınma/tanıtım/nefes 0.9–1, normal 0.7–1, hard 0.3–0.8, super hard 0.1–0.5) |
+| `targets.indexBand` | Zorluk indeksi bandı | bölümden (ısınma/tanıtım/nefes 0–2.5, normal 1.5–4, hard 4–6.5, super hard 6–10) |
+| `targets.timeBand` | Süre / en kısa çözüm süresi bandı; süre bunun ortasından türetilir | bölümden (1.8–8× ya da 1.8–4×) |
+| `seed`, `candidates`, `keep`, `rounds` | Tohum, aday sayısı, seçilecek sayı, mutasyon turu | 1, 300, 5, 3 |
+
+Bayraklar: `--seed`, `--count`, `--keep`, `--rounds` brief'i ezer; `--jobs N` paralel işçi sayısı (varsayılan çekirdek sayısı − 1); `--out` çıktı klasörü. Aynı brief ve tohum aynı adayları üretir.
+
+**Çıktılar** (`levels/generated/<ad>-<tohum>`): `.json` (seçilen adaylar, Sheet'e aktarılabilir), `.summary.json` (huni sayıları), `.md` (huni tablosu ve her aday için kart), `/*.svg` (tahta resimleri). Araç `levels/levels.json`'da aynı `levelId` varsa varyant harflerini ondan sonra verir (L07 a/b/c varken d, e…) ve bunu söyler.
+
+**Huni aşamaları**: şema geçerli → çözülebilir → en kısa çözüm bulundu (bütçe aşanlar "doğrulanamadı" olarak elenir) → kilit ve açılamayan kapı yok → bantlar (yer değiştirme, açıcı, ghost, süre oranı, indeks) → simülasyon geçme bandı → çeşitlilik (özellik uzayında birbirinden en uzak `keep` aday). Huni boş kalırsa araç hangi aşamada elendiğini söyler; brief'teki bantları gevşet ya da `--count` artır.
+
+**Seçtiğin adayı Sheet'e almak:**
+
+1. `levels/generated/<ad>-<tohum>.md` kartlarına bak, bir aday seç.
+2. `npm run levels:to-sheet -- levels/generated/<ad>-<tohum>.json` → `levels/import.json`.
+3. Sheet'te `import` sekmesine yapıştır, Apps Script'te `importLevels` çalıştır (README "3b" bölümü). İstemediğin adayların satırlarını ve sekmelerini sil; seçtiğinin `variant` sütununu gerekiyorsa `a` yap, Sheet'te düzelt.
+4. `npm run levels:pull`, sonra `npm run levels:check -- --difficulty` ve `npm run levels:cards`.
+
 ## Level kartları
 
 ```bash
@@ -306,6 +345,7 @@ Kural kodları: `door.unreachable` (kapı hiç açılamaz; HATA, araç 1 ile ç�
 | `npm run levels:to-sheet -- dosya.json` | Level dosyasını Sheet içe aktarma JSON'una çevirir (`levels/import.json`) |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
 | `npm run levels:difficulty` | Zorluk raporu: her level için en kısa çözüm, sıra grafiği, kapılar, simüle oyuncular, 11 özellik ve 0–10 zorluk indeksi. `levels/difficulty.md`, `levels/difficulty.json` ve `levels/charts/` yazar. Seçenekler: `-- --sim-runs 50` hızlı tur, `-- --no-sim`, `-- --calibrate` (gerçek medyan denemeyle ağırlık uyumu), `-- --write-weights` (uyarlanan ağırlıkları `levels/difficulty.weights.json`'a yazar; sonraki koşular onu kullanır) |
+| `npm run levels:generate -- --spec levels/specs/<ad>.json` | Brief'ten aday level üretir, çözücü ve simülasyonla eler; `levels/generated/` altına seçilen adaylar, huni özeti, kartlı Markdown ve SVG yazar. Sheet'e yazmaz |
 | `npm run levels:cards` | Level inceleme kartları: `levels/cards.md`, `levels/cards/*.svg`, zorluk eğrisi. Kapı açılamıyorsa 1 ile çıkar |
 | `npm run levels:check -- --difficulty` | Ek olarak en kısa çözümü (A*) bulur: hamle ve yer değiştirme sayısı, karar adımları, zorunlu hamle payı, en az ghost geçişi. Çıkış sırası grafiğini tarar: kaç farklı sıra mümkün, hangi blok hangisinden önce çıkmak zorunda, her bloğun en erken çıkışı. Kapıları (Ice Door, Shutter) bölge, arz ve borç olarak çözümler. Rapora "En kısa", "Karar adımı", "Sıra serbestliği" ve "Ölü uç" sütunları eklenir |
 | `npm run bench:engine` | Hızlı motorla her level'da düz arama yapar, saniyede işlenen durum sayısını yazar ve core ile hamle eşitliğini doğrular. `-- --core` ile core hızını da ölçer |
@@ -321,9 +361,10 @@ src/solver/    Açgözlü çözücü, en kısa çözüm (A*), çıkış sırası
 src/difficulty/ Metrikler, özellikler, zorluk indeksi, kalibrasyon, zorluk raporu.
 src/analysis/  Olay analizi: metrikler, veri kalite kontrolleri, istatistik, karşılaştırma, hamle kaydı, tahta SVG, rapor, grafikler.
 src/levels/    Level şeması, Sheet ayrıştırma, bölüm sözlüğü, anti-pattern kuralları, kartlar.
+src/generate/  Level üreticisi: brief, döşeme, yerleşim, ölçüm hunisi, arama, paralel işçi, çıktı.
 src/game/      Arayüz, giriş, süre, çizim.
 tests/         Birim testleri. tests/fixtures/ altında test level'ları.
-levels/        2. aşamadan itibaren levels.json ve rapor.
+levels/        levels.json, raporlar, kartlar; levels/specs/ brief dosyaları, levels/generated/ üretici çıktıları.
 tools/         2. aşamadan itibaren araçlar ve Apps Script.
 ```
 

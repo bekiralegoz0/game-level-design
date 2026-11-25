@@ -3,12 +3,12 @@
 import type { BlockDef, Cell, Color, ExitDef, ShutterDef, Side } from '../core/types';
 import { COLORS, validateLevel, type LevelRecord } from '../levels/schema';
 import { type Rng, pick, randInt } from '../sim/rng';
-import type { ResolvedSpec } from './spec';
+import { MAX_CELLS_PER_BLOCK, type ResolvedSpec } from './spec';
 import { tileFloor } from './tiling';
 
 export const PROVISIONAL_SEC_PER_BLOCK = 7;
 /** Birleştirilmiş blok en çok bu kadar hücre ve 3x3 kutu içinde, kutunun en az 2/3'ü dolu. */
-const MERGE_MAX_CELLS = 6;
+const MERGE_MAX_CELLS = MAX_CELLS_PER_BLOCK;
 const MERGE_MAX_BOX = 3;
 const MERGE_MIN_FILL = 2 / 3;
 const LETTER: Record<Color, string> = { red: 'r', blue: 'b', green: 'g', yellow: 'y', purple: 'p' };

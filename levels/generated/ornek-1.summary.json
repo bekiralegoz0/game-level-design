@@ -1,0 +1,67 @@
+{
+  "name": "ornek",
+  "seed": 1,
+  "generatedAt": "2026-11-25T22:22:12.507Z",
+  "candidates": 45,
+  "unique": 45,
+  "duplicates": 0,
+  "rounds": 1,
+  "funnel": {
+    "schema": {
+      "in": 45,
+      "out": 0
+    },
+    "solvable": {
+      "in": 45,
+      "out": 35
+    },
+    "optimal": {
+      "in": 10,
+      "out": 0
+    },
+    "locks": {
+      "in": 10,
+      "out": 0
+    },
+    "bands": {
+      "in": 10,
+      "out": 6
+    },
+    "sim": {
+      "in": 4,
+      "out": 0
+    },
+    "diversity": {
+      "in": 4,
+      "out": 1
+    }
+  },
+  "unverified": 0,
+  "kept": [
+    {
+      "variant": "d",
+      "fitness": 0.1105747610615619,
+      "index": 3.755747610615619,
+      "repositions": 2,
+      "openers": 1,
+      "simNoisy": 0.86
+    },
+    {
+      "variant": "e",
+      "fitness": 0.254568343578456,
+      "index": 1.5043165642154401,
+      "repositions": 0,
+      "openers": 2,
+      "simNoisy": 0.98
+    },
+    {
+      "variant": "f",
+      "fitness": 0.21668804114068427,
+      "index": 1.8831195885931573,
+      "repositions": 0,
+      "openers": 1,
+      "simNoisy": 0.98
+    }
+  ],
+  "elapsedMs": 3283
+}

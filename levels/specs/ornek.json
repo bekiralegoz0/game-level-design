@@ -1,0 +1,12 @@
+{
+  "name": "ornek",
+  "section": "normal",
+  "levelId": "L07",
+  "order": 7,
+  "blocks": [9, 12],
+  "colors": [2, 3],
+  "obstacles": { "ghost": [0, 1], "ice": [0, 1] },
+  "candidates": 40,
+  "keep": 3,
+  "rounds": 1
+}
