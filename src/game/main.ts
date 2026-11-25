@@ -16,8 +16,12 @@ function deviceLabel(): string {
 }
 
 if (params.get('design') === '1') {
-  const app = new GameApp();
-  new Designer(app, params.get('source'));
+  let designer: Designer;
+  const app = new GameApp({
+    onOutcome: (o, s) => designer.onOutcome(o, s),
+    onRestart: (s) => designer.onRestart(s),
+  });
+  designer = new Designer(app, params.get('source'));
 } else {
   const progress = new ProgressStore(localStorage);
   const isTest = params.get('test') === '1';

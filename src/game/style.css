@@ -225,6 +225,46 @@ body.test-mode .hud::after {
   color: var(--fg);
 }
 
+.designer-warnings {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.designer-warnings .ok {
+  color: #8fd9a8;
+}
+
+.designer-warnings div span {
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.designer-warnings .warn-error span {
+  color: #ff7b7b;
+}
+
+.designer-warnings .warn-warn span {
+  color: #ffc543;
+}
+
+.designer-warnings .warn-info span {
+  color: #9fc5f5;
+}
+
+.designer-warnings code {
+  opacity: 0.8;
+}
+
+.designer-live {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 .designer-errors {
   margin: 6px 0 0;
   white-space: pre-wrap;

@@ -1,10 +1,14 @@
 // Tasarımcı modu (?design=1): level'ları canlı olarak Sheet'ten okur, seçici ve brief gösterir,
 // çözücü sonucunu yazar. Olay kaydı yapmaz.
+import { attemptStats } from '../analysis/movelog';
+import { detectAntiPatterns, type Warning } from '../levels/antipatterns';
+import { findDifficulty } from '../levels/difficulty';
 import { parseLevels, type IndexRow, type SheetData } from '../levels/parse';
 import type { LevelRecord } from '../levels/schema';
 import type { OptimalResult } from '../solver/optimal';
-import type { GameApp } from './app';
+import { formatTime, type GameApp } from './app';
 import { bundledDifficulty, sheetUrl } from './levels';
+import type { Session } from './session';
 import type { SolverMessage } from './solver.worker';
 
 interface SheetPayload {
@@ -23,6 +27,9 @@ export class Designer {
   private readonly solverEl: HTMLElement;
   private readonly optimalEl: HTMLElement;
   private readonly difficultyEl: HTMLElement;
+  private readonly warningsEl: HTMLElement;
+  private readonly liveEl: HTMLElement;
+  private optimal: OptimalResult | null = null;
   private readonly errorsEl: HTMLElement;
   private readonly statusEl: HTMLElement;
   private readonly url: string | null;
@@ -35,6 +42,8 @@ export class Designer {
     this.solverEl = document.getElementById('design-solver')!;
     this.optimalEl = document.getElementById('design-optimal')!;
     this.difficultyEl = document.getElementById('design-difficulty')!;
+    this.warningsEl = document.getElementById('design-warnings')!;
+    this.liveEl = document.getElementById('design-live')!;
     this.errorsEl = document.getElementById('design-errors')!;
     this.statusEl = document.getElementById('design-status')!;
     this.panel.classList.remove('hidden');
@@ -96,17 +105,51 @@ export class Designer {
       .map(([k, v]) => `<div><span>${k}</span>${String(v)}</div>`)
       .join('');
     this.difficultyEl.textContent = difficultySummary(level);
+    this.renderWarnings(level);
+    this.liveEl.textContent = 'Canlı ölçüm: deneme bitince burada.';
     this.solve(level);
+  }
+
+  private renderWarnings(level: LevelRecord): void {
+    const difficulty = findDifficulty(bundledDifficulty(), level.levelId, level.variant);
+    const siblings = this.levels.filter((l) => l.levelId === level.levelId && l.variant !== level.variant);
+    const warnings = detectAntiPatterns(level, { difficulty, siblings });
+    this.warningsEl.innerHTML = warnings.length === 0 ? '<div class="ok">Uyarı yok.</div>' : warnings.map((w) => warningHtml(w)).join('');
+  }
+
+  /** Bir deneme bitince (kazanç ya da süre) canlı ölçümleri yazar ve sonuç ekranını gösterir. */
+  onOutcome(outcome: 'won' | 'lost', session: Session): void {
+    const level = this.levels.find((l) => `${l.levelId}/${l.variant}` === this.select.value);
+    if (level) this.liveEl.textContent = liveSummary(level, session, outcome, this.optimalMovesFor(level));
+    this.app.showOverlay({
+      title: outcome === 'won' ? 'Tamamlandı' : 'Süre bitti',
+      text: outcome === 'won' ? `${session.state.moves} hamle, ${formatTime(this.app.frozenRemainingMs)} kaldı.` : 'Tahtayı tekrar dene.',
+      buttons: [{ label: outcome === 'won' ? 'Tekrar oyna' : 'Yeniden dene', onClick: () => this.app.restart() }],
+    });
+  }
+
+  /** Yarıda yeniden başlatma: o ana kadarki hamleler. */
+  onRestart(session: Session): void {
+    if (!session.started) return;
+    const level = this.levels.find((l) => `${l.levelId}/${l.variant}` === this.select.value);
+    if (level) this.liveEl.textContent = liveSummary(level, session, 'restart', this.optimalMovesFor(level));
+  }
+
+  private optimalMovesFor(level: LevelRecord): number | null {
+    if (this.optimal && this.optimal.status === 'solved') return this.optimal.moves;
+    return findDifficulty(bundledDifficulty(), level.levelId, level.variant)?.metrics?.optimalMoves ?? null;
   }
 
   private solve(level: LevelRecord): void {
     this.worker?.terminate();
     this.solverEl.textContent = 'Çözücü çalışıyor…';
     this.optimalEl.textContent = '';
+    this.optimal = null;
     this.worker = new Worker(new URL('./solver.worker.ts', import.meta.url), { type: 'module' });
     this.worker.onmessage = (e: MessageEvent<SolverMessage>) => {
       const msg = e.data;
       if (msg.kind === 'optimal') {
+        this.optimal = msg.result;
         this.optimalEl.textContent = optimalSummary(msg.result);
         return;
       }
@@ -161,5 +204,28 @@ export function difficultySummary(level: LevelRecord): string {
     .join(', ');
   const target = level.brief?.targetMedianAttempts;
   return `Zorluk indeksi ${entry.index.toFixed(1)} / 10${target !== undefined ? ` (hedef medyan deneme ${target})` : ''}; en büyük katkılar ${top}${stale}.`;
+}
+
+const esc = (t: string): string => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const SEV_LABEL: Record<Warning['severity'], string> = { error: 'HATA', warn: 'uyarı', info: 'bilgi' };
+
+export function warningHtml(w: Warning): string {
+  return `<div class="warn-${w.severity}"><span>${SEV_LABEL[w.severity]}</span> <code>${esc(w.code)}</code> ${esc(w.message)}</div>`;
+}
+
+/** Deneme sonu tek satırlık canlı özet: hamle / en kısa, boşa hamle, ilk çıkış, en uzun bekleme. */
+export function liveSummary(level: LevelRecord, session: Session, outcome: 'won' | 'lost' | 'restart', optimalMoves: number | null): string {
+  const duration = outcome === 'lost' ? level.timeLimitSec * 1000 : null;
+  const s = attemptStats(level, session.moveLog, optimalMoves, duration);
+  const head = outcome === 'won' ? 'Kazanıldı' : outcome === 'lost' ? 'Süre bitti' : 'Yarıda bırakıldı';
+  const parts = [
+    `${s.moves} hamle (${s.repositions} yer değiştirme, ${s.exits} çıkış)${s.ratio !== null ? `, en kısanın ${s.ratio.toFixed(2)} katı` : ''}`,
+    `boşa hamle ${s.wasted.ratio === null ? '–' : `${Math.round(s.wasted.ratio * 100)}%`} (${s.wasted.noop} yerinde, ${s.wasted.away} uzaklaşma, ${s.wasted.back} geri)`,
+    `ilk çıkış ${s.timeToFirstExitMs === null ? '–' : `${(s.timeToFirstExitMs / 1000).toFixed(1)} s`}`,
+    `en uzun bekleme ${s.longestWaitMs === null ? '–' : `${(s.longestWaitMs / 1000).toFixed(1)} s${s.longestWaitAt ? ` (${s.longestWaitAt})` : ''}`}`,
+  ];
+  if (s.ghostPasses > 0) parts.push(`ghost geçişi ${s.ghostPasses}`);
+  if (session.moveLogDropped > 0) parts.push(`${session.moveLogDropped} giriş düştü`);
+  return `${head}: ${parts.join('; ')}.`;
 }
 
