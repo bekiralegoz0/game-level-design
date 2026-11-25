@@ -116,7 +116,8 @@ export function renderCandidatesMarkdown(records: LevelRecord[], difficulty: Dif
   L.push('| Aşama | Giren | Elenen | Geçen |', '|---|---|---|---|');
   for (const [stage, c] of Object.entries(summary.funnel)) L.push(`| ${STAGE_LABELS[stage] ?? stage} | ${c.in} | ${c.out} | ${c.in - c.out} |`);
   L.push('', 'Seçilen adaylar fitness artan sırada; "uygunluk" bant ortasına uzaklıktır (0 en iyi). Seçtiğin adayı Sheet\'e almak için README "Level üretici" bölümü.', '');
-  const cards = buildCards({ levels: records, difficulty, real: null, heat: null });
+  // Adaylar birbirinin A/B varyantı değildir: her biri tek başına kartlanır, kardeş karşılaştırması (variant.diff) yapılmaz.
+  const cards = records.flatMap((r) => buildCards({ levels: [r], difficulty, real: null, heat: null }));
   L.push(renderCardsMarkdown(cards, { generatedAt: summary.generatedAt, svgDir, curveFile: null }).replace(/^# Level kartları\n\n[^\n]*\n\n[^\n]*\n\n/, ''));
   const svgs = cards.map((c) => ({ name: `${c.fileBase}.svg`, svg: c.svg }));
   return { markdown: L.join('\n'), svgs };

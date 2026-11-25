@@ -34,5 +34,7 @@ describe('output', () => {
     expect(markdown).toContain('| Aşama |');
     expect(markdown).toContain('## 7. L07 a v1');
     expect(svgs.length).toBe(records.length);
+    // Adaylar birbirinin A/B varyantı değil; kardeş karşılaştırma uyarısı çıkmamalı.
+    expect(markdown).not.toContain('variant.diff');
   }, 30_000);
 });
