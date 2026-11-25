@@ -58,6 +58,8 @@ export interface RunOptions {
   trace?: boolean;
   /** Koşu kayıtlarını özete ekle. */
   keepRecords?: boolean;
+  /** runAllAgents için ajan listesi; varsayılan AGENTS. */
+  agents?: Agent[];
 }
 
 export function median(values: number[]): number | null {
@@ -184,5 +186,5 @@ export function runAgent(level: LevelDef, agent: Agent, options: RunOptions = {}
 
 export function runAllAgents(level: LevelDef, options: RunOptions = {}): SimSummary[] {
   const engine = options.engine ?? fastSimEngine(level);
-  return AGENTS.map((a) => runAgent(level, a, { ...options, engine }));
+  return (options.agents ?? AGENTS).map((a) => runAgent(level, a, { ...options, engine }));
 }

@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+import { bandDistance, evaluateCandidate } from '../../src/generate/evaluate';
+import { parseSpec } from '../../src/generate/spec';
+import { board, exit } from '../helpers';
+
+const easy = { ...board(['AB.', '...'], { A: 'red', B: 'blue' }, { exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'right', 2, 0)], timeLimitSec: 14 }), brief: {} };
+// İki bloklu tahtanın indeksi normal bandının (1.5–4) altında kalır; test bant dışı kalmamak için indeks bandını açar.
+const spec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 6, height: 8, targets: { repositions: [0, 0], indexBand: [0, 10] } }).spec!;
+
+describe('evaluateCandidate', () => {
+  it('bandDistance', () => {
+    expect(bandDistance(2, [1, 3])).toBe(0);
+    expect(bandDistance(5, [1, 3])).toBe(1);
+    expect(bandDistance(null, [1, 3])).toBe(1);
+  });
+  it('kolay tahta kept, süre en kısadan türetilir', () => {
+    const e = evaluateCandidate(easy, spec, { simRuns: 20 });
+    expect(e.stage).toBe('kept');
+    expect(e.fitness).not.toBeNull();
+    expect(e.level.timeLimitSec).toBeGreaterThanOrEqual(8);
+    expect(e.level.timeLimitSec).toBeLessThanOrEqual(20);
+    expect(e.entry!.metrics!.simPass['noisy25']).toBeDefined();
+    expect(Object.keys(e.entry!.metrics!.simPass).length).toBe(2);
+  });
+  it('bant dışı: yer değiştirme bandı [3, 4] eler ve nedeni yazar', () => {
+    const s2 = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, targets: { repositions: [3, 4], indexBand: [0, 10] } }).spec!;
+    const e = evaluateCandidate(easy, s2, { simRuns: 10 });
+    expect(e.stage).toBe('bands');
+    expect(e.reasons.some((r) => r.includes('yer değiştirme'))).toBe(true);
+  });
+  it('bütçe aşımı optimal aşamasında, unverified işaretli', () => {
+    const e = evaluateCandidate(easy, spec, { maxStates: 1, simRuns: 10 });
+    expect(e.stage).toBe('optimal');
+    expect(e.unverified).toBe(true);
+  });
+  it('şema hatası schema aşamasında', () => {
+    const e = evaluateCandidate({ ...easy, blocks: [{ id: 'A', color: 'red', cells: [] }] }, spec);
+    expect(e.stage).toBe('schema');
+    expect(e.entry).toBeNull();
+  });
+});

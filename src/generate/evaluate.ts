@@ -1,0 +1,102 @@
+// Aday ölçümü ve eleme hunisi: şema → çözülebilir → en kısa çözüm → kilit → bantlar → simülasyon.
+// Süre en kısa çözümden türetilir (bölüm süre bandının ortası × tahmini en kısa süre, blok başına 4–10 s içinde).
+import { estimateOptimalSeconds } from '../difficulty/metrics';
+import { analyzeDifficulty, type DifficultyEntry } from '../difficulty/pipeline';
+import { validateLevel, type LevelRecord } from '../levels/schema';
+import { lookahead, noisyGreedy } from '../sim/agents';
+import type { OptimalResult } from '../solver/optimal';
+import type { Range, ResolvedSpec } from './spec';
+
+export const FUNNEL_STAGES = ['schema', 'solvable', 'optimal', 'locks', 'bands', 'sim', 'diversity'] as const;
+export type Stage = (typeof FUNNEL_STAGES)[number];
+
+export interface Evaluation {
+  /** Süre güncellenmiş kopya. */
+  level: LevelRecord;
+  /** Şema aşamasında elendiyse null. */
+  entry: DifficultyEntry | null;
+  /** Elendiği aşama; 'kept' = simülasyona kadar geçti (çeşitlilik seçimi aramada). */
+  stage: Stage | 'kept';
+  reasons: string[];
+  /** Bantlara toplam uzaklık + bant içi sıralama; kept dışında null. */
+  fitness: number | null;
+  unverified: boolean;
+}
+
+export interface EvaluateOptions {
+  maxStates?: number;
+  timeLimitMs?: number;
+  simRuns?: number;
+  now?: () => number;
+}
+
+export const DEFAULT_EVALUATE: Required<Omit<EvaluateOptions, 'now'>> = { maxStates: 200_000, timeLimitMs: 2_000, simRuns: 50 };
+/** Simülasyonda noisy25 anahtarı (Agent.name). */
+export const SIM_AGENT = 'noisy25';
+const MIN_SEC_PER_BLOCK = 4;
+const MAX_SEC_PER_BLOCK = 10;
+
+const mid = ([a, b]: Range): number => (a + b) / 2;
+
+/** timeLimitSec = round(mid(timeBand) × tahmini en kısa süre), [4·N, 10·N] içine kırpılır. */
+export function timeLimitFor(spec: ResolvedSpec): (level: LevelRecord, optimal: OptimalResult) => number {
+  return (level, optimal) => {
+    const est = estimateOptimalSeconds(level, optimal);
+    const n = level.blocks.length;
+    if (est === null) return level.timeLimitSec;
+    const t = Math.round(mid(spec.targets.timeBand) * est);
+    return Math.min(MAX_SEC_PER_BLOCK * n, Math.max(MIN_SEC_PER_BLOCK * n, t));
+  };
+}
+
+/** Bant içinde 0; dışında uzaklık / bant genişliği (en az 1); null → 1. */
+export function bandDistance(value: number | null | undefined, band: Range): number {
+  if (value === null || value === undefined || !Number.isFinite(value)) return 1;
+  const [a, b] = band;
+  if (value >= a && value <= b) return 0;
+  return (value < a ? a - value : value - b) / Math.max(1, b - a);
+}
+
+const fmt = (v: number | null | undefined): string => (v === null || v === undefined ? '–' : Number.isInteger(v) ? String(v) : v.toFixed(2));
+
+export function evaluateCandidate(level: LevelRecord, spec: ResolvedSpec, opts: EvaluateOptions = {}): Evaluation {
+  const v = validateLevel(level);
+  if (v.errors.length > 0) return { level, entry: null, stage: 'schema', reasons: v.errors.slice(0, 3), fitness: null, unverified: false };
+  const entry = analyzeDifficulty(level, {
+    maxStates: opts.maxStates ?? DEFAULT_EVALUATE.maxStates,
+    scanMaxStates: opts.maxStates ?? DEFAULT_EVALUATE.maxStates,
+    timeLimitMs: opts.timeLimitMs ?? DEFAULT_EVALUATE.timeLimitMs,
+    simRuns: opts.simRuns ?? DEFAULT_EVALUATE.simRuns,
+    agents: [noisyGreedy(0.25), lookahead(2)],
+    timeLimitFor: timeLimitFor(spec),
+    ...(opts.now ? { now: opts.now } : {}),
+  });
+  const timed: LevelRecord = { ...level, timeLimitSec: entry.timeLimitSec };
+  const base = { level: timed, entry, fitness: null, unverified: false };
+  const flags = entry.flags;
+  if (flags.includes('çözümsüz') || flags.some((f) => f.startsWith('HATALI') && f !== 'HATALI: kilit')) return { ...base, stage: 'solvable', reasons: flags.slice() };
+  if (flags.includes('doğrulanamadı')) return { ...base, stage: 'optimal', reasons: ['en kısa çözüm bütçede doğrulanamadı'], unverified: true };
+  if (flags.includes('HATALI: kilit') || flags.includes('açılamayan kapı')) return { ...base, stage: 'locks', reasons: flags.filter((f) => f === 'HATALI: kilit' || f === 'açılamayan kapı') };
+  const m = entry.metrics;
+  if (!m) return { ...base, stage: 'solvable', reasons: ['metrik yok'] };
+  const t = spec.targets;
+  const reasons: string[] = [];
+  let distance = 0;
+  const add = (d: number, text: string): void => {
+    if (d > 0) {
+      distance += d;
+      reasons.push(text);
+    }
+  };
+  add(bandDistance(m.repositions, t.repositions), `yer değiştirme ${fmt(m.repositions)}, bant [${t.repositions.join(', ')}]`);
+  if (t.openersMax !== null) add(Math.max(0, m.openers - t.openersMax), `açıcı ${m.openers}, en çok ${t.openersMax}`);
+  if (t.ghostRequired !== null) add(m.ghostRequired === t.ghostRequired ? 0 : 1, `ghost zorunlu ${m.ghostRequired === null ? 'bilinmiyor' : m.ghostRequired ? 'evet' : 'hayır'}, istenen ${t.ghostRequired ? 'evet' : 'hayır'}`);
+  add(bandDistance(m.timeBudgetRatio, t.timeBand), `süre oranı ${fmt(m.timeBudgetRatio)}, bant [${t.timeBand.join(', ')}]`);
+  add(bandDistance(entry.index, t.indexBand), `indeks ${fmt(entry.index)}, bant [${t.indexBand.join(', ')}]`);
+  if (distance > 0) return { ...base, stage: 'bands', reasons };
+  const pass = m.simPass[SIM_AGENT] ?? null;
+  const simDist = bandDistance(pass, t.simNoisyPass);
+  if (simDist > 0) return { ...base, stage: 'sim', reasons: [`dalgın geçme ${fmt(pass)}, bant [${t.simNoisyPass.join(', ')}]`] };
+  const fitness = Math.abs(mid(t.simNoisyPass) - (pass ?? 0)) + Math.abs(mid(t.indexBand) - (entry.index ?? 0)) / 10;
+  return { ...base, stage: 'kept', reasons: [], fitness };
+}

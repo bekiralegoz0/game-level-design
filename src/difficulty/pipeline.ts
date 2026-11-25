@@ -2,6 +2,7 @@
 // metrikler → özellikler → indeks. Araç (levels:difficulty) ve testler bunu kullanır.
 import type { RealLevelStats } from '../analysis/csv';
 import type { Brief, LevelRecord } from '../levels/schema';
+import type { Agent } from '../sim/agents';
 import { runAllAgents, type SimSummary } from '../sim/run';
 import { DEFAULT_TIME_MODEL, type TimeModel } from '../sim/timeModel';
 import { gateStructure, type GateReport } from '../solver/gates';
@@ -61,6 +62,8 @@ export interface PipelineOptions {
   now?: () => number;
   /** Üretici: süre en kısa çözümden türetilir; yalnız 'solved' durumunda çağrılır, sonuç sims ve metriklere uygulanır. */
   timeLimitFor?: (level: LevelRecord, optimal: OptimalResult) => number;
+  /** Simülasyon ajanları; varsayılan AGENTS (src/sim/agents.ts). */
+  agents?: Agent[];
 }
 
 export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions = {}): DifficultyEntry {
@@ -110,7 +113,7 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
   if (options.timeLimitFor && optimal.status === 'solved') level = { ...level, timeLimitSec: options.timeLimitFor(level, optimal) };
   const t3 = now();
   const simRuns = options.sim === false ? 0 : (options.simRuns ?? 200);
-  const sims = simRuns > 0 && optimal.status !== 'invalid' ? runAllAgents(level, { runs: simRuns, seed: options.seed ?? 1, optimalMoves: optimal.moves, timeModel: options.timeModel }) : null;
+  const sims = simRuns > 0 && optimal.status !== 'invalid' ? runAllAgents(level, { runs: simRuns, seed: options.seed ?? 1, optimalMoves: optimal.moves, timeModel: options.timeModel, agents: options.agents }) : null;
   const simMs = now() - t3;
   const metrics = computeLevelMetrics(level, { greedy, optimal, orders, gates, sims, timeModel: options.timeModel ?? DEFAULT_TIME_MODEL });
   const features = featurize(metrics);
