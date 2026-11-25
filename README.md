@@ -184,7 +184,7 @@ Hamle kaydı Sheet'e üç yeni sütunla gider. `tools/sheets/Code.gs` içeriğin
 npm run deploy
 ```
 
-Sırayla `levels:check`, tip kontrolü ve testler, derleme çalışır; `levels/` altındaki değişiklikler commit'lenir ve `main` dalı GitHub'a gönderilir. Yayını Netlify yapar (1–2 dakika). Kod değişikliği commit'lenmemişse komut durur.
+Sırayla `levels:check -- --difficulty`, tip kontrolü ve testler, derleme çalışır; `levels/` altındaki değişiklikler commit'lenir ve `main` dalı GitHub'a gönderilir. Yayını Netlify yapar (1–2 dakika). Kod değişikliği commit'lenmemişse komut durur.
 
 ## Analiz
 
