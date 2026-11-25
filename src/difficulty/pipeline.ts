@@ -44,6 +44,8 @@ export interface DifficultyEntry {
   gates: GateReport | null;
   sims: SimSummary[] | null;
   engine: EngineInfo | null;
+  /** Ölçümde kullanılan süre (timeLimitFor verilmişse türetilmiş değer). */
+  timeLimitSec: number;
 }
 
 export interface PipelineOptions {
@@ -57,9 +59,12 @@ export interface PipelineOptions {
   orderMaxRepos?: number;
   timeModel?: TimeModel;
   now?: () => number;
+  /** Üretici: süre en kısa çözümden türetilir; yalnız 'solved' durumunda çağrılır, sonuç sims ve metriklere uygulanır. */
+  timeLimitFor?: (level: LevelRecord, optimal: OptimalResult) => number;
 }
 
-export function analyzeDifficulty(level: LevelRecord, options: PipelineOptions = {}): DifficultyEntry {
+export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions = {}): DifficultyEntry {
+  let level = input;
   const now = options.now ?? Date.now;
   const weights = options.weights ?? DEFAULT_WEIGHTS;
   const base: DifficultyEntry = {
@@ -79,6 +84,7 @@ export function analyzeDifficulty(level: LevelRecord, options: PipelineOptions =
     gates: null,
     sims: null,
     engine: null,
+    timeLimitSec: level.timeLimitSec,
   };
   const greedy: SolveResult = solveLevel(level, { maxStates: 300_000, timeLimitMs: 20_000, now });
   if (greedy.status === 'invalid') return { ...base, flags: [`HATALI: ${greedy.error ?? ''}`] };
@@ -101,6 +107,7 @@ export function analyzeDifficulty(level: LevelRecord, options: PipelineOptions =
   }
   const ordersMs = now() - t2;
   const gates = orders ? gateStructure(level, orders) : null;
+  if (options.timeLimitFor && optimal.status === 'solved') level = { ...level, timeLimitSec: options.timeLimitFor(level, optimal) };
   const t3 = now();
   const simRuns = options.sim === false ? 0 : (options.simRuns ?? 200);
   const sims = simRuns > 0 && optimal.status !== 'invalid' ? runAllAgents(level, { runs: simRuns, seed: options.seed ?? 1, optimalMoves: optimal.moves, timeModel: options.timeModel }) : null;
@@ -126,6 +133,7 @@ export function analyzeDifficulty(level: LevelRecord, options: PipelineOptions =
     path: optimal.path,
     gates,
     sims,
+    timeLimitSec: level.timeLimitSec,
     engine: {
       greedyStatus: greedy.status,
       optimalStatus: optimal.status,

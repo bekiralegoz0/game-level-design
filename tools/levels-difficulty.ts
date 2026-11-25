@@ -67,6 +67,7 @@ for (const rec of records) {
       version: Number(o.version ?? 0),
       order: Number(o.order ?? 0),
       status: String(o.status ?? ''),
+      timeLimitSec: Number(o.timeLimitSec ?? 0),
       brief: null,
       index: null,
       contributions: null,

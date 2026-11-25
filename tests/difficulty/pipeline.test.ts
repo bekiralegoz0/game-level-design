@@ -78,3 +78,14 @@ describe('zorluk hattı', () => {
     expect(clamp01(Number.NaN)).toBe(0);
   });
 });
+
+describe('timeLimitFor kancası', () => {
+  it('süreyi değiştirir ve girişe yazar', () => {
+    const level = board(['AB.', '...'], { A: 'red', B: 'blue' }, { exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'right', 2, 0)], timeLimitSec: 99 });
+    const e = analyzeDifficulty({ ...level, brief: {} }, { sim: false, timeLimitFor: () => 12 });
+    expect(e.timeLimitSec).toBe(12);
+    expect(e.metrics!.timeLimitSec).toBe(12);
+    const e2 = analyzeDifficulty({ ...level, brief: {} }, { sim: false });
+    expect(e2.timeLimitSec).toBe(99);
+  });
+});
