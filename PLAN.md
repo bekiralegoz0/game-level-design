@@ -184,3 +184,7 @@ Asla çıkarma: dokunmatik kontrol kalitesi, Ghost Block, olay kaydı, olaylarda
 ## 11. Kapsam dışı
 
 Booster, can sistemi, mağaza, reklam, ses, hesap ve giriş, level üretici, otomatik oynayan bot, diğer Block Out engelleri.
+
+## 6. tur: üretici ve yeni engeller
+
+Tasarım dokümanı `docs/superpowers/specs/2026-11-26-ghost-uretici-pdf-design.md`: level üreticisi, sayaçlı Ghost, Arrow Block, Lock & Key, Sabit blok ve sunum PDF'i. Uygulama planları `docs/superpowers/plans/` altındadır; her plan kendi bitti ölçütleriyle gelir.

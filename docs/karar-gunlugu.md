@@ -105,3 +105,10 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **En kısa çözüm kaynağı:** worker'ın o levelde bulduğu sonuç varsa o, yoksa gömülü rapor. Olay kaydı bu modda hâlâ yok.
 - **Plan tamamlandı:** D1–D5 ve V1–V4 bitti. Kalan iş proje sahibinde: Apps Script yeni sürüm, yayın, Sheet'te brief hedefleri, L11–L16 taslakları; veri gelince `analyze` → `levels:difficulty -- --calibrate` → `levels:cards`.
 
+
+### 2026-11-26 — Birlikte tasarım, üretici ve Ghost kararı
+
+- **Neden:** Ghost bugünkü tanımıyla kısıt kaldıran bir öğe (bloklar içinden geçer, hiçbir şey engellenmez). Ölçüm: Ghost olan 6 level'ın hiçbirinde en kısa çözüm yer değiştirme istemiyor; dalgın simüle oyuncu L06 (%86) dışında hepsini %100 geçiyor; L07 a/b'de Ghost zorunlu değil. Gecko Out'taki Hollow Gecko aynı mekaniği geç ve kombinasyonla veriyor. Ghost tek başına değil, sonradan kısıt ekleyen varyantı (sayaçlı Ghost) ve kombinasyon engelleriyle zorlaşır.
+- **Üç karar (proje sahibi):** kilitleyen öğeler (sayaçlı Ghost, tek yönlü Arrow) yanlış sırada kilitleyebilir, kilit payı bantlı (Normal 0, Hard ≤ %30, Super Hard ≤ %60), kilitlenen oyuncu yeniden başlatır; Arrow Block tek yönlü; 16 level tablosu tasarım dokümanı §9'daki gibi.
+- **Kural değişiklikleri:** CLAUDE.md 3. kural "level tasarımında son söz proje sahibinindir" (araçlar aday üretir, o seçer); 8. kuraldan "level üretici" çıktı; RULES.md §11'den Arrow ve Lock & Key çıktı, planlanan engeller motora girdikçe bölüm alır.
+- **Üretici sınırı:** `npm run levels:generate` yalnız `levels/generated/` altına yazar; `levels/levels.json` ve Sheet'e yalnız proje sahibi seçtiğini alır (`levels:to-sheet` → `importLevels` → `levels:pull`).

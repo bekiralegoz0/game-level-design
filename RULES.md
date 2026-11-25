@@ -86,7 +86,7 @@ Kural motoru yalnızca bu dosyaya göre yazılır. Tüm maddeler proje sahibi ta
 
 ## 11. Bu prototipte olmayacaklar
 
-Booster, can sistemi, mağaza, reklam, ses, diğer Block Out engelleri (Gem, Layer, Generator, Arrow, Lift, Lock & Key, Star, Connected, Hay).
+Booster, can sistemi, mağaza, reklam, ses, diğer Block Out engelleri (Gem, Layer, Generator, Lift, Star, Connected, Hay). Tasarım dokümanında planlanan engeller (sayaçlı Ghost, Arrow Block, Lock & Key, Sabit blok; yedek Bomb) motora girdikçe bu dosyaya kendi bölümleriyle eklenir; eklenene kadar motorda yoktur.
 
 ## 12. Netleştirmeler
 
