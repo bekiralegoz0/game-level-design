@@ -2,15 +2,10 @@
 import { exitCells, exitRemaining, sideDelta } from '../core/exits';
 import { isBlockHidden, isShutterOpen, shutterRemaining } from '../core/shutter';
 import type { BlockState, Color, ExitDef, GameState, LevelDef, ShutterDef } from '../core/types';
+import { COLORS } from './palette';
 import type { ExitEvent, Session } from './session';
 
-export const COLORS: Record<Color, string> = {
-  red: '#ff5f6d',
-  blue: '#4f8dff',
-  green: '#3fd08f',
-  yellow: '#ffc543',
-  purple: '#aa6cff',
-};
+export { COLORS };
 
 const TRAY = '#2a2f4a';
 const TRAY_EDGE = '#3a4066';

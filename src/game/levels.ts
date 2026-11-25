@@ -1,5 +1,6 @@
 // Level kaynakları: derlemeye gömülü levels.json, yoksa 1. aşama fixture'ı; Sheet adresi.
 import type { LevelDef } from '../core/types';
+import type { DifficultyFile } from '../levels/difficulty';
 import type { LevelRecord } from '../levels/schema';
 import fixture from '../../tests/fixtures/phase1-ice-door.json';
 
@@ -7,20 +8,8 @@ const bundled = import.meta.glob('../../levels/levels.json', { eager: true, impo
 const source = import.meta.glob('../../levels/source.json', { eager: true, import: 'default' }) as Record<string, { url?: string }>;
 const difficulty = import.meta.glob('../../levels/difficulty.json', { eager: true, import: 'default' }) as Record<string, DifficultyJson>;
 
-/** levels/difficulty.json'un tasarımcı modunda kullanılan kısmı. */
-export interface DifficultyJson {
-  generatedAt: string;
-  weightsSource: string;
-  levels: {
-    levelId: string;
-    variant: string;
-    version: number;
-    index: number | null;
-    flags: string[];
-    contributions: Record<string, number> | null;
-    metrics: { optimalMoves: number | null; repositions: number | null; decisionSteps: number; simPass: Record<string, number> } | null;
-  }[];
-}
+/** levels/difficulty.json biçimi; tek tanım src/levels/difficulty.ts. */
+export type DifficultyJson = DifficultyFile;
 
 export function bundledDifficulty(): DifficultyJson | null {
   return Object.values(difficulty)[0] ?? null;
