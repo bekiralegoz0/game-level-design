@@ -99,3 +99,9 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **Süs blok sezgisi kaba:** "açılışta çıkabilen ve hiçbir bloğun çıkış şeridinde değil" tanımı yalnız eksen hizalı şeritlere bakar; L10'da beş aday veriyor. Bilgi düzeyinde kalır; gerçek veri (dokunuş ısısı) gelince gözden geçirilecek.
 - **İlk koşu (12 kart, 0 hata, 6 uyarı):** L07 a ve b'de `ghost.unpinned` (hayalet gerekmiyor), L07 b ve L10'da açıcı fazlalığı, L08'de 4 açıcı (hard için 3), L06 süre oranı 4.4×. Kararlar proje sahibinde.
 
+### 2026-11-25 — Tasarımcı modu kancaları
+
+- **Ne:** `?design=1` panelinde iki satır daha: anti-pattern uyarıları (kartlarla aynı kurallar, gömülü `difficulty.json` ve Sheet'teki kardeş varyantlarla) ve deneme sonu canlı ölçüm (`attemptStats`: hamle / en kısa, boşa hamle dökümü, ilk çıkış, en uzun bekleme ve yeri, ghost geçişi). ↻ ile yarıda kesilen deneme de özetlenir.
+- **En kısa çözüm kaynağı:** worker'ın o levelde bulduğu sonuç varsa o, yoksa gömülü rapor. Olay kaydı bu modda hâlâ yok.
+- **Plan tamamlandı:** D1–D5 ve V1–V4 bitti. Kalan iş proje sahibinde: Apps Script yeni sürüm, yayın, Sheet'te brief hedefleri, L11–L16 taslakları; veri gelince `analyze` → `levels:difficulty -- --calibrate` → `levels:cards`.
+

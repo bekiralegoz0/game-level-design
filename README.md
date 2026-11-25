@@ -131,6 +131,12 @@ Komut `levels/import.json` yazar (draft-1 dosyalarında önce çözücü sonucun
 
 Oyunu `?design=1` ile aç (yerelde `http://localhost:5173/?design=1`, yayında `.../?design=1`). Sayfa level'ları doğrudan Sheet'ten okur, üstte level seçici ve brief alanları, altında çözücü sonucu ve bir satır sonra en kısa çözüm (hamle, yer değiştirme, karar adımı, zorunlu hamle payı, en az ghost geçişi, çıkış sırası sayısı) görünür; en kısa çözüm için 5 saniyelik bütçe vardır, aşılırsa "doğrulanamadı" yazar. Hatalı çizim varsa hücre adresiyle listelenir (örn. `L07b!C4: 'x9' bilinmeyen kod`). Sheet'i değiştirdikten sonra **Yenile**'ye bas. Bu modda olay kaydı yapılmaz.
 
+Panelde ayrıca üç satır daha vardır:
+
+- **Zorluk indeksi** (`levels/difficulty.json` gömülü; level sürümü rapordan yeniyse "eski veri" notu).
+- **Uyarılar**: level kartlarındaki anti-pattern kuralları (kapı, hayalet, açıcı, süre bütçesi, varyant farkı, brief) canlı level üzerinde; "Uyarı yok." temiz demektir. Kurallar `README` "Level kartları" bölümünde.
+- **Canlı ölçüm**: tahtada bir deneme oynayıp bitirince (ya da ↻ ile yarıda kesince) hamle sayısı ve en kısa çözüme oranı, boşa hamle payı (yerinde bırakma, uzaklaşma, geri dönüş), ilk çıkışa kadar süre, en uzun bekleme ve hangi bloğu bıraktıktan sonra olduğu yazılır. Kendi oynayışını çözücüyle karşılaştırmak için.
+
 ### 5. Level'ları projeye çek
 
 ```bash
