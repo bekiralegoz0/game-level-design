@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-24T10:54:10.996Z",
+  "generatedAt": "2026-11-25T21:36:01.571Z",
   "subset": "real",
-  "rows": 78,
-  "events": 76,
-  "analyzed": 40,
+  "rows": 107,
+  "events": 102,
+  "analyzed": 46,
   "findings": [
     {
       "name": "schema.required",
       "title": "Zorunlu alanlar",
       "severity": "error",
       "count": 0,
-      "total": 40,
+      "total": 46,
       "examples": []
     },
     {
@@ -18,7 +18,7 @@
       "title": "Sabit değer alanları",
       "severity": "error",
       "count": 0,
-      "total": 78,
+      "total": 107,
       "examples": []
     },
     {
@@ -45,9 +45,9 @@
       "title": "Olay şeması sürümü",
       "severity": "error",
       "count": 0,
-      "total": 40,
+      "total": 46,
       "examples": [],
-      "note": "40 satırda sürüm yok, v1 sayıldı."
+      "note": "46 satırda sürüm yok, v1 sayıldı."
     },
     {
       "name": "movelog.consistency",
@@ -79,8 +79,8 @@
       "name": "orphan.levelStart",
       "title": "Bitişi olmayan başlangıç",
       "severity": "info",
-      "count": 9,
-      "total": 19,
+      "count": 12,
+      "total": 22,
       "examples": [
         "8bdd8b9c L75a#2 ts=1795374860627 (level_end yok)",
         "8bdd8b9c L75a#2 ts=1795374934041 (level_end yok)",
@@ -95,24 +95,24 @@
       "title": "session_start olmayan oturum",
       "severity": "info",
       "count": 0,
-      "total": 14,
+      "total": 17,
       "examples": []
     },
     {
       "name": "dedupe.rate",
       "title": "Yinelenen satır oranı",
       "severity": "info",
-      "count": 2,
-      "total": 78,
+      "count": 5,
+      "total": 107,
       "examples": [],
-      "note": "%2.6; %5 üstü yeniden gönderim sorunu demektir."
+      "note": "%4.7; %5 üstü yeniden gönderim sorunu demektir."
     },
     {
       "name": "levels.unknown",
       "title": "levels.json ve history'de olmayan level",
       "severity": "error",
       "count": 0,
-      "total": 26,
+      "total": 29,
       "examples": []
     },
     {
@@ -128,7 +128,7 @@
       "title": "Zaman damgaları makul",
       "severity": "warn",
       "count": 0,
-      "total": 40,
+      "total": 46,
       "examples": []
     },
     {
@@ -136,18 +136,19 @@
       "title": "Gönderim gecikmesi",
       "severity": "info",
       "count": 0,
-      "total": 40,
+      "total": 46,
       "examples": [],
-      "note": "medyan 3 s, %95 10 s; 1 günden geç gelen satır sayısı."
+      "note": "medyan 3 s, %95 9 s; 1 günden geç gelen satır sayısı."
     },
     {
       "name": "test.leakage",
       "title": "Hem test hem gerçek oyuncu",
       "severity": "error",
-      "count": 1,
+      "count": 2,
       "total": 6,
       "examples": [
-        "a54ebbf2 ts=1795279399495"
+        "a54ebbf2 ts=1795279399495",
+        "8bdd8b9c ts=1795280637154"
       ]
     },
     {
@@ -155,17 +156,17 @@
       "title": "Geliştirme derlemesinden gerçek satır",
       "severity": "warn",
       "count": 0,
-      "total": 40,
+      "total": 46,
       "examples": []
     },
     {
       "name": "build.mix",
       "title": "Derleme dağılımı",
       "severity": "info",
-      "count": 7,
-      "total": 76,
+      "count": 9,
+      "total": 102,
       "examples": [],
-      "note": "3506acf-2026-11-24: 8 satır, 2026-11-24 – 2026-11-24; 4bf8120-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 19ffff4-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 9936701-2026-11-22: 29 satır, 2026-11-22 – 2026-11-22; 9936701-2026-11-21: 13 satır, 2026-11-21 – 2026-11-22; 31797f6-2026-11-21: 14 satır, 2026-11-21 – 2026-11-21; test: 8 satır, 1970-07-27 – 1970-07-27"
+      "note": "cffb82f-2026-11-25: 20 satır, 2026-11-25 – 2026-11-25; 9936701-2026-11-21: 17 satır, 2026-11-21 – 2026-11-25; 8222a2a-2026-11-25: 2 satır, 2026-11-25 – 2026-11-25; 3506acf-2026-11-24: 8 satır, 2026-11-24 – 2026-11-24; 4bf8120-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 19ffff4-2026-11-23: 2 satır, 2026-11-23 – 2026-11-23; 9936701-2026-11-22: 29 satır, 2026-11-22 – 2026-11-22; 31797f6-2026-11-21: 14 satır, 2026-11-21 – 2026-11-21; test: 8 satır, 1970-07-27 – 1970-07-27"
     }
   ]
 }
