@@ -1,6 +1,6 @@
 # Level kartları
 
-Üretim: 2026-11-25T08:52:44.113Z. 12 kart; referans level'lar ve sıra 16 üstü dışarıda.
+Üretim: 2026-11-25T08:58:13.320Z. 12 kart; referans level'lar ve sıra 16 üstü dışarıda.
 
 Uyarılar öneri değil işarettir; tasarım kararı proje sahibinindir. HATA = kapı açılamıyor ya da çözücü hata işaretli (araç 1 ile çıkar). Zorluk metrikleri `levels/difficulty.json`, gerçek veri `analysis/levels.csv`, dokunuş ısısı `analysis/analysis.json` kaynaklıdır.
 

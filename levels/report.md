@@ -1,6 +1,6 @@
 # Level raporu
 
-Üretim: 2026-11-23T22:57:47.257Z
+Üretim: 2026-11-25T21:21:17.007Z
 
 | Sıra | Level | Varyant | Sürüm | Durum | Sonuç | Hamle | Açılışta çıkabilen | Ghost zorunlu | Taranan durum | En kısa (hamle / yer değ.) | Karar adımı | Sıra serbestliği | Ölü uç | Sim geçme (açgözlü / dalgın 25% / rastgele / ileri bakış 2 / temkinli) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -68,7 +68,7 @@
   - açgözlü: geçme 100%, medyan hamle 4 (en kısadan +0), medyan süre 5 s; ilk dokunuş r1 36%, b1 34%, y1 31%; ilk çıkış r1 36%, b1 34%, y1 31%
   - dalgın 25%: geçme 100%, medyan hamle 5 (en kısadan +1), medyan süre 7 s; ilk dokunuş r1 36%, y1 30%, b1 30%, g1 4%; ilk çıkış y1 34%, r1 33%, b1 33%
   - rastgele: geçme 3%, medyan hamle 24.5 (en kısadan +20.5), medyan süre 49 s, süre aşımı 194, takılma 7, kayıpta medyan çıkan 1; ilk dokunuş r1 30%, y1 28%, b1 24%, g1 19%; ilk çıkış y1 25%, r1 24%, b1 22%
-    takılma noktaları (çıkmışken): {b1, y1} ×3, {} ×1, {r1} ×1, {b1, r1} ×1, {y1} ×1
+    takılma noktaları (çıkmışken): {b1, y1} ×3, {başlangıç} ×1, {r1} ×1, {b1, r1} ×1, {y1} ×1
   - ileri bakış 2: geçme 100%, medyan hamle 4 (en kısadan +0), medyan süre 5 s; ilk dokunuş r1 36%, b1 34%, y1 31%; ilk çıkış r1 36%, b1 34%, y1 31%
   - temkinli: geçme 100%, medyan hamle 4 (en kısadan +0), medyan süre 5 s; ilk dokunuş r1 36%, b1 34%, y1 31%; ilk çıkış r1 36%, b1 34%, y1 31%
 - Kapılar (bölge sayısı 1):
@@ -109,9 +109,9 @@
 - Simüle oyuncular (200 koşu, süre modeli varsayılan):
   - açgözlü: geçme 100%, medyan hamle 4 (en kısadan +0), medyan süre 5 s; ilk dokunuş b2 51%, r1 49%; ilk çıkış b2 51%, r1 49%
   - dalgın 25%: geçme 100%, medyan hamle 5 (en kısadan +1), medyan süre 6 s, takılma 1; ilk dokunuş b2 50%, r1 48%, b1 3%; ilk çıkış b2 53%, r1 47%
-    takılma noktaları (çıkmışken): {} ×1
+    takılma noktaları (çıkmışken): {başlangıç} ×1
   - rastgele: geçme 85%, medyan hamle 18 (en kısadan +14), medyan süre 30 s, süre aşımı 30, takılma 111, kayıpta medyan çıkan 2; ilk dokunuş b2 44%, r1 43%, b1 14%; ilk çıkış b2 57%, r1 42%
-    takılma noktaları (çıkmışken): {b2, r1} ×48, {b2} ×25, {r1} ×24, {} ×14
+    takılma noktaları (çıkmışken): {b2, r1} ×48, {b2} ×25, {r1} ×24, {başlangıç} ×14
   - ileri bakış 2: geçme 100%, medyan hamle 4 (en kısadan +0), medyan süre 5 s; ilk dokunuş b2 51%, r1 49%; ilk çıkış b2 51%, r1 49%
   - temkinli: geçme 100%, medyan hamle 4 (en kısadan +0), medyan süre 5 s; ilk dokunuş b2 51%, r1 49%; ilk çıkış b2 51%, r1 49%
 - Kapılar (bölge sayısı 2):
@@ -240,7 +240,7 @@
   - açgözlü: geçme 100%, medyan hamle 4 (en kısadan +0), medyan süre 5 s; ilk dokunuş r1 51%, b1 49%; ilk çıkış r1 51%, b1 49%
   - dalgın 25%: geçme 100%, medyan hamle 5 (en kısadan +1), medyan süre 6 s; ilk dokunuş r1 51%, b1 49%; ilk çıkış b1 53%, r1 48%
   - rastgele: geçme 18%, medyan hamle 27 (en kısadan +23), medyan süre 48 s, süre aşımı 165, takılma 105, kayıpta medyan çıkan 2; ilk dokunuş r1 51%, b1 49%; ilk çıkış b1 48%, r1 45%
-    takılma noktaları (çıkmışken): {b1} ×37, {r1} ×25, {} ×22, {r1, b1, y1} ×11, {r1, b1, g1} ×5
+    takılma noktaları (çıkmışken): {b1} ×37, {r1} ×25, {başlangıç} ×22, {r1, b1, y1} ×11, {r1, b1, g1} ×5
   - ileri bakış 2: geçme 100%, medyan hamle 4 (en kısadan +0), medyan süre 5 s; ilk dokunuş r1 51%, b1 49%; ilk çıkış r1 51%, b1 49%
   - temkinli: geçme 100%, medyan hamle 4 (en kısadan +0), medyan süre 5 s; ilk dokunuş r1 51%, b1 49%; ilk çıkış r1 51%, b1 49%
 - Kapılar (bölge sayısı 1):
@@ -285,9 +285,9 @@
 - Simüle oyuncular (200 koşu, süre modeli varsayılan):
   - açgözlü: geçme 88%, medyan hamle 35 (en kısadan +11), medyan süre 76 s, süre aşımı 25, kayıpta medyan çıkan 15; ilk dokunuş b2 100%; ilk çıkış b2 100%
   - dalgın 25%: geçme 74%, medyan hamle 41 (en kısadan +17), medyan süre 93 s, süre aşımı 52, takılma 8, kayıpta medyan çıkan 15; ilk dokunuş b2 84%, y1 10%, r3 7%; ilk çıkış b2 100%
-    takılma noktaları (çıkmışken): {y1, b1, b2, r3} ×3, {b2, r3} ×2, {y1, r1, b1, r2, b2, g1, r3, r4, g2, r5, g3, r6, p1, b3} ×1, {} ×1, {y1, r1, b1, r2, b2, g1, r3, r5, p1, b3} ×1
+    takılma noktaları (çıkmışken): {y1, b1, b2, r3} ×3, {b2, r3} ×2, {y1, r1, b1, r2, b2, g1, r3, r4, g2, r5, g3, r6, p1, b3} ×1, {başlangıç} ×1, {y1, r1, b1, r2, b2, g1, r3, r5, p1, b3} ×1
   - rastgele: geçme 0%, süre aşımı 200, takılma 92, kayıpta medyan çıkan 4; ilk dokunuş b2 36%, y1 34%, r3 31%; ilk çıkış b2 99%, b1 2%
-    takılma noktaları (çıkmışken): {} ×19, {b2, r3} ×18, {b2} ×12, {b1, b2, r3} ×12, {y1, r1, b1, b2, g1, r3} ×10
+    takılma noktaları (çıkmışken): {başlangıç} ×19, {b2, r3} ×18, {b2} ×12, {b1, b2, r3} ×12, {y1, r1, b1, b2, g1, r3} ×10
   - ileri bakış 2: geçme 100%, medyan hamle 24 (en kısadan +0), medyan süre 49 s; ilk dokunuş b2 100%; ilk çıkış b2 100%
   - temkinli: geçme 100%, medyan hamle 24 (en kısadan +0), medyan süre 50 s; ilk dokunuş b2 100%; ilk çıkış b2 100%
 - Kapılar (bölge sayısı 2):
