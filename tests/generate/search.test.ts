@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { canonicalKey, generate, mutate, selectDiverse } from '../../src/generate/search';
+import type { Evaluation } from '../../src/generate/evaluate';
+import { buildCandidate } from '../../src/generate/place';
+import { parseSpec } from '../../src/generate/spec';
+import type { LevelRecord } from '../../src/levels/schema';
+import { mulberry32 } from '../../src/sim/rng';
+
+// 5x6 = 30 hücre; parça başına en çok 6 hücre olduğundan 6–9 blok sığar.
+const spec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [6, 9], colors: [2, 3], candidates: 12, keep: 2, rounds: 1 }).spec!;
+const fakeEval = async (levels: LevelRecord[]): Promise<Evaluation[]> =>
+  levels.map((level, i) => ({ level, entry: null, stage: i % 3 === 0 ? 'bands' : 'kept', reasons: [], fitness: i % 3 === 0 ? null : i, unverified: false }));
+
+describe('search', () => {
+  it('canonicalKey kimlikten ve aynı sınıf takasından bağımsız', () => {
+    const l = buildCandidate(mulberry32(1), spec)!;
+    const renamed = { ...l, blocks: l.blocks.map((b) => ({ ...b, id: 'x' + b.id })) };
+    expect(canonicalKey(renamed)).toBe(canonicalKey(l));
+    const recolored = { ...l, blocks: l.blocks.map((b, i) => (i === 0 ? { ...b, color: b.color === 'red' ? ('blue' as const) : ('red' as const) } : b)) };
+    expect(canonicalKey(recolored)).not.toBe(canonicalKey(l));
+  });
+  it('mutasyonlar geçerli level üretir ya da null', () => {
+    const l = buildCandidate(mulberry32(2), spec)!;
+    let changed = 0;
+    for (const kind of ['recolor', 'exitShift', 'iceCount', 'ghostMove', 'split', 'merge'] as const) {
+      const m = mutate(mulberry32(3), l, spec, kind);
+      if (m) {
+        changed++;
+        expect(canonicalKey(m)).not.toBe(canonicalKey(l));
+      }
+    }
+    expect(changed).toBeGreaterThan(0);
+  });
+  it('generate determinist, huni toplamları tutar, keep kadar döner', async () => {
+    const a = await generate(spec, { evaluate: fakeEval, now: () => 0 });
+    const b = await generate(spec, { evaluate: fakeEval, now: () => 0 });
+    expect(a.kept.map((e) => canonicalKey(e.level))).toEqual(b.kept.map((e) => canonicalKey(e.level)));
+    expect(a.kept.length).toBe(2);
+    expect(a.funnel['schema']!.in).toBe(a.candidates);
+    expect(a.funnel['diversity']!.in - a.funnel['diversity']!.out).toBe(2);
+    expect(a.unique).toBeLessThanOrEqual(a.candidates);
+  });
+  it('selectDiverse en iyi fitness ile başlar', () => {
+    const l = buildCandidate(mulberry32(1), spec)!;
+    const names = ['moves', 'repo', 'openers', 'decision', 'options', 'freedom', 'gates', 'ghost', 'time', 'sim', 'random'];
+    const mk = (f: number, v: number): Evaluation => ({ level: l, entry: { features: Object.fromEntries(names.map((k) => [k, v])) } as never, stage: 'kept', reasons: [], fitness: f, unverified: false });
+    const sel = selectDiverse([mk(2, 0.5), mk(0, 0.1), mk(1, 0.9)], 2);
+    expect(sel[0]!.fitness).toBe(0);
+    expect(sel[1]!.fitness).toBe(1);
+  });
+});
