@@ -1,0 +1,228 @@
+// Aday kurulumu: duvar şablonu → tam dolu döşeme → blok sayısına ulaşmak için komşu parça birleştirme →
+// renk → her renge çıkış → Ice Door, Shutter, Ghost. Geçersiz çıkarsa null; çağıran yeniden dener.
+import type { BlockDef, Cell, Color, ExitDef, ShutterDef, Side } from '../core/types';
+import { COLORS, validateLevel, type LevelRecord } from '../levels/schema';
+import { type Rng, pick, randInt } from '../sim/rng';
+import type { ResolvedSpec } from './spec';
+import { tileFloor } from './tiling';
+
+export const PROVISIONAL_SEC_PER_BLOCK = 7;
+/** Birleştirilmiş blok en çok bu kadar hücre ve 3x3 kutu içinde, kutunun en az 2/3'ü dolu. */
+const MERGE_MAX_CELLS = 6;
+const MERGE_MAX_BOX = 3;
+const MERGE_MIN_FILL = 2 / 3;
+const LETTER: Record<Color, string> = { red: 'r', blue: 'b', green: 'g', yellow: 'y', purple: 'p' };
+const SIDES: Side[] = ['top', 'bottom', 'left', 'right'];
+
+const key = (c: Cell): string => `${c.x},${c.y}`;
+const between = (rng: Rng, [a, b]: [number, number]): number => a + randInt(rng, b - a + 1);
+
+/** 'none' boş; 'corridor' tahtayı yatayda iki bölmeye ayıran, 1 hücrelik geçit bırakan duvar satırı. */
+export function wallsFor(rng: Rng, spec: ResolvedSpec): Cell[] {
+  if (spec.walls !== 'corridor') return [];
+  const y = 2 + randInt(rng, spec.height - 4);
+  const gap = randInt(rng, spec.width);
+  const walls: Cell[] = [];
+  for (let x = 0; x < spec.width; x++) if (x !== gap) walls.push({ x, y });
+  return walls;
+}
+
+function box(cells: Cell[]): { w: number; h: number } {
+  const xs = cells.map((c) => c.x);
+  const ys = cells.map((c) => c.y);
+  return { w: Math.max(...xs) - Math.min(...xs) + 1, h: Math.max(...ys) - Math.min(...ys) + 1 };
+}
+
+function adjacent(a: Cell[], b: Cell[]): boolean {
+  const set = new Set(a.map(key));
+  return b.some((c) => set.has(key({ x: c.x + 1, y: c.y })) || set.has(key({ x: c.x - 1, y: c.y })) || set.has(key({ x: c.x, y: c.y + 1 })) || set.has(key({ x: c.x, y: c.y - 1 })));
+}
+
+/** Parça sayısını [min, max] aralığına indirmek için komşu parçaları birleştirir; indiremezse null. */
+function mergeToRange(rng: Rng, pieces: Cell[][], range: [number, number]): Cell[][] | null {
+  const out = pieces.map((p) => p.slice());
+  let guard = 0;
+  while (out.length > range[1] && guard++ < 500) {
+    const i = randInt(rng, out.length);
+    const a = out[i]!;
+    const partners = out.map((p, j) => j).filter((j) => j !== i && adjacent(a, out[j]!));
+    if (partners.length === 0) continue;
+    const j = pick(rng, partners);
+    const union = a.concat(out[j]!);
+    const bx = box(union);
+    if (union.length > MERGE_MAX_CELLS || bx.w > MERGE_MAX_BOX || bx.h > MERGE_MAX_BOX || union.length / (bx.w * bx.h) < MERGE_MIN_FILL) continue;
+    out[i] = union;
+    out.splice(j, 1);
+  }
+  return out.length >= range[0] && out.length <= range[1] ? out : null;
+}
+
+function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: BlockDef[]): ExitDef[] | null {
+  const exits: ExitDef[] = [];
+  const used = new Set<string>();
+  const colors = [...new Set(blocks.map((b) => b.color))];
+  for (const color of colors) {
+    let placed = false;
+    for (let attempt = 0; attempt < 40 && !placed; attempt++) {
+      const side = pick(rng, SIDES);
+      const horizontal = side === 'top' || side === 'bottom';
+      const len = Math.max(...blocks.filter((b) => b.color === color).map((b) => (horizontal ? box(b.cells).w : box(b.cells).h)));
+      const span = horizontal ? spec.width : spec.height;
+      if (len > span) continue;
+      const start = randInt(rng, span - len + 1);
+      const cells: Cell[] = [];
+      for (let i = 0; i < len; i++) {
+        cells.push(horizontal ? { x: start + i, y: side === 'top' ? 0 : spec.height - 1 } : { x: side === 'left' ? 0 : spec.width - 1, y: start + i });
+      }
+      if (cells.some((c) => !floor[c.y]![c.x] || used.has(`${side}:${key(c)}`))) continue;
+      for (const c of cells) used.add(`${side}:${key(c)}`);
+      exits.push({ id: `e${exits.length + 1}`, color, side, x: cells[0]!.x, y: cells[0]!.y, length: len });
+      placed = true;
+    }
+    if (!placed) return null;
+  }
+  return exits;
+}
+
+/** Shutter dikdörtgeni bloklardan türetilir: bir bloktan başlar, kutuya yarım giren blokları ekleyerek kapanana kadar büyür. */
+function placeShutters(rng: Rng, spec: ResolvedSpec, blocks: BlockDef[], count: number): ShutterDef[] | null {
+  const shutters: ShutterDef[] = [];
+  const covered = new Set<string>();
+  const cellsIn = (x: number, y: number, w: number, h: number): Set<string> => {
+    const r = new Set<string>();
+    for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) r.add(key({ x: xx, y: yy }));
+    return r;
+  };
+  for (let s = 0; s < count; s++) {
+    let placed = false;
+    for (let attempt = 0; attempt < 40 && !placed; attempt++) {
+      const chosen = new Set<number>([randInt(rng, blocks.length)]);
+      // Rastgele bir komşu daha ekle ki en az iki blok olsun.
+      const seedCells = blocks[[...chosen][0]!]!.cells;
+      const neighbours = blocks.map((b, i) => i).filter((i) => !chosen.has(i) && adjacent(seedCells, blocks[i]!.cells));
+      if (neighbours.length === 0) continue;
+      chosen.add(pick(rng, neighbours));
+      let rect: { x: number; y: number; w: number; h: number } | null = null;
+      for (let grow = 0; grow < 12; grow++) {
+        const cells = [...chosen].flatMap((i) => blocks[i]!.cells);
+        const xs = cells.map((c) => c.x);
+        const ys = cells.map((c) => c.y);
+        const x = Math.min(...xs);
+        const y = Math.min(...ys);
+        const w = Math.max(...xs) - x + 1;
+        const h = Math.max(...ys) - y + 1;
+        if (w > 5 || h > 5 || chosen.size > blocks.length - 2) break;
+        const region = cellsIn(x, y, w, h);
+        let partial = false;
+        blocks.forEach((b, i) => {
+          if (chosen.has(i)) return;
+          const n = b.cells.filter((c) => region.has(key(c))).length;
+          if (n > 0) {
+            partial = true;
+            chosen.add(i);
+          }
+        });
+        if (!partial) {
+          rect = { x, y, w, h };
+          break;
+        }
+      }
+      if (!rect) continue;
+      const region = cellsIn(rect.x, rect.y, rect.w, rect.h);
+      if ([...region].some((k) => covered.has(k))) continue;
+      const inside = chosen.size;
+      if (inside < 2 || inside >= blocks.length) continue;
+      const cnt = 1 + randInt(rng, blocks.length - inside);
+      shutters.push({ id: `S${cnt}${s > 0 ? String.fromCharCode(96 + s) : ''}`, x: rect.x, y: rect.y, w: rect.w, h: rect.h, count: cnt });
+      for (const k of region) covered.add(k);
+      placed = true;
+    }
+    if (!placed) return null;
+  }
+  return shutters;
+}
+
+/** Tam bir aday; validateLevel hata verirse null. timeLimitSec = blok × PROVISIONAL_SEC_PER_BLOCK (ölçümden sonra yeniden türetilir). */
+export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?: string[]): LevelRecord | null {
+  const walls = wallsFor(rng, spec);
+  const wallSet = new Set(walls.map(key));
+  const floor: boolean[][] = Array.from({ length: spec.height }, (_, y) => Array.from({ length: spec.width }, (_, x) => !wallSet.has(key({ x, y }))));
+  let pieces: Cell[][] | null = null;
+  for (let attempt = 0; attempt < 30 && !pieces; attempt++) {
+    const tiled = tileFloor(rng, floor, { singleMax: spec.singleMax, attempts: 10 });
+    if (!tiled) continue;
+    pieces = mergeToRange(rng, tiled, spec.blocks);
+  }
+  if (!pieces) {
+    why?.push('döşeme blok aralığına sığmadı');
+    return null;
+  }
+  const n = pieces.length;
+  const colorCount = Math.min(between(rng, spec.colors), COLORS.length, Math.max(1, Math.floor(n / 2)));
+  const palette = COLORS.slice().sort(() => 0).slice(0, colorCount);
+  const order = pieces.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = randInt(rng, i + 1);
+    [order[i], order[j]] = [order[j]!, order[i]!];
+  }
+  const colorOf: Color[] = new Array(n);
+  order.forEach((idx, k) => {
+    colorOf[idx] = k < 2 * colorCount ? palette[k % colorCount]! : pick(rng, palette);
+  });
+  const counters: Partial<Record<Color, number>> = {};
+  const blocks: BlockDef[] = pieces.map((cells, i) => {
+    const color = colorOf[i]!;
+    const c = (counters[color] ?? 0) + 1;
+    counters[color] = c;
+    return { id: `${LETTER[color]}${c}`, color, cells: cells.slice().sort((a, b) => a.y - b.y || a.x - b.x) };
+  });
+  const exits = placeExits(rng, spec, floor, blocks);
+  if (!exits) {
+    why?.push('çıkış yerleşmedi');
+    return null;
+  }
+  const iceCount = Math.min(between(rng, spec.obstacles.ice), exits.length);
+  const iceIdx = exits.map((_, i) => i);
+  for (let i = 0; i < iceCount; i++) {
+    const j = i + randInt(rng, iceIdx.length - i);
+    [iceIdx[i], iceIdx[j]] = [iceIdx[j]!, iceIdx[i]!];
+    exits[iceIdx[i]!]!.iceCount = 1 + randInt(rng, Math.max(1, n - 1));
+  }
+  const shutters = placeShutters(rng, spec, blocks, between(rng, spec.obstacles.shutter));
+  if (!shutters) {
+    why?.push('shutter yerleşmedi');
+    return null;
+  }
+  const ghostCount = Math.min(between(rng, spec.obstacles.ghost), n, 2);
+  const ghostIdx = blocks.map((_, i) => i);
+  for (let i = 0; i < ghostCount; i++) {
+    const j = i + randInt(rng, ghostIdx.length - i);
+    [ghostIdx[i], ghostIdx[j]] = [ghostIdx[j]!, ghostIdx[i]!];
+    blocks[ghostIdx[i]!]!.ghost = true;
+  }
+  const level: LevelRecord = {
+    levelId: spec.levelId,
+    order: spec.order,
+    variant,
+    version: 1,
+    status: 'draft',
+    width: spec.width,
+    height: spec.height,
+    walls,
+    blocks,
+    exits,
+    shutters,
+    timeLimitSec: n * PROVISIONAL_SEC_PER_BLOCK,
+    brief: {
+      section: spec.section,
+      ...(spec.targets.attempts ? { targetMedianAttempts: spec.targets.attempts[0] } : {}),
+      intent: `üretici: ${spec.name}`,
+    },
+  };
+  const v = validateLevel(level);
+  if (v.errors.length > 0) {
+    why?.push(`doğrulama: ${v.errors[0]}`);
+    return null;
+  }
+  return level;
+}

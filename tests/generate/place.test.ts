@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { createGame } from '../../src/core/board';
+import { buildCandidate } from '../../src/generate/place';
+import { parseSpec } from '../../src/generate/spec';
+import { validateLevel } from '../../src/levels/schema';
+import { mulberry32 } from '../../src/sim/rng';
+
+const spec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, blocks: [8, 12], colors: [3, 4], obstacles: { ghost: [1, 1], ice: [1, 1], shutter: [1, 1] } }).spec!;
+
+describe('buildCandidate', () => {
+  it('50 tohumda geçerli, aralıklarda, her renge çıkış', () => {
+    let ok = 0;
+    for (let s = 1; s <= 50; s++) {
+      const l = buildCandidate(mulberry32(s), spec);
+      if (!l) continue;
+      ok++;
+      expect(validateLevel(l).errors).toEqual([]);
+      expect(() => createGame(l)).not.toThrow();
+      expect(l.blocks.length).toBeGreaterThanOrEqual(8);
+      expect(l.blocks.length).toBeLessThanOrEqual(12);
+      expect(l.blocks.filter((b) => b.ghost).length).toBe(1);
+      expect(l.exits.filter((e) => (e.iceCount ?? 0) > 0).length).toBe(1);
+      expect(l.shutters!.length).toBe(1);
+      for (const c of new Set(l.blocks.map((b) => b.color))) expect(l.exits.some((e) => e.color === c)).toBe(true);
+      expect(l.timeLimitSec).toBe(l.blocks.length * 7);
+    }
+    expect(ok).toBeGreaterThanOrEqual(30);
+  });
+  it('tam dolu: zemin hücresi boş kalmaz', () => {
+    const l = buildCandidate(mulberry32(2), spec)!;
+    expect(l.blocks.flatMap((b) => b.cells).length + l.walls.length).toBe(l.width * l.height);
+  });
+  it('koridor şablonu iki bölme kurar', () => {
+    const s2 = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, walls: 'corridor' }).spec!;
+    const l = buildCandidate(mulberry32(4), s2)!;
+    const rows = new Set(l.walls.map((w) => w.y));
+    expect(rows.size).toBe(1);
+    expect(l.walls.length).toBe(l.width - 1);
+  });
+  it('sığmayan brief null döner', () => {
+    const s3 = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [28, 30], colors: [5, 5] }).spec!;
+    expect(buildCandidate(mulberry32(1), s3)).toBeNull();
+  });
+});
