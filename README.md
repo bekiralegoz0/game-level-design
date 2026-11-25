@@ -248,6 +248,24 @@ npm run levels:difficulty -- --calibrate
 
 Sonuç ikna ediciyse `-- --write-weights` ile kaydedilir; 30 level-sürümden az veride yalnız üç özellikli (dalgın oyuncu, yer değiştirme, açılışta çıkabilen) uyum önerilir. Tasarımcı modunda (`?design=1`) seçili level'ın indeksi ve en büyük üç katkısı görünür; level sürümü rapordan yeniyse "eski veri" uyarısı çıkar.
 
+## Level kartları
+
+```bash
+npm run levels:cards
+```
+
+Her level için bir inceleme kartı yazar: `levels/cards.md` ve `levels/cards/*.svg`. Kart şunları içerir:
+
+- Tahta resmi (SVG; ghost yarı saydam ve kesik çizgili, Ice Door sayaçlı, Shutter örtülü). Gerçek veride hamle kaydı varsa ikinci bir resim blok başına dokunuş ısısını gösterir.
+- Brief: bölüm, hedefler, niyet, not; tahta boyutu ve engel sayıları.
+- Çözücü: zorluk indeksi, en kısa çözüm, açılışta çıkabilen, sıra serbestliği, ghost zorunluluğu, kapı borcu, süre oranı, simüle geçme (`levels/difficulty.json` varsa; rapor eski sürüme aitse "eski veri" notu).
+- Gerçek veri: oyuncu, medyan deneme, ilk denemede geçme (`analysis/levels.csv` varsa).
+- Uyarılar: anti-pattern kuralları. Uyarılar öneri değil işarettir; karar senindir.
+
+Kural kodları: `door.unreachable` (kapı hiç açılamaz; HATA, araç 1 ile çıkar), `gate.debt` (borçlu kapı: sayaç bölgedeki bloklardan çok ama başka bölmeden açılabilir, L08 deseni; bilgi), `ghost.unpinned` (brief hayalet diyor ama level hayalet olmadan da çözülüyor; notlara "geçiş zorunlu değil" yazarsan susar), `openers.tooMany` (açılışta çıkabilen blok bölüm sınırını aşıyor: tanıtım 3, normal 4, hard 3, super hard 2), `block.decorative` (açılışta çıkabilen ve hiçbir bloğun çıkış şeridinde olmayan blok; ısınma, tanıtım ve nefeste susar), `time.budget` (süre sınırı / en kısa çözüm süresi bant dışında: ısınma, tanıtım, nefes 1.8–8×, diğerleri 1.8–4×; hamle başına 2.5 s, yeterli gerçek veri varsa oradan), `variant.diff` (aynı level'ın varyantları yalnız ghost bayrağıyla ayrılmalı), `brief.missing`, `brief.inconsistent` (hedef medyan deneme bölüm bandı dışında: normal 1–2, hard 3–4, super hard 5–6), `solver.unverified`, `order.deadEnd`, `real.offTarget` (gerçek medyan deneme bant dışında, yeterli örneklemde).
+
+`levels/cards/zorluk-egrisi.svg` sıraya göre tahmini indeks, hedef ve gerçek medyan denemeyi bölüm bantlarıyla çizer. Referans level'lar ve sıra 16 üstü kartlara girmez. Bölüm adları Türkçe aksan ve yazım farklarına dayanıklıdır (ısınma, tanıtım, nefes, normal, hard, super hard, reference).
+
 ### Level cila döngüsü
 
 1. Sheet'te level'ı çiz ya da düzelt, `version` artır.
@@ -282,6 +300,7 @@ Sonuç ikna ediciyse `-- --write-weights` ile kaydedilir; 30 level-sürümden az
 | `npm run levels:to-sheet -- dosya.json` | Level dosyasını Sheet içe aktarma JSON'una çevirir (`levels/import.json`) |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
 | `npm run levels:difficulty` | Zorluk raporu: her level için en kısa çözüm, sıra grafiği, kapılar, simüle oyuncular, 11 özellik ve 0–10 zorluk indeksi. `levels/difficulty.md`, `levels/difficulty.json` ve `levels/charts/` yazar. Seçenekler: `-- --sim-runs 50` hızlı tur, `-- --no-sim`, `-- --calibrate` (gerçek medyan denemeyle ağırlık uyumu), `-- --write-weights` (uyarlanan ağırlıkları `levels/difficulty.weights.json`'a yazar; sonraki koşular onu kullanır) |
+| `npm run levels:cards` | Level inceleme kartları: `levels/cards.md`, `levels/cards/*.svg`, zorluk eğrisi. Kapı açılamıyorsa 1 ile çıkar |
 | `npm run levels:check -- --difficulty` | Ek olarak en kısa çözümü (A*) bulur: hamle ve yer değiştirme sayısı, karar adımları, zorunlu hamle payı, en az ghost geçişi. Çıkış sırası grafiğini tarar: kaç farklı sıra mümkün, hangi blok hangisinden önce çıkmak zorunda, her bloğun en erken çıkışı. Kapıları (Ice Door, Shutter) bölge, arz ve borç olarak çözümler. Rapora "En kısa", "Karar adımı", "Sıra serbestliği" ve "Ölü uç" sütunları eklenir |
 | `npm run bench:engine` | Hızlı motorla her level'da düz arama yapar, saniyede işlenen durum sayısını yazar ve core ile hamle eşitliğini doğrular. `-- --core` ile core hızını da ölçer |
 
@@ -294,7 +313,8 @@ src/engine/    Hızlı kural aynası (typed array). Yalnız analiz araçları; o
 src/sim/       Ölçüm amaçlı simüle oyuncular, zaman modeli, tohumlu üreteç. Oyuna girmez.
 src/solver/    Açgözlü çözücü, en kısa çözüm (A*), çıkış sırası grafiği, kapı yapısı.
 src/difficulty/ Metrikler, özellikler, zorluk indeksi, kalibrasyon, zorluk raporu.
-src/analysis/  Olay analizi: metrikler, veri kalite kontrolleri, istatistik, karşılaştırma, rapor, grafikler.
+src/analysis/  Olay analizi: metrikler, veri kalite kontrolleri, istatistik, karşılaştırma, hamle kaydı, tahta SVG, rapor, grafikler.
+src/levels/    Level şeması, Sheet ayrıştırma, bölüm sözlüğü, anti-pattern kuralları, kartlar.
 src/game/      Arayüz, giriş, süre, çizim.
 tests/         Birim testleri. tests/fixtures/ altında test level'ları.
 levels/        2. aşamadan itibaren levels.json ve rapor.

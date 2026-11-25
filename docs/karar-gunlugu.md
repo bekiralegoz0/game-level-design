@@ -91,3 +91,11 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **Metrikler (`src/analysis/movelog.ts`):** ilk dokunulan blok (açıcı mı), boşa hamle payı (yerinde bırakma + çıkıştan uzaklaşma + geri dönüş; yanal nötr, tam dolu tahtayı cezalandırmamak için), hamle / en kısa, fazla yer değiştirme, ilk çıkışa kadar süre ve hamle, takılma noktaları (`blok@konum`, son bekleme "(son)"), dondu payı (son bekleme > sürenin %25'i), dokunuş ve park ısısı. Çıkış uzaklığı eksenel + yanal hücre, engeller yok sayılır: açıklanabilirlik seçildi.
 - **Doğrulama:** Tarayıcıda bir çıkış ve bir yerinde bırakma sonrası yeniden başlatma; gönderilen gövdede `schemaVersion: 2`, iki girişli `moveLog`, `moves` = hamle + çıkış.
 
+### 2026-11-25 — Level kartları ve anti-pattern kuralları
+
+- **Ne:** `npm run levels:cards` her level için tahta SVG'si, brief, çözücü metrikleri, gerçek veri ve uyarılarla kart yazar; `levels/cards/zorluk-egrisi.svg` sıraya göre indeks, hedef ve gerçek denemeyi çizer. Tahta SVG'si canvas çizimiyle aynı paleti (`src/game/palette.ts`) kullanır; başka bir oyunun görselini taklit etmez.
+- **Kurallar işarettir, öneri değil:** hiçbir kural level'ı değiştirmez ya da yerleşim önermez (değişmez kural 3). Bölüm bantları (`src/levels/sections.ts`) ilk tahmindir: hedef medyan deneme normal 1–2, hard 3–4, super hard 5–6; açıcı üst sınırı tanıtım 3, normal 4, hard 3, super hard 2; süre bütçesi ısınma/tanıtım/nefes 1.8–8×, diğerleri 1.8–4× (hamle başına 2.5 s; 10 ve üstü oyuncuda gerçek veriden).
+- **Borçlu kapı bilgi, açılamayan kapı hata:** `gateStructure` borcu olan ama başka bölmeden açılabilen kapıyı (L08) bilgi olarak yazar; sayaç blok sayısından büyükse ya da yeterli çıkış yoksa HATA ve araç 1 ile çıkar.
+- **Süs blok sezgisi kaba:** "açılışta çıkabilen ve hiçbir bloğun çıkış şeridinde değil" tanımı yalnız eksen hizalı şeritlere bakar; L10'da beş aday veriyor. Bilgi düzeyinde kalır; gerçek veri (dokunuş ısısı) gelince gözden geçirilecek.
+- **İlk koşu (12 kart, 0 hata, 6 uyarı):** L07 a ve b'de `ghost.unpinned` (hayalet gerekmiyor), L07 b ve L10'da açıcı fazlalığı, L08'de 4 açıcı (hard için 3), L06 süre oranı 4.4×. Kararlar proje sahibinde.
+
