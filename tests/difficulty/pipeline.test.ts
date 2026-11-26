@@ -124,3 +124,20 @@ describe('simOnlyIfSolved', () => {
     expect(e.sims).toBeNull();
   });
 });
+
+describe('optimalFirst', () => {
+  const ok = { ...board(['AB.', '...'], { A: 'red', B: 'blue' }, { exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'right', 2, 0)], timeLimitSec: 20 }), brief: {} };
+  it('çözümsüz tahtada açgözlü hiç koşmaz', () => {
+    const bad = { ...ok, exits: [exit('eb', 'blue', 'right', 2, 0)] };
+    const e = analyzeDifficulty(bad, { sim: false, optimalFirst: true, stopOnUnsolvable: true });
+    expect(e.flags).toContain('çözümsüz');
+    expect(e.engine!.greedyStatus).toBe('skipped');
+    expect(e.engine!.optimalStatus).toBe('unsolvable');
+  });
+  it('çözülen tahtada açgözlü sonradan koşar, açıcı sayılır', () => {
+    const e = analyzeDifficulty(ok, { sim: false, optimalFirst: true });
+    expect(e.engine!.greedyStatus).toBe('solved');
+    expect(e.metrics!.openers).toBe(2);
+    expect(e.metrics!.optimalMoves).toBe(2);
+  });
+});

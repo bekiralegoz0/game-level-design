@@ -74,6 +74,8 @@ export interface PipelineOptions {
   ordersTimeLimitMs?: number;
   /** Simülasyon yalnız en kısa çözüm 'solved' ise koşar (doğrulanamayan tahtada boşa süre yakmamak için). */
   simOnlyIfSolved?: boolean;
+  /** Önce hızlı en kısa çözüm; açgözlü (core tabanlı, yavaş) yalnız çözülen tahtada koşar. Dolu tahtada çözümsüzlüğü ucuza eler. */
+  optimalFirst?: boolean;
 }
 
 export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions = {}): DifficultyEntry {
@@ -99,10 +101,13 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
     engine: null,
     timeLimitSec: level.timeLimitSec,
   };
-  const greedy: SolveResult = solveLevel(level, { maxStates: options.greedyMaxStates ?? 300_000, timeLimitMs: options.greedyTimeLimitMs ?? 20_000, now });
-  if (greedy.status === 'invalid') return { ...base, flags: [`HATALI: ${greedy.error ?? ''}`] };
-  if (options.stopOnUnsolvable && greedy.status === 'unsolvable') {
-    return { ...base, flags: ['çözümsüz'], engine: { greedyStatus: 'unsolvable', optimalStatus: 'skipped', optimalExpanded: 0, scanComplete: false, ordersStatus: 'skipped', orderMacro: 0, orderMicro: 0, simRuns: 0, optimalMs: 0, ordersMs: 0, simMs: 0 } };
+  const skipped: EngineInfo = { greedyStatus: 'skipped', optimalStatus: 'skipped', optimalExpanded: 0, scanComplete: false, ordersStatus: 'skipped', orderMacro: 0, orderMicro: 0, simRuns: 0, optimalMs: 0, ordersMs: 0, simMs: 0 };
+  const runGreedy = (): SolveResult => solveLevel(level, { maxStates: options.greedyMaxStates ?? 300_000, timeLimitMs: options.greedyTimeLimitMs ?? 20_000, now });
+  let greedy: SolveResult | null = null;
+  if (!options.optimalFirst) {
+    greedy = runGreedy();
+    if (greedy.status === 'invalid') return { ...base, flags: [`HATALI: ${greedy.error ?? ''}`] };
+    if (options.stopOnUnsolvable && greedy?.status === 'unsolvable') return { ...base, flags: ['çözümsüz'], engine: { ...skipped, greedyStatus: 'unsolvable' } };
   }
   const t1 = now();
   const optimal: OptimalResult = solveOptimal(level, {
@@ -112,6 +117,11 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
     now,
   });
   const optimalMs = now() - t1;
+  if (options.optimalFirst) {
+    if (optimal.status === 'invalid') return { ...base, flags: [`HATALI: ${optimal.error ?? ''}`] };
+    if (options.stopOnUnsolvable && optimal.status === 'unsolvable') return { ...base, flags: ['çözümsüz'], engine: { ...skipped, optimalStatus: 'unsolvable', optimalExpanded: optimal.statesExpanded, optimalMs } };
+    if (optimal.status === 'solved') greedy = runGreedy();
+  }
   const t2 = now();
   let orders: OrderGraph | null = null;
   if (optimal.status === 'solved') {
@@ -133,7 +143,7 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
   const features = featurize(metrics);
   const { index, contributions } = predictIndex(features, weights);
   const flags: string[] = [];
-  if (optimal.status === 'unsolvable' || greedy.status === 'unsolvable') flags.push('çözümsüz');
+  if (optimal.status === 'unsolvable' || greedy?.status === 'unsolvable') flags.push('çözümsüz');
   if (optimal.status === 'unverified') flags.push('doğrulanamadı');
   if (optimal.status === 'invalid') flags.push(`HATALI: ${optimal.error ?? ''}`);
   if (optimal.status === 'solved' && !optimal.scanComplete) flags.push('optimal tarama eksik');
@@ -152,7 +162,7 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
     sims,
     timeLimitSec: level.timeLimitSec,
     engine: {
-      greedyStatus: greedy.status,
+      greedyStatus: greedy?.status ?? 'skipped',
       optimalStatus: optimal.status,
       optimalExpanded: optimal.statesExpanded,
       scanComplete: optimal.scanComplete,
