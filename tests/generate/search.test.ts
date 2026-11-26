@@ -62,9 +62,9 @@ describe('search', () => {
     // Eleme nedenleri virgülden önceki kısımla sayılır.
     expect(a.rejections['bands']!['yer değiştirme']).toBe(a.funnel['bands']!.out);
   });
-  it('hiç aday bantta kalmasa da yakın ıskalayanlar mutasyona ebeveyn olur', async () => {
+  it('hiç aday bantta kalmasa da yakın ıskalayanlar (bands, sim ya da locks) mutasyona ebeveyn olur', async () => {
     const nearMiss = async (levels: LevelRecord[]): Promise<Evaluation[]> =>
-      levels.map((level, i) => ({ level, entry: null, stage: 'bands' as const, reasons: ['indeks 2, bant [4, 6]'], fitness: 1 + (i % 5), unverified: false }));
+      levels.map((level, i) => ({ level, entry: null, stage: (i % 2 === 0 ? 'locks' : 'bands') as 'locks' | 'bands', reasons: ['kilit payı 0, bant [0.05, 0.3]'], fitness: 1 + (i % 5), unverified: false }));
     const r = await generate({ ...spec, rounds: 1 }, { evaluate: nearMiss, now: () => 0 });
     expect(r.kept.length).toBe(0);
     // Tur 1 koştu: huniye tur 0'dan fazla aday girdi.

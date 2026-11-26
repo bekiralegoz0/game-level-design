@@ -97,31 +97,32 @@ export function evaluateCandidate(level: LevelRecord, spec: ResolvedSpec, opts: 
   if (flags.includes('HATALI: kilit') || flags.includes('açılamayan kapı')) return { ...base, stage: 'locks', reasons: flags.filter((f) => f === 'HATALI: kilit' || f === 'açılamayan kapı') };
   const m = entry.metrics;
   if (!m) return { ...base, stage: 'solvable', reasons: ['metrik yok'] };
-  // Kilit payı (RULES §5): kilitleyen öğeli adayda ölçülür; doğrulanamadıysa elenir, bant dışıysa locks aşamasında kalır.
-  if (m.locksStatus === 'partial') return { ...base, stage: 'locks', reasons: ['kilit payı bütçede doğrulanamadı'], unverified: true };
-  if ((m.locksStatus === 'complete' || m.locksStatus === 'estimated') && m.lockShare !== null) {
-    const d = bandDistance(m.lockShare, spec.targets.lockShare);
-    if (d > 0) return { ...base, stage: 'locks', reasons: [`kilit payı ${fmt(m.lockShare)}, bant [${spec.targets.lockShare.join(', ')}]`], fitness: 1 + d };
-  }
+  // Tüm bant mesafeleri birlikte hesaplanır: aşama ilk başarısız olan (locks → bands → sim), uygunluk toplam mesafe.
+  // Böylece yakın ıskalayanlar her eksende tırmanabilir (örn. kilit payı 0 ama ghost zorunluluğu da eksik).
   const t = spec.targets;
   const reasons: string[] = [];
   let distance = 0;
-  const add = (d: number, text: string): void => {
+  let stage: Stage | 'kept' = 'kept';
+  const add = (st: Stage, d: number, text: string): void => {
     if (d > 0) {
       distance += d;
       reasons.push(text);
+      if (stage === 'kept') stage = st;
     }
   };
-  add(bandDistance(m.repositions, t.repositions), `yer değiştirme ${fmt(m.repositions)}, bant [${t.repositions.join(', ')}]`);
-  if (t.openersMax !== null) add(Math.max(0, m.openers - t.openersMax), `açıcı ${m.openers}, en çok ${t.openersMax}`);
-  if (t.ghostRequired !== null) add(m.ghostRequired === t.ghostRequired ? 0 : 1, `ghost zorunlu ${m.ghostRequired === null ? 'bilinmiyor' : m.ghostRequired ? 'evet' : 'hayır'}, istenen ${t.ghostRequired ? 'evet' : 'hayır'}`);
-  add(bandDistance(m.timeBudgetRatio, t.timeBand), `süre oranı ${fmt(m.timeBudgetRatio)}, bant [${t.timeBand.join(', ')}]`);
-  add(bandDistance(entry.index, t.indexBand), `indeks ${fmt(entry.index)}, bant [${t.indexBand.join(', ')}]`);
-  // Bant dışı adayın uygunluğu 1 + uzaklık: bantta kalanlar (uygunluk < 1) her zaman önce gelir, yakın ıskalayanlar mutasyona ebeveyn olur.
-  if (distance > 0) return { ...base, stage: 'bands', reasons, fitness: 1 + distance };
+  if (m.locksStatus === 'partial') return { ...base, stage: 'locks', reasons: ['kilit payı bütçede doğrulanamadı'], unverified: true };
+  if ((m.locksStatus === 'complete' || m.locksStatus === 'estimated') && m.lockShare !== null) {
+    add('locks', bandDistance(m.lockShare, t.lockShare), `kilit payı ${fmt(m.lockShare)}, bant [${t.lockShare.join(', ')}]`);
+  }
+  add('bands', bandDistance(m.repositions, t.repositions), `yer değiştirme ${fmt(m.repositions)}, bant [${t.repositions.join(', ')}]`);
+  if (t.openersMax !== null) add('bands', Math.max(0, m.openers - t.openersMax), `açıcı ${m.openers}, en çok ${t.openersMax}`);
+  if (t.ghostRequired !== null) add('bands', m.ghostRequired === t.ghostRequired ? 0 : 1, `ghost zorunlu ${m.ghostRequired === null ? 'bilinmiyor' : m.ghostRequired ? 'evet' : 'hayır'}, istenen ${t.ghostRequired ? 'evet' : 'hayır'}`);
+  add('bands', bandDistance(m.timeBudgetRatio, t.timeBand), `süre oranı ${fmt(m.timeBudgetRatio)}, bant [${t.timeBand.join(', ')}]`);
+  add('bands', bandDistance(entry.index, t.indexBand), `indeks ${fmt(entry.index)}, bant [${t.indexBand.join(', ')}]`);
   const pass = m.simPass[SIM_AGENT] ?? null;
-  const simDist = bandDistance(pass, t.simNoisyPass);
-  if (simDist > 0) return { ...base, stage: 'sim', reasons: [`dalgın geçme ${fmt(pass)}, bant [${t.simNoisyPass.join(', ')}]`], fitness: 1 + simDist };
+  add('sim', bandDistance(pass, t.simNoisyPass), `dalgın geçme ${fmt(pass)}, bant [${t.simNoisyPass.join(', ')}]`);
+  // Bant dışı adayın uygunluğu 1 + toplam uzaklık: bantta kalanlar (uygunluk < 1) her zaman önce gelir.
+  if (stage !== 'kept') return { ...base, stage, reasons, fitness: 1 + distance };
   const fitness = Math.abs(mid(t.simNoisyPass) - (pass ?? 0)) + Math.abs(mid(t.indexBand) - (entry.index ?? 0)) / 10;
   return { ...base, stage: 'kept', reasons: [], fitness };
 }

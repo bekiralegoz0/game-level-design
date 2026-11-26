@@ -314,7 +314,7 @@ export async function generate(spec: ResolvedSpec, opts: GenerateOptions): Promi
       }
       if (e.unverified) unverified++;
       if (e.stage === 'kept') keptAll.push(e);
-      else if ((e.stage === 'bands' || e.stage === 'sim') && e.fitness !== null) nearMisses.push(e);
+      else if ((e.stage === 'bands' || e.stage === 'sim' || e.stage === 'locks') && e.fitness !== null) nearMisses.push(e);
     }
     nearMisses = nearMisses.sort((a, b) => a.fitness! - b.fitness!).slice(0, NEAR_MISS_POOL);
     opts.log?.(`${label}: ${fresh.length} aday ölçüldü, toplam ${keptAll.length} bantta, ${nearMisses.length} yakın`);
