@@ -1,104 +1,104 @@
 {
   "name": "L16",
   "seed": 1,
-  "generatedAt": "2026-11-26T07:17:41.318Z",
-  "candidates": 1248,
-  "unique": 890,
-  "duplicates": 19,
+  "generatedAt": "2026-11-26T07:27:10.030Z",
+  "candidates": 1267,
+  "unique": 879,
+  "duplicates": 30,
   "rounds": 8,
   "funnel": {
     "schema": {
-      "in": 1248,
-      "out": 358
+      "in": 1267,
+      "out": 388
     },
     "solvable": {
-      "in": 890,
-      "out": 616
+      "in": 879,
+      "out": 632
     },
     "optimal": {
-      "in": 274,
-      "out": 6
+      "in": 247,
+      "out": 5
     },
     "locks": {
-      "in": 268,
-      "out": 16
+      "in": 242,
+      "out": 26
     },
     "bands": {
-      "in": 252,
-      "out": 190
+      "in": 216,
+      "out": 159
     },
     "sim": {
-      "in": 62,
-      "out": 1
+      "in": 57,
+      "out": 3
     },
     "diversity": {
-      "in": 61,
-      "out": 56
+      "in": 54,
+      "out": 49
     }
   },
-  "unverified": 6,
+  "unverified": 5,
   "rejections": {
+    "locks": {
+      "açılamayan kapı": 26
+    },
     "solvable": {
-      "çözümsüz": 616
+      "çözümsüz": 632
     },
     "bands": {
-      "yer değiştirme": 116,
-      "indeks": 189,
-      "ghost zorunlu hayır": 109,
-      "açıcı": 82,
-      "ghost zorunlu bilinmiyor": 11
-    },
-    "locks": {
-      "açılamayan kapı": 16
+      "yer değiştirme": 92,
+      "açıcı": 51,
+      "ghost zorunlu hayır": 80,
+      "indeks": 148,
+      "ghost zorunlu bilinmiyor": 14
     },
     "optimal": {
-      "en kısa çözüm bütçede doğrulanamadı": 6
+      "en kısa çözüm bütçede doğrulanamadı": 5
     },
     "sim": {
-      "dalgın geçme": 1
+      "dalgın geçme": 3
     }
   },
   "kept": [
     {
       "variant": "a",
-      "fitness": 0.15287588289859944,
-      "index": 6.671241171014006,
+      "fitness": 0.15343058605897097,
+      "index": 6.86569413941029,
       "repositions": 4,
       "openers": 2,
-      "simNoisy": 0.32
+      "simNoisy": 0.26
     },
     {
       "variant": "b",
-      "fitness": 0.32048232678197736,
-      "index": 6.195176732180227,
-      "repositions": 3,
-      "openers": 2,
-      "simNoisy": 0.44
+      "fitness": 0.3335127133029573,
+      "index": 6.464872866970427,
+      "repositions": 4,
+      "openers": 1,
+      "simNoisy": 0.48
     },
     {
       "variant": "c",
-      "fitness": 0.39427414772727276,
-      "index": 6.057258522727272,
-      "repositions": 3,
-      "openers": 2,
-      "simNoisy": 0.5
+      "fitness": 0.3196002962443174,
+      "index": 6.203997037556825,
+      "repositions": 2,
+      "openers": 1,
+      "simNoisy": 0.16
     },
     {
       "variant": "d",
-      "fitness": 0.1886075700528709,
-      "index": 6.713924299471291,
-      "repositions": 4,
+      "fitness": 0.25156842651396105,
+      "index": 6.48431573486039,
+      "repositions": 3,
       "openers": 1,
-      "simNoisy": 0.36
+      "simNoisy": 0.4
     },
     {
       "variant": "e",
-      "fitness": 0.2573543839504068,
-      "index": 6.626456160495932,
-      "repositions": 4,
+      "fitness": 0.18423947914553995,
+      "index": 6.1576052085446005,
+      "repositions": 3,
       "openers": 2,
-      "simNoisy": 0.42
+      "simNoisy": 0.3
     }
   ],
-  "elapsedMs": 15520
+  "elapsedMs": 20479
 }
