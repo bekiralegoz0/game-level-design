@@ -17,6 +17,7 @@ function toBlockState(def: LevelDef['blocks'][number]): BlockState {
     id: def.id,
     color: def.color,
     ghost: def.ghost ?? false,
+    ...(def.ghostCounter !== undefined ? { ghostCounter: def.ghostCounter } : {}),
     shape: def.cells.map((c) => ({ x: c.x - minX, y: c.y - minY })),
     x: minX,
     y: minY,
@@ -42,6 +43,11 @@ export function createGame(level: LevelDef): GameState {
         throw new Error(`Blok ${block.id} ile ${other} üst üste: (${c.x},${c.y})`);
       }
       occupied.set(cellKey(c.x, c.y), block.id);
+    }
+  }
+  for (const b of level.blocks) {
+    if (b.ghostCounter !== undefined && (!b.ghost || !Number.isInteger(b.ghostCounter) || b.ghostCounter < 1)) {
+      throw new Error(`Blok ${b.id}: ghostCounter yalnız ghost blokta ve en az 1 olabilir`);
     }
   }
   const ghosts = blocks.filter((b) => b.ghost);

@@ -15,6 +15,8 @@ export interface BlockDef {
   /** Tahtadaki mutlak hücreler. */
   cells: Cell[];
   ghost?: boolean;
+  /** Sayaçlı Ghost (RULES §13): bu kadar çıkıştan sonra katılaşır. Yalnız ghost blokta, en az 1. */
+  ghostCounter?: number;
 }
 
 export interface ExitDef {
@@ -59,6 +61,7 @@ export interface BlockState {
   id: string;
   color: Color;
   ghost: boolean;
+  ghostCounter?: number;
   /** Bloğun sol üst köşesine göre hücreler (min x ve min y sıfır). */
   shape: Cell[];
   x: number;

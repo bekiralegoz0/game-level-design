@@ -2,6 +2,7 @@ import { blockCells, cellKey, getBlock, isFloor } from './board';
 import { inExitSpace, isExitOpen } from './exits';
 import { coveredCells, isBlockHidden } from './shutter';
 import type { BlockState, Cell, ExitDef, GameState, Side } from './types';
+import { isGhostSolid } from './ghost';
 
 /** Sürüklenen bloğun durumu. fx, fy bloğun sol üst köşesinin hücre biriminde ondalık konumu. */
 export interface Drag {
@@ -62,7 +63,7 @@ export function makeCtx(state: GameState, block: BlockState): Ctx {
   const ghost = new Set<string>();
   for (const b of state.blocks) {
     if (b.exited || b.id === block.id) continue;
-    const target = b.ghost ? ghost : solid;
+    const target = b.ghost && !isGhostSolid(state, b) ? ghost : solid;
     for (const c of blockCells(b)) target.add(cellKey(c.x, c.y));
   }
   return { state, block, solid, ghost, covered: coveredCells(state), exit: null };

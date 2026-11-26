@@ -7,7 +7,7 @@ import type { BlockDef, Cell, Color, ExitDef, LevelDef, ShutterDef } from '../sr
 export function board(
   rows: string[],
   colors: Record<string, Color>,
-  opts: { exits?: ExitDef[]; shutters?: ShutterDef[]; timeLimitSec?: number; ghosts?: string[] } = {},
+  opts: { exits?: ExitDef[]; shutters?: ShutterDef[]; timeLimitSec?: number; ghosts?: string[]; ghostCounters?: Record<string, number> } = {},
 ): LevelDef {
   const height = rows.length;
   const width = Math.max(...rows.map((r) => r.length));
@@ -29,6 +29,8 @@ export function board(
     if (!color) throw new Error(`Blok ${id} için renk verilmedi`);
     const def: BlockDef = { id, color, cells };
     if (opts.ghosts?.includes(id)) def.ghost = true;
+    const counter = opts.ghostCounters?.[id];
+    if (counter !== undefined) def.ghostCounter = counter;
     return def;
   });
   return {
