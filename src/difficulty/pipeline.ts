@@ -161,6 +161,7 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
   if (orders && orders.fullScan && orders.deadEnds.length > 0 && !hasLockingElements(level)) flags.push('HATALI: kilit');
   if (gates && gates.gates.some((g) => !g.reachable)) flags.push('açılamayan kapı');
   if (locks && locks.status === 'partial') flags.push('kilit payı doğrulanamadı');
+  if (locks && locks.status === 'estimated') flags.push('kilit payı kestirim');
   return {
     ...base,
     index: optimal.status === 'solved' ? index : null,

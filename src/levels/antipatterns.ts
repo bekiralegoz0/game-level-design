@@ -135,7 +135,7 @@ export function detectAntiPatterns(level: LevelRecord, ctx: AntiPatternContext =
     }
   }
   // kilit payı (RULES §5): bölüm bandının üstünde ise uyarı
-  if (m && m.lockShare !== null && m.lockShare !== undefined && m.locksStatus === 'complete' && spec?.lockBand) {
+  if (m && m.lockShare !== null && m.lockShare !== undefined && (m.locksStatus === 'complete' || m.locksStatus === 'estimated') && spec?.lockBand) {
     const [, hi] = spec.lockBand;
     if (m.lockShare > hi) out.push({ code: 'lock.offBand', severity: 'warn', message: `Kilit payı %${Math.round(m.lockShare * 100)}; ${spec.label} için en çok %${Math.round(hi * 100)}. Yanlış sırada oyuncu kilitlenir ve yeniden başlar.` });
   }

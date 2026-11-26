@@ -61,7 +61,7 @@ export interface LevelMetrics {
   simStuckRuns: Record<string, number>;
   /** Kilit payı (RULES §5, §13): kilitleyen öğe yoksa 0; tarama bütçeyi aştıysa null. */
   lockShare: number | null;
-  locksStatus: 'complete' | 'partial' | 'none' | 'skipped';
+  locksStatus: 'complete' | 'estimated' | 'partial' | 'none' | 'skipped';
 }
 
 export interface MetricParts {

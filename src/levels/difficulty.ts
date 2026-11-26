@@ -42,7 +42,7 @@ export interface DifficultyMetrics {
   simPass: Record<string, number>;
   /** Kilit payı; eski raporlarda yok. */
   lockShare?: number | null;
-  locksStatus?: 'complete' | 'partial' | 'none' | 'skipped';
+  locksStatus?: 'complete' | 'estimated' | 'partial' | 'none' | 'skipped';
 }
 
 export interface DifficultyLevel {

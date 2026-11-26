@@ -35,9 +35,17 @@ describe('scanLocks (kilit payı)', () => {
     expect(r.lockShare).toBe(0);
     expect(r.deadStates).toBe(0);
   });
-  it('bütçe aşımı: partial ve pay null', () => {
-    const r = scanLocks(counter, { maxStates: 1 });
-    expect(r.status).toBe('partial');
-    expect(r.lockShare).toBeNull();
+  it('bütçe aşımı: tam tarama yerine en kısa yol boyunca kestirim (estimated), pay sayısal', () => {
+    const r = scanLocks(counter, { maxStates: 20 });
+    expect(r.status).toBe('estimated');
+    expect(r.lockShare).not.toBeNull();
+    expect(r.lockShare!).toBeGreaterThanOrEqual(0);
+    expect(r.lockShare!).toBeLessThanOrEqual(1);
+    expect(r.exitEdges).toBeGreaterThan(0);
+  });
+  it('kestirim bütçesi çok küçükse: çözülemeyen kontroller sayılmaz, hiçbiri çözülemezse partial', () => {
+    const r = scanLocks(counter, { maxStates: 20, estimateMaxStates: 1 });
+    expect(['estimated', 'partial']).toContain(r.status);
+    expect(r.lockShare === null).toBe(r.status === 'partial');
   });
 });

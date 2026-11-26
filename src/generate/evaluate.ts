@@ -37,6 +37,8 @@ export const GREEDY_MAX_STATES = 5_000;
 export const TIME_SAFETY_FACTOR = 20;
 /** Sıra taraması bütçesi; eksik tarama elemez, yalnız sıra serbestliğini belirsiz bırakır. */
 export const ORDERS_MAX_MICRO = 300_000;
+/** Tam kilit taraması bütçesi; aşılırsa en kısa yol boyunca kestirim (scanLocks). */
+export const LOCKS_MAX_STATES = 100_000;
 /** Simülasyonda noisy25 anahtarı (Agent.name). */
 export const SIM_AGENT = 'noisy25';
 const MIN_SEC_PER_BLOCK = 4;
@@ -78,6 +80,7 @@ export function evaluateCandidate(level: LevelRecord, spec: ResolvedSpec, opts: 
     greedyTimeLimitMs: timeLimitMs,
     stopOnUnsolvable: true,
     optimalFirst: true,
+    locksMaxStates: Math.min(LOCKS_MAX_STATES, maxStates),
     simOnlyIfSolved: true,
     ordersMaxMicro: Math.min(ORDERS_MAX_MICRO, maxStates),
     ordersTimeLimitMs: timeLimitMs,
@@ -96,7 +99,7 @@ export function evaluateCandidate(level: LevelRecord, spec: ResolvedSpec, opts: 
   if (!m) return { ...base, stage: 'solvable', reasons: ['metrik yok'] };
   // Kilit payı (RULES §5): kilitleyen öğeli adayda ölçülür; doğrulanamadıysa elenir, bant dışıysa locks aşamasında kalır.
   if (m.locksStatus === 'partial') return { ...base, stage: 'locks', reasons: ['kilit payı bütçede doğrulanamadı'], unverified: true };
-  if (m.locksStatus === 'complete' && m.lockShare !== null) {
+  if ((m.locksStatus === 'complete' || m.locksStatus === 'estimated') && m.lockShare !== null) {
     const d = bandDistance(m.lockShare, spec.targets.lockShare);
     if (d > 0) return { ...base, stage: 'locks', reasons: [`kilit payı ${fmt(m.lockShare)}, bant [${spec.targets.lockShare.join(', ')}]`], fitness: 1 + d };
   }
