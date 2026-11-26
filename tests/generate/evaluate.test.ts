@@ -27,6 +27,9 @@ describe('evaluateCandidate', () => {
     const e = evaluateCandidate(easy, s2, { simRuns: 10 });
     expect(e.stage).toBe('bands');
     expect(e.reasons.some((r) => r.includes('yer değiştirme'))).toBe(true);
+    // Bant dışı adayın uygunluğu bantlara uzaklıktır; arama bunu ebeveyn seçiminde kullanır.
+    expect(e.fitness).not.toBeNull();
+    expect(e.fitness!).toBeGreaterThan(0);
   });
   it('bütçe aşımı optimal aşamasında, unverified işaretli', () => {
     const e = evaluateCandidate(easy, spec, { maxStates: 1, simRuns: 10 });

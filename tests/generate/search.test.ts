@@ -42,6 +42,14 @@ describe('search', () => {
     // Eleme nedenleri virgülden önceki kısımla sayılır.
     expect(a.rejections['bands']!['yer değiştirme']).toBe(a.funnel['bands']!.out);
   });
+  it('hiç aday bantta kalmasa da yakın ıskalayanlar mutasyona ebeveyn olur', async () => {
+    const nearMiss = async (levels: LevelRecord[]): Promise<Evaluation[]> =>
+      levels.map((level, i) => ({ level, entry: null, stage: 'bands' as const, reasons: ['indeks 2, bant [4, 6]'], fitness: 1 + (i % 5), unverified: false }));
+    const r = await generate({ ...spec, rounds: 1 }, { evaluate: nearMiss, now: () => 0 });
+    expect(r.kept.length).toBe(0);
+    // Tur 1 koştu: huniye tur 0'dan fazla aday girdi.
+    expect(r.funnel['schema']!.in).toBeGreaterThan(spec.candidates);
+  });
   it('selectDiverse en iyi fitness ile başlar', () => {
     const l = buildCandidate(mulberry32(1), spec)!;
     const names = ['moves', 'repo', 'openers', 'decision', 'options', 'freedom', 'gates', 'ghost', 'time', 'sim', 'random'];

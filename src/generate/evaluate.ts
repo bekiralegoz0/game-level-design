@@ -18,7 +18,7 @@ export interface Evaluation {
   /** Elendiği aşama; 'kept' = simülasyona kadar geçti (çeşitlilik seçimi aramada). */
   stage: Stage | 'kept';
   reasons: string[];
-  /** Bantlara toplam uzaklık + bant içi sıralama; kept dışında null. */
+  /** kept: bant ortasına uzaklık (< 1); bands/sim: 1 + bant uzaklığı (yakın ıskalayan); diğer aşamalarda null. */
   fitness: number | null;
   unverified: boolean;
 }
@@ -107,10 +107,11 @@ export function evaluateCandidate(level: LevelRecord, spec: ResolvedSpec, opts: 
   if (t.ghostRequired !== null) add(m.ghostRequired === t.ghostRequired ? 0 : 1, `ghost zorunlu ${m.ghostRequired === null ? 'bilinmiyor' : m.ghostRequired ? 'evet' : 'hayır'}, istenen ${t.ghostRequired ? 'evet' : 'hayır'}`);
   add(bandDistance(m.timeBudgetRatio, t.timeBand), `süre oranı ${fmt(m.timeBudgetRatio)}, bant [${t.timeBand.join(', ')}]`);
   add(bandDistance(entry.index, t.indexBand), `indeks ${fmt(entry.index)}, bant [${t.indexBand.join(', ')}]`);
-  if (distance > 0) return { ...base, stage: 'bands', reasons };
+  // Bant dışı adayın uygunluğu 1 + uzaklık: bantta kalanlar (uygunluk < 1) her zaman önce gelir, yakın ıskalayanlar mutasyona ebeveyn olur.
+  if (distance > 0) return { ...base, stage: 'bands', reasons, fitness: 1 + distance };
   const pass = m.simPass[SIM_AGENT] ?? null;
   const simDist = bandDistance(pass, t.simNoisyPass);
-  if (simDist > 0) return { ...base, stage: 'sim', reasons: [`dalgın geçme ${fmt(pass)}, bant [${t.simNoisyPass.join(', ')}]`] };
+  if (simDist > 0) return { ...base, stage: 'sim', reasons: [`dalgın geçme ${fmt(pass)}, bant [${t.simNoisyPass.join(', ')}]`], fitness: 1 + simDist };
   const fitness = Math.abs(mid(t.simNoisyPass) - (pass ?? 0)) + Math.abs(mid(t.indexBand) - (entry.index ?? 0)) / 10;
   return { ...base, stage: 'kept', reasons: [], fitness };
 }

@@ -238,6 +238,8 @@ export interface GenerateOptions {
 
 const PARENT_FACTOR = 4;
 const MUTATIONS_PER_PARENT = 3;
+/** Bantta kalan yoksa ebeveyn olacak yakın ıskalayan (bands/sim aşaması) havuzu. */
+const NEAR_MISS_POOL = 200;
 
 export async function generate(spec: ResolvedSpec, opts: GenerateOptions): Promise<GenerationResult> {
   const now = opts.now ?? Date.now;
@@ -246,6 +248,7 @@ export async function generate(spec: ResolvedSpec, opts: GenerateOptions): Promi
   const funnel = Object.fromEntries(FUNNEL_STAGES.map((s) => [s, { in: 0, out: 0 }])) as FunnelCounts;
   const seen = new Set<string>();
   const keptAll: Evaluation[] = [];
+  let nearMisses: Evaluation[] = [];
   let candidates = 0;
   let unique = 0;
   let duplicates = 0;
@@ -287,8 +290,10 @@ export async function generate(spec: ResolvedSpec, opts: GenerateOptions): Promi
       }
       if (e.unverified) unverified++;
       if (e.stage === 'kept') keptAll.push(e);
+      else if ((e.stage === 'bands' || e.stage === 'sim') && e.fitness !== null) nearMisses.push(e);
     }
-    opts.log?.(`${label}: ${fresh.length} aday ölçüldü, toplam ${keptAll.length} bantta`);
+    nearMisses = nearMisses.sort((a, b) => a.fitness! - b.fitness!).slice(0, NEAR_MISS_POOL);
+    opts.log?.(`${label}: ${fresh.length} aday ölçüldü, toplam ${keptAll.length} bantta, ${nearMisses.length} yakın`);
   };
 
   const initial: LevelRecord[] = [];
@@ -304,7 +309,13 @@ export async function generate(spec: ResolvedSpec, opts: GenerateOptions): Promi
   }
   await run(initial, 'tur 0');
   for (let r = 1; r <= spec.rounds; r++) {
-    const parents = keptAll.slice().sort((a, b) => (a.fitness ?? Infinity) - (b.fitness ?? Infinity)).slice(0, spec.keep * PARENT_FACTOR);
+    const want = spec.keep * PARENT_FACTOR;
+    const parents = keptAll.slice().sort((a, b) => (a.fitness ?? Infinity) - (b.fitness ?? Infinity)).slice(0, want);
+    // Bantta kalan azsa en yakın ıskalayanlar ebeveyn olur: arama banda doğru tırmanır.
+    for (const e of nearMisses) {
+      if (parents.length >= want) break;
+      parents.push(e);
+    }
     if (parents.length === 0) break;
     const children: LevelRecord[] = [];
     for (const p of parents) for (let m = 0; m < MUTATIONS_PER_PARENT; m++) {
