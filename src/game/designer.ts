@@ -203,7 +203,9 @@ export function difficultySummary(level: LevelRecord): string {
     .map(([k, v]) => `${k} ${v.toFixed(1)}`)
     .join(', ');
   const target = level.brief?.targetMedianAttempts;
-  return `Zorluk indeksi ${entry.index.toFixed(1)} / 10${target !== undefined ? ` (hedef medyan deneme ${target})` : ''}; en büyük katkılar ${top}${stale}.`;
+  const m = entry.metrics;
+  const lock = m && m.locksStatus && m.locksStatus !== 'none' ? `; kilit payı ${m.lockShare === null || m.lockShare === undefined ? 'doğrulanamadı' : `${Math.round(m.lockShare * 100)}%`}` : '';
+  return `Zorluk indeksi ${entry.index.toFixed(1)} / 10${target !== undefined ? ` (hedef medyan deneme ${target})` : ''}; en büyük katkılar ${top}${lock}${stale}.`;
 }
 
 const esc = (t: string): string => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

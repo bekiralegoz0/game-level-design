@@ -1,0 +1,138 @@
+{
+  "levelId": "T-CG",
+  "order": 1,
+  "variant": "a",
+  "version": 1,
+  "status": "draft",
+  "width": 5,
+  "height": 6,
+  "walls": [
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 5
+    }
+  ],
+  "blocks": [
+    {
+      "id": "r1",
+      "color": "red",
+      "cells": [
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "color": "green",
+      "cells": [
+        {
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "ghost": true,
+      "ghostCounter": 2
+    },
+    {
+      "id": "b1",
+      "color": "blue",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "y1",
+      "color": "yellow",
+      "cells": [
+        {
+          "x": 4,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "color": "purple",
+      "cells": [
+        {
+          "x": 3,
+          "y": 3
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "id": "e1",
+      "color": "red",
+      "side": "right",
+      "x": 4,
+      "y": 2,
+      "length": 1
+    },
+    {
+      "id": "e2",
+      "color": "green",
+      "side": "top",
+      "x": 3,
+      "y": 0,
+      "length": 1
+    },
+    {
+      "id": "e3",
+      "color": "blue",
+      "side": "left",
+      "x": 0,
+      "y": 0,
+      "length": 1
+    },
+    {
+      "id": "e4",
+      "color": "yellow",
+      "side": "bottom",
+      "x": 4,
+      "y": 5,
+      "length": 1
+    },
+    {
+      "id": "e5",
+      "color": "purple",
+      "side": "bottom",
+      "x": 3,
+      "y": 5,
+      "length": 1
+    }
+  ],
+  "shutters": [],
+  "timeLimitSec": 60,
+  "brief": {
+    "section": "tanitim",
+    "targetMedianAttempts": 1,
+    "intent": "Sayaçlı Ghost tanıtımı: iki bölmeyi yalnız 2. satırdaki hayalet bağlar; kırmızı blok sağ çıkışa hayaletin içinden gider. İki blok çıkınca hayalet katılaşır, o yüzden kırmızı önce geçmeli."
+  }
+}

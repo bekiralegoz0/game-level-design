@@ -1,5 +1,6 @@
 // Çizim katmanı: parlak "şeker" tarzı. Kural motoruna dokunmaz, yalnızca durumu çizer.
 import { exitCells, exitRemaining, sideDelta } from '../core/exits';
+import { ghostRemaining, isGhostSolid } from '../core/ghost';
 import { isBlockHidden, isShutterOpen, shutterRemaining } from '../core/shutter';
 import type { BlockState, Color, ExitDef, GameState, LevelDef, ShutterDef } from '../core/types';
 import { COLORS } from './palette';
@@ -254,7 +255,8 @@ function drawExit(ctx: CanvasRenderingContext2D, state: GameState, exit: ExitDef
 
 // ---------- bloklar ----------
 
-function drawBlock(ctx: CanvasRenderingContext2D, block: BlockState, fx: number, fy: number, L: Layout, alpha = 1, lift = false): void {
+/** ghostNow: blok şu an geçilebilir ghost (sayaç dolmamış); counter: üstünde gösterilecek kalan sayı (sayaçlı ghost). */
+function drawBlock(ctx: CanvasRenderingContext2D, block: BlockState, fx: number, fy: number, L: Layout, alpha = 1, lift = false, ghostNow = block.ghost, counter: number | null = null): void {
   const inset = L.cell * 0.07;
   const r = L.cell * 0.22;
   const base = COLORS[block.color];
@@ -338,7 +340,7 @@ function drawBlock(ctx: CanvasRenderingContext2D, block: BlockState, fx: number,
   ctx.fill();
   ctx.restore();
 
-  if (block.ghost) {
+  if (ghostNow) {
     ctx.globalAlpha = alpha * 0.55;
     ctx.fillStyle = '#ffffff';
     bodyPath();
@@ -350,6 +352,19 @@ function drawBlock(ctx: CanvasRenderingContext2D, block: BlockState, fx: number,
     bodyPath();
     ctx.stroke();
     ctx.setLineDash([]);
+  }
+  if (counter !== null) {
+    // Sayaçlı Ghost (RULES §13): ilk hücrenin ortasında Ice Door rozetine benzer sayı; katılaşınca da (0) kalır.
+    const c0 = block.shape[0]!;
+    const cx = L.ox + (fx + c0.x + 0.5) * L.cell;
+    const cy = L.oy + (fy + c0.y + 0.5) * L.cell;
+    const size = L.cell * 0.42;
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = ghostNow ? ICE : 'rgba(255,255,255,0.85)';
+    rr(ctx, cx - size * 0.7, cy - size * 0.55, size * 1.4, size * 1.1, size * 0.3);
+    ctx.fill();
+    text(ctx, String(counter), cx, cy + 1, size * 0.8, ICE_TEXT);
   }
   ctx.restore();
 }
@@ -475,6 +490,15 @@ export function gateRects(state: GameState, L: Layout, exitedCount: number): Gat
   for (const s of state.level.shutters ?? []) {
     if (s.count === exitedCount) out.push({ x: L.ox + s.x * L.cell, y: L.oy + s.y * L.cell, w: s.w * L.cell, h: s.h * L.cell, startMs: 0 });
   }
+  // Sayaçlı ghost katılaşması: bloğun kapladığı kutu
+  for (const b of state.blocks) {
+    if (b.exited || !b.ghost || b.ghostCounter !== exitedCount) continue;
+    const xs = b.shape.map((c) => c.x);
+    const ys = b.shape.map((c) => c.y);
+    const w = Math.max(...xs) + 1;
+    const h = Math.max(...ys) + 1;
+    out.push({ x: L.ox + b.x * L.cell, y: L.oy + b.y * L.cell, w: w * L.cell, h: h * L.cell, startMs: 0 });
+  }
   return out;
 }
 
@@ -493,14 +517,14 @@ export function draw(canvas: HTMLCanvasElement, session: Session, L: Layout, fx:
   for (const block of state.blocks) {
     if (block.exited || isBlockHidden(state, block)) continue;
     if (dragging && dragging.blockId === block.id) continue;
-    drawBlock(ctx, block, block.x, block.y, L);
+    drawBlock(ctx, block, block.x, block.y, L, 1, false, block.ghost && !isGhostSolid(state, block), ghostRemaining(state, block));
   }
   for (const s of state.level.shutters ?? []) if (!isShutterOpen(state, s)) drawShutter(ctx, state, s, L);
   for (const a of fx.exits) drawExitAnim(ctx, a, L, nowMs);
   for (const a of fx.gates) drawGateAnim(ctx, a, nowMs);
   if (dragging) {
     const block = state.blocks.find((b) => b.id === dragging.blockId);
-    if (block) drawBlock(ctx, block, dragging.fx, dragging.fy, L, 1, true);
+    if (block) drawBlock(ctx, block, dragging.fx, dragging.fy, L, 1, true, block.ghost && !isGhostSolid(state, block), ghostRemaining(state, block));
   }
   if (fx.confetti) drawConfetti(ctx, fx.confetti, L, nowMs);
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assignVariant, canSkip, firstObstacleLevels, hashString, selectLevels } from '../../src/game/flow';
+import { assignVariant, canSkip, firstObstacleLevels, levelObstacles, hashString, selectLevels } from '../../src/game/flow';
 import type { LevelRecord } from '../../src/levels/schema';
 import { board, exit, shutter } from '../helpers';
 
@@ -52,5 +52,12 @@ describe('akış (PLAN 3. aşama)', () => {
     const sh: LevelRecord = { ...shutterLv, levelId: 'L13', order: 13, variant: 'a', status: 'draft' };
     const list = selectLevels([rec('L01', 1), ice, ghost, sh, rec('L14', 14, 'a', 'draft', { exits: [exit('e', 'red', 'left', 0, 0, 1, 3)] })], 'p');
     expect(firstObstacleLevels(list)).toEqual({ iceDoor: 'L03', ghost: 'L05', shutter: 'L13' });
+  });
+
+  it('sayaçlı ghost ayrı engel: counterGhost (sayaçsız ghost yalnız ghost)', () => {
+    const plain = board(['AG'], { A: 'red', G: 'blue' }, { ghosts: ['G'], exits: [exit('e', 'red', 'left', 0, 0), exit('g', 'blue', 'right', 1, 0)] });
+    const counter = board(['AG'], { A: 'red', G: 'blue' }, { ghosts: ['G'], ghostCounters: { G: 1 }, exits: [exit('e', 'red', 'left', 0, 0), exit('g', 'blue', 'right', 1, 0)] });
+    expect(levelObstacles({ ...plain, levelId: 'L05', order: 5, variant: 'a', status: 'draft' })).toEqual(['ghost']);
+    expect(levelObstacles({ ...counter, levelId: 'L08', order: 8, variant: 'a', status: 'draft' })).toEqual(['ghost', 'counterGhost']);
   });
 });

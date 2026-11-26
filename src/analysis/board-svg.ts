@@ -67,7 +67,8 @@ export function renderBoardSvg(level: LevelDef, opts: BoardSvgOptions = {}): str
     const color: Color = block.color;
     const ghost = block.ghost === true;
     const cellSet = new Set(block.cells.map((c) => `${c.x},${c.y}`));
-    out.push(`<g class="block${ghost ? ' ghost' : ''}" data-block="${esc(block.id)}" data-color="${color}"${ghost ? ' fill-opacity="0.45"' : ''}>`);
+    const counter = ghost && block.ghostCounter !== undefined ? block.ghostCounter : null;
+    out.push(`<g class="block${ghost ? ' ghost' : ''}" data-block="${esc(block.id)}" data-color="${color}"${counter !== null ? ` data-counter="${counter}"` : ''}${ghost ? ' fill-opacity="0.45"' : ''}>`);
     for (const c of block.cells) {
       out.push(`<rect x="${px(c.x + 0.08)}" y="${py(c.y + 0.08)}" width="${r(cell * 0.84)}" height="${r(cell * 0.84)}" rx="5" fill="${COLORS[color]}"/>`);
       // Komşu hücre aynı bloksa aradaki boşluğu doldur (tek parça görünüm).
@@ -81,6 +82,11 @@ export function renderBoardSvg(level: LevelDef, opts: BoardSvgOptions = {}): str
     }
     out.push('</g>');
     const first = block.cells[0];
+    if (counter !== null && first) {
+      // Sayaçlı ghost: ilk hücrenin üst sağında rozet ve sayı
+      out.push(`<rect class="ghost-badge" x="${px(first.x + 0.5)}" y="${py(first.y + 0.08)}" width="${r(cell * 0.4)}" height="${r(cell * 0.34)}" rx="4" fill="${BOARD_COLORS.ice}"/>`);
+      out.push(`<text class="ghost-count" x="${px(first.x + 0.7)}" y="${r(parseFloat(py(first.y + 0.25)) + cell * 0.12)}" text-anchor="middle" font-size="${r(cell * 0.28)}" font-weight="700" fill="${BOARD_COLORS.wall}" ${FONT}>${counter}</text>`);
+    }
     if (showIds && first) {
       out.push(`<text class="block-id" x="${px(first.x + 0.5)}" y="${r(parseFloat(py(first.y + 0.5)) + cell * 0.12)}" text-anchor="middle" font-size="${r(cell * 0.34)}" font-weight="700" fill="#0f1120" fill-opacity="0.8" ${FONT}>${esc(block.id)}</text>`);
     }

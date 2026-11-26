@@ -68,6 +68,29 @@ export const INTROS: Record<Obstacle, IntroSpec> = {
       ctx.fillText('→', x0 + 2.5 * s, y0 + s / 2 + 6);
     },
   },
+  counterGhost: {
+    title: 'Sayaçlı Ghost',
+    sentence: 'Sayı sıfırlanınca hayalet katılaşır.',
+    image: (ctx, w, h) => {
+      // Solda sayaçlı hayalet (yarı saydam, sayı 2), sağda katılaşmış hali (opak).
+      const s = 44;
+      const x0 = w / 2 - s * 1.5;
+      const y0 = h / 2 - s / 2 + 8;
+      for (let i = 0; i < 3; i++) floor(ctx, x0 + i * s, y0, s);
+      cell(ctx, x0, y0, s, COLORS.blue);
+      cell(ctx, x0, y0, s, '#ffffff', 0.5);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(x0 + s * 0.3, y0 - 20, s * 0.4, 16, 6);
+      ctx.fill();
+      label(ctx, '2', x0 + s * 0.5, y0 - 12, 13, '#1b3a4b');
+      ctx.fillStyle = '#9aa1b1';
+      ctx.font = '18px -apple-system, Segoe UI, Roboto, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('→', x0 + 1.5 * s, y0 + s / 2 + 6);
+      cell(ctx, x0 + 2 * s, y0, s, COLORS.blue);
+    },
+  },
   shutter: {
     title: 'Shutter',
     sentence: 'Üzerindeki sayı kadar blok çıkınca örtü kalkar.',

@@ -55,4 +55,11 @@ describe('tahta SVG', () => {
     expect(hot).toContain('>2.0</text>');
     expect(renderBoardSvg(level)).not.toContain('class="heat"');
   });
+
+  it('sayaçlı ghost: sayı yazılır ve data-counter taşır', () => {
+    const lvl = board(['AG.'], { A: 'red', G: 'green' }, { ghosts: ['G'], ghostCounters: { G: 2 }, exits: [exit('ea', 'red', 'left', 0, 0), exit('eg', 'green', 'right', 2, 0)] });
+    const svg = renderBoardSvg({ ...lvl, levelId: 'L08', order: 8, variant: 'a', version: 1, status: 'draft' }, { cell: 20 });
+    expect(svg).toMatch(/<g class="block ghost" data-block="G" data-color="green" data-counter="2"/);
+    expect(svg).toMatch(/class="ghost-count"[^>]*>2</);
+  });
 });
