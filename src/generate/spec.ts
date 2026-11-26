@@ -4,8 +4,8 @@ import { COLORS } from '../levels/schema';
 import { SECTIONS, normalizeSection, type SectionKey } from '../levels/sections';
 
 export type Range = [number, number];
-/** Birleştirilmiş parça üst sınırı (place.ts ile aynı). */
-export const MAX_CELLS_PER_BLOCK = 6;
+/** Paletteki en büyük şekil (2x2 ve büyük L): blok şekilleri sabittir, birleştirme palet dışına çıkmaz. */
+export const MAX_CELLS_PER_BLOCK = 4;
 
 export const OBSTACLE_KEYS = ['ghost', 'counterGhost', 'ice', 'shutter', 'arrow', 'lockKey', 'fixed'] as const;
 export type ObstacleKey = (typeof OBSTACLE_KEYS)[number];
@@ -100,7 +100,9 @@ export function parseSpec(input: unknown): { spec: ResolvedSpec | null; errors: 
   const height = o.height === undefined ? 8 : o.height;
   if (!isInt(width) || width < 5 || width > 6) errors.push("'width' 5–6 olmalı");
   if (!isInt(height) || height < 6 || height > 9) errors.push("'height' 6–9 olmalı");
-  const blocks = range(o.blocks, 'blocks', errors, [8, 12]);
+  // Varsayılan blok aralığı tahtadan türer: en az zemin/4 (paletteki en büyük şekil), en çok zemin/2.
+  const floorForDefault = isInt(width) && isInt(height) ? width * height - (o.walls === 'corridor' ? width - 1 : 0) : 48;
+  const blocks = range(o.blocks, 'blocks', errors, [Math.ceil(floorForDefault / MAX_CELLS_PER_BLOCK), Math.ceil(floorForDefault / 2)]);
   const colors = range(o.colors, 'colors', errors, [3, 5]);
   if (isInt(width) && isInt(height)) {
     const floorCells = width * height - (o.walls === 'corridor' ? width - 1 : 0);

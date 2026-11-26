@@ -4,7 +4,7 @@ import { buildCandidate } from '../../src/generate/place';
 import { parseSpec } from '../../src/generate/spec';
 import { mulberry32 } from '../../src/sim/rng';
 
-const spec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [4, 6], colors: [2, 2] }).spec!;
+const spec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [8, 11], colors: [2, 2] }).spec!;
 
 describe('makeEvaluator', () => {
   it('seri ve paralel aynı sonucu verir', async () => {

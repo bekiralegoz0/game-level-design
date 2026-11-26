@@ -6,6 +6,7 @@ import { validateLevel, type LevelRecord } from '../levels/schema';
 import { type Rng, mulberry32, pick, randInt } from '../sim/rng';
 import { FUNNEL_STAGES, type Evaluation, type Stage } from './evaluate';
 import { buildCandidate } from './place';
+import { SHAPES } from './tiling';
 import type { ResolvedSpec } from './spec';
 
 const key = (c: Cell): string => `${c.x},${c.y}`;
@@ -33,9 +34,8 @@ export function canonicalKey(level: LevelRecord): string {
 export type MutationKind = 'recolor' | 'exitShift' | 'iceCount' | 'ghostMove' | 'split' | 'merge';
 export const MUTATION_KINDS: readonly MutationKind[] = ['recolor', 'exitShift', 'iceCount', 'ghostMove', 'split', 'merge'];
 
-const MERGE_MAX_CELLS = 6;
-const MERGE_MAX_BOX = 3;
-const MERGE_MIN_FILL = 2 / 3;
+/** Blok şekilleri sabit: birleşim paletten bir şekil olmalı (place.ts ile aynı kural). */
+const PALETTE = new Set(SHAPES.map((sh) => shapeSig(sh.slice())));
 const LETTER: Record<Color, string> = { red: 'r', blue: 'b', green: 'g', yellow: 'y', purple: 'p' };
 
 function connected(cells: Cell[]): boolean {
@@ -159,11 +159,7 @@ function applyMutation(rng: Rng, level: LevelRecord, spec: ResolvedSpec, kind: M
         if (partners.length === 0) continue;
         const o = pick(rng, partners);
         const union = a.cells.concat(o.cells);
-        const xs = union.map((c) => c.x);
-        const ys = union.map((c) => c.y);
-        const w = Math.max(...xs) - Math.min(...xs) + 1;
-        const h = Math.max(...ys) - Math.min(...ys) + 1;
-        if (union.length > MERGE_MAX_CELLS || w > MERGE_MAX_BOX || h > MERGE_MAX_BOX || union.length / (w * h) < MERGE_MIN_FILL) continue;
+        if (!PALETTE.has(shapeSig(union))) continue;
         a.cells = union.sort((p, q) => p.y - q.y || p.x - q.x);
         l.blocks = l.blocks.filter((b) => b !== o);
         return l;

@@ -112,3 +112,7 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **Üç karar (proje sahibi):** kilitleyen öğeler (sayaçlı Ghost, tek yönlü Arrow) yanlış sırada kilitleyebilir, kilit payı bantlı (Normal 0, Hard ≤ %30, Super Hard ≤ %60), kilitlenen oyuncu yeniden başlatır; Arrow Block tek yönlü; 16 level tablosu tasarım dokümanı §9'daki gibi.
 - **Kural değişiklikleri:** CLAUDE.md 3. kural "level tasarımında son söz proje sahibinindir" (araçlar aday üretir, o seçer); 8. kuraldan "level üretici" çıktı; RULES.md §11'den Arrow ve Lock & Key çıktı, planlanan engeller motora girdikçe bölüm alır.
 - **Üretici sınırı:** `npm run levels:generate` yalnız `levels/generated/` altına yazar; `levels/levels.json` ve Sheet'e yalnız proje sahibi seçtiğini alır (`levels:to-sheet` → `importLevels` → `levels:pull`).
+
+### 2026-11-26 — Üretici: blok şekilleri sabit
+
+- **Karar (proje sahibi):** zorluk artarken blok şekilleri paletten (1x1, 1x2, 2x1, 1x3, 3x1, 2x2, L) dışarı çıkmaz. İlk sürüm 2x2 ile 2x1'i tek bloğa birleştiriyordu; birleştirme artık yalnız sonucu paletten bir şekil olduğunda yapılır (1x1+1x1 → 1x2, L+1x1 → 2x2). Tam dolu 6x8 tahta bu yüzden en az 12 blok ister; varsayılan blok aralığı tahtadan türer.

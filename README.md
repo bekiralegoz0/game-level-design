@@ -267,7 +267,7 @@ Brief dosyasından aday level üretir, çözücü ve simülasyonla eler, en iyi 
 | Alan | Anlam | Varsayılan |
 |---|---|---|
 | `width`, `height` | Tahta boyutu (5–6 × 6–9) | 6 × 8 |
-| `blocks` | Blok sayısı aralığı `[en az, en çok]`; parça en çok 6 hücre, tahta sığmazsa araç söyler | `[8, 12]` |
+| `blocks` | Blok sayısı aralığı `[en az, en çok]`; şekiller RULES §2 paletinden (en çok 4 hücre), tahta sığmazsa araç söyler | zemin/4 – zemin/2 (6x8 için `[12, 24]`) |
 | `colors` | Renk sayısı aralığı (1–5) | `[3, 5]` |
 | `walls` | `none` ya da `corridor` (iki bölme, 1 hücrelik geçit) | `none` |
 | `singleMax` | 1x1 blok payı üst sınırı | `0.25` |

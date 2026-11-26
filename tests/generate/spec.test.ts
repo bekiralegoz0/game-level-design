@@ -12,6 +12,8 @@ describe('parseSpec', () => {
     expect(spec!.targets.simNoisyPass).toEqual([0.3, 0.8]);
     expect(spec!.obstacles.ghost).toEqual([0, 1]);
     expect(spec!.candidates).toBe(300);
+    // 6x8 = 48 hücre: en az 12 (4 hücrelik şekiller), en çok 24 blok.
+    expect(spec!.blocks).toEqual([12, 24]);
   });
   it('motorda olmayan engel hata', () => {
     const { spec, errors } = parseSpec({ ...base, obstacles: { arrow: [0, 1] } });
@@ -24,9 +26,9 @@ describe('parseSpec', () => {
     expect(parseSpec({ ...base, section: 'reference' }).errors.length).toBeGreaterThan(0);
   });
   it('tahtaya sığmayan blok aralığı hata', () => {
-    // 6x8 = 48 hücre, parça başına en çok 6 hücre → en az 8 blok gerekir.
-    const { errors } = parseSpec({ ...base, width: 6, height: 8, blocks: [5, 7] });
-    expect(errors).toContain('blocks: 6x8 tahta için en az 8 blok gerekir (parça başına en çok 6 hücre)');
+    // 6x8 = 48 hücre, paletteki en büyük şekil 4 hücre → en az 12 blok gerekir.
+    const { errors } = parseSpec({ ...base, width: 6, height: 8, blocks: [5, 11] });
+    expect(errors).toContain('blocks: 6x8 tahta için en az 12 blok gerekir (parça başına en çok 4 hücre)');
   });
   it("çözücü bütçesi brief'ten, varsayılan 200 bin / 2 s", () => {
     expect(parseSpec(base).spec!.maxStates).toBe(200_000);

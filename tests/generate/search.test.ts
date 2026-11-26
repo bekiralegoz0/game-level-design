@@ -7,7 +7,7 @@ import type { LevelRecord } from '../../src/levels/schema';
 import { mulberry32 } from '../../src/sim/rng';
 
 // 5x6 = 30 hücre; parça başına en çok 6 hücre olduğundan 6–9 blok sığar.
-const spec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [6, 9], colors: [2, 3], candidates: 12, keep: 2, rounds: 1 }).spec!;
+const spec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [8, 11], colors: [2, 3], candidates: 12, keep: 2, rounds: 1 }).spec!;
 const fakeEval = async (levels: LevelRecord[]): Promise<Evaluation[]> =>
   levels.map((level, i) => ({ level, entry: null, stage: i % 3 === 0 ? 'bands' : 'kept', reasons: i % 3 === 0 ? ['yer değiştirme 4, bant [0, 2]'] : [], fitness: i % 3 === 0 ? null : i, unverified: false }));
 

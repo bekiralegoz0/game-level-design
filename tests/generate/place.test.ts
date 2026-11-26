@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { createGame } from '../../src/core/board';
 import { buildCandidate } from '../../src/generate/place';
+import { SHAPES } from '../../src/generate/tiling';
 import { parseSpec } from '../../src/generate/spec';
 import { validateLevel } from '../../src/levels/schema';
 import { mulberry32 } from '../../src/sim/rng';
 
-const spec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, blocks: [8, 12], colors: [3, 4], obstacles: { ghost: [1, 1], ice: [1, 1], shutter: [1, 1] } }).spec!;
+// 6x8 = 48 hücre, palet şekilleri en çok 4 hücre → en az 12 blok.
+const spec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, blocks: [12, 16], colors: [3, 4], obstacles: { ghost: [1, 1], ice: [1, 1], shutter: [1, 1] } }).spec!;
 
 describe('buildCandidate', () => {
   it('50 tohumda geçerli, aralıklarda, her renge çıkış', () => {
@@ -16,8 +18,8 @@ describe('buildCandidate', () => {
       ok++;
       expect(validateLevel(l).errors).toEqual([]);
       expect(() => createGame(l)).not.toThrow();
-      expect(l.blocks.length).toBeGreaterThanOrEqual(8);
-      expect(l.blocks.length).toBeLessThanOrEqual(12);
+      expect(l.blocks.length).toBeGreaterThanOrEqual(12);
+      expect(l.blocks.length).toBeLessThanOrEqual(16);
       expect(l.blocks.filter((b) => b.ghost).length).toBe(1);
       expect(l.exits.filter((e) => (e.iceCount ?? 0) > 0).length).toBe(1);
       expect(l.shutters!.length).toBe(1);
@@ -58,7 +60,7 @@ describe('buildCandidate', () => {
     expect(withOpener / total).toBeGreaterThanOrEqual(0.8);
   });
   it('koridorda her bölmedeki her renk kendi bölmesinin kenarında çıkış bulur', () => {
-    const s2 = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, walls: 'corridor', blocks: [9, 12], colors: [3, 4] }).spec!;
+    const s2 = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, walls: 'corridor', blocks: [11, 15], colors: [3, 4] }).spec!;
     let checked = 0;
     for (let s = 1; s <= 30; s++) {
       const l = buildCandidate(mulberry32(s), s2);
@@ -83,7 +85,24 @@ describe('buildCandidate', () => {
       if (l) counts.add(l.blocks.length);
     }
     expect(counts.size).toBeGreaterThanOrEqual(2);
-    for (const c of counts) expect(c).toBeGreaterThanOrEqual(8);
+    for (const c of counts) expect(c).toBeGreaterThanOrEqual(12);
+  });
+  it('her blok paletten bir şekildir (birleştirme palet dışına çıkmaz)', () => {
+    const palette = new Set(SHAPES.map((sh) => sh.map((c) => `${c.x},${c.y}`).sort().join(' ')));
+    const big = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, blocks: [12, 16], colors: [3, 4] }).spec!;
+    let checked = 0;
+    for (let s = 1; s <= 30; s++) {
+      const l = buildCandidate(mulberry32(s), big);
+      if (!l) continue;
+      checked++;
+      for (const b of l.blocks) {
+        const mx = Math.min(...b.cells.map((c) => c.x));
+        const my = Math.min(...b.cells.map((c) => c.y));
+        const norm = b.cells.map((c) => `${c.x - mx},${c.y - my}`).sort().join(' ');
+        expect(palette.has(norm), `tohum ${s} blok ${b.id}: ${norm}`).toBe(true);
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
   });
   it('sığmayan brief null döner', () => {
     const s3 = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [28, 30], colors: [5, 5] }).spec!;

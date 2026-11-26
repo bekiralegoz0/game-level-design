@@ -7,7 +7,7 @@ import { parseSpec } from '../../src/generate/spec';
 import type { LevelRecord } from '../../src/levels/schema';
 import { mulberry32 } from '../../src/sim/rng';
 
-const baseSpec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [4, 7], colors: [2, 3] }).spec!;
+const baseSpec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [8, 11], colors: [2, 3] }).spec!;
 const lvl: LevelRecord = buildCandidate(mulberry32(1), baseSpec)!;
 
 describe('output', () => {
@@ -18,7 +18,7 @@ describe('output', () => {
   });
   it('toRecords, summarize ve renderCandidatesMarkdown', async () => {
     // Küçük tahta ve geniş bantlar: bir iki aday huniden geçsin.
-    const spec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [4, 7], colors: [2, 3], candidates: 8, keep: 2, rounds: 0, targets: { repositions: [0, 4], indexBand: [0, 10], simNoisyPass: [0, 1], timeBand: [0, 100] } }).spec!;
+    const spec = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [8, 11], colors: [2, 3], candidates: 8, keep: 2, rounds: 0, targets: { repositions: [0, 4], indexBand: [0, 10], simNoisyPass: [0, 1], timeBand: [0, 100] } }).spec!;
     const result = await generate(spec, { evaluate: async (ls) => ls.map((level) => evaluateCandidate(level, spec, { simRuns: 10 })), now: () => 0 });
     expect(result.kept.length).toBeGreaterThan(0);
     const records = toRecords(result, []);

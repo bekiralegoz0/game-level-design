@@ -3,14 +3,12 @@
 import type { BlockDef, Cell, Color, ExitDef, ShutterDef, Side } from '../core/types';
 import { COLORS, validateLevel, type LevelRecord } from '../levels/schema';
 import { type Rng, pick, randInt } from '../sim/rng';
-import { MAX_CELLS_PER_BLOCK, type ResolvedSpec } from './spec';
-import { tileFloor } from './tiling';
+import type { ResolvedSpec } from './spec';
+import { SHAPES, tileFloor } from './tiling';
 
 export const PROVISIONAL_SEC_PER_BLOCK = 7;
-/** Birleştirilmiş blok en çok bu kadar hücre ve 3x3 kutu içinde, kutunun en az 2/3'ü dolu. */
-const MERGE_MAX_CELLS = MAX_CELLS_PER_BLOCK;
-const MERGE_MAX_BOX = 3;
-const MERGE_MIN_FILL = 2 / 3;
+/** Blok şekilleri sabittir (RULES §2 paleti): iki parça ancak birleşimi paletten bir şekilse birleşir (1x1+1x1 → 1x2, L+1x1 → 2x2 gibi). */
+const PALETTE = new Set(SHAPES.map((sh) => shapeKey(sh)));
 const LETTER: Record<Color, string> = { red: 'r', blue: 'b', green: 'g', yellow: 'y', purple: 'p' };
 const SIDES: Side[] = ['top', 'bottom', 'left', 'right'];
 /** Çıkışın kenara değen bir bloğa yaslanma olasılığı. */
@@ -27,6 +25,12 @@ export function wallsFor(rng: Rng, spec: ResolvedSpec): Cell[] {
   const walls: Cell[] = [];
   for (let x = 0; x < spec.width; x++) if (x !== gap) walls.push({ x, y });
   return walls;
+}
+
+function shapeKey(cells: Cell[]): string {
+  const mx = Math.min(...cells.map((c) => c.x));
+  const my = Math.min(...cells.map((c) => c.y));
+  return cells.map((c) => `${c.x - mx},${c.y - my}`).sort().join(' ');
 }
 
 function box(cells: Cell[]): { w: number; h: number } {
@@ -52,8 +56,7 @@ function mergeToRange(rng: Rng, pieces: Cell[][], range: [number, number]): Cell
     if (partners.length === 0) continue;
     const j = pick(rng, partners);
     const union = a.concat(out[j]!);
-    const bx = box(union);
-    if (union.length > MERGE_MAX_CELLS || bx.w > MERGE_MAX_BOX || bx.h > MERGE_MAX_BOX || union.length / (bx.w * bx.h) < MERGE_MIN_FILL) continue;
+    if (!PALETTE.has(shapeKey(union))) continue;
     out[i] = union;
     out.splice(j, 1);
   }
