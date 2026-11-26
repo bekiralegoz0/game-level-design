@@ -68,6 +68,15 @@ describe('compileLevel', () => {
     expect(cl.coveredAt[0]![idx(cl, 0, 1)]).toBe(0);
   });
 
+  it('sayaçlı ghost ayrı sınıf; ghostCounter ve hasLocking derlenir', () => {
+    const level = board(['G.H', 'A..'], { G: 'red', H: 'red', A: 'blue' }, { ghosts: ['G', 'H'], ghostCounters: { H: 2 } });
+    const cl = compileLevel(level);
+    expect(cl.classOf[0]).not.toBe(cl.classOf[1]);
+    expect(Array.from(cl.ghostCounter)).toEqual([0, 2, 0]);
+    expect(cl.hasLocking).toBe(true);
+    expect(compileLevel(board(['G.'], { G: 'red' }, { ghosts: ['G'] })).hasLocking).toBe(false);
+  });
+
   it('aynı şekil, renk ve ghost bayrağı aynı sınıfa düşer', () => {
     const level = board(['A.B', 'C.D'], { A: 'red', B: 'red', C: 'red', D: 'blue' }, { ghosts: ['C'] });
     const cl = compileLevel(level);

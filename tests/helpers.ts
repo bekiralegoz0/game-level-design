@@ -94,6 +94,8 @@ export interface RandomBoardOptions {
   walls?: boolean;
   ice?: boolean;
   shutters?: boolean;
+  /** Ghost'ların yarısına sayaç [1, blok − 1] (sayaçlı Ghost, RULES §13). */
+  ghostCounters?: boolean;
 }
 
 /**
@@ -133,6 +135,7 @@ export function randomBoard(rng: Rng, opts: RandomBoardOptions = {}): LevelDef |
     if (opts.ghosts !== false && ghosts < 2 && rng() < 0.3) {
       def.ghost = true;
       ghosts++;
+      if (opts.ghostCounters && rng() < 0.5) def.ghostCounter = 1 + randInt(rng, Math.max(1, target - 1));
     }
     blocks.push(def);
     for (const c of cells) occupied.add(`${c.x},${c.y}`);

@@ -12,11 +12,13 @@ describe('diferansiyel fuzz: hızlı motor = core', () => {
     const rng = mulberry32(2024);
     const hashOfKey = new Map<string, string>();
     let boardsWithGhost = 0;
+    let boardsWithCounter = 0;
     let boardsWithShutter = 0;
     let exitsSeen = 0;
     for (let n = 0; n < 300; n++) {
-      const level = someRandomBoard(rng);
+      const level = someRandomBoard(rng, { ghostCounters: true });
       if (level.blocks.some((b) => b.ghost)) boardsWithGhost++;
+      if (level.blocks.some((b) => b.ghostCounter !== undefined)) boardsWithCounter++;
       if ((level.shutters ?? []).length > 0) boardsWithShutter++;
       const cl = compileLevel(level);
       const ws = createWorkspace(cl);
@@ -57,6 +59,7 @@ describe('diferansiyel fuzz: hızlı motor = core', () => {
       }
     }
     expect(boardsWithGhost).toBeGreaterThan(30);
+    expect(boardsWithCounter).toBeGreaterThan(15);
     expect(boardsWithShutter).toBeGreaterThan(20);
     expect(exitsSeen).toBeGreaterThan(100);
   });

@@ -79,6 +79,10 @@ export interface CompiledLevel {
   classes: ClassInfo[];
   ghost: Uint8Array;
   ghostCount: number;
+  /** Sayaçlı Ghost (RULES §13): blok başına sayaç, 0 = sayaçsız. Ghost n çıkıştan sonra katıdır: exitedCount >= sayaç. */
+  ghostCounter: Int16Array;
+  /** Kilitleyebilen öğe var (sayaçlı ghost): teoreme dayalı budamalar kapalı olmalı. */
+  hasLocking: boolean;
   startPos: Int16Array;
   exits: CompiledExit[];
   shutters: CompiledShutter[];
@@ -208,6 +212,7 @@ export function compileLevel(level: LevelDef): CompiledLevel {
   const blockCount = game.blocks.length;
   const classOf = new Uint8Array(blockCount);
   const ghost = new Uint8Array(blockCount);
+  const ghostCounter = new Int16Array(blockCount);
   const startPos = new Int16Array(blockCount);
   let ghostCount = 0;
   game.blocks.forEach((b, i) => {
@@ -218,7 +223,7 @@ export function compileLevel(level: LevelDef): CompiledLevel {
       shape = buildShape(shapeKey, offsets, width, height, floor);
       shapes.set(shapeKey, shape);
     }
-    const key = `${shapeKey}|${b.color}|${b.ghost ? 'g' : ''}`;
+    const key = `${shapeKey}|${b.color}|${b.ghost ? `g${b.ghostCounter ?? ''}` : ''}`;
     let cid = classIndex.get(key);
     if (cid === undefined) {
       cid = classes.length;
@@ -227,6 +232,7 @@ export function compileLevel(level: LevelDef): CompiledLevel {
     }
     classOf[i] = cid;
     ghost[i] = b.ghost ? 1 : 0;
+    ghostCounter[i] = b.ghost && b.ghostCounter !== undefined ? b.ghostCounter : 0;
     if (b.ghost) ghostCount++;
     startPos[i] = b.y * width + b.x;
   });
@@ -258,6 +264,8 @@ export function compileLevel(level: LevelDef): CompiledLevel {
     classes,
     ghost,
     ghostCount,
+    ghostCounter,
+    hasLocking: Array.from(ghostCounter).some((c) => c > 0),
     startPos,
     exits,
     shutters,

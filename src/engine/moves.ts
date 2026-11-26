@@ -99,7 +99,9 @@ function restingAt(placement: Int16Array | null, covered: Uint8Array, solidOcc: 
 export function generateMoves(cl: CompiledLevel, s: FastState, ws: Workspace, out: MoveList): MoveList {
   out.count = 0;
   if (s.exitedCount === cl.blockCount) return out;
-  const { width, cells, blockCount, classOf, classes, exits, ghost } = cl;
+  const { width, cells, blockCount, classOf, classes, exits, ghost, ghostCounter } = cl;
+  // Etkin ghost: sayaçlı ghost sayaç dolunca katıdır (RULES §13).
+  const isGhostNow = (b: number): boolean => ghost[b] === 1 && (ghostCounter[b] === 0 || s.exitedCount < ghostCounter[b]!);
   const covered = cl.coveredAt[s.exitedCount]!;
   const { solidOcc, ghostOcc, seen, seen2, queue } = ws;
   solidOcc.fill(0);
@@ -110,7 +112,7 @@ export function generateMoves(cl: CompiledLevel, s: FastState, ws: Workspace, ou
     if (p === EXITED) continue;
     const placement = classes[classOf[b]!]!.shape.placements[p] ?? null;
     if (placement === null) throw new Error(`Blok ${cl.blockIds[b]} geçersiz konumda: ${p}`);
-    const isGhost = ghost[b] === 1;
+    const isGhost = isGhostNow(b);
     const occ = isGhost ? ghostOcc : solidOcc;
     for (let i = 0; i < placement.length; i++) occ[placement[i]!] = b + 1;
     if (isGhost) ghostsOnBoard++;
@@ -198,7 +200,7 @@ export function generateMoves(cl: CompiledLevel, s: FastState, ws: Workspace, ou
     }
 
     // Ghost geçişi: yalnız duruş konumlarından geçerek ulaşılabilen hedefler geçiş sayılmaz.
-    const otherGhosts = ghostsOnBoard - (ghost[b] === 1 ? 1 : 0);
+    const otherGhosts = ghostsOnBoard - (isGhostNow(b) ? 1 : 0);
     if (otherGhosts > 0 && out.count > start) {
       const stamp2 = ++ws.stamp;
       head = 0;

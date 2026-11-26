@@ -46,6 +46,21 @@ describe('generateMoves = core blockMoves', () => {
     sameMoves(level);
   });
 
+  it('sayaçlı ghost: sayaç dolunca generateMoves ghost\'u katı sayar (core ile aynı küme)', () => {
+    const level = board(['AG.', 'B#.'], { A: 'red', G: 'green', B: 'blue' }, {
+      ghosts: ['G'], ghostCounters: { G: 1 },
+      exits: [exit('ea', 'red', 'right', 2, 0), exit('eb', 'blue', 'left', 0, 1), exit('eg', 'green', 'bottom', 2, 1)],
+    });
+    let state = createGame(level);
+    sameMoves(level, state);
+    expect(coreMoveSet(state).some((m) => m.startsWith('Ax'))).toBe(true);
+    state = applyExit(state, 'B');
+    sameMoves(level, state);
+    expect(coreMoveSet(state).some((m) => m.startsWith('Ax'))).toBe(false);
+    state = applyExit(state, 'G');
+    sameMoves(level, state);
+  });
+
   it('bir hamleden sonra da aynı (Shutter açılır, Ice Door açılır)', () => {
     const level = board(['A.C.', 'B...'], { A: 'red', B: 'blue', C: 'green' }, {
       exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'left', 0, 1), exit('ec', 'green', 'right', 3, 0, 1, 2)],
