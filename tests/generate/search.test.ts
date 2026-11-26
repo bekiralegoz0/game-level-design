@@ -4,6 +4,7 @@ import type { Evaluation } from '../../src/generate/evaluate';
 import { buildCandidate } from '../../src/generate/place';
 import { parseSpec } from '../../src/generate/spec';
 import type { LevelRecord } from '../../src/levels/schema';
+import { FEATURE_NAMES } from '../../src/difficulty/features';
 import { mulberry32 } from '../../src/sim/rng';
 
 // 5x6 = 30 hücre; parça başına en çok 6 hücre olduğundan 6–9 blok sığar.
@@ -54,8 +55,7 @@ describe('search', () => {
   });
   it('selectDiverse en iyi fitness ile başlar', () => {
     const l = buildCandidate(mulberry32(1), spec)!;
-    const names = ['moves', 'repo', 'openers', 'decision', 'options', 'freedom', 'gates', 'ghost', 'time', 'sim', 'random'];
-    const mk = (f: number, v: number): Evaluation => ({ level: l, entry: { features: Object.fromEntries(names.map((k) => [k, v])) } as never, stage: 'kept', reasons: [], fitness: f, unverified: false });
+    const mk = (f: number, v: number): Evaluation => ({ level: l, entry: { features: Object.fromEntries(FEATURE_NAMES.map((k) => [k, v])) } as never, stage: 'kept', reasons: [], fitness: f, unverified: false });
     const sel = selectDiverse([mk(2, 0.5), mk(0, 0.1), mk(1, 0.9)], 2);
     expect(sel[0]!.fitness).toBe(0);
     expect(sel[1]!.fitness).toBe(1);

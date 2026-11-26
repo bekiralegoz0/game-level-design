@@ -17,7 +17,7 @@ describe('zorluk raporu', () => {
     const md = renderDifficultyReport([e], meta);
     expect(md).toContain('| 1 | test a v1 | ');
     expect(md).toContain('| 2 | 2* (n=4) | 3 / 1 |');
-    expect(md).toContain('| moves | 0.072 | En kısa çözüm uzunluğu |');
+    expect(md).toContain('| moves | 0.07 | En kısa çözüm uzunluğu |');
     expect(md).toContain('## test (a) v1 — indeks ');
     expect(md).toContain('- Bölüm: normal; niyet: yer değiştirme');
     expect(md).toContain('- Karar adımları: adım 1 B: 1 seçenekten 1 en kısada');
