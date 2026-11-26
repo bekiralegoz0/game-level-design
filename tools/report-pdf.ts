@@ -83,8 +83,13 @@ function repoFacts(): RepoFacts {
 
 let gameUrl: string | null = opt('--url') ?? null;
 if (!gameUrl && existsSync(configPath)) {
-  const cfg = JSON.parse(readFileSync(configPath, 'utf8')) as { gameUrl?: string | null };
-  gameUrl = cfg.gameUrl ?? null;
+  try {
+    const cfg = JSON.parse(readFileSync(configPath, 'utf8')) as { gameUrl?: string | null };
+    gameUrl = cfg.gameUrl ?? null;
+  } catch (e) {
+    console.error(`${rel(configPath)} okunamadı: ${(e as Error).message}. Örnek içerik: { "gameUrl": "https://…" }`);
+    process.exit(1);
+  }
 }
 
 const input: ReportInput = { levels, difficulty, difficultyNoCounter, summaries, real, repo: repoFacts(), gameUrl, generatedAt: new Date() };

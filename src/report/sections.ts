@@ -25,7 +25,13 @@ const panel = (svg: string): string => `<div class="panel">${svg}</div>`;
 const num = (v: number | null | undefined, digits = 1): string => (v === null || v === undefined ? '–' : Number.isInteger(v) ? String(v) : v.toFixed(digits));
 const pct = (v: number | null | undefined): string => (v === null || v === undefined ? '–' : `${Math.round(v * 100)}%`);
 const yesNo = (v: boolean | null): string => (v === null ? '–' : v ? 'evet' : 'hayır');
-const section = (i: number, body: string): string => `<section class="page" id="b${i}">\n<h2>${i}. ${esc(SECTION_TITLES[i - 1]!)}</h2>\n${body}\n</section>`;
+const section = (i: number, bodies: string | string[]): string => {
+  const [first, ...rest] = Array.isArray(bodies) ? bodies : [bodies];
+  const head = `<section class="page" id="b${i}">\n<h2>${i}. ${esc(SECTION_TITLES[i - 1]!)}</h2>\n${first ?? ''}\n</section>`;
+  return [head, ...rest.map((b) => `<section class="page cont">\n${b}\n</section>`)].join('\n');
+};
+/** Kart galerisi sayfa başına bu kadar kart alır; fazlası devam sayfasına gider. */
+export const CARDS_PER_PAGE = 8;
 const big = (n: string, l: string): string => `<div class="big"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`;
 
 const COMMAND_NOTES: Record<string, string> = {
@@ -95,9 +101,13 @@ ${m.funnel.summaries.map((s) => `<tr><td>${esc(s.name)}</td><td>${s.seed}</td><t
 <p>Aynı brief ve seed aynı adayları üretir; her seçilen aday "neden bu bantta" diyen metrik satırıyla gelir.</p>`;
 }
 
-function s7(m: ReportModel): string {
-  return `${panel(curveChart('Zorluk eğrisi', m.pack.curve))}
-<div class="cards">${m.pack.cards.map((c) => `<div class="card">${c.svg}<div class="cap">${esc(`${c.level.levelId} ${c.level.variant} v${c.level.version} · ${c.sectionLabel} · indeks ${num(c.difficulty?.index)}`)}${c.level.brief?.intent ? `<div class="cap">${esc(c.level.brief.intent)}</div>` : ''}</div></div>`).join('')}</div>`;
+function s7(m: ReportModel): string[] {
+  const card = (c: ReportModel['pack']['cards'][number]): string =>
+    `<div class="card">${c.svg}<div class="cap">${esc(`${c.level.levelId} ${c.level.variant} v${c.level.version} · ${c.sectionLabel} · indeks ${num(c.difficulty?.index)}`)}${c.level.brief?.intent ? `<div class="cap">${esc(c.level.brief.intent)}</div>` : ''}</div></div>`;
+  const pages: string[] = [];
+  for (let i = 0; i < m.pack.cards.length; i += CARDS_PER_PAGE) pages.push(`<div class="cards">${m.pack.cards.slice(i, i + CARDS_PER_PAGE).map(card).join('')}</div>`);
+  const first = `${panel(curveChart('Zorluk eğrisi', m.pack.curve))}\n${pages[0] ?? ''}`;
+  return [first, ...pages.slice(1)];
 }
 
 function s8(m: ReportModel): string {
@@ -108,16 +118,15 @@ ${m.real.rows.map((r) => `<tr><td>${esc(`${r.levelId} ${r.variant} v${r.version}
 ${m.real.tier === 'descriptive' ? '<p>Bu katmanda karşılaştırma cümlesi kurulmaz; sayılar yalnız betimler. 10 oyuncuda ön sonuç, 30 oyuncuda tam.</p>' : ''}`;
 }
 
-function s9(m: ReportModel): string {
+function s9(m: ReportModel): string[] {
   const a = m.automation;
-  return `<div class="bigs">${a.big.map((b) => big(b.value, b.label)).join('')}</div>
+  const first = `<div class="bigs">${a.big.map((b) => big(b.value, b.label)).join('')}</div>
 <h3>Bugün otomatik, bugün elle</h3>
 <table><tr><th>Adım</th><th></th><th>Komut</th></tr>
 ${a.rows.map((r) => `<tr><td>${esc(r.step)}</td><td class="${r.mode === 'otomatik' ? 'mode-auto' : 'mode-manual'}">${r.mode}</td><td>${r.command ? `<code>${esc(r.command)}</code>` : ''}</td></tr>`).join('')}</table>
 <h3>Döngü süresi</h3>
-<ul>${a.cycle.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
-<div class="pb"></div>
-<h3>Bir problem çözme zinciri</h3>
+<ul>${a.cycle.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`;
+  const second = `<h3>Bir problem çözme zinciri</h3>
 ${panel(flowChart('Ghost bulgusu', a.chain.map((c) => c.title)))}
 <ul>${a.chain.map((c) => `<li><strong>${esc(c.title)}:</strong> <span class="evidence">${esc(c.evidence)}</span></li>`).join('')}</ul>
 <p class="evidence">${esc(a.secondExample)}</p>
@@ -128,6 +137,7 @@ ${panel(flowChart('Ghost bulgusu', a.chain.map((c) => c.title)))}
 <div class="own">${esc(a.ownership)}</div>
 <h3>Dürüst sınırlar</h3>
 <ul>${a.limits.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`;
+  return [first, second];
 }
 
 function s10(m: ReportModel): string {

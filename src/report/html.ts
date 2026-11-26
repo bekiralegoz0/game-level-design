@@ -53,7 +53,6 @@ li { margin: 2px 0; }
 .nexts .x .t { font-weight: 700; color: ${COLORS.blue}; margin-bottom: 4px; }
 .own { font-size: 15px; background: ${BOARD_COLORS.floorInner}; border-left: 4px solid ${COLORS.green}; padding: 12px 16px; border-radius: 0 10px 10px 0; max-width: 170mm; margin: 14px 0; }
 .evidence { color: #b9c0e6; font-size: 11px; }
-.pb { break-before: page; page-break-before: always; }
 .mode-auto { color: ${COLORS.green}; font-weight: 600; }
 .mode-manual { color: ${COLORS.yellow}; font-weight: 600; }
 `;
