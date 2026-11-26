@@ -33,7 +33,8 @@ export interface EvaluateOptions {
 export const DEFAULT_SIM_RUNS = 50;
 /** Açgözlü çözücü core tabanlı ve yavaştır; yalnız açıcı ve ghost zorunluluğu için küçük bütçeyle koşar. */
 export const GREEDY_MAX_STATES = 5_000;
-export const GREEDY_TIME_LIMIT_MS = 2_000;
+/** Determinizm için durum bütçeleri bağlayıcıdır; süre sınırı bunun katı kadar cömert bir emniyettir. */
+export const TIME_SAFETY_FACTOR = 20;
 /** Sıra taraması bütçesi; eksik tarama elemez, yalnız sıra serbestliğini belirsiz bırakır. */
 export const ORDERS_MAX_MICRO = 300_000;
 /** Simülasyonda noisy25 anahtarı (Agent.name). */
@@ -68,13 +69,13 @@ export function evaluateCandidate(level: LevelRecord, spec: ResolvedSpec, opts: 
   const v = validateLevel(level);
   if (v.errors.length > 0) return { level, entry: null, stage: 'schema', reasons: v.errors.slice(0, 3), fitness: null, unverified: false };
   const maxStates = opts.maxStates ?? spec.maxStates;
-  const timeLimitMs = opts.timeLimitMs ?? spec.timeLimitMs;
+  const timeLimitMs = (opts.timeLimitMs ?? spec.timeLimitMs) * TIME_SAFETY_FACTOR;
   const entry = analyzeDifficulty(level, {
     maxStates,
     scanMaxStates: maxStates,
     timeLimitMs,
     greedyMaxStates: Math.min(GREEDY_MAX_STATES, maxStates),
-    greedyTimeLimitMs: Math.min(GREEDY_TIME_LIMIT_MS, timeLimitMs),
+    greedyTimeLimitMs: timeLimitMs,
     stopOnUnsolvable: true,
     optimalFirst: true,
     simOnlyIfSolved: true,

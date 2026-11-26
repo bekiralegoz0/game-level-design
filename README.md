@@ -281,7 +281,7 @@ Brief dosyasından aday level üretir, çözücü ve simülasyonla eler, en iyi 
 | `seed`, `candidates`, `keep`, `rounds` | Tohum, aday sayısı, seçilecek sayı, mutasyon turu | 1, 300, 5, 3 |
 | `maxStates`, `timeLimitMs` | Aday başına en kısa çözüm bütçesi; hard ve super hard için 1 000 000 / 10 000 önerilir | 200 000, 2 000 |
 
-Bayraklar: `--seed`, `--count`, `--keep`, `--rounds`, `--budget`, `--time` brief'i ezer; `--jobs N` paralel işçi sayısı (varsayılan çekirdek sayısı − 1); `--out` çıktı klasörü. Aynı brief ve tohum aynı adayları üretir.
+Bayraklar: `--seed`, `--count`, `--keep`, `--rounds`, `--budget`, `--time` brief'i ezer; `--jobs N` paralel işçi sayısı (varsayılan çekirdek sayısı − 1); `--out` çıktı klasörü. Aynı brief, tohum ve bütçe aynı adayları üretir: eleme durum sayısı bütçelerine bağlıdır, `timeLimitMs` yalnız 20 katı cömert bir emniyet sınırıdır (bilgisayar yükü sonucu değiştirmez).
 
 **Çıktılar** (`levels/generated/<ad>-<tohum>`): `.json` (seçilen adaylar, Sheet'e aktarılabilir), `.summary.json` (huni sayıları), `.md` (huni tablosu ve her aday için kart), `/*.svg` (tahta resimleri). Araç `levels/levels.json`'da aynı `levelId` varsa varyant harflerini ondan sonra verir (L07 a/b/c varken d, e…) ve bunu söyler.
 

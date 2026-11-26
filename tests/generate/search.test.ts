@@ -18,6 +18,8 @@ describe('search', () => {
     expect(canonicalKey(renamed)).toBe(canonicalKey(l));
     const recolored = { ...l, blocks: l.blocks.map((b, i) => (i === 0 ? { ...b, color: b.color === 'red' ? ('blue' as const) : ('red' as const) } : b)) };
     expect(canonicalKey(recolored)).not.toBe(canonicalKey(l));
+    // Süre ölçümden türetilir; aynı tahta farklı süreyle aynı anahtar.
+    expect(canonicalKey({ ...l, timeLimitSec: l.timeLimitSec + 30 })).toBe(canonicalKey(l));
   });
   it('mutasyonlar geçerli level üretir ya da null', () => {
     const l = buildCandidate(mulberry32(2), spec)!;

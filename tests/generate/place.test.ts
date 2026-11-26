@@ -27,7 +27,10 @@ describe('buildCandidate', () => {
     expect(ok).toBeGreaterThanOrEqual(30);
   });
   it('tam dolu: zemin hücresi boş kalmaz', () => {
-    const l = buildCandidate(mulberry32(2), spec)!;
+    let l = null;
+    for (let s = 1; s <= 20 && !l; s++) l = buildCandidate(mulberry32(s), spec);
+    expect(l).not.toBeNull();
+    l = l!;
     expect(l.blocks.flatMap((b) => b.cells).length + l.walls.length).toBe(l.width * l.height);
   });
   it('koridor şablonu iki bölme kurar', () => {
@@ -72,6 +75,15 @@ describe('buildCandidate', () => {
       }
     }
     expect(checked).toBeGreaterThan(0);
+  });
+  it('blok sayısı aralık içinde dağılır, hep üst sınır değil', () => {
+    const counts = new Set<number>();
+    for (let s = 1; s <= 40; s++) {
+      const l = buildCandidate(mulberry32(s), spec);
+      if (l) counts.add(l.blocks.length);
+    }
+    expect(counts.size).toBeGreaterThanOrEqual(2);
+    for (const c of counts) expect(c).toBeGreaterThanOrEqual(8);
   });
   it('sığmayan brief null döner', () => {
     const s3 = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [28, 30], colors: [5, 5] }).spec!;

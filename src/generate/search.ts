@@ -26,7 +26,8 @@ export function canonicalKey(level: LevelRecord): string {
   const walls = level.walls.map(key).sort().join(' ');
   const exits = level.exits.map((e) => `${e.side}${e.x},${e.y}+${e.length}${e.color}${e.iceCount ?? ''}`).sort().join(' ');
   const shutters = (level.shutters ?? []).map((s) => `${s.x},${s.y},${s.w},${s.h}:${s.count}`).sort().join(' ');
-  return `${level.width}x${level.height}|${walls}|${cells.sort().join(' ')}|${exits}|${shutters}|${level.timeLimitSec}`;
+  // Süre ölçümden türetilen bir değerdir, anahtara girmez.
+  return `${level.width}x${level.height}|${walls}|${cells.sort().join(' ')}|${exits}|${shutters}`;
 }
 
 export type MutationKind = 'recolor' | 'exitShift' | 'iceCount' | 'ghostMove' | 'split' | 'merge';

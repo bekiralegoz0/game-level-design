@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bandDistance, evaluateCandidate } from '../../src/generate/evaluate';
+import { bandDistance, evaluateCandidate, TIME_SAFETY_FACTOR } from '../../src/generate/evaluate';
 import { parseSpec } from '../../src/generate/spec';
 import { board, exit } from '../helpers';
 
@@ -30,6 +30,11 @@ describe('evaluateCandidate', () => {
     // Bant dışı adayın uygunluğu bantlara uzaklıktır; arama bunu ebeveyn seçiminde kullanır.
     expect(e.fitness).not.toBeNull();
     expect(e.fitness!).toBeGreaterThan(0);
+  });
+  it('durum bütçesi bağlayıcı, süre yalnız emniyet: çok kısa timeLimitMs kolay tahtayı elemez', () => {
+    const e = evaluateCandidate(easy, spec, { timeLimitMs: 5, simRuns: 10 });
+    expect(e.stage).toBe('kept');
+    expect(TIME_SAFETY_FACTOR).toBeGreaterThanOrEqual(10);
   });
   it('bütçe aşımı optimal aşamasında, unverified işaretli', () => {
     const e = evaluateCandidate(easy, spec, { maxStates: 1, simRuns: 10 });

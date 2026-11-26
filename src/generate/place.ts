@@ -40,11 +40,12 @@ function adjacent(a: Cell[], b: Cell[]): boolean {
   return b.some((c) => set.has(key({ x: c.x + 1, y: c.y })) || set.has(key({ x: c.x - 1, y: c.y })) || set.has(key({ x: c.x, y: c.y + 1 })) || set.has(key({ x: c.x, y: c.y - 1 })));
 }
 
-/** Parça sayısını [min, max] aralığına indirmek için komşu parçaları birleştirir; indiremezse null. */
+/** Parça sayısını aralıktan seçilen bir hedefe indirmek için komşu parçaları birleştirir; aralığa giremezse null. */
 function mergeToRange(rng: Rng, pieces: Cell[][], range: [number, number]): Cell[][] | null {
   const out = pieces.map((p) => p.slice());
+  const target = Math.max(range[0], Math.min(range[1], between(rng, range)));
   let guard = 0;
-  while (out.length > range[1] && guard++ < 500) {
+  while (out.length > target && guard++ < 500) {
     const i = randInt(rng, out.length);
     const a = out[i]!;
     const partners = out.map((p, j) => j).filter((j) => j !== i && adjacent(a, out[j]!));
@@ -135,7 +136,7 @@ function placeShutters(rng: Rng, spec: ResolvedSpec, blocks: BlockDef[], count: 
   };
   for (let s = 0; s < count; s++) {
     let placed = false;
-    for (let attempt = 0; attempt < 40 && !placed; attempt++) {
+    for (let attempt = 0; attempt < 80 && !placed; attempt++) {
       const chosen = new Set<number>([randInt(rng, blocks.length)]);
       // Rastgele bir komşu daha ekle ki en az iki blok olsun.
       const seedCells = blocks[[...chosen][0]!]!.cells;
@@ -143,7 +144,7 @@ function placeShutters(rng: Rng, spec: ResolvedSpec, blocks: BlockDef[], count: 
       if (neighbours.length === 0) continue;
       chosen.add(pick(rng, neighbours));
       let rect: { x: number; y: number; w: number; h: number } | null = null;
-      for (let grow = 0; grow < 12; grow++) {
+      for (let grow = 0; grow < 16; grow++) {
         const cells = [...chosen].flatMap((i) => blocks[i]!.cells);
         const xs = cells.map((c) => c.x);
         const ys = cells.map((c) => c.y);
