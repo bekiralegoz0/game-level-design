@@ -27,8 +27,7 @@
     "repositions": [
       0,
       0
-    ],
-    "ghostRequired": true
+    ]
   },
   "seed": 1,
   "candidates": 1000,

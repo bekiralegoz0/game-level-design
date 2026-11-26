@@ -1,0 +1,1194 @@
+[
+  {
+    "levelId": "L06",
+    "order": 6,
+    "variant": "b",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "ghost": true
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "color": "green",
+        "cells": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "g3",
+        "color": "green",
+        "cells": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "y2",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "red",
+        "side": "right",
+        "x": 4,
+        "y": 1,
+        "length": 1
+      },
+      {
+        "id": "e2",
+        "color": "green",
+        "side": "right",
+        "x": 4,
+        "y": 3,
+        "length": 2,
+        "iceCount": 4
+      },
+      {
+        "id": "e3",
+        "color": "blue",
+        "side": "left",
+        "x": 0,
+        "y": 1,
+        "length": 2
+      },
+      {
+        "id": "e4",
+        "color": "yellow",
+        "side": "bottom",
+        "x": 0,
+        "y": 5,
+        "length": 2,
+        "iceCount": 4
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 46,
+    "brief": {
+      "section": "normal",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L06, seed 1",
+      "notes": "uygunluk 0.01; indeks 2.8, en kısa 10 hamle / 0 yer değiştirme, açıcı 2, dalgın geçme 0.86, süre oranı 2.9×"
+    }
+  },
+  {
+    "levelId": "L06",
+    "order": 6,
+    "variant": "c",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "ghost": true
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "b3",
+        "color": "green",
+        "cells": [
+          {
+            "x": 3,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "y2",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "y3",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "b4",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "red",
+        "side": "top",
+        "x": 3,
+        "y": 0,
+        "length": 2,
+        "iceCount": 3
+      },
+      {
+        "id": "e2",
+        "color": "yellow",
+        "side": "left",
+        "x": 0,
+        "y": 3,
+        "length": 2
+      },
+      {
+        "id": "e3",
+        "color": "green",
+        "side": "right",
+        "x": 4,
+        "y": 0,
+        "length": 2,
+        "iceCount": 5
+      },
+      {
+        "id": "e4",
+        "color": "blue",
+        "side": "left",
+        "x": 0,
+        "y": 0,
+        "length": 2
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 61,
+    "brief": {
+      "section": "normal",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L06, seed 1",
+      "notes": "uygunluk 0.17; indeks 4.0, en kısa 12 hamle / 1 yer değiştirme, açıcı 2, dalgın geçme 0.90, süre oranı 2.9×"
+    }
+  },
+  {
+    "levelId": "L06",
+    "order": 6,
+    "variant": "d",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          }
+        ],
+        "ghost": true
+      },
+      {
+        "id": "g2",
+        "color": "green",
+        "cells": [
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "y2",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "g3",
+        "color": "green",
+        "cells": [
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "blue",
+        "side": "top",
+        "x": 0,
+        "y": 0,
+        "length": 2,
+        "iceCount": 3
+      },
+      {
+        "id": "e2",
+        "color": "yellow",
+        "side": "left",
+        "x": 0,
+        "y": 4,
+        "length": 2,
+        "iceCount": 3
+      },
+      {
+        "id": "e3",
+        "color": "red",
+        "side": "left",
+        "x": 0,
+        "y": 1,
+        "length": 3,
+        "iceCount": 4
+      },
+      {
+        "id": "e4",
+        "color": "green",
+        "side": "bottom",
+        "x": 2,
+        "y": 5,
+        "length": 3
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 42,
+    "brief": {
+      "section": "normal",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L06, seed 1",
+      "notes": "uygunluk 0.12; indeks 2.9, en kısa 9 hamle / 0 yer değiştirme, açıcı 1, dalgın geçme 0.96, süre oranı 2.9×"
+    }
+  },
+  {
+    "levelId": "L06",
+    "order": 6,
+    "variant": "e",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "ghost": true
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "b3",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "y2",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "color": "green",
+        "cells": [
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "y3",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "b4",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "red",
+        "side": "top",
+        "x": 3,
+        "y": 0,
+        "length": 2,
+        "iceCount": 3
+      },
+      {
+        "id": "e2",
+        "color": "yellow",
+        "side": "left",
+        "x": 0,
+        "y": 3,
+        "length": 2
+      },
+      {
+        "id": "e3",
+        "color": "green",
+        "side": "right",
+        "x": 4,
+        "y": 1,
+        "length": 2
+      },
+      {
+        "id": "e4",
+        "color": "blue",
+        "side": "left",
+        "x": 0,
+        "y": 0,
+        "length": 2,
+        "iceCount": 1
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 51,
+    "brief": {
+      "section": "normal",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L06, seed 1",
+      "notes": "uygunluk 0.25; indeks 4.0, en kısa 11 hamle / 1 yer değiştirme, açıcı 1, dalgın geçme 0.98, süre oranı 2.9×"
+    }
+  },
+  {
+    "levelId": "L06",
+    "order": 6,
+    "variant": "f",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "ghost": true
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "color": "green",
+        "cells": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "g3",
+        "color": "green",
+        "cells": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "y2",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "r4",
+        "color": "red",
+        "cells": [
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "red",
+        "side": "right",
+        "x": 4,
+        "y": 1,
+        "length": 1
+      },
+      {
+        "id": "e2",
+        "color": "green",
+        "side": "right",
+        "x": 4,
+        "y": 4,
+        "length": 2,
+        "iceCount": 5
+      },
+      {
+        "id": "e3",
+        "color": "blue",
+        "side": "left",
+        "x": 0,
+        "y": 1,
+        "length": 2
+      },
+      {
+        "id": "e4",
+        "color": "yellow",
+        "side": "bottom",
+        "x": 0,
+        "y": 5,
+        "length": 2,
+        "iceCount": 5
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 59,
+    "brief": {
+      "section": "normal",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L06, seed 1",
+      "notes": "uygunluk 0.12; indeks 3.6, en kısa 12 hamle / 1 yer değiştirme, açıcı 3, dalgın geçme 0.88, süre oranı 2.9×"
+    }
+  }
+]

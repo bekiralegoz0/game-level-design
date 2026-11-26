@@ -1,0 +1,588 @@
+[
+  {
+    "levelId": "L09",
+    "order": 9,
+    "variant": "b",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "red",
+        "side": "bottom",
+        "x": 2,
+        "y": 5,
+        "length": 3
+      },
+      {
+        "id": "e2",
+        "color": "blue",
+        "side": "right",
+        "x": 4,
+        "y": 0,
+        "length": 2
+      }
+    ],
+    "shutters": [
+      {
+        "id": "S1",
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 3,
+        "count": 1
+      }
+    ],
+    "timeLimitSec": 25,
+    "brief": {
+      "section": "nefes",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L09, seed 1",
+      "notes": "uygunluk 0.04; indeks 1.3, en kısa 4 hamle / 0 yer değiştirme, açıcı 1, dalgın geçme 0.98, süre oranı 4.9×"
+    }
+  },
+  {
+    "levelId": "L09",
+    "order": 9,
+    "variant": "c",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 2,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          }
+        ],
+        "ghost": true
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "blue",
+        "side": "top",
+        "x": 3,
+        "y": 0,
+        "length": 1
+      },
+      {
+        "id": "e2",
+        "color": "red",
+        "side": "right",
+        "x": 4,
+        "y": 2,
+        "length": 2
+      }
+    ],
+    "shutters": [
+      {
+        "id": "S1",
+        "x": 2,
+        "y": 3,
+        "w": 3,
+        "h": 1,
+        "count": 1
+      }
+    ],
+    "timeLimitSec": 25,
+    "brief": {
+      "section": "nefes",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L09, seed 1",
+      "notes": "uygunluk 0.15; indeks 2.3, en kısa 4 hamle / 0 yer değiştirme, açıcı 1, dalgın geçme 1, süre oranı 4.9×"
+    }
+  },
+  {
+    "levelId": "L09",
+    "order": 9,
+    "variant": "d",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 2,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          }
+        ],
+        "ghost": true
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "blue",
+        "side": "left",
+        "x": 0,
+        "y": 5,
+        "length": 1
+      },
+      {
+        "id": "e2",
+        "color": "red",
+        "side": "bottom",
+        "x": 2,
+        "y": 5,
+        "length": 3
+      }
+    ],
+    "shutters": [
+      {
+        "id": "S3",
+        "x": 0,
+        "y": 3,
+        "w": 3,
+        "h": 2,
+        "count": 3
+      }
+    ],
+    "timeLimitSec": 29,
+    "brief": {
+      "section": "nefes",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L09, seed 1",
+      "notes": "uygunluk 0.07; indeks 1.4, en kısa 5 hamle / 0 yer değiştirme, açıcı 3, dalgın geçme 1, süre oranı 4.8×"
+    }
+  },
+  {
+    "levelId": "L09",
+    "order": 9,
+    "variant": "e",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "color": "red",
+        "cells": [
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "red",
+        "side": "right",
+        "x": 4,
+        "y": 2,
+        "length": 3
+      },
+      {
+        "id": "e2",
+        "color": "blue",
+        "side": "right",
+        "x": 4,
+        "y": 0,
+        "length": 2
+      }
+    ],
+    "shutters": [
+      {
+        "id": "S3",
+        "x": 1,
+        "y": 0,
+        "w": 4,
+        "h": 2,
+        "count": 3
+      }
+    ],
+    "timeLimitSec": 29,
+    "brief": {
+      "section": "nefes",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L09, seed 1",
+      "notes": "uygunluk 0.11; indeks 1.8, en kısa 5 hamle / 0 yer değiştirme, açıcı 1, dalgın geçme 1, süre oranı 4.8×"
+    }
+  },
+  {
+    "levelId": "L09",
+    "order": 9,
+    "variant": "f",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 5
+          }
+        ],
+        "ghost": true
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "blue",
+        "side": "bottom",
+        "x": 2,
+        "y": 5,
+        "length": 2
+      },
+      {
+        "id": "e2",
+        "color": "red",
+        "side": "bottom",
+        "x": 0,
+        "y": 5,
+        "length": 2
+      }
+    ],
+    "shutters": [
+      {
+        "id": "S1",
+        "x": 0,
+        "y": 2,
+        "w": 2,
+        "h": 4,
+        "count": 1
+      }
+    ],
+    "timeLimitSec": 25,
+    "brief": {
+      "section": "nefes",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L09, seed 1",
+      "notes": "uygunluk 0.10; indeks 1.8, en kısa 4 hamle / 0 yer değiştirme, açıcı 1, dalgın geçme 1, süre oranı 4.9×"
+    }
+  }
+]

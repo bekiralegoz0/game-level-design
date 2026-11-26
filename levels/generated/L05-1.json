@@ -1,0 +1,601 @@
+[
+  {
+    "levelId": "L05",
+    "order": 5,
+    "variant": "b",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "b1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 2,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "b3",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 2,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "b4",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          }
+        ],
+        "ghost": true
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "blue",
+        "side": "bottom",
+        "x": 1,
+        "y": 5,
+        "length": 2
+      },
+      {
+        "id": "e2",
+        "color": "red",
+        "side": "top",
+        "x": 2,
+        "y": 0,
+        "length": 2,
+        "iceCount": 4
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 44,
+    "brief": {
+      "section": "tanitim",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L05, seed 1",
+      "notes": "uygunluk 0.02; indeks 1.3, en kısa 6 hamle / 0 yer değiştirme, açıcı 2, dalgın geçme 0.96, süre oranı 4.9×"
+    }
+  },
+  {
+    "levelId": "L05",
+    "order": 5,
+    "variant": "c",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          }
+        ],
+        "ghost": true
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b3",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "blue",
+        "side": "left",
+        "x": 0,
+        "y": 2,
+        "length": 3
+      },
+      {
+        "id": "e2",
+        "color": "red",
+        "side": "top",
+        "x": 1,
+        "y": 0,
+        "length": 2
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 34,
+    "brief": {
+      "section": "tanitim",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L05, seed 1",
+      "notes": "uygunluk 0.06; indeks 1.4, en kısa 5 hamle / 0 yer değiştirme, açıcı 1, dalgın geçme 1, süre oranı 4.9×"
+    }
+  },
+  {
+    "levelId": "L05",
+    "order": 5,
+    "variant": "d",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 0,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          }
+        ],
+        "ghost": true
+      },
+      {
+        "id": "g2",
+        "color": "green",
+        "cells": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 4
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "green",
+        "side": "bottom",
+        "x": 0,
+        "y": 5,
+        "length": 2
+      },
+      {
+        "id": "e2",
+        "color": "red",
+        "side": "right",
+        "x": 4,
+        "y": 4,
+        "length": 2
+      },
+      {
+        "id": "e3",
+        "color": "blue",
+        "side": "right",
+        "x": 4,
+        "y": 0,
+        "length": 3
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 44,
+    "brief": {
+      "section": "tanitim",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L05, seed 1",
+      "notes": "uygunluk 0.08; indeks 0.9, en kısa 6 hamle / 0 yer değiştirme, açıcı 3, dalgın geçme 1, süre oranı 4.9×"
+    }
+  },
+  {
+    "levelId": "L05",
+    "order": 5,
+    "variant": "e",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "ghost": true
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "blue",
+        "side": "right",
+        "x": 4,
+        "y": 0,
+        "length": 3
+      },
+      {
+        "id": "e2",
+        "color": "red",
+        "side": "top",
+        "x": 2,
+        "y": 0,
+        "length": 3,
+        "iceCount": 2
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 25,
+    "brief": {
+      "section": "tanitim",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L05, seed 1",
+      "notes": "uygunluk 0.11; indeks 1.9, en kısa 4 hamle / 0 yer değiştirme, açıcı 1, dalgın geçme 1, süre oranı 4.9×"
+    }
+  },
+  {
+    "levelId": "L05",
+    "order": 5,
+    "variant": "f",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 6,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          }
+        ],
+        "ghost": true
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "red",
+        "side": "top",
+        "x": 0,
+        "y": 0,
+        "length": 2
+      },
+      {
+        "id": "e2",
+        "color": "blue",
+        "side": "left",
+        "x": 0,
+        "y": 2,
+        "length": 2
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 23,
+    "brief": {
+      "section": "tanitim",
+      "targetMedianAttempts": 1,
+      "intent": "üretici: L05, seed 1",
+      "notes": "uygunluk 0.10; indeks 0.8, en kısa 4 hamle / 0 yer değiştirme, açıcı 2, dalgın geçme 1, süre oranı 5×"
+    }
+  }
+]
