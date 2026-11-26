@@ -36,7 +36,7 @@ Kural motoru yalnızca bu dosyaya göre yazılır. Tüm maddeler proje sahibi ta
 
 - Tüm bloklar çıkınca level kazanılır.
 - Tek kaybetme nedeni sürenin bitmesidir.
-- Her tahta çözülebilir kurulur. Yanlış sıra oyunu kilitlemez, yalnızca yolu uzatır. Çözücü bunu her level için doğrular.
+- Her tahta çözülebilir kurulur. Sayaçlı Ghost (§13) ve planlanan tek yönlü Arrow dışında yanlış sıra oyunu kilitlemez, yalnızca yolu uzatır; çözücü bunu her level için doğrular. Kilitleyen öğeli level'larda çözücü kilit payını ölçer (Normal 0, Hard en çok %30, Super Hard en çok %60); kilitlenen oyuncu yeniden başlatır, geri alma yoktur.
 
 ## 6. Süre ve ekran
 
@@ -86,7 +86,7 @@ Kural motoru yalnızca bu dosyaya göre yazılır. Tüm maddeler proje sahibi ta
 
 ## 11. Bu prototipte olmayacaklar
 
-Booster, can sistemi, mağaza, reklam, ses, diğer Block Out engelleri (Gem, Layer, Generator, Lift, Star, Connected, Hay). Tasarım dokümanında planlanan engeller (sayaçlı Ghost, Arrow Block, Lock & Key, Sabit blok; yedek Bomb) motora girdikçe bu dosyaya kendi bölümleriyle eklenir; eklenene kadar motorda yoktur.
+Booster, can sistemi, mağaza, reklam, ses, diğer Block Out engelleri (Gem, Layer, Generator, Lift, Star, Connected, Hay). Tasarım dokümanında planlanan engeller (Arrow Block, Lock & Key, Sabit blok; yedek Bomb) motora girdikçe bu dosyaya kendi bölümleriyle eklenir; eklenene kadar motorda yoktur.
 
 ## 12. Netleştirmeler
 
@@ -133,3 +133,13 @@ Aşağıdaki maddeler 1. aşama başında sorulmuş ve proje sahibi tarafından 
 ### Çözücü (2. aşama)
 
 - Çözücü önce yalnızca başlangıç durumundan çözüm arar. Çıkmaz taraması ayrı bir seçenek olarak sonra eklenir.
+
+## 13. Sayaçlı Ghost
+
+- Ghost'un üzerinde bir sayı olabilir. Tahtadan her blok çıktığında sayı bir azalır; Ice Door ve Shutter gibi tahtanın neresinden olursa olsun tüm çıkışlar sayılır.
+- Sayı sıfır olunca ghost katılaşır: artık normal bir bloktur, içinden geçilmez, hücreleri doludur. Kendi rengindeki çıkıştan yine çıkar ve çıkışı sayılır.
+- Katılaşma geri dönmez.
+- Katılaşma anında hiçbir blok ghost'un içinde olamaz (bloklar ghost içinde duramaz, çıkış sürüklemeyi bitirir). Sürükleme sırasında katılaşırsa sürüklenen blok en yakın geçerli konuma oturur.
+- Sayaçsız ghost §9'daki gibidir. "En fazla iki ghost" sınırı sayaçlı ghost için de geçerlidir. Sayaç blok sayısından büyükse ghost hiç katılaşmaz; araç bunu uyarı olarak söyler.
+- Sheet hücre kodu: `g1*3` (yıldızdan sonra sayı; bloğun her hücresinde aynı).
+- Tanıtım cümlesi: "Sayı sıfırlanınca hayalet katılaşır."

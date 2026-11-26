@@ -116,3 +116,10 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 ### 2026-11-26 — Üretici: blok şekilleri sabit
 
 - **Karar (proje sahibi):** zorluk artarken blok şekilleri paletten (1x1, 1x2, 2x1, 1x3, 3x1, 2x2, L) dışarı çıkmaz. İlk sürüm 2x2 ile 2x1'i tek bloğa birleştiriyordu; birleştirme artık yalnız sonucu paletten bir şekil olduğunda yapılır (1x1+1x1 → 1x2, L+1x1 → 2x2). Tam dolu 6x8 tahta bu yüzden en az 12 blok ister; varsayılan blok aralığı tahtadan türer.
+
+### 2026-11-26 — Sayaçlı Ghost (RULES §13)
+
+- **Kural:** ghost üstünde sayı; her çıkışta bir azalır; sıfırda ghost katılaşır (normal blok), geri dönmez; kendi çıkışından yine çıkar. Katılaşma `exitedCount`'un fonksiyonudur, Ice Door ve Shutter gibi: durum anahtarına alan gerekmez, core'da tek karar noktası `isGhostSolid` (`makeCtx`), motorda `generateMoves`'ta etkin ghost bayrağı.
+- **Teoremin sınırı:** "çıkışlar her zaman güvenlidir" ve tekdüzelik/tek bileşen önermeleri (yukarıda) yalnız kilitleyen öğesiz level'larda geçerlidir. Sayaçlı Ghost'ta bir çıkış, hâlâ gerekli bir geçişi kapatabilir; bu yüzden kilitleyen öğeli level'larda çözücünün çıkış-önce budaması ve sıra taramasının mirası kapatılır, sıra taraması atlanır.
+- **Kilit payı tanımı:** ulaşılabilir durum uzayında, canlı (kazanılabilir) bir durumdan yapılan çıkış hamlelerinin ölü (kazanılamaz) duruma götürenlerinin payı (`scanLocks`: ileri BFS + geri canlılık). Spec'teki "yol ağırlıklı çıkış sırası payı" yerine seçildi, çünkü tek taramayla ölçülür ve aynı bantlarla okunur (Normal 0, Hard ≤ %30, Super Hard ≤ %60). Kilitleyen öğe yoksa tanım gereği 0. Bütçe aşılırsa doğrulanamadı.
+- **Zorluk indeksi:** yeni `lock` özelliği (kilit payı / 0.6, ağırlık 0.10, diğerleri yeniden normalize); mevcut level'ların indeksi yalnız normalizasyon kadar kayar.
