@@ -106,54 +106,55 @@ function compartments(spec: ResolvedSpec, walls: Cell[]): Compartment[] {
   return out;
 }
 
-/** Her bölmedeki her renge o bölmenin kenarında en az bir çıkış; çoğunlukla kenara değen bir bloğa yaslanır. */
+/** Her bölmedeki her renge o bölmenin kenarında en az bir çıkış; çoğunlukla kenara değen bir bloğa yaslanır.
+ *  Geçit hayaleti varsa, tek bölmede ve 1 genişlikli olan renklerin çıkışı çoğunlukla öbür bölmeye konur (geçiş zorunlu olsun). */
 function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: BlockDef[], walls: Cell[], gapGhost = false): ExitDef[] | null {
   const exits: ExitDef[] = [];
   const used = new Set<string>();
   const comps = compartments(spec, walls);
-  for (const own of comps) {
-    const inComp = (c: Cell): boolean => c.y >= own.rows[0] && c.y <= own.rows[1];
-    const compBlocks = blocks.filter((b) => b.cells.every(inComp));
-    const colors = [...new Set(compBlocks.map((b) => b.color))];
-    for (const color of colors) {
-      // Geçit hayaleti varsa ve bu rengin buradaki blokları 1 genişlikliyse çıkış öbür bölmeye konabilir: geçiş zorunlu olur.
-      const narrow = compBlocks.filter((b) => b.color === color).every((b) => box(b.cells).w === 1);
-      const other = comps.find((c) => c !== own);
-      const cross = gapGhost && other !== undefined && narrow && rng() < CROSS_EXIT_BIAS;
-      const comp = cross ? other : own;
-      let placed = false;
-      for (let attempt = 0; attempt < 40 && !placed; attempt++) {
-        const touching = cross ? [] : compBlocks.filter((b) => b.color === color).flatMap((b) => comp.sides.filter((sd) => b.cells.some((c) => (sd === 'top' ? c.y === 0 : sd === 'bottom' ? c.y === spec.height - 1 : sd === 'left' ? c.x === 0 : c.x === spec.width - 1))).map((sd) => ({ block: b, side: sd })));
-        const anchor = touching.length > 0 && rng() < EDGE_BIAS ? pick(rng, touching) : null;
-        const side = anchor ? anchor.side : pick(rng, comp.sides);
-        const horizontal = side === 'top' || side === 'bottom';
-        const len = Math.max(...blocks.filter((b) => b.color === color).map((b) => (horizontal ? box(b.cells).w : box(b.cells).h)));
-        const lo0 = horizontal ? 0 : comp.rows[0];
-        const hi0 = horizontal ? spec.width - 1 : comp.rows[1];
-        const span = hi0 - lo0 + 1;
-        if (len > span) continue;
-        let start = lo0 + randInt(rng, span - len + 1);
-        if (anchor) {
-          const lo = Math.min(...anchor.block.cells.map((c) => (horizontal ? c.x : c.y)));
-          const hi = Math.max(...anchor.block.cells.map((c) => (horizontal ? c.x : c.y)));
-          start = Math.min(Math.max(lo0, hi - len + 1), lo, hi0 - len + 1);
-        }
-        const cells: Cell[] = [];
-        for (let i = 0; i < len; i++) {
-          cells.push(horizontal ? { x: start + i, y: side === 'top' ? 0 : spec.height - 1 } : { x: side === 'left' ? 0 : spec.width - 1, y: start + i });
-        }
-        if (cells.some((c) => !floor[c.y]![c.x] || used.has(`${side}:${key(c)}`))) continue;
-        for (const c of cells) used.add(`${side}:${key(c)}`);
-        exits.push({ id: `e${exits.length + 1}`, color, side, x: cells[0]!.x, y: cells[0]!.y, length: len });
-        placed = true;
-      }
-      if (!placed) return null;
-    }
-  }
-  // Bölmeye tam oturmayan (koridor geçidini kaplayan) blokların rengi hiçbir bölmede çıkış bulmadıysa tüm tahtada bir çıkış.
+  const compOf = (b: BlockDef): Compartment | null => comps.find((c) => b.cells.every((cell) => cell.y >= c.rows[0] && cell.y <= c.rows[1])) ?? null;
+  const jobs: { color: Color; comp: Compartment; anchors: BlockDef[] }[] = [];
   for (const color of new Set(blocks.map((b) => b.color))) {
-    if (exits.some((e) => e.color === color)) continue;
-    return null;
+    const mine = blocks.filter((b) => b.color === color);
+    const homes = [...new Set(mine.map(compOf).filter((c): c is Compartment => c !== null))];
+    const narrow = mine.every((b) => box(b.cells).w === 1);
+    const other = homes.length === 1 ? comps.find((c) => c !== homes[0]) : undefined;
+    if (gapGhost && other && narrow && rng() < CROSS_EXIT_BIAS) {
+      jobs.push({ color, comp: other, anchors: [] });
+      continue;
+    }
+    for (const comp of homes) jobs.push({ color, comp, anchors: mine.filter((b) => compOf(b) === comp) });
+    if (homes.length === 0) jobs.push({ color, comp: comps[0]!, anchors: [] });
+  }
+  for (const job of jobs) {
+    const { color, comp } = job;
+    let placed = false;
+    for (let attempt = 0; attempt < 40 && !placed; attempt++) {
+      const touching = job.anchors.flatMap((b) => comp.sides.filter((sd) => b.cells.some((c) => (sd === 'top' ? c.y === 0 : sd === 'bottom' ? c.y === spec.height - 1 : sd === 'left' ? c.x === 0 : c.x === spec.width - 1))).map((sd) => ({ block: b, side: sd })));
+      const anchor = touching.length > 0 && rng() < EDGE_BIAS ? pick(rng, touching) : null;
+      const side = anchor ? anchor.side : pick(rng, comp.sides);
+      const horizontal = side === 'top' || side === 'bottom';
+      const len = Math.max(...blocks.filter((b) => b.color === color).map((b) => (horizontal ? box(b.cells).w : box(b.cells).h)));
+      const lo0 = horizontal ? 0 : comp.rows[0];
+      const hi0 = horizontal ? spec.width - 1 : comp.rows[1];
+      const span = hi0 - lo0 + 1;
+      if (len > span) continue;
+      let start = lo0 + randInt(rng, span - len + 1);
+      if (anchor) {
+        const lo = Math.min(...anchor.block.cells.map((c) => (horizontal ? c.x : c.y)));
+        const hi = Math.max(...anchor.block.cells.map((c) => (horizontal ? c.x : c.y)));
+        start = Math.min(Math.max(lo0, hi - len + 1), lo, hi0 - len + 1);
+      }
+      const cells: Cell[] = [];
+      for (let i = 0; i < len; i++) {
+        cells.push(horizontal ? { x: start + i, y: side === 'top' ? 0 : spec.height - 1 } : { x: side === 'left' ? 0 : spec.width - 1, y: start + i });
+      }
+      if (cells.some((c) => !floor[c.y]![c.x] || used.has(`${side}:${key(c)}`))) continue;
+      for (const c of cells) used.add(`${side}:${key(c)}`);
+      exits.push({ id: `e${exits.length + 1}`, color, side, x: cells[0]!.x, y: cells[0]!.y, length: len });
+      placed = true;
+    }
+    if (!placed) return null;
   }
   return exits;
 }
@@ -249,6 +250,27 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
   order.forEach((idx, k) => {
     colorOf[idx] = k < 2 * colorCount ? palette[k % colorCount]! : pick(rng, palette);
   });
+  // Geçit hayaleti varsa bir bölmedeki 1 genişlikli bloklara özel bir "geçiş rengi" verilir: çıkışı öbür bölmeye konur.
+  if (gapGhost && colorCount >= 2) {
+    const wallY = gap!.y;
+    const upper = rng() < 0.5;
+    const narrowIdx = pieces.map((cells, i) => i).filter((i) => {
+      const cells = pieces[i]!;
+      if (cells.length === 1 && cells[0]!.x === gap!.x && cells[0]!.y === gap!.y) return false;
+      return box(cells).w === 1 && cells.every((c) => (upper ? c.y < wallY : c.y > wallY));
+    });
+    if (narrowIdx.length > 0) {
+      const crossColor = palette[colorCount - 1]!;
+      const others = palette.slice(0, colorCount - 1);
+      for (let i = 0; i < n; i++) if (colorOf[i] === crossColor) colorOf[i] = pick(rng, others);
+      const k = 1 + randInt(rng, Math.min(3, narrowIdx.length));
+      for (let i = narrowIdx.length - 1; i > 0; i--) {
+        const j = randInt(rng, i + 1);
+        [narrowIdx[i], narrowIdx[j]] = [narrowIdx[j]!, narrowIdx[i]!];
+      }
+      for (const i of narrowIdx.slice(0, k)) colorOf[i] = crossColor;
+    }
+  }
   const counters: Partial<Record<Color, number>> = {};
   const blocks: BlockDef[] = pieces.map((cells, i) => {
     const color = colorOf[i]!;
