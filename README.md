@@ -70,6 +70,29 @@ Komut önce `levels:check`, testleri ve derlemeyi çalıştırır, `levels/` de�
 
 Oyun linkinin sonuna `?test=1` ekleyerek kendi denemelerini test olarak işaretleyebilirsin.
 
+## Sunum PDF'i
+
+Repodaki mevcut çıktılardan on bölümlük bir sunum üretir: `docs/sunum/ghost-block.html` ve `docs/sunum/ghost-block.pdf`. Hiçbir veri dosyasını değiştirmez.
+
+1. Oyunun Netlify adresini `docs/sunum/sunum.json` içine yaz (`"gameUrl": "https://…"`), ya da komuta `-- --url https://…` ekle.
+2. Çalıştır:
+
+```bash
+npm run report:pdf
+```
+
+PDF bu Mac'teki Google Chrome ile basılır. Chrome yoksa ya da başka yerdeyse `-- --chrome "/yol/Google Chrome"` ver; yalnız HTML için `-- --no-pdf`.
+
+Bölümler verisini şu dosyalardan alır; dosya yoksa bölüm "Henüz yok" kutusuyla çıkar:
+
+- Ghost tablosu ve paket eğrisi: `levels/difficulty.json` (`npm run levels:difficulty`).
+- Sayaçlı Ghost önce/sonra: `levels/difficulty-sayacsiz.json` (sayaçlı Ghost planının son görevi).
+- Üretici hunisi: `levels/generated/*.summary.json` (`npm run levels:generate`).
+- Gerçek veri: `analysis/levels.csv` (`npm run analyze`); 10 oyuncu altı "yalnızca betimleyici", 30 ve üstü "tam".
+- Commit, test ve gün sayıları git'ten ve `tests/` taramasından ölçülür.
+
+Head of PM mesaj taslağı `docs/sunum/mesaj.md` dosyasındadır; PDF ve oyun linki eklenince gönderilir.
+
 ## Google Sheet ve Apps Script
 
 Level'lar tek bir Google Sheet'te tutulur. Sheet'e bağlı bir Apps Script web uygulaması level'ları JSON olarak verir ve olay satırlarını yazar. Bu adımları kendi Google hesabında bir kez yaparsın.

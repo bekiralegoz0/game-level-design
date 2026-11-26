@@ -19,7 +19,8 @@
     "bench:engine": "tsx tools/engine-bench.ts",
     "levels:difficulty": "tsx tools/levels-difficulty.ts",
     "levels:cards": "tsx tools/levels-cards.ts",
-    "levels:generate": "tsx tools/levels-generate.ts"
+    "levels:generate": "tsx tools/levels-generate.ts",
+    "report:pdf": "tsx tools/report-pdf.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

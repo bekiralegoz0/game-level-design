@@ -8,18 +8,18 @@ export function escapeHtml(s: string): string {
 }
 
 const css = (): string => `
-@page { size: A4 portrait; margin: 12mm; }
+@page { size: A4 portrait; margin: 0; }
 * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: ${BOARD_COLORS.wall}; color: #eef1ff; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; line-height: 1.45; }
-body { padding: 12mm; }
-@media print { body { padding: 0; } }
-.page { break-after: page; page-break-after: always; min-height: 262mm; padding: 4mm 0; }
+body { padding: 0; }
+.page { break-after: page; page-break-after: always; min-height: 296mm; padding: 14mm 12mm; }
 .page:last-child { break-after: auto; page-break-after: auto; }
+@media screen { .page { max-width: 210mm; margin: 0 auto; } }
 h1 { font-size: 40px; margin: 0 0 8px; line-height: 1.1; }
 h2 { font-size: 28px; margin: 0 0 14px; color: ${COLORS.yellow}; }
 h3 { font-size: 15px; margin: 18px 0 6px; color: ${COLORS.blue}; }
 p { margin: 0 0 8px; max-width: 170mm; }
-.cover { display: flex; flex-direction: column; justify-content: center; min-height: 262mm; }
+.cover { display: flex; flex-direction: column; justify-content: center; }
 .cover .sub { font-size: 20px; color: #b9c0e6; margin-bottom: 24px; }
 .cover .meta { color: #8e96c4; }
 .cover a, .meta a { color: ${COLORS.green}; }
