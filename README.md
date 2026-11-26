@@ -295,13 +295,14 @@ Brief dosyasından aday level üretir, çözücü ve simülasyonla eler, en iyi 
 | `walls` | `none` ya da `corridor` (iki bölme, 1 hücrelik geçit) | `none` |
 | `singleMax` | 1x1 blok payı üst sınırı | `0.25` |
 | `emptyCells` | Boş hücre bırak (az bloklu tahta); yalnız ısınma, tanıtım ve nefeste (RULES §1) | o bölümlerde `true`, diğerlerinde `false` |
-| `obstacles` | `ghost`, `ice`, `shutter` aralıkları; `counterGhost`, `arrow`, `lockKey`, `fixed` motora girene kadar `[0, 0]` | ghost `[0, 1]`, diğerleri `[0, 0]` |
+| `obstacles` | `ghost`, `counterGhost` (sayaçlı ghost; ghost sayısını aşamaz), `ice`, `shutter` aralıkları; `arrow`, `lockKey`, `fixed` motora girene kadar `[0, 0]` | ghost `[0, 1]`, diğerleri `[0, 0]` |
 | `targets.repositions` | En kısa çözümdeki yer değiştirme bandı | `[0, 2]` |
 | `targets.ghostRequired` | Ghost geçişi zorunlu olsun mu (`true`/`false`; yoksa serbest) | serbest |
 | `targets.openersMax` | Açılışta çıkabilen üst sınırı | bölümden (tanıtım 3, normal 4, hard 3, super hard 2) |
 | `targets.simNoisyPass` | Dalgın simüle oyuncunun geçme bandı | bölümden (ısınma/tanıtım/nefes 0.9–1, normal 0.7–1, hard 0.3–0.8, super hard 0.1–0.5) |
 | `targets.indexBand` | Zorluk indeksi bandı | bölümden (ısınma/tanıtım/nefes 0–2.5, normal 1.5–4, hard 4–6.5, super hard 6–10) |
 | `targets.timeBand` | Süre / en kısa çözüm süresi bandı; süre bunun ortasından türetilir | bölümden (1.8–8× ya da 1.8–4×) |
+| `targets.lockShare` | Kilit payı bandı (sayaçlı ghost'lu adaylarda; RULES §5) | bölümden (normal ve altı 0, hard 0–0.3, super hard 0–0.6) |
 | `seed`, `candidates`, `keep`, `rounds` | Tohum, aday sayısı, seçilecek sayı, mutasyon turu | 1, 300, 5, 3 |
 | `maxStates`, `timeLimitMs` | Aday başına en kısa çözüm bütçesi; hard ve super hard için 1 000 000 / 10 000 önerilir | 200 000, 2 000 |
 

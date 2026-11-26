@@ -24,7 +24,7 @@ const fmt = (v: number | null | undefined, d = 2): string => (v === null || v ==
 function metricNote(e: Evaluation): string {
   const m = e.entry?.metrics;
   if (!m) return '';
-  return `indeks ${fmt(e.entry?.index, 1)}, en kısa ${fmt(m.optimalMoves)} hamle / ${fmt(m.repositions)} yer değiştirme, açıcı ${m.openers}, dalgın geçme ${fmt(m.simPass['noisy25'])}, süre oranı ${fmt(m.timeBudgetRatio, 1)}×`;
+  return `indeks ${fmt(e.entry?.index, 1)}, en kısa ${fmt(m.optimalMoves)} hamle / ${fmt(m.repositions)} yer değiştirme, açıcı ${m.openers}, dalgın geçme ${fmt(m.simPass['noisy25'])}, süre oranı ${fmt(m.timeBudgetRatio, 1)}×${m.locksStatus && m.locksStatus !== 'none' ? `, kilit payı ${fmt(m.lockShare)}` : ''}`;
 }
 
 /** kept → LevelRecord[]: levelId/order brief'ten, variant nextVariants, version 1, status draft, brief dolu. */
@@ -82,7 +82,7 @@ export interface Summary {
   funnel: FunnelCounts;
   unverified: number;
   rejections: Record<string, Record<string, number>>;
-  kept: { variant: string; fitness: number; index: number | null; repositions: number | null; openers: number | null; simNoisy: number | null }[];
+  kept: { variant: string; fitness: number; index: number | null; repositions: number | null; openers: number | null; simNoisy: number | null; lockShare: number | null }[];
   elapsedMs: number;
 }
 
@@ -105,6 +105,7 @@ export function summarize(result: GenerationResult, records: LevelRecord[], gene
       repositions: e.entry?.metrics?.repositions ?? null,
       openers: e.entry?.metrics?.openers ?? null,
       simNoisy: e.entry?.metrics?.simPass['noisy25'] ?? null,
+      lockShare: e.entry?.metrics?.lockShare ?? null,
     })),
     elapsedMs: result.elapsedMs,
   };

@@ -256,6 +256,9 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
     [ghostIdx[i], ghostIdx[j]] = [ghostIdx[j]!, ghostIdx[i]!];
     blocks[ghostIdx[i]!]!.ghost = true;
   }
+  // Sayaçlı Ghost (RULES §13): ghost'ların bir kısmına sayaç [1, N − 2]; sayaç diğer blok sayısından az kalsın ki katılaşabilsin.
+  const counterCount = Math.min(between(rng, spec.obstacles.counterGhost), ghostCount);
+  for (let i = 0; i < counterCount; i++) blocks[ghostIdx[i]!]!.ghostCounter = 1 + randInt(rng, Math.max(1, n - 2));
   const level: LevelRecord = {
     levelId: spec.levelId,
     order: spec.order,

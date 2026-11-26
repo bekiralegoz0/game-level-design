@@ -94,6 +94,12 @@ export function evaluateCandidate(level: LevelRecord, spec: ResolvedSpec, opts: 
   if (flags.includes('HATALI: kilit') || flags.includes('açılamayan kapı')) return { ...base, stage: 'locks', reasons: flags.filter((f) => f === 'HATALI: kilit' || f === 'açılamayan kapı') };
   const m = entry.metrics;
   if (!m) return { ...base, stage: 'solvable', reasons: ['metrik yok'] };
+  // Kilit payı (RULES §5): kilitleyen öğeli adayda ölçülür; doğrulanamadıysa elenir, bant dışıysa locks aşamasında kalır.
+  if (m.locksStatus === 'partial') return { ...base, stage: 'locks', reasons: ['kilit payı bütçede doğrulanamadı'], unverified: true };
+  if (m.locksStatus === 'complete' && m.lockShare !== null) {
+    const d = bandDistance(m.lockShare, spec.targets.lockShare);
+    if (d > 0) return { ...base, stage: 'locks', reasons: [`kilit payı ${fmt(m.lockShare)}, bant [${spec.targets.lockShare.join(', ')}]`], fitness: 1 + d };
+  }
   const t = spec.targets;
   const reasons: string[] = [];
   let distance = 0;

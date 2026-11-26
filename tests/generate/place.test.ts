@@ -118,6 +118,20 @@ describe('buildCandidate', () => {
     }
     expect(checked).toBeGreaterThanOrEqual(10);
   });
+  it('sayaçlı ghost: counterGhost kadar ghost sayaç taşır, sayaç [1, N − 2]', () => {
+    const cg = parseSpec({ name: 't', section: 'hard', levelId: 'L08', order: 8, width: 5, height: 6, blocks: [8, 11], colors: [3, 4], obstacles: { ghost: [1, 1], counterGhost: [1, 1] } }).spec!;
+    let checked = 0;
+    for (let s = 1; s <= 30; s++) {
+      const l = buildCandidate(mulberry32(s), cg);
+      if (!l) continue;
+      checked++;
+      const counters = l.blocks.filter((b) => b.ghost && b.ghostCounter !== undefined);
+      expect(counters.length).toBe(1);
+      expect(counters[0]!.ghostCounter!).toBeGreaterThanOrEqual(1);
+      expect(counters[0]!.ghostCounter!).toBeLessThanOrEqual(l.blocks.length - 2);
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
   it('sığmayan brief null döner', () => {
     const s3 = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [28, 30], colors: [5, 5] }).spec!;
     expect(buildCandidate(mulberry32(1), s3)).toBeNull();

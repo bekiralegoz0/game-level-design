@@ -34,6 +34,23 @@ describe('search', () => {
     }
     expect(changed).toBeGreaterThan(0);
   });
+  it('ghostCounter mutasyonu sayaç ekler, değiştirir ya da kaldırır; canonicalKey sayacı ayırır', () => {
+    const cg = parseSpec({ name: 't', section: 'hard', levelId: 'L08', order: 8, width: 5, height: 6, blocks: [8, 11], colors: [2, 3], obstacles: { ghost: [1, 1], counterGhost: [0, 1] } }).spec!;
+    let l = null;
+    for (let s = 1; s <= 20 && !l; s++) l = buildCandidate(mulberry32(s), cg);
+    expect(l).not.toBeNull();
+    let changed = 0;
+    for (let s = 1; s <= 10; s++) {
+      const m = mutate(mulberry32(s), l!, cg, 'ghostCounter');
+      if (m) {
+        changed++;
+        expect(canonicalKey(m)).not.toBe(canonicalKey(l!));
+        expect(m.blocks.filter((b) => b.ghostCounter !== undefined).length).toBeLessThanOrEqual(1);
+      }
+    }
+    expect(changed).toBeGreaterThan(0);
+  });
+
   it('generate determinist, huni toplamları tutar, keep kadar döner', async () => {
     const a = await generate(spec, { evaluate: fakeEval, now: () => 0 });
     const b = await generate(spec, { evaluate: fakeEval, now: () => 0 });

@@ -10,7 +10,7 @@ export const MAX_CELLS_PER_BLOCK = 4;
 export const OBSTACLE_KEYS = ['ghost', 'counterGhost', 'ice', 'shutter', 'arrow', 'lockKey', 'fixed'] as const;
 export type ObstacleKey = (typeof OBSTACLE_KEYS)[number];
 /** Motorda bugün olan engeller; diğerleri kendi planlarıyla eklenir. */
-export const SUPPORTED_OBSTACLES: ReadonlySet<ObstacleKey> = new Set<ObstacleKey>(['ghost', 'ice', 'shutter']);
+export const SUPPORTED_OBSTACLES: ReadonlySet<ObstacleKey> = new Set<ObstacleKey>(['ghost', 'counterGhost', 'ice', 'shutter']);
 
 export interface GenSpec {
   name: string;
@@ -33,6 +33,8 @@ export interface GenSpec {
     simNoisyPass?: Range;
     indexBand?: Range;
     timeBand?: Range;
+    /** Kilit payı bandı (RULES §5); varsayılan bölümden. */
+    lockShare?: Range;
   };
   seed?: number;
   candidates?: number;
@@ -63,6 +65,7 @@ export interface ResolvedSpec {
     simNoisyPass: Range;
     indexBand: Range;
     timeBand: Range;
+    lockShare: Range;
     attempts: Range | null;
   };
   seed: number;
@@ -131,6 +134,7 @@ export function parseSpec(input: unknown): { spec: ResolvedSpec | null; errors: 
     if (!SUPPORTED_OBSTACLES.has(key) && (obstacles[key][0] !== 0 || obstacles[key][1] !== 0)) errors.push(`${key}: bu engel henüz motorda yok, aralık [0, 0] olmalı`);
   }
   if (obstacles.ghost[1] > 2) errors.push("obstacles.ghost üst sınırı 2 (RULES §9)");
+  if (obstacles.counterGhost[1] > obstacles.ghost[1] || obstacles.counterGhost[0] > obstacles.ghost[1]) errors.push("obstacles.counterGhost ghost sayısını aşamaz");
   const t = isObj(o.targets) ? o.targets : {};
   const sec = section && section !== 'reference' ? section : 'normal';
   const band = SECTIONS[sec];
@@ -141,6 +145,7 @@ export function parseSpec(input: unknown): { spec: ResolvedSpec | null; errors: 
     simNoisyPass: range(t.simNoisyPass, 'targets.simNoisyPass', errors, SIM_BAND[sec], false),
     indexBand: range(t.indexBand, 'targets.indexBand', errors, INDEX_BAND[sec], false),
     timeBand: range(t.timeBand, 'targets.timeBand', errors, band.timeBand ?? [1.8, 4], false),
+    lockShare: range(t.lockShare, 'targets.lockShare', errors, band.lockBand ?? [0, 0], false),
     attempts: band.targetAttempts,
   };
   const num = (v: unknown, name: string, fallback: number, min = 0): number => {

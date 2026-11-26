@@ -15,6 +15,16 @@ describe('parseSpec', () => {
     // 6x8 = 48 hücre: en az 12 (4 hücrelik şekiller), en çok 24 blok.
     expect(spec!.blocks).toEqual([12, 24]);
   });
+  it('sayaçlı ghost motorda: aralık kabul edilir, kilit payı bandı bölümden', () => {
+    const { spec, errors } = parseSpec({ ...base, obstacles: { ghost: [1, 1], counterGhost: [1, 1] } });
+    expect(errors).toEqual([]);
+    expect(spec!.obstacles.counterGhost).toEqual([1, 1]);
+    expect(spec!.targets.lockShare).toEqual([0, 0.3]);
+    expect(parseSpec({ ...base, section: 'normal' }).spec!.targets.lockShare).toEqual([0, 0]);
+    expect(parseSpec({ ...base, targets: { lockShare: [0.1, 0.5] } }).spec!.targets.lockShare).toEqual([0.1, 0.5]);
+    // Sayaçlı ghost sayısı ghost sayısını aşamaz.
+    expect(parseSpec({ ...base, obstacles: { ghost: [0, 1], counterGhost: [2, 2] } }).errors.length).toBeGreaterThan(0);
+  });
   it('motorda olmayan engel hata', () => {
     const { spec, errors } = parseSpec({ ...base, obstacles: { arrow: [0, 1] } });
     expect(spec).toBeNull();

@@ -21,7 +21,7 @@ function shapeSig(cells: Cell[]): string {
 export function canonicalKey(level: LevelRecord): string {
   const cells: string[] = [];
   for (const b of level.blocks) {
-    const sig = `${b.color}/${shapeSig(b.cells)}/${b.ghost ? 'g' : ''}`;
+    const sig = `${b.color}/${shapeSig(b.cells)}/${b.ghost ? `g${b.ghostCounter ?? ''}` : ''}`;
     for (const c of b.cells) cells.push(`${key(c)}=${sig}`);
   }
   const walls = level.walls.map(key).sort().join(' ');
@@ -31,8 +31,8 @@ export function canonicalKey(level: LevelRecord): string {
   return `${level.width}x${level.height}|${walls}|${cells.sort().join(' ')}|${exits}|${shutters}`;
 }
 
-export type MutationKind = 'recolor' | 'exitShift' | 'iceCount' | 'ghostMove' | 'split' | 'merge';
-export const MUTATION_KINDS: readonly MutationKind[] = ['recolor', 'exitShift', 'iceCount', 'ghostMove', 'split', 'merge'];
+export type MutationKind = 'recolor' | 'exitShift' | 'iceCount' | 'ghostMove' | 'ghostCounter' | 'split' | 'merge';
+export const MUTATION_KINDS: readonly MutationKind[] = ['recolor', 'exitShift', 'iceCount', 'ghostMove', 'ghostCounter', 'split', 'merge'];
 
 /** Blok şekilleri sabit: birleşim paletten bir şekil olmalı (place.ts ile aynı kural). */
 const PALETTE = new Set(SHAPES.map((sh) => shapeSig(sh.slice())));
@@ -129,8 +129,35 @@ function applyMutation(rng: Rng, level: LevelRecord, spec: ResolvedSpec, kind: M
         return l;
       }
       const g = pick(rng, ghosts);
+      const counter = g.ghostCounter;
       delete g.ghost;
-      pick(rng, plain).ghost = true;
+      delete g.ghostCounter;
+      const target = pick(rng, plain);
+      target.ghost = true;
+      if (counter !== undefined) target.ghostCounter = counter;
+      return l;
+    }
+    case 'ghostCounter': {
+      // Sayaç ±1, sayaç ekle ya da kaldır; brief'teki counterGhost aralığı içinde.
+      const ghosts = l.blocks.filter((b) => b.ghost);
+      if (ghosts.length === 0) return null;
+      const [lo, hi] = spec.obstacles.counterGhost;
+      const withCounter = ghosts.filter((b) => b.ghostCounter !== undefined);
+      const roll = rng();
+      if (withCounter.length > 0 && roll < 0.6) {
+        const g = pick(rng, withCounter);
+        const v = g.ghostCounter! + (rng() < 0.5 ? -1 : 1);
+        if (v < 1 || v > n - 2) return null;
+        g.ghostCounter = v;
+        return l;
+      }
+      if (withCounter.length > lo && (roll < 0.8 || withCounter.length >= hi)) {
+        delete pick(rng, withCounter).ghostCounter;
+        return l;
+      }
+      const plainGhosts = ghosts.filter((b) => b.ghostCounter === undefined);
+      if (plainGhosts.length === 0 || withCounter.length >= hi) return null;
+      pick(rng, plainGhosts).ghostCounter = 1 + randInt(rng, Math.max(1, n - 2));
       return l;
     }
     case 'split': {
@@ -155,7 +182,7 @@ function applyMutation(rng: Rng, level: LevelRecord, spec: ResolvedSpec, kind: M
       const order = l.blocks.map((_, i) => i).sort(() => rng() - 0.5);
       for (const i of order) {
         const a = l.blocks[i]!;
-        const partners = l.blocks.filter((o) => o !== a && o.color === a.color && !o.ghost === !a.ghost && adjacent(a.cells, o.cells));
+        const partners = l.blocks.filter((o) => o !== a && o.color === a.color && !o.ghost === !a.ghost && o.ghostCounter === a.ghostCounter && adjacent(a.cells, o.cells));
         if (partners.length === 0) continue;
         const o = pick(rng, partners);
         const union = a.cells.concat(o.cells);
