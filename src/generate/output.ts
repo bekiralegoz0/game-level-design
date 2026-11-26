@@ -81,6 +81,7 @@ export interface Summary {
   rounds: number;
   funnel: FunnelCounts;
   unverified: number;
+  rejections: Record<string, Record<string, number>>;
   kept: { variant: string; fitness: number; index: number | null; repositions: number | null; openers: number | null; simNoisy: number | null }[];
   elapsedMs: number;
 }
@@ -96,6 +97,7 @@ export function summarize(result: GenerationResult, records: LevelRecord[], gene
     rounds: result.rounds,
     funnel: result.funnel,
     unverified: result.unverified,
+    rejections: result.rejections,
     kept: result.kept.map((e, i) => ({
       variant: records[i]?.variant ?? '?',
       fitness: e.fitness ?? Infinity,

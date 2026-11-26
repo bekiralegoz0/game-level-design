@@ -105,3 +105,12 @@ describe('açgözlü bütçe ve çözümsüzde erken durma', () => {
     expect(e.engine!.optimalStatus).toBe('skipped');
   });
 });
+
+describe('sıra taraması bütçesi', () => {
+  it('ordersMaxMicro 1 ile tarama eksik kalır, indeks yine hesaplanır', () => {
+    const level = { ...board(['AB.', 'C..'], { A: 'red', B: 'blue', C: 'green' }, { exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'right', 2, 0), exit('ec', 'green', 'bottom', 0, 1)], timeLimitSec: 30 }), brief: {} };
+    const e = analyzeDifficulty(level, { sim: false, ordersMaxMicro: 1, ordersTimeLimitMs: 1 });
+    expect(e.engine!.ordersStatus).toBe('partial');
+    expect(e.index).not.toBeNull();
+  });
+});

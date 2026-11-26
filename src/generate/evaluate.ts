@@ -33,6 +33,8 @@ export interface EvaluateOptions {
 export const DEFAULT_SIM_RUNS = 50;
 /** Açgözlü çözücü core tabanlı ve yavaştır; yalnız açıcı ve ghost zorunluluğu için küçük bütçeyle koşar. */
 export const GREEDY_MAX_STATES = 50_000;
+/** Sıra taraması bütçesi; eksik tarama elemez, yalnız sıra serbestliğini belirsiz bırakır. */
+export const ORDERS_MAX_MICRO = 300_000;
 /** Simülasyonda noisy25 anahtarı (Agent.name). */
 export const SIM_AGENT = 'noisy25';
 const MIN_SEC_PER_BLOCK = 4;
@@ -73,6 +75,8 @@ export function evaluateCandidate(level: LevelRecord, spec: ResolvedSpec, opts: 
     greedyMaxStates: Math.min(GREEDY_MAX_STATES, maxStates),
     greedyTimeLimitMs: timeLimitMs,
     stopOnUnsolvable: true,
+    ordersMaxMicro: Math.min(ORDERS_MAX_MICRO, maxStates),
+    ordersTimeLimitMs: timeLimitMs,
     simRuns: opts.simRuns ?? DEFAULT_SIM_RUNS,
     agents: [noisyGreedy(0.25), lookahead(2)],
     timeLimitFor: timeLimitFor(spec),

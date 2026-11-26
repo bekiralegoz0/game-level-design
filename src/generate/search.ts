@@ -223,6 +223,8 @@ export interface GenerationResult {
   rounds: number;
   funnel: FunnelCounts;
   unverified: number;
+  /** Aşama → neden (virgülden önceki kısım) → sayı. */
+  rejections: Record<string, Record<string, number>>;
   /** selectDiverse sonucu, fitness artan. */
   kept: Evaluation[];
   elapsedMs: number;
@@ -248,6 +250,7 @@ export async function generate(spec: ResolvedSpec, opts: GenerateOptions): Promi
   let unique = 0;
   let duplicates = 0;
   let unverified = 0;
+  const rejections: Record<string, Record<string, number>> = {};
   const STAGES_BEFORE_DIVERSITY = FUNNEL_STAGES.filter((s) => s !== 'diversity');
 
   const tally = (e: Evaluation): void => {
@@ -275,6 +278,13 @@ export async function generate(spec: ResolvedSpec, opts: GenerateOptions): Promi
     const evals = fresh.length > 0 ? await opts.evaluate(fresh) : [];
     for (const e of evals) {
       tally(e);
+      if (e.stage !== 'kept') {
+        const bucket = (rejections[e.stage] ??= {});
+        for (const r of e.reasons) {
+          const k = r.split(',')[0]!.replace(/\s+[\d.–-]+$/, '').trim();
+          bucket[k] = (bucket[k] ?? 0) + 1;
+        }
+      }
       if (e.unverified) unverified++;
       if (e.stage === 'kept') keptAll.push(e);
     }
@@ -306,5 +316,5 @@ export async function generate(spec: ResolvedSpec, opts: GenerateOptions): Promi
   const kept = selectDiverse(keptAll, spec.keep);
   funnel.diversity.in = keptAll.length;
   funnel.diversity.out = keptAll.length - kept.length;
-  return { spec, candidates, unique, duplicates, rounds: spec.rounds, funnel, unverified, kept, elapsedMs: now() - t0 };
+  return { spec, candidates, unique, duplicates, rounds: spec.rounds, funnel, unverified, rejections, kept, elapsedMs: now() - t0 };
 }

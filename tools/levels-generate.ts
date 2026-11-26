@@ -52,7 +52,8 @@ const f = result.funnel;
 const funnelText = `schema ${f.schema.out} · solvable ${f.solvable.out} · optimal ${f.optimal.out} (doğrulanamadı ${result.unverified}) · locks ${f.locks.out} · bands ${f.bands.out} · sim ${f.sim.out}`;
 if (result.kept.length === 0) {
   const last = [...Object.entries(f)].reverse().find(([, c]) => c.out > 0)?.[0] ?? 'schema';
-  console.error(`Huni boş: ${last} aşamasında hepsi elendi; brief'i gevşet. Huni: ${funnelText}`);
+  const top = Object.entries(result.rejections[last] ?? {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} (${v})`).join(', ');
+  console.error(`Huni boş: ${last} aşamasında hepsi elendi; brief'i gevşet. Huni: ${funnelText}.${top ? ` En sık nedenler: ${top}.` : ''}`);
   process.exit(1);
 }
 const records = toRecords(result, existing);

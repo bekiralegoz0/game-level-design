@@ -69,6 +69,9 @@ export interface PipelineOptions {
   greedyTimeLimitMs?: number;
   /** Açgözlü çözücü 'çözümsüz' derse en kısa çözüm, sıra ve simülasyon atlanır (üretici hunisi için). */
   stopOnUnsolvable?: boolean;
+  /** Sıra taraması bütçesi; varsayılan 6 M mikro durum / 30 s. */
+  ordersMaxMicro?: number;
+  ordersTimeLimitMs?: number;
 }
 
 export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions = {}): DifficultyEntry {
@@ -110,9 +113,10 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
   const t2 = now();
   let orders: OrderGraph | null = null;
   if (optimal.status === 'solved') {
-    orders = scanOrders(level, { maxRepos: options.orderMaxRepos ?? 2, maxMicro: 6_000_000, timeLimitMs: 30_000, now });
+    const ordersBudget = { maxMicro: options.ordersMaxMicro ?? 6_000_000, timeLimitMs: options.ordersTimeLimitMs ?? 30_000, now };
+    orders = scanOrders(level, { maxRepos: options.orderMaxRepos ?? 2, ...ordersBudget });
     if (orders.status === 'partial' && (options.orderMaxRepos ?? 2) > 1) {
-      const narrower = scanOrders(level, { maxRepos: 1, maxMicro: 6_000_000, timeLimitMs: 30_000, now });
+      const narrower = scanOrders(level, { maxRepos: 1, ...ordersBudget });
       if (narrower.status === 'complete') orders = narrower;
     }
   }

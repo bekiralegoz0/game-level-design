@@ -279,12 +279,13 @@ Brief dosyasından aday level üretir, çözücü ve simülasyonla eler, en iyi 
 | `targets.indexBand` | Zorluk indeksi bandı | bölümden (ısınma/tanıtım/nefes 0–2.5, normal 1.5–4, hard 4–6.5, super hard 6–10) |
 | `targets.timeBand` | Süre / en kısa çözüm süresi bandı; süre bunun ortasından türetilir | bölümden (1.8–8× ya da 1.8–4×) |
 | `seed`, `candidates`, `keep`, `rounds` | Tohum, aday sayısı, seçilecek sayı, mutasyon turu | 1, 300, 5, 3 |
+| `maxStates`, `timeLimitMs` | Aday başına en kısa çözüm bütçesi; hard ve super hard için 1 000 000 / 10 000 önerilir | 200 000, 2 000 |
 
-Bayraklar: `--seed`, `--count`, `--keep`, `--rounds` brief'i ezer; `--jobs N` paralel işçi sayısı (varsayılan çekirdek sayısı − 1); `--out` çıktı klasörü. Aynı brief ve tohum aynı adayları üretir.
+Bayraklar: `--seed`, `--count`, `--keep`, `--rounds`, `--budget`, `--time` brief'i ezer; `--jobs N` paralel işçi sayısı (varsayılan çekirdek sayısı − 1); `--out` çıktı klasörü. Aynı brief ve tohum aynı adayları üretir.
 
 **Çıktılar** (`levels/generated/<ad>-<tohum>`): `.json` (seçilen adaylar, Sheet'e aktarılabilir), `.summary.json` (huni sayıları), `.md` (huni tablosu ve her aday için kart), `/*.svg` (tahta resimleri). Araç `levels/levels.json`'da aynı `levelId` varsa varyant harflerini ondan sonra verir (L07 a/b/c varken d, e…) ve bunu söyler.
 
-**Huni aşamaları**: şema geçerli → çözülebilir → en kısa çözüm bulundu (bütçe aşanlar "doğrulanamadı" olarak elenir) → kilit ve açılamayan kapı yok → bantlar (yer değiştirme, açıcı, ghost, süre oranı, indeks) → simülasyon geçme bandı → çeşitlilik (özellik uzayında birbirinden en uzak `keep` aday). Huni boş kalırsa araç hangi aşamada elendiğini söyler; brief'teki bantları gevşet ya da `--count` artır.
+**Huni aşamaları**: şema geçerli → çözülebilir → en kısa çözüm bulundu (bütçe aşanlar "doğrulanamadı" olarak elenir) → kilit ve açılamayan kapı yok → bantlar (yer değiştirme, açıcı, ghost, süre oranı, indeks) → simülasyon geçme bandı → çeşitlilik (özellik uzayında birbirinden en uzak `keep` aday). Huni boş kalırsa araç hangi aşamada ve en sık hangi nedenle elendiğini söyler; brief'teki bantları gevşet, blok aralığını düşür ya da `--count` artır. Çözümsüz adaylar en kısa çözüme girmeden elenir; en kısa çözüm bütçesini aşan adaylar "doğrulanamadı" sayılır.
 
 **Seçtiğin adayı Sheet'e almak:**
 
