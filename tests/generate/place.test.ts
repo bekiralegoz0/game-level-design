@@ -104,6 +104,20 @@ describe('buildCandidate', () => {
     }
     expect(checked).toBeGreaterThan(0);
   });
+  it('boş hücreli ısınma tahtası: az blok, boş zemin, geçerli', () => {
+    const warm = parseSpec({ name: 't', section: 'isinma', levelId: 'L01', order: 1, width: 5, height: 6, blocks: [3, 4], colors: [2, 3] }).spec!;
+    let checked = 0;
+    for (let s = 1; s <= 20; s++) {
+      const l = buildCandidate(mulberry32(s), warm);
+      if (!l) continue;
+      checked++;
+      expect(validateLevel(l).errors).toEqual([]);
+      expect(l.blocks.length).toBeGreaterThanOrEqual(3);
+      expect(l.blocks.length).toBeLessThanOrEqual(4);
+      expect(l.blocks.flatMap((b) => b.cells).length).toBeLessThan(30);
+    }
+    expect(checked).toBeGreaterThanOrEqual(10);
+  });
   it('sığmayan brief null döner', () => {
     const s3 = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [28, 30], colors: [5, 5] }).spec!;
     expect(buildCandidate(mulberry32(1), s3)).toBeNull();

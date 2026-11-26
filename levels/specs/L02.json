@@ -1,0 +1,27 @@
+{
+  "name": "L02",
+  "section": "isinma",
+  "levelId": "L02",
+  "order": 2,
+  "width": 5,
+  "height": 6,
+  "blocks": [
+    8,
+    11
+  ],
+  "colors": [
+    4,
+    5
+  ],
+  "obstacles": {},
+  "targets": {
+    "repositions": [
+      0,
+      0
+    ]
+  },
+  "seed": 1,
+  "candidates": 1000,
+  "keep": 5,
+  "rounds": 8
+}

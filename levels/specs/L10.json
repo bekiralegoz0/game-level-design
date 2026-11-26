@@ -1,0 +1,42 @@
+{
+  "name": "L10",
+  "section": "normal",
+  "levelId": "L10",
+  "order": 10,
+  "width": 5,
+  "height": 6,
+  "walls": "corridor",
+  "blocks": [
+    7,
+    9
+  ],
+  "colors": [
+    4,
+    5
+  ],
+  "obstacles": {
+    "ghost": [
+      1,
+      1
+    ],
+    "ice": [
+      1,
+      1
+    ],
+    "shutter": [
+      1,
+      1
+    ]
+  },
+  "targets": {
+    "repositions": [
+      0,
+      2
+    ],
+    "ghostRequired": true
+  },
+  "seed": 1,
+  "candidates": 1000,
+  "keep": 5,
+  "rounds": 8
+}

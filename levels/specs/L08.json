@@ -1,0 +1,40 @@
+{
+  "name": "L08",
+  "section": "hard",
+  "levelId": "L08",
+  "order": 8,
+  "width": 6,
+  "height": 7,
+  "walls": "corridor",
+  "blocks": [
+    10,
+    13
+  ],
+  "colors": [
+    4,
+    5
+  ],
+  "obstacles": {
+    "ghost": [
+      1,
+      1
+    ],
+    "ice": [
+      2,
+      2
+    ]
+  },
+  "targets": {
+    "repositions": [
+      2,
+      3
+    ],
+    "ghostRequired": true
+  },
+  "seed": 1,
+  "candidates": 1000,
+  "keep": 5,
+  "rounds": 8,
+  "maxStates": 1000000,
+  "timeLimitMs": 10000
+}

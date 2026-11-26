@@ -44,6 +44,18 @@ function adjacent(a: Cell[], b: Cell[]): boolean {
   return b.some((c) => set.has(key({ x: c.x + 1, y: c.y })) || set.has(key({ x: c.x - 1, y: c.y })) || set.has(key({ x: c.x, y: c.y + 1 })) || set.has(key({ x: c.x, y: c.y - 1 })));
 }
 
+/** Boş hücreli tahta: döşemeden rastgele parçalar atılır, hedef sayı kalır (ısınma/tanıtım/nefes; RULES §1). */
+function thinToRange(rng: Rng, pieces: Cell[][], range: [number, number]): Cell[][] | null {
+  const target = Math.max(1, between(rng, range));
+  if (pieces.length < range[0]) return null;
+  const out = pieces.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = randInt(rng, i + 1);
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out.slice(0, Math.min(target, out.length));
+}
+
 /** Parça sayısını aralıktan seçilen bir hedefe indirmek için komşu parçaları birleştirir; aralığa giremezse null. */
 function mergeToRange(rng: Rng, pieces: Cell[][], range: [number, number]): Cell[][] | null {
   const out = pieces.map((p) => p.slice());
@@ -195,7 +207,7 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
   for (let attempt = 0; attempt < 30 && !pieces; attempt++) {
     const tiled = tileFloor(rng, floor, { singleMax: spec.singleMax, attempts: 10 });
     if (!tiled) continue;
-    pieces = mergeToRange(rng, tiled, spec.blocks);
+    pieces = spec.emptyCells ? thinToRange(rng, tiled, spec.blocks) : mergeToRange(rng, tiled, spec.blocks);
   }
   if (!pieces) {
     why?.push('döşeme blok aralığına sığmadı');

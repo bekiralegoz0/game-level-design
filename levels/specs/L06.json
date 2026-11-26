@@ -1,0 +1,37 @@
+{
+  "name": "L06",
+  "section": "normal",
+  "levelId": "L06",
+  "order": 6,
+  "width": 5,
+  "height": 6,
+  "blocks": [
+    8,
+    11
+  ],
+  "colors": [
+    4,
+    5
+  ],
+  "obstacles": {
+    "ghost": [
+      1,
+      1
+    ],
+    "ice": [
+      2,
+      4
+    ]
+  },
+  "targets": {
+    "repositions": [
+      0,
+      1
+    ],
+    "ghostRequired": true
+  },
+  "seed": 1,
+  "candidates": 1000,
+  "keep": 5,
+  "rounds": 8
+}

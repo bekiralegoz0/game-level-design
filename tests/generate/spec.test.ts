@@ -36,6 +36,15 @@ describe('parseSpec', () => {
     expect(parseSpec({ ...base, maxStates: 1_000_000, timeLimitMs: 10_000 }).spec!.maxStates).toBe(1_000_000);
     expect(parseSpec({ ...base, maxStates: 0 }).errors.length).toBeGreaterThan(0);
   });
+  it('boş hücre: ısınma/tanıtım/nefeste varsayılan açık, diğerlerinde kapalı ve açılamaz (RULES §1)', () => {
+    const warm = parseSpec({ ...base, section: 'isinma', width: 5, height: 6 }).spec!;
+    expect(warm.emptyCells).toBe(true);
+    expect(warm.blocks).toEqual([3, 6]);
+    expect(parseSpec(base).spec!.emptyCells).toBe(false);
+    expect(parseSpec({ ...base, emptyCells: true }).errors).toContain('emptyCells: boş hücre yalnız ısınma, tanıtım ve nefes level\'larında olabilir (RULES §1)');
+    // Boş hücreli tahtada sığma kuralı uygulanmaz.
+    expect(parseSpec({ ...base, section: 'isinma', width: 5, height: 6, blocks: [3, 4] }).errors).toEqual([]);
+  });
   it('hedefler bölümü ezer', () => {
     const { spec } = parseSpec({ ...base, targets: { openersMax: 5, simNoisyPass: [0.5, 0.6] } });
     expect(spec!.targets.openersMax).toBe(5);

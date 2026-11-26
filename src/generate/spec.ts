@@ -23,6 +23,8 @@ export interface GenSpec {
   colors?: Range;
   walls?: 'none' | 'corridor';
   singleMax?: number;
+  /** Boş hücre bırak (az bloklu tahta); yalnız ısınma, tanıtım ve nefeste (RULES §1). Varsayılan o bölümlerde true. */
+  emptyCells?: boolean;
   obstacles?: Partial<Record<ObstacleKey, Range>>;
   targets?: {
     repositions?: Range;
@@ -52,6 +54,7 @@ export interface ResolvedSpec {
   colors: Range;
   walls: 'none' | 'corridor';
   singleMax: number;
+  emptyCells: boolean;
   obstacles: Record<ObstacleKey, Range>;
   targets: {
     repositions: Range;
@@ -100,11 +103,16 @@ export function parseSpec(input: unknown): { spec: ResolvedSpec | null; errors: 
   const height = o.height === undefined ? 8 : o.height;
   if (!isInt(width) || width < 5 || width > 6) errors.push("'width' 5–6 olmalı");
   if (!isInt(height) || height < 6 || height > 9) errors.push("'height' 6–9 olmalı");
-  // Varsayılan blok aralığı tahtadan türer: en az zemin/4 (paletteki en büyük şekil), en çok zemin/2.
+  const secEarly = typeof o.section === 'string' ? normalizeSection(o.section) : null;
+  const warm = secEarly === 'isinma' || secEarly === 'tanitim' || secEarly === 'nefes';
+  const emptyCells = o.emptyCells === undefined ? warm : o.emptyCells === true;
+  if (o.emptyCells !== undefined && typeof o.emptyCells !== 'boolean') errors.push("'emptyCells' true/false olmalı");
+  if (emptyCells && !warm) errors.push("emptyCells: boş hücre yalnız ısınma, tanıtım ve nefes level'larında olabilir (RULES §1)");
+  // Varsayılan blok aralığı: boş hücreli tahtada 3–6; tam dolu tahtada zemin/4 (paletteki en büyük şekil) – zemin/2.
   const floorForDefault = isInt(width) && isInt(height) ? width * height - (o.walls === 'corridor' ? width - 1 : 0) : 48;
-  const blocks = range(o.blocks, 'blocks', errors, [Math.ceil(floorForDefault / MAX_CELLS_PER_BLOCK), Math.ceil(floorForDefault / 2)]);
+  const blocks = range(o.blocks, 'blocks', errors, emptyCells ? [3, 6] : [Math.ceil(floorForDefault / MAX_CELLS_PER_BLOCK), Math.ceil(floorForDefault / 2)]);
   const colors = range(o.colors, 'colors', errors, [3, 5]);
-  if (isInt(width) && isInt(height)) {
+  if (!emptyCells && isInt(width) && isInt(height)) {
     const floorCells = width * height - (o.walls === 'corridor' ? width - 1 : 0);
     const minBlocks = Math.ceil(floorCells / MAX_CELLS_PER_BLOCK);
     if (blocks[1] < minBlocks) errors.push(`blocks: ${width}x${height} tahta için en az ${minBlocks} blok gerekir (parça başına en çok ${MAX_CELLS_PER_BLOCK} hücre)`);
@@ -154,6 +162,7 @@ export function parseSpec(input: unknown): { spec: ResolvedSpec | null; errors: 
     colors,
     walls: walls === 'corridor' ? 'corridor' : 'none',
     singleMax: typeof singleMax === 'number' ? singleMax : 0.25,
+    emptyCells,
     obstacles,
     targets,
     seed: num(o.seed, 'seed', 1),
