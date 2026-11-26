@@ -177,3 +177,98 @@ export function curveChart(title: string, points: CurvePoint[]): string {
   }
   return wrap(f, body);
 }
+
+// Sunum PDF'i grafikleri: huni, önce/sonra ve akış şeması. Aynı çerçeve ve yardımcılar.
+
+export interface FunnelStage {
+  label: string;
+  count: number;
+}
+
+/** Huni: her aşama için giren sayısı, en altta kalan (kept). Çubuk genişliği ilk aşamaya oranlı. */
+export function funnelChart(title: string, stages: FunnelStage[], kept: number): string {
+  const rowH = 34;
+  const f: Frame = { w: 640, h: 60 + rowH * (stages.length + 1), left: 150, right: 70, top: 44, bottom: 16 };
+  const plotW = f.w - f.left - f.right;
+  const max = Math.max(1, stages[0]?.count ?? 1);
+  let body = `<text x="${f.w / 2}" y="24" text-anchor="middle" font-size="15" font-weight="600" ${FONT}>${esc(title)}</text>`;
+  stages.forEach((s, i) => {
+    const y = f.top + rowH * i;
+    const w = Math.max(4, (plotW * s.count) / max);
+    const x = f.left + (plotW - w) / 2;
+    body += `<rect class="stage" x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${rowH - 8}" fill="#3e7bfa" rx="4"/>`;
+    body += `<text x="${f.left - 8}" y="${y + rowH / 2 + 1}" text-anchor="end" font-size="12" fill="#333" ${FONT}>${esc(s.label)}</text>`;
+    body += `<text x="${f.w - f.right + 8}" y="${y + rowH / 2 + 1}" font-size="12" fill="#333" ${FONT}>${s.count}</text>`;
+  });
+  const yk = f.top + rowH * stages.length + rowH / 2;
+  body += `<text x="${f.w / 2}" y="${yk}" text-anchor="middle" font-size="14" font-weight="600" fill="#e5484d" ${FONT}>Kalan ${kept}</text>`;
+  return wrap(f, body);
+}
+
+export interface BeforeAfterItem {
+  label: string;
+  before: number | null;
+  after: number | null;
+}
+
+/** Önce/sonra: her metrik için yan yana iki çubuk; null değerde çubuk yerine "–". */
+export function beforeAfterChart(title: string, items: BeforeAfterItem[], yLabel = ''): string {
+  const f = frame(Math.max(420, 80 + items.length * 110), 320);
+  const vals = items.flatMap((i) => [i.before ?? 0, i.after ?? 0]);
+  const yMax = Math.max(1, ...vals) * 1.15;
+  const x0 = f.left;
+  const y0 = f.h - f.bottom;
+  const plotW = f.w - f.left - f.right;
+  const slot = plotW / Math.max(1, items.length);
+  const bw = Math.min(32, slot * 0.3);
+  let body = axes(f, title, yMax, yLabel);
+  const bar = (cls: string, x: number, v: number | null, fill: string): string => {
+    if (v === null) return `<text x="${x + bw / 2}" y="${y0 - 6}" text-anchor="middle" font-size="12" fill="#999" ${FONT}>–</text>`;
+    const h = ((y0 - f.top) * v) / yMax;
+    const text = Number.isInteger(v) ? String(v) : v.toFixed(v < 1 ? 2 : 1);
+    return `<rect class="${cls}" x="${x}" y="${y0 - h}" width="${bw}" height="${h}" fill="${fill}" rx="3"/><text x="${x + bw / 2}" y="${y0 - h - 6}" text-anchor="middle" font-size="11" fill="#333" ${FONT}>${text}</text>`;
+  };
+  items.forEach((it, i) => {
+    const cx = x0 + slot * i + slot / 2;
+    body += bar('before', cx - bw - 3, it.before, '#9fc5f5');
+    body += bar('after', cx + 3, it.after, '#3e7bfa');
+    body += `<text x="${cx}" y="${y0 + 16}" text-anchor="middle" font-size="11" fill="#333" ${FONT}>${esc(it.label)}</text>`;
+  });
+  body += `<rect x="${f.w - f.right - 150}" y="${f.top - 30}" width="10" height="10" fill="#9fc5f5"/><text x="${f.w - f.right - 136}" y="${f.top - 21}" font-size="11" fill="#555" ${FONT}>önce</text>`;
+  body += `<rect x="${f.w - f.right - 80}" y="${f.top - 30}" width="10" height="10" fill="#3e7bfa"/><text x="${f.w - f.right - 66}" y="${f.top - 21}" font-size="11" fill="#555" ${FONT}>sonra</text>`;
+  return wrap(f, body);
+}
+
+/** Akış şeması: kutular soldan sağa, aralarında ok; 5'ten çok düğüm ikinci satıra sarar. */
+export function flowChart(title: string, nodes: string[]): string {
+  const perRow = 5;
+  const boxW = 104;
+  const boxH = 40;
+  const gap = 28;
+  const rows = Math.max(1, Math.ceil(nodes.length / perRow));
+  const cols = Math.min(perRow, nodes.length);
+  const f: Frame = { w: 24 + cols * boxW + (cols - 1) * gap + 24, h: 44 + rows * boxH + (rows - 1) * 36 + 16, left: 24, right: 24, top: 44, bottom: 16 };
+  let body = `<text x="${f.w / 2}" y="24" text-anchor="middle" font-size="15" font-weight="600" ${FONT}>${esc(title)}</text>`;
+  body += `<defs><marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>`;
+  const pos = (i: number): [number, number] => {
+    const r = Math.floor(i / perRow);
+    const c = i % perRow;
+    return [f.left + c * (boxW + gap), f.top + r * (boxH + 36)];
+  };
+  nodes.forEach((n, i) => {
+    const [x, y] = pos(i);
+    body += `<rect class="node" x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="8" fill="#eef3ff" stroke="#3e7bfa" stroke-width="1.5"/>`;
+    body += `<text x="${x + boxW / 2}" y="${y + boxH / 2 + 4}" text-anchor="middle" font-size="12" fill="#1c2038" ${FONT}>${esc(n)}</text>`;
+    if (i < nodes.length - 1) {
+      const [nx, ny] = pos(i + 1);
+      const sameRow = ny === y;
+      const x1 = sameRow ? x + boxW : x + boxW / 2;
+      const y1 = sameRow ? y + boxH / 2 : y + boxH;
+      const x2 = sameRow ? nx : nx + boxW / 2;
+      const y2 = sameRow ? ny + boxH / 2 : ny;
+      const d = sameRow ? `M${x1},${y1} L${x2},${y2}` : `M${x1},${y1} L${x1},${y1 + 18} L${x2},${y1 + 18} L${x2},${y2}`;
+      body += `<path class="arrow" d="${d}" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>`;
+    }
+  });
+  return wrap(f, body);
+}
