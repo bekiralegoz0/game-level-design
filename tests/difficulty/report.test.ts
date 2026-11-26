@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseCsv, realKey, realLevelStats } from '../../src/analysis/csv';
 import { DEFAULT_WEIGHTS } from '../../src/difficulty/index';
 import { analyzeDifficulty } from '../../src/difficulty/pipeline';
-import { difficultyCharts, renderDifficultyReport, toDifficultyJson, type DifficultyMeta } from '../../src/difficulty/report';
+import { difficultyCharts, renderDifficultyReport, stripCounters, toDifficultyJson, type DifficultyMeta } from '../../src/difficulty/report';
 import { DEFAULT_TIME_MODEL } from '../../src/sim/timeModel';
 import { board, exit } from '../helpers';
 
@@ -48,5 +48,17 @@ describe('zorluk raporu', () => {
     const s = stats.get(realKey('L01', 'a', 2))!;
     expect(s).toMatchObject({ players: 12, medianAttempts: 1.5, firstTryPass: 0.4, smallSample: false });
     expect(stats.get(realKey('L01', 'a', 1))).toBeUndefined();
+  });
+});
+
+describe('stripCounters (önce/sonra ölçümü)', () => {
+  it('ghostCounter alanlarını siler, başka alanı değiştirmez', () => {
+    const lv = board(['AG'], { A: 'red', G: 'blue' }, { ghosts: ['G'], ghostCounters: { G: 2 }, exits: [exit('e', 'red', 'left', 0, 0), exit('g', 'blue', 'right', 1, 0)] });
+    const rec = { ...lv, levelId: 'L08', order: 8, variant: 'a', version: 1, status: 'draft' as const, brief: { section: 'hard', intent: 'x' } };
+    const out = stripCounters([rec]);
+    expect(out[0]!.blocks.find((b) => b.id === 'G')!.ghostCounter).toBeUndefined();
+    expect(out[0]!.blocks.find((b) => b.id === 'G')!.ghost).toBe(true);
+    expect(out[0]!.brief).toEqual(rec.brief);
+    expect(rec.blocks.find((b) => b.id === 'G')!.ghostCounter).toBe(2);
   });
 });

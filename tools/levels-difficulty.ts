@@ -1,4 +1,4 @@
-// npm run levels:difficulty [dosya] [--out levels/difficulty.md] [--json levels/difficulty.json] [--sim-runs 200]
+// npm run levels:difficulty [dosya] [--out levels/difficulty.md] [--json levels/difficulty.json] [--sim-runs 200] [--strip-counter]
 //   [--no-sim] [--budget 2000000] [--time 30000] [--real analysis/levels.csv] [--calibrate] [--write-weights]
 // Her level için en kısa çözüm, sıra grafiği, kapılar, simülasyon, özellikler ve zorluk indeksi; Markdown, JSON, grafik.
 // Level yerleşimine dokunmaz; yalnız ölçer ve işaretler.
@@ -9,7 +9,7 @@ import { fitWeights, QUICK_FEATURES } from '../src/difficulty/calibrate';
 import { FEATURE_NAMES } from '../src/difficulty/features';
 import { attemptsTarget, DEFAULT_WEIGHTS, normalizeWeights, predictIndex, type Weights } from '../src/difficulty/index';
 import { analyzeDifficulty, type DifficultyEntry } from '../src/difficulty/pipeline';
-import { difficultyCharts, renderDifficultyReport, toDifficultyJson, type DifficultyMeta } from '../src/difficulty/report';
+import { difficultyCharts, renderDifficultyReport, stripCounters, toDifficultyJson, type DifficultyMeta } from '../src/difficulty/report';
 import { validateLevel } from '../src/levels/schema';
 import { DEFAULT_TIME_MODEL } from '../src/sim/timeModel';
 
@@ -17,6 +17,7 @@ const args = process.argv.slice(2);
 let input = 'levels/levels.json';
 let out = 'levels/difficulty.md';
 let json = 'levels/difficulty.json';
+let stripCounter = false;
 let simRuns = 200;
 let sim = true;
 let budget = 2_000_000;
@@ -27,7 +28,8 @@ let writeWeights = false;
 const WEIGHTS_FILE = 'levels/difficulty.weights.json';
 for (let i = 0; i < args.length; i++) {
   const a = args[i]!;
-  if (a === '--out') out = args[++i] ?? out;
+  if (a === '--strip-counter') stripCounter = true;
+  else if (a === '--out') out = args[++i] ?? out;
   else if (a === '--json') json = args[++i] ?? json;
   else if (a === '--sim-runs') simRuns = Number(args[++i]);
   else if (a === '--no-sim') sim = false;
@@ -52,7 +54,13 @@ if (existsSync(WEIGHTS_FILE)) {
 }
 
 const raw = JSON.parse(readFileSync(resolve(input), 'utf8')) as unknown;
-const records: unknown[] = Array.isArray(raw) ? raw : ((raw as { levels?: unknown[] }).levels ?? [raw]);
+let records: unknown[] = Array.isArray(raw) ? raw : ((raw as { levels?: unknown[] }).levels ?? [raw]);
+if (stripCounter) {
+  // Önce/sonra ölçümü: sayaçlar silinir, çıktılar ayrı dosyaya gider (varsayılan adlar değiştirilmediyse).
+  records = stripCounters(records as { blocks: { ghostCounter?: number }[] }[]);
+  if (out === 'levels/difficulty.md') out = 'levels/difficulty-sayacsiz.md';
+  if (json === 'levels/difficulty.json') json = 'levels/difficulty-sayacsiz.json';
+}
 const realStats = real && existsSync(real) ? realLevelStats(readFileSync(real, 'utf8')) : null;
 if (real && !realStats) console.log(`Gerçek veri dosyası yok: ${real}`);
 
@@ -132,7 +140,7 @@ const meta: DifficultyMeta = { generatedAt: new Date(), weights, weightsSource, 
 mkdirSync(dirname(resolve(out)), { recursive: true });
 writeFileSync(resolve(out), renderDifficultyReport(entries, meta));
 writeFileSync(resolve(json), JSON.stringify(toDifficultyJson(entries, meta), null, 2) + '\n');
-const chartsDir = resolve(dirname(out), 'charts');
+const chartsDir = resolve(dirname(out), stripCounter ? 'charts-sayacsiz' : 'charts');
 mkdirSync(chartsDir, { recursive: true });
 for (const [name, svg] of Object.entries(difficultyCharts(entries))) writeFileSync(resolve(chartsDir, name), svg);
 console.log(`Yazıldı: ${out}, ${json}, ${chartsDir}/`);

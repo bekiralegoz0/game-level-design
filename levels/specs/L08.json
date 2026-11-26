@@ -22,6 +22,10 @@
     "ice": [
       2,
       2
+    ],
+    "counterGhost": [
+      1,
+      1
     ]
   },
   "targets": {
@@ -29,7 +33,11 @@
       2,
       3
     ],
-    "ghostRequired": true
+    "ghostRequired": true,
+    "lockShare": [
+      0.05,
+      0.3
+    ]
   },
   "seed": 1,
   "candidates": 1000,

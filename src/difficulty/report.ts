@@ -6,6 +6,11 @@ import { FEATURE_FORMULAS, FEATURE_LABELS, FEATURE_NAMES } from './features';
 import type { Weights } from './index';
 import type { DifficultyEntry } from './pipeline';
 
+/** Önce/sonra ölçümü: sayaçlı ghost'ların sayacını siler (ghost kalır); girdiyi değiştirmez. */
+export function stripCounters<T extends { blocks: { ghostCounter?: number }[] }>(levels: T[]): T[] {
+  return levels.map((l) => ({ ...l, blocks: l.blocks.map(({ ghostCounter: _c, ...b }) => ({ ...b })) })) as T[];
+}
+
 export interface DifficultyMeta {
   generatedAt: Date;
   weights: Weights;
