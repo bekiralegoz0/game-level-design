@@ -12,7 +12,7 @@ interface Draft {
   levelId: string; order: number; variant: string; version: number; status: string; section: string; intent: string;
   targetMedianAttempts: number | null; targetFirstTryPass: number | null; predictedIndex: number | null; timeLimitSec: number;
   width: number; height: number; walls: [number, number][];
-  blocks: { id: string; color: string; cells: [number, number][]; ghost: boolean }[];
+  blocks: { id: string; color: string; cells: [number, number][]; ghost: boolean; ghostCounter?: number }[];
   doors: { side: Side; start: number; length: number; color: string; ice: number }[];
   shutters?: { cells: [number, number][]; counter: number }[];
   notes?: string;
@@ -52,7 +52,7 @@ function fromDraft(d: Draft): LevelRecord {
     width: d.width,
     height: d.height,
     walls: d.walls.map(([x, y]) => ({ x, y })),
-    blocks: d.blocks.map((b) => ({ id: b.id, color: b.color as ExitDef['color'], cells: b.cells.map(([x, y]) => ({ x, y })), ...(b.ghost ? { ghost: true } : {}) })),
+    blocks: d.blocks.map((b) => ({ id: b.id, color: b.color as ExitDef['color'], cells: b.cells.map(([x, y]) => ({ x, y })), ...(b.ghost ? { ghost: true } : {}), ...(b.ghost && b.ghostCounter ? { ghostCounter: b.ghostCounter } : {}) })),
     exits,
     shutters: (d.shutters ?? []).map((sh, i) => shutterFromCells(d, sh.cells, sh.counter, i)),
     timeLimitSec: d.timeLimitSec,

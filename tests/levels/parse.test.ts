@@ -84,6 +84,30 @@ describe('ızgara çözümleme', () => {
     expect(r.shutters).toEqual([{ id: 'S2', x: 1, y: 0, w: 1, h: 2, count: 2 }]);
   });
 
+  it('sayaçlı ghost: yıldızdan sonra sayı (g1*3); hücreler farklı sayaçta hata; r1* eski davranış', () => {
+    const g: SheetData = [
+      ['', '', '', ''],
+      ['', 'g1*3', 'g1*3', ''],
+      ['', 'r1*', '.', ''],
+      ['', '', '', ''],
+    ];
+    const r = parseSheet('L08', g, 2, 2);
+    expect(r.errors).toEqual([]);
+    const g1 = r.blocks.find((b) => b.id === 'g1')!;
+    expect(g1.ghost).toBe(true);
+    expect(g1.ghostCounter).toBe(3);
+    const r1 = r.blocks.find((b) => b.id === 'r1')!;
+    expect(r1.ghost).toBe(true);
+    expect(r1.ghostCounter).toBeUndefined();
+    const bad: SheetData = [
+      ['', '', '', ''],
+      ['', 'g1*3', 'g1*2', ''],
+      ['', '.', '.', ''],
+      ['', '', '', ''],
+    ];
+    expect(parseSheet('L08', bad, 2, 2).errors.some((e) => e.includes('sayac'))).toBe(true);
+  });
+
   it('iç duvarda yönlü çıkış', () => {
     const g: SheetData = [
       ['', '', '', '', ''],

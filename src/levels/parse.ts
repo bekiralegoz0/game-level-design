@@ -53,7 +53,8 @@ export function cellAddress(col: number, row: number): string {
   return `${letters}${row + 1}`;
 }
 
-const BLOCK_RE = /^([rbgyp])(\d+)(\*?)$/;
+// Blok: renk + numara, ghost için '*', sayaçlı ghost için '*N' (RULES §13).
+const BLOCK_RE = /^([rbgyp])(\d+)(?:(\*)(\d*))?$/;
 const EXIT_RE = /^(#?)([rbgyp])(\d*)([<>^v]?)$/;
 const SHUTTER_RE = /^S(\d+)([a-z]?)$/;
 
@@ -70,7 +71,7 @@ interface ExitCell {
 export function parseSheet(sheetName: string, grid: SheetData, width: number, height: number): ParsedSheet {
   const errors: string[] = [];
   const walls: Cell[] = [];
-  const blockCells = new Map<string, { color: Color; ghost: boolean | null; cells: Cell[]; addr: string }>();
+  const blockCells = new Map<string, { color: Color; ghost: boolean | null; counter: number | undefined; cells: Cell[]; addr: string }>();
   const shutterCells = new Map<string, { count: number; cells: Cell[] }>();
   const exitCells: ExitCell[] = [];
   const at = (c: number, r: number): string => `${sheetName}!${cellAddress(c, r)}`;
@@ -90,7 +91,7 @@ export function parseSheet(sheetName: string, grid: SheetData, width: number, he
       for (const token of tokens) {
         if (token === '.') continue;
         if (!inside) {
-          if (!onFrame || isCorner || token === '#' || token.endsWith('*') || SHUTTER_RE.test(token)) {
+          if (!onFrame || isCorner || token === '#' || token.includes('*') || SHUTTER_RE.test(token)) {
             errors.push(`${at(c, r)}: '${token}' ${isCorner ? 'köşe hücresine' : 'tahta dışında'} yazılmış; tahta ${width}x${height}, B2'den başlar`);
             continue;
           }
@@ -119,12 +120,21 @@ export function parseSheet(sheetName: string, grid: SheetData, width: number, he
         if (bm) {
           const id = `${bm[1]}${bm[2]}`;
           const ghost = bm[3] === '*';
+          const counter = ghost && bm[4] ? Number(bm[4]) : undefined;
+          if (counter !== undefined && counter < 1) {
+            errors.push(`${at(c, r)}: blok ${id} ghost sayacı en az 1 olmalı`);
+            continue;
+          }
           const entry = blockCells.get(id);
-          if (!entry) blockCells.set(id, { color: COLOR_BY_LETTER[bm[1]!]!, ghost, cells: [{ x: bx, y: by }], addr: at(c, r) });
+          if (!entry) blockCells.set(id, { color: COLOR_BY_LETTER[bm[1]!]!, ghost, counter, cells: [{ x: bx, y: by }], addr: at(c, r) });
           else {
             if (entry.ghost !== ghost) {
               errors.push(`${at(c, r)}: blok ${id} ghost işareti (*) tüm hücrelerinde aynı olmalı`);
               entry.ghost = null;
+            }
+            if (entry.counter !== counter) {
+              errors.push(`${at(c, r)}: blok ${id} ghost sayacı (*N) tüm hücrelerinde aynı olmalı`);
+              entry.counter = undefined;
             }
             entry.cells.push({ x: bx, y: by });
           }
@@ -155,7 +165,7 @@ export function parseSheet(sheetName: string, grid: SheetData, width: number, he
           });
           continue;
         }
-        errors.push(`${at(c, r)}: '${token}' bilinmeyen kod. Zemin '.', duvar '#', blok 'r1', ghost 'r1*', Shutter 'S2', çıkış 'r' / 'r3' / '#r>'`);
+        errors.push(`${at(c, r)}: '${token}' bilinmeyen kod. Zemin '.', duvar '#', blok 'r1', ghost 'r1*', sayaçlı ghost 'g1*3', Shutter 'S2', çıkış 'r' / 'r3' / '#r>'`);
       }
     }
   }
@@ -163,6 +173,7 @@ export function parseSheet(sheetName: string, grid: SheetData, width: number, he
   const blocks: BlockDef[] = [...blockCells.entries()].map(([id, e]) => {
     const def: BlockDef = { id, color: e.color, cells: e.cells };
     if (e.ghost) def.ghost = true;
+    if (e.ghost && e.counter !== undefined) def.ghostCounter = e.counter;
     return def;
   });
 

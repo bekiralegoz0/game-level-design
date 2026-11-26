@@ -10,7 +10,7 @@ export function layoutFingerprint(level: LevelRecord): string {
     height: level.height,
     walls: sortCells(level.walls),
     blocks: [...level.blocks]
-      .map((b) => ({ id: b.id, color: b.color, ghost: b.ghost ?? false, cells: sortCells(b.cells) }))
+      .map((b) => ({ id: b.id, color: b.color, ghost: b.ghost ?? false, ghostCounter: b.ghostCounter ?? 0, cells: sortCells(b.cells) }))
       .sort((a, b) => a.id.localeCompare(b.id)),
     exits: [...level.exits]
       .map((e) => ({ color: e.color, side: e.side, x: e.x, y: e.y, length: e.length, iceCount: e.iceCount ?? 0 }))

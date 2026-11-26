@@ -15,6 +15,11 @@ describe('levels:pull sürüm kontrolü', () => {
     expect(layoutFingerprint(a)).toBe(layoutFingerprint(b));
     const c = rec({ timeLimitSec: 99 });
     expect(layoutFingerprint(a)).not.toBe(layoutFingerprint(c));
+    // Sayaç yerleşimin parçasıdır: değişince parmak izi değişir.
+    const g = board(['AG'], { A: 'red', G: 'blue' }, { ghosts: ['G'], exits: [exit('e', 'red', 'left', 0, 0), exit('eg', 'blue', 'right', 1, 0)] });
+    const g1 = { ...g, levelId: 'L08', variant: 'a', version: 1, status: 'live' as const };
+    const g2 = { ...g1, blocks: g1.blocks.map((b) => (b.id === 'G' ? { ...b, ghostCounter: 2 } : b)) };
+    expect(layoutFingerprint(g1)).not.toBe(layoutFingerprint(g2));
   });
 
   it('yayındaki level değişmiş ama sürüm artmamışsa hata', () => {

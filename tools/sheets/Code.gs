@@ -118,6 +118,7 @@ function setupTemplate() {
     ['#', 'duvar'],
     ['r1 b2 g3 y1 p2', 'blok: renk harfi (r b g y p) + numara. Aynı kodlu hücreler tek bloktur'],
     ['r1*', 'ghost: blok koduna yıldız (bloğun her hücresinde)'],
+    ['g1*3', 'sayaçlı ghost: yıldızdan sonra sayı (her hücrede aynı); o kadar blok çıkınca hayalet katılaşır'],
     ['r', 'çerçevede kırmızı çıkış. Bitişik aynı kodlu çerçeve hücreleri tek çıkıştır'],
     ['r3', 'Ice Door: çıkış rengi + sayı'],
     ['#r>', 'iç duvarda çıkış: # + renk (+ Ice Door sayısı) + yön oku (^ v < >, bloğun gidiş yönü)'],

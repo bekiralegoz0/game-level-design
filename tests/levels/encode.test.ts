@@ -21,6 +21,15 @@ describe('kodlayıcı: level → Sheet hücre kodları', () => {
     ]);
   });
 
+  it('sayaçlı ghost g1*3 olarak yazılır ve geri okunur', () => {
+    const lv = rec(board(['A.G', '#..'], { A: 'red', G: 'green' }, { ghosts: ['G'], ghostCounters: { G: 3 }, exits: [exit('e', 'red', 'left', 0, 0), exit('g', 'green', 'bottom', 2, 1, 1, 2)] }));
+    const grid = encodeLevel(lv);
+    expect(grid[1]![3]).toBe('g1*3');
+    const back = parseSheet('L09', grid, 3, 2);
+    expect(back.errors).toEqual([]);
+    expect(back.blocks.find((b) => b.id === 'g1')!.ghostCounter).toBe(3);
+  });
+
   it('iç duvar çıkışı yön okuyla yazılır, Shutter ikinci kelime olur', () => {
     const lv = rec(board(['A#.', 'B..'], { A: 'red', B: 'blue' }, {
       exits: [exit('e', 'red', 'right', 0, 0), exit('f', 'blue', 'left', 0, 1)],

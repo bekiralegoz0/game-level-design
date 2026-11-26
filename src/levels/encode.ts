@@ -25,7 +25,7 @@ export function encodeLevel(level: LevelRecord): SheetData {
   for (const b of level.blocks) {
     const n = (counters[b.color] ?? 0) + 1;
     counters[b.color] = n;
-    const code = `${LETTER[b.color]}${n}${b.ghost ? '*' : ''}`;
+    const code = `${LETTER[b.color]}${n}${b.ghost ? `*${b.ghostCounter ?? ''}` : ''}`;
     for (const c of b.cells) put(c.x, c.y, code);
   }
   const usedShutter = new Set<string>();

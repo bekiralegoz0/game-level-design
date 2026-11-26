@@ -100,6 +100,11 @@ export function validateLevel(input: unknown): ValidationResult {
       errors.push(`${id}: blok ${b.id} hücreleri bitişik değil; bir blok tek parça olmalı`);
     }
     if (b.ghost !== undefined && typeof b.ghost !== 'boolean') errors.push(`${id}: blok ${b.id} 'ghost' true/false olmalı`);
+    if (b.ghostCounter !== undefined) {
+      if (b.ghost !== true) errors.push(`${id}: blok ${b.id} 'ghostCounter' yalnız ghost blokta olabilir`);
+      else if (!isInt(b.ghostCounter) || b.ghostCounter < 1) errors.push(`${id}: blok ${b.id} 'ghostCounter' en az 1 olan tam sayı olmalı`);
+      else if (b.ghostCounter > blocks.length - 1) warnings.push(`${id}: blok ${b.id} sayacı ${b.ghostCounter}, diğer blok sayısı ${blocks.length - 1}: hayalet hiç katılaşmaz`);
+    }
   });
 
   exits.forEach((e, i) => {

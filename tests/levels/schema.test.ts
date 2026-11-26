@@ -66,4 +66,14 @@ describe('level şeması', () => {
     expect(r.warnings.join('\n')).toMatch(/genişlik|yükseklik/);
     expect(r.errors).toEqual([]);
   });
+
+  it('ghostCounter: ghost olmayan blokta ya da 0 ise hata; blok sayısından büyükse uyarı', () => {
+    const base = board(['AG'], { A: 'red', G: 'blue' }, { ghosts: ['G'], exits: [exit('e', 'red', 'left', 0, 0), exit('eg', 'blue', 'right', 1, 0)] });
+    const rec = (blocks: typeof base.blocks) => ({ ...base, blocks, levelId: 'L08', variant: 'a', version: 1, status: 'draft' as const });
+    expect(validateLevel(rec(base.blocks.map((b) => (b.id === 'A' ? { ...b, ghostCounter: 1 } : b)))).errors.some((e) => e.includes('ghostCounter'))).toBe(true);
+    expect(validateLevel(rec(base.blocks.map((b) => (b.id === 'G' ? { ...b, ghostCounter: 0 } : b)))).errors.some((e) => e.includes('ghostCounter'))).toBe(true);
+    const big = validateLevel(rec(base.blocks.map((b) => (b.id === 'G' ? { ...b, ghostCounter: 5 } : b))));
+    expect(big.errors).toEqual([]);
+    expect(big.warnings.some((w) => w.includes('katılaşmaz'))).toBe(true);
+  });
 });
