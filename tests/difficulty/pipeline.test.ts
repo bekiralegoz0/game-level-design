@@ -167,3 +167,16 @@ describe('kilitleyen öğeli level', () => {
     expect(FEATURE_NAMES).toContain('lock');
   });
 });
+
+describe('kilitleyen level + Ice Door', () => {
+  it('sıra taraması atlandığında kapı yapısı hesaplanmaz, "açılamayan kapı" bayrağı çıkmaz', () => {
+    const level = { ...board(['AG.', 'B#.'], { A: 'red', G: 'green', B: 'blue' }, {
+      ghosts: ['G'], ghostCounters: { G: 1 },
+      exits: [exit('ea', 'red', 'right', 2, 0, 1, 1), exit('eb', 'blue', 'left', 0, 1), exit('eg', 'green', 'bottom', 2, 1)],
+    }), brief: {} };
+    const e = analyzeDifficulty(level, { sim: false });
+    expect(e.flags).not.toContain('açılamayan kapı');
+    expect(e.gates).toBeNull();
+    expect(e.metrics!.gatesUnreachable).toBe(0);
+  });
+});

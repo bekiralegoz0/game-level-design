@@ -138,7 +138,8 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
     }
   }
   const ordersMs = now() - t2;
-  const gates = orders ? gateStructure(level, orders) : null;
+  // Kilitleyen level'da sıra grafiği yok (skipped): kapı ulaşılabilirliği hesaplanamaz, boş grafikle hesaplanırsa her kapı ulaşılamaz çıkar.
+  const gates = orders && orders.status !== 'skipped' ? gateStructure(level, orders) : null;
   // Kilit payı: yalnız kilitleyen öğeli ve çözülen level'da (RULES §5, §13).
   const t2b = now();
   const locks = hasLockingElements(level) && optimal.status === 'solved' ? scanLocks(level, { maxStates: options.locksMaxStates ?? options.maxStates ?? 200_000, timeLimitMs: options.timeLimitMs ?? 10_000, now }) : null;
