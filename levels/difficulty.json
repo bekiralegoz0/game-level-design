@@ -1,17 +1,18 @@
 {
-  "generatedAt": "2026-11-23T23:09:12.063Z",
+  "generatedAt": "2026-11-26T18:32:04.822Z",
   "weights": {
-    "moves": 0.08,
-    "repo": 0.14,
-    "openers": 0.1,
-    "decision": 0.1,
-    "options": 0.08,
-    "freedom": 0.08,
-    "gates": 0.06,
-    "ghost": 0.1,
-    "time": 0.08,
-    "sim": 0.12,
-    "random": 0.06
+    "moves": 0.072,
+    "repo": 0.126,
+    "openers": 0.09,
+    "decision": 0.09,
+    "options": 0.072,
+    "freedom": 0.072,
+    "gates": 0.054,
+    "ghost": 0.09,
+    "time": 0.072,
+    "sim": 0.108,
+    "random": 0.054,
+    "lock": 0.1
   },
   "weightsSource": "varsayılan",
   "timeModel": {
@@ -31,7 +32,7 @@
       "version": 1,
       "order": 1,
       "status": "draft",
-      "index": 1.016,
+      "index": 0.9144,
       "flags": [],
       "features": {
         "moves": 0,
@@ -44,12 +45,13 @@
         "ghost": 0,
         "time": 0,
         "sim": 0,
-        "random": 0.86
+        "random": 0.86,
+        "lock": 0
       },
       "contributions": {
         "moves": 0,
         "repo": 0,
-        "openers": 0.5,
+        "openers": 0.44999999999999996,
         "decision": 0,
         "options": 0,
         "freedom": 0,
@@ -57,7 +59,8 @@
         "ghost": 0,
         "time": 0,
         "sim": 0,
-        "random": 0.516
+        "random": 0.46440000000000003,
+        "lock": 0
       },
       "metrics": {
         "blocks": 3,
@@ -118,7 +121,9 @@
           "randomValid": 21,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "isinma",
@@ -130,12 +135,12 @@
         "levelId": "L01",
         "variant": "a",
         "version": 1,
-        "players": 3,
-        "attempts": 3,
+        "players": 2,
+        "attempts": 2,
         "medianAttempts": 1,
-        "firstTryPass": 0.6666666666666666,
-        "winDurationMedianMs": null,
-        "winMovesMedian": null,
+        "firstTryPass": 0.5,
+        "winDurationMedianMs": 4248.5,
+        "winMovesMedian": 5,
         "smallSample": true
       },
       "path": [
@@ -336,9 +341,10 @@
         "orderMacro": 8,
         "orderMicro": 63,
         "simRuns": 200,
-        "optimalMs": 5,
-        "ordersMs": 0,
-        "simMs": 39
+        "optimalMs": 6,
+        "ordersMs": 1,
+        "simMs": 61,
+        "locksMs": 0
       }
     },
     {
@@ -347,7 +353,7 @@
       "version": 1,
       "order": 2,
       "status": "draft",
-      "index": 1.0859180747708321,
+      "index": 0.9773262672937488,
       "flags": [],
       "features": {
         "moves": 0.38095238095238093,
@@ -360,20 +366,22 @@
         "ghost": 0,
         "time": 0.019444444444444396,
         "sim": 0,
-        "random": 0.99
+        "random": 0.99,
+        "lock": 0
       },
       "contributions": {
-        "moves": 0.3047619047619048,
+        "moves": 0.27428571428571424,
         "repo": 0,
         "openers": 0,
         "decision": 0,
         "options": 0,
-        "freedom": 0.17160061445337177,
+        "freedom": 0.15444055300803458,
         "gates": 0,
         "ghost": 0,
-        "time": 0.015555555555555517,
+        "time": 0.013999999999999966,
         "sim": 0,
-        "random": 0.594
+        "random": 0.5346000000000001,
+        "lock": 0
       },
       "metrics": {
         "blocks": 11,
@@ -434,7 +442,9 @@
           "randomValid": 21,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "isinma",
@@ -442,7 +452,18 @@
         "targetFirstTryPass": 0.9,
         "intent": "Tam dolu tahtada sıra fikrini öğretir: önce çıkışa komşu bloklar, sonra arkadakiler."
       },
-      "real": null,
+      "real": {
+        "levelId": "L02",
+        "variant": "a",
+        "version": 1,
+        "players": 1,
+        "attempts": 0,
+        "medianAttempts": null,
+        "firstTryPass": 0,
+        "winDurationMedianMs": null,
+        "winMovesMedian": null,
+        "smallSample": true
+      },
       "path": [
         {
           "blockId": "r1",
@@ -698,9 +719,10 @@
         "orderMacro": 566,
         "orderMicro": 19278,
         "simRuns": 200,
-        "optimalMs": 6,
-        "ordersMs": 28,
-        "simMs": 44
+        "optimalMs": 14,
+        "ordersMs": 58,
+        "simMs": 71,
+        "locksMs": 0
       }
     },
     {
@@ -709,7 +731,7 @@
       "version": 1,
       "order": 3,
       "status": "draft",
-      "index": 1.5290621052720885,
+      "index": 1.3761558947448798,
       "flags": [],
       "features": {
         "moves": 0.047619047619047616,
@@ -722,20 +744,22 @@
         "ghost": 0,
         "time": 0,
         "sim": 0,
-        "random": 0.97
+        "random": 0.97,
+        "lock": 0
       },
       "contributions": {
-        "moves": 0.0380952380952381,
+        "moves": 0.03428571428571428,
         "repo": 0,
-        "openers": 0.5,
+        "openers": 0.44999999999999996,
         "decision": 0,
         "options": 0,
-        "freedom": 0.3489668671768505,
-        "gates": 0.06,
+        "freedom": 0.3140701804591654,
+        "gates": 0.054000000000000006,
         "ghost": 0,
         "time": 0,
         "sim": 0,
-        "random": 0.582
+        "random": 0.5238,
+        "lock": 0
       },
       "metrics": {
         "blocks": 4,
@@ -796,7 +820,9 @@
           "randomValid": 7,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "isinma",
@@ -1041,9 +1067,10 @@
         "orderMacro": 9,
         "orderMicro": 4598,
         "simRuns": 200,
-        "optimalMs": 5,
-        "ordersMs": 11,
-        "simMs": 33
+        "optimalMs": 11,
+        "ordersMs": 15,
+        "simMs": 61,
+        "locksMs": 0
       }
     },
     {
@@ -1052,7 +1079,7 @@
       "version": 1,
       "order": 4,
       "status": "draft",
-      "index": 1.7205274356163442,
+      "index": 1.5484746920547097,
       "flags": [],
       "features": {
         "moves": 0.38095238095238093,
@@ -1065,20 +1092,22 @@
         "ghost": 0,
         "time": 0.015972222222222186,
         "sim": 0,
-        "random": 0.995
+        "random": 0.995,
+        "lock": 0
       },
       "contributions": {
-        "moves": 0.3047619047619048,
+        "moves": 0.27428571428571424,
         "repo": 0,
-        "openers": 0.5,
+        "openers": 0.44999999999999996,
         "decision": 0,
         "options": 0,
-        "freedom": 0.18598775307666157,
-        "gates": 0.12,
+        "freedom": 0.1673889777689954,
+        "gates": 0.10800000000000001,
         "ghost": 0,
-        "time": 0.012777777777777749,
+        "time": 0.011499999999999974,
         "sim": 0,
-        "random": 0.597
+        "random": 0.5373,
+        "lock": 0
       },
       "metrics": {
         "blocks": 11,
@@ -1139,7 +1168,9 @@
           "randomValid": 22,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "isinma",
@@ -1465,9 +1496,10 @@
         "orderMacro": 697,
         "orderMicro": 29547,
         "simRuns": 200,
-        "optimalMs": 7,
-        "ordersMs": 37,
-        "simMs": 47
+        "optimalMs": 13,
+        "ordersMs": 73,
+        "simMs": 91,
+        "locksMs": 0
       }
     },
     {
@@ -1476,7 +1508,7 @@
       "version": 1,
       "order": 5,
       "status": "draft",
-      "index": 2.8636118045068124,
+      "index": 2.577250624056131,
       "flags": [],
       "features": {
         "moves": 0.047619047619047616,
@@ -1489,20 +1521,22 @@
         "ghost": 1,
         "time": 0,
         "sim": 0,
-        "random": 0.15000000000000002
+        "random": 0.15000000000000002,
+        "lock": 0
       },
       "contributions": {
-        "moves": 0.0380952380952381,
+        "moves": 0.03428571428571428,
         "repo": 0,
-        "openers": 0.75,
+        "openers": 0.6749999999999999,
         "decision": 0,
         "options": 0,
-        "freedom": 0.6255165664115747,
-        "gates": 0.36,
-        "ghost": 1,
+        "freedom": 0.5629649097704172,
+        "gates": 0.324,
+        "ghost": 0.8999999999999999,
         "time": 0,
         "sim": 0,
-        "random": 0.09000000000000001
+        "random": 0.08100000000000002,
+        "lock": 0
       },
       "metrics": {
         "blocks": 4,
@@ -1563,7 +1597,9 @@
           "randomValid": 111,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "tanitim",
@@ -1798,9 +1834,10 @@
         "orderMacro": 6,
         "orderMicro": 74,
         "simRuns": 200,
-        "optimalMs": 3,
+        "optimalMs": 6,
         "ordersMs": 1,
-        "simMs": 9
+        "simMs": 17,
+        "locksMs": 0
       }
     },
     {
@@ -1809,7 +1846,7 @@
       "version": 1,
       "order": 6,
       "status": "draft",
-      "index": 3.9734986008212347,
+      "index": 3.576148740739111,
       "flags": [],
       "features": {
         "moves": 0.38095238095238093,
@@ -1822,20 +1859,22 @@
         "ghost": 1,
         "time": 0,
         "sim": 0.14500000000000002,
-        "random": 1
+        "random": 1,
+        "lock": 0
       },
       "contributions": {
-        "moves": 0.3047619047619048,
+        "moves": 0.27428571428571424,
         "repo": 0,
-        "openers": 1,
+        "openers": 0.8999999999999999,
         "decision": 0,
         "options": 0,
-        "freedom": 0.6547366960593298,
-        "gates": 0.24,
-        "ghost": 1,
+        "freedom": 0.5892630264533968,
+        "gates": 0.21600000000000003,
+        "ghost": 0.8999999999999999,
         "time": 0,
-        "sim": 0.17400000000000002,
-        "random": 0.6
+        "sim": 0.15660000000000002,
+        "random": 0.54,
+        "lock": 0
       },
       "metrics": {
         "blocks": 11,
@@ -1896,7 +1935,9 @@
           "randomValid": 162,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "normal",
@@ -2320,9 +2361,10 @@
         "orderMacro": 18,
         "orderMicro": 9095,
         "simRuns": 200,
-        "optimalMs": 3,
-        "ordersMs": 25,
-        "simMs": 48
+        "optimalMs": 4,
+        "ordersMs": 47,
+        "simMs": 106,
+        "locksMs": 0
       }
     },
     {
@@ -2331,7 +2373,7 @@
       "version": 1,
       "order": 7,
       "status": "draft",
-      "index": 1.8954396238226194,
+      "index": 1.7058956614403575,
       "flags": [],
       "features": {
         "moves": 0.6190476190476191,
@@ -2344,20 +2386,22 @@
         "ghost": 0.3,
         "time": 0.06666666666666654,
         "sim": 0,
-        "random": 1
+        "random": 1,
+        "lock": 0
       },
       "contributions": {
-        "moves": 0.49523809523809526,
+        "moves": 0.44571428571428573,
         "repo": 0,
-        "openers": 0.25,
+        "openers": 0.22499999999999998,
         "decision": 0,
         "options": 0,
-        "freedom": 0.13686819525119107,
-        "gates": 0.06,
-        "ghost": 0.3,
-        "time": 0.05333333333333323,
+        "freedom": 0.12318137572607196,
+        "gates": 0.054000000000000006,
+        "ghost": 0.26999999999999996,
+        "time": 0.04799999999999991,
         "sim": 0,
-        "random": 0.6
+        "random": 0.54,
+        "lock": 0
       },
       "metrics": {
         "blocks": 16,
@@ -2418,7 +2462,9 @@
           "randomValid": 21,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "normal",
@@ -2775,9 +2821,10 @@
         "orderMacro": 24561,
         "orderMicro": 2137636,
         "simRuns": 200,
-        "optimalMs": 20,
-        "ordersMs": 3545,
-        "simMs": 137
+        "optimalMs": 29,
+        "ordersMs": 7000,
+        "simMs": 254,
+        "locksMs": 0
       }
     },
     {
@@ -2786,7 +2833,7 @@
       "version": 1,
       "order": 7,
       "status": "draft",
-      "index": 2.5175200546647667,
+      "index": 2.2657680491982903,
       "flags": [],
       "features": {
         "moves": 0.6666666666666666,
@@ -2799,20 +2846,22 @@
         "ghost": 0,
         "time": 0.11093749999999993,
         "sim": 0,
-        "random": 1
+        "random": 1,
+        "lock": 0
       },
       "contributions": {
-        "moves": 0.5333333333333333,
-        "repo": 0.35000000000000003,
+        "moves": 0.48,
+        "repo": 0.315,
         "openers": 0,
-        "decision": 0.16666666666666666,
-        "options": 0.5793103448275863,
-        "freedom": 0.1394597098371806,
-        "gates": 0.06,
+        "decision": 0.14999999999999997,
+        "options": 0.5213793103448275,
+        "freedom": 0.12551373885346254,
+        "gates": 0.054000000000000006,
         "ghost": 0,
-        "time": 0.08874999999999994,
+        "time": 0.07987499999999995,
         "sim": 0,
-        "random": 0.6
+        "random": 0.54,
+        "lock": 0
       },
       "metrics": {
         "blocks": 16,
@@ -2880,7 +2929,9 @@
           "randomValid": 16,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "normal",
@@ -3257,9 +3308,10 @@
         "orderMacro": 17039,
         "orderMicro": 3551515,
         "simRuns": 200,
-        "optimalMs": 183,
-        "ordersMs": 6119,
-        "simMs": 592
+        "optimalMs": 368,
+        "ordersMs": 11423,
+        "simMs": 1049,
+        "locksMs": 0
       }
     },
     {
@@ -3268,7 +3320,7 @@
       "version": 1,
       "order": 7,
       "status": "draft",
-      "index": 2.768428125429771,
+      "index": 2.491585312886794,
       "flags": [],
       "features": {
         "moves": 0.6666666666666666,
@@ -3281,20 +3333,22 @@
         "ghost": 0,
         "time": 0.0901041666666666,
         "sim": 0,
-        "random": 1
+        "random": 1,
+        "lock": 0
       },
       "contributions": {
-        "moves": 0.5333333333333333,
-        "repo": 0.35000000000000003,
-        "openers": 0.25,
-        "decision": 0.16666666666666666,
-        "options": 0.5793103448275863,
-        "freedom": 0.15703444726885146,
-        "gates": 0.06,
+        "moves": 0.48,
+        "repo": 0.315,
+        "openers": 0.22499999999999998,
+        "decision": 0.14999999999999997,
+        "options": 0.5213793103448275,
+        "freedom": 0.1413310025419663,
+        "gates": 0.054000000000000006,
         "ghost": 0,
-        "time": 0.07208333333333328,
+        "time": 0.06487499999999995,
         "sim": 0,
-        "random": 0.6
+        "random": 0.54,
+        "lock": 0
       },
       "metrics": {
         "blocks": 16,
@@ -3362,7 +3416,9 @@
           "randomValid": 20,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "normal",
@@ -3723,9 +3779,10 @@
         "orderMacro": 15015,
         "orderMicro": 2861804,
         "simRuns": 200,
-        "optimalMs": 82,
-        "ordersMs": 3630,
-        "simMs": 572
+        "optimalMs": 178,
+        "ordersMs": 6925,
+        "simMs": 1019,
+        "locksMs": 0
       }
     },
     {
@@ -3734,7 +3791,7 @@
       "version": 1,
       "order": 8,
       "status": "draft",
-      "index": 2.9843744526415557,
+      "index": 2.6859370073774005,
       "flags": [],
       "features": {
         "moves": 0.47619047619047616,
@@ -3747,20 +3804,22 @@
         "ghost": 1,
         "time": 0,
         "sim": 0.010000000000000009,
-        "random": 0.97
+        "random": 0.97,
+        "lock": 0
       },
       "contributions": {
-        "moves": 0.38095238095238093,
+        "moves": 0.3428571428571428,
         "repo": 0,
-        "openers": 0.25,
+        "openers": 0.22499999999999998,
         "decision": 0,
         "options": 0,
-        "freedom": 0.33942207168917493,
-        "gates": 0.42,
-        "ghost": 1,
+        "freedom": 0.30547986452025744,
+        "gates": 0.378,
+        "ghost": 0.8999999999999999,
         "time": 0,
-        "sim": 0.01200000000000001,
-        "random": 0.582
+        "sim": 0.010800000000000011,
+        "random": 0.5238,
+        "lock": 0
       },
       "metrics": {
         "blocks": 13,
@@ -3821,7 +3880,9 @@
           "randomValid": 42,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "hard",
@@ -4233,9 +4294,10 @@
         "orderMacro": 340,
         "orderMicro": 100376,
         "simRuns": 200,
-        "optimalMs": 8,
-        "ordersMs": 183,
-        "simMs": 53
+        "optimalMs": 38,
+        "ordersMs": 344,
+        "simMs": 106,
+        "locksMs": 0
       }
     },
     {
@@ -4244,7 +4306,7 @@
       "version": 1,
       "order": 9,
       "status": "draft",
-      "index": 1.7941283709183875,
+      "index": 1.6147155338265489,
       "flags": [],
       "features": {
         "moves": 0.047619047619047616,
@@ -4257,20 +4319,22 @@
         "ghost": 0,
         "time": 0,
         "sim": 0,
-        "random": 0.825
+        "random": 0.825,
+        "lock": 0
       },
       "contributions": {
-        "moves": 0.0380952380952381,
+        "moves": 0.03428571428571428,
         "repo": 0,
-        "openers": 0.75,
+        "openers": 0.6749999999999999,
         "decision": 0,
         "options": 0,
-        "freedom": 0.45103313282314955,
-        "gates": 0.06,
+        "freedom": 0.40592981954083457,
+        "gates": 0.054000000000000006,
         "ghost": 0,
         "time": 0,
         "sim": 0,
-        "random": 0.49499999999999994
+        "random": 0.4455,
+        "lock": 0
       },
       "metrics": {
         "blocks": 4,
@@ -4331,7 +4395,9 @@
           "randomValid": 105,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "nefes",
@@ -4561,9 +4627,10 @@
         "orderMacro": 7,
         "orderMicro": 166,
         "simRuns": 200,
-        "optimalMs": 4,
+        "optimalMs": 7,
         "ordersMs": 1,
-        "simMs": 19
+        "simMs": 37,
+        "locksMs": 0
       }
     },
     {
@@ -4572,7 +4639,7 @@
       "version": 1,
       "order": 10,
       "status": "draft",
-      "index": 2.25963949186055,
+      "index": 2.033675542674495,
       "flags": [],
       "features": {
         "moves": 0.23809523809523808,
@@ -4585,20 +4652,22 @@
         "ghost": 1,
         "time": 0,
         "sim": 0,
-        "random": 0.48
+        "random": 0.48,
+        "lock": 0
       },
       "contributions": {
-        "moves": 0.19047619047619047,
+        "moves": 0.1714285714285714,
         "repo": 0,
         "openers": 0,
         "decision": 0,
         "options": 0,
-        "freedom": 0.3611633013843596,
-        "gates": 0.42,
-        "ghost": 1,
+        "freedom": 0.32504697124592363,
+        "gates": 0.378,
+        "ghost": 0.8999999999999999,
         "time": 0,
         "sim": 0,
-        "random": 0.288
+        "random": 0.2592,
+        "lock": 0
       },
       "metrics": {
         "blocks": 8,
@@ -4659,7 +4728,9 @@
           "randomValid": 127,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "normal",
@@ -5020,9 +5091,10 @@
         "orderMacro": 44,
         "orderMicro": 755,
         "simRuns": 200,
-        "optimalMs": 4,
-        "ordersMs": 2,
-        "simMs": 16
+        "optimalMs": 14,
+        "ordersMs": 1,
+        "simMs": 30,
+        "locksMs": 0
       }
     },
     {
@@ -5031,7 +5103,7 @@
       "version": 1,
       "order": 75,
       "status": "draft",
-      "index": 6.500137250112272,
+      "index": 5.850123525101045,
       "flags": [],
       "features": {
         "moves": 1,
@@ -5044,20 +5116,22 @@
         "ghost": 0,
         "time": 0.25781249999999983,
         "sim": 0.26,
-        "random": 1
+        "random": 1,
+        "lock": 0
       },
       "contributions": {
-        "moves": 0.8,
-        "repo": 1.4000000000000001,
-        "openers": 1,
-        "decision": 0.6666666666666666,
-        "options": 0.5300083794201441,
-        "freedom": 0.38521220402546175,
-        "gates": 0.6,
+        "moves": 0.72,
+        "repo": 1.26,
+        "openers": 0.8999999999999999,
+        "decision": 0.5999999999999999,
+        "options": 0.4770075414781297,
+        "freedom": 0.3466909836229155,
+        "gates": 0.54,
         "ghost": 0,
-        "time": 0.20624999999999988,
-        "sim": 0.312,
-        "random": 0.6
+        "time": 0.18562499999999987,
+        "sim": 0.28080000000000005,
+        "random": 0.54,
+        "lock": 0
       },
       "metrics": {
         "blocks": 20,
@@ -5143,13 +5217,26 @@
           "randomValid": 92,
           "lookahead2": 0,
           "cautious": 0
-        }
+        },
+        "lockShare": 0,
+        "locksStatus": "none"
       },
       "brief": {
         "section": "reference",
         "intent": "Block Out L75 kopyası, referans. Lift, Connected ve Arrow düşürüldü; turuncu bloklar mavi; alt kapılar 7."
       },
-      "real": null,
+      "real": {
+        "levelId": "L75",
+        "variant": "a",
+        "version": 1,
+        "players": 2,
+        "attempts": 5,
+        "medianAttempts": null,
+        "firstTryPass": 0,
+        "winDurationMedianMs": null,
+        "winMovesMedian": null,
+        "smallSample": true
+      },
       "path": [
         {
           "blockId": "b2",
@@ -5856,9 +5943,10 @@
         "orderMacro": 2221,
         "orderMicro": 927267,
         "simRuns": 200,
-        "optimalMs": 63,
-        "ordersMs": 1638,
-        "simMs": 1994
+        "optimalMs": 132,
+        "ordersMs": 3113,
+        "simMs": 3922,
+        "locksMs": 0
       }
     }
   ]
