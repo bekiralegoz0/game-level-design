@@ -37,6 +37,21 @@ describe('buildCandidate', () => {
     expect(rows.size).toBe(1);
     expect(l.walls.length).toBe(l.width - 1);
   });
+  it('çıkışlar çoğunlukla kenara değen bir bloğa yaslanır (açıcı)', () => {
+    let withOpener = 0;
+    let total = 0;
+    for (let s = 1; s <= 50; s++) {
+      const l = buildCandidate(mulberry32(s), spec);
+      if (!l) continue;
+      total++;
+      const opener = l.exits.some((e) => {
+        const horizontal = e.side === 'top' || e.side === 'bottom';
+        return l.blocks.some((b) => b.color === e.color && b.cells.some((c) => (horizontal ? c.y === e.y && c.x >= e.x && c.x < e.x + e.length : c.x === e.x && c.y >= e.y && c.y < e.y + e.length)));
+      });
+      if (opener) withOpener++;
+    }
+    expect(withOpener / total).toBeGreaterThanOrEqual(0.8);
+  });
   it('sığmayan brief null döner', () => {
     const s3 = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [28, 30], colors: [5, 5] }).spec!;
     expect(buildCandidate(mulberry32(1), s3)).toBeNull();

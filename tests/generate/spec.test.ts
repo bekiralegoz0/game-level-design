@@ -28,6 +28,12 @@ describe('parseSpec', () => {
     const { errors } = parseSpec({ ...base, width: 6, height: 8, blocks: [5, 7] });
     expect(errors).toContain('blocks: 6x8 tahta için en az 8 blok gerekir (parça başına en çok 6 hücre)');
   });
+  it("çözücü bütçesi brief'ten, varsayılan 200 bin / 2 s", () => {
+    expect(parseSpec(base).spec!.maxStates).toBe(200_000);
+    expect(parseSpec(base).spec!.timeLimitMs).toBe(2_000);
+    expect(parseSpec({ ...base, maxStates: 1_000_000, timeLimitMs: 10_000 }).spec!.maxStates).toBe(1_000_000);
+    expect(parseSpec({ ...base, maxStates: 0 }).errors.length).toBeGreaterThan(0);
+  });
   it('hedefler bölümü ezer', () => {
     const { spec } = parseSpec({ ...base, targets: { openersMax: 5, simNoisyPass: [0.5, 0.6] } });
     expect(spec!.targets.openersMax).toBe(5);

@@ -1,4 +1,4 @@
-// npm run levels:generate -- --spec levels/specs/<ad>.json [--seed N] [--count N] [--keep N] [--rounds N] [--jobs N] [--out levels/generated]
+// npm run levels:generate -- --spec levels/specs/<ad>.json [--seed N] [--count N] [--keep N] [--rounds N] [--budget N] [--time MS] [--jobs N] [--out levels/generated]
 // Brief'ten aday level üretir, çözücü ve simülasyonla eler, en iyi K adayı kartlarıyla ve huni özetiyle yazar.
 // levels/levels.json ve Sheet'e yazmaz; seçimi proje sahibi yapar (levels:to-sheet → importLevels → levels:pull).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,7 +17,7 @@ const opt = (name: string): string | undefined => {
 };
 const specPath = opt('--spec');
 if (!specPath) {
-  console.error('Kullanım: npm run levels:generate -- --spec levels/specs/<ad>.json [--seed N] [--count N] [--keep N] [--rounds N] [--jobs N] [--out levels/generated]');
+  console.error('Kullanım: npm run levels:generate -- --spec levels/specs/<ad>.json [--seed N] [--count N] [--keep N] [--rounds N] [--budget N] [--time MS] [--jobs N] [--out levels/generated]');
   process.exit(1);
 }
 if (!existsSync(resolve(specPath))) {
@@ -25,7 +25,7 @@ if (!existsSync(resolve(specPath))) {
   process.exit(1);
 }
 const raw = JSON.parse(readFileSync(resolve(specPath), 'utf8')) as GenSpec;
-const override = (key: 'seed' | 'candidates' | 'keep' | 'rounds', flag: string): void => {
+const override = (key: 'seed' | 'candidates' | 'keep' | 'rounds' | 'maxStates' | 'timeLimitMs', flag: string): void => {
   const v = opt(flag);
   if (v !== undefined) raw[key] = Number(v);
 };
@@ -33,6 +33,8 @@ override('seed', '--seed');
 override('candidates', '--count');
 override('keep', '--keep');
 override('rounds', '--rounds');
+override('maxStates', '--budget');
+override('timeLimitMs', '--time');
 const { spec, errors } = parseSpec(raw);
 if (!spec) {
   for (const e of errors) console.error(`HATA ${e}`);

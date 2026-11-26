@@ -30,7 +30,9 @@ export interface EvaluateOptions {
   now?: () => number;
 }
 
-export const DEFAULT_EVALUATE: Required<Omit<EvaluateOptions, 'now'>> = { maxStates: 200_000, timeLimitMs: 2_000, simRuns: 50 };
+export const DEFAULT_SIM_RUNS = 50;
+/** Açgözlü çözücü core tabanlı ve yavaştır; yalnız açıcı ve ghost zorunluluğu için küçük bütçeyle koşar. */
+export const GREEDY_MAX_STATES = 50_000;
 /** Simülasyonda noisy25 anahtarı (Agent.name). */
 export const SIM_AGENT = 'noisy25';
 const MIN_SEC_PER_BLOCK = 4;
@@ -62,11 +64,16 @@ const fmt = (v: number | null | undefined): string => (v === null || v === undef
 export function evaluateCandidate(level: LevelRecord, spec: ResolvedSpec, opts: EvaluateOptions = {}): Evaluation {
   const v = validateLevel(level);
   if (v.errors.length > 0) return { level, entry: null, stage: 'schema', reasons: v.errors.slice(0, 3), fitness: null, unverified: false };
+  const maxStates = opts.maxStates ?? spec.maxStates;
+  const timeLimitMs = opts.timeLimitMs ?? spec.timeLimitMs;
   const entry = analyzeDifficulty(level, {
-    maxStates: opts.maxStates ?? DEFAULT_EVALUATE.maxStates,
-    scanMaxStates: opts.maxStates ?? DEFAULT_EVALUATE.maxStates,
-    timeLimitMs: opts.timeLimitMs ?? DEFAULT_EVALUATE.timeLimitMs,
-    simRuns: opts.simRuns ?? DEFAULT_EVALUATE.simRuns,
+    maxStates,
+    scanMaxStates: maxStates,
+    timeLimitMs,
+    greedyMaxStates: Math.min(GREEDY_MAX_STATES, maxStates),
+    greedyTimeLimitMs: timeLimitMs,
+    stopOnUnsolvable: true,
+    simRuns: opts.simRuns ?? DEFAULT_SIM_RUNS,
     agents: [noisyGreedy(0.25), lookahead(2)],
     timeLimitFor: timeLimitFor(spec),
     ...(opts.now ? { now: opts.now } : {}),

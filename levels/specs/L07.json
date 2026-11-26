@@ -1,0 +1,16 @@
+{
+  "name": "L07",
+  "section": "normal",
+  "levelId": "L07",
+  "order": 7,
+  "width": 6,
+  "height": 8,
+  "blocks": [9, 12],
+  "colors": [3, 4],
+  "obstacles": { "ghost": [1, 1], "ice": [0, 1], "shutter": [0, 1] },
+  "targets": { "repositions": [0, 1], "ghostRequired": true },
+  "seed": 1,
+  "candidates": 300,
+  "keep": 5,
+  "rounds": 3
+}

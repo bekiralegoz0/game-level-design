@@ -13,6 +13,8 @@ const MERGE_MAX_BOX = 3;
 const MERGE_MIN_FILL = 2 / 3;
 const LETTER: Record<Color, string> = { red: 'r', blue: 'b', green: 'g', yellow: 'y', purple: 'p' };
 const SIDES: Side[] = ['top', 'bottom', 'left', 'right'];
+/** Çıkışın kenara değen bir bloğa yaslanma olasılığı. */
+const EDGE_BIAS = 0.8;
 
 const key = (c: Cell): string => `${c.x},${c.y}`;
 const between = (rng: Rng, [a, b]: [number, number]): number => a + randInt(rng, b - a + 1);
@@ -64,12 +66,21 @@ function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: Bl
   for (const color of colors) {
     let placed = false;
     for (let attempt = 0; attempt < 40 && !placed; attempt++) {
-      const side = pick(rng, SIDES);
+      // Çoğunlukla (EDGE_BIAS) çıkış, kenara değen aynı renkli bir bloğa yaslanır: tam dolu tahtada açıcı ancak böyle doğar.
+      const touching = blocks.filter((b) => b.color === color).flatMap((b) => SIDES.filter((sd) => b.cells.some((c) => (sd === 'top' ? c.y === 0 : sd === 'bottom' ? c.y === spec.height - 1 : sd === 'left' ? c.x === 0 : c.x === spec.width - 1))).map((sd) => ({ block: b, side: sd })));
+      const anchor = touching.length > 0 && rng() < EDGE_BIAS ? pick(rng, touching) : null;
+      const side = anchor ? anchor.side : pick(rng, SIDES);
       const horizontal = side === 'top' || side === 'bottom';
       const len = Math.max(...blocks.filter((b) => b.color === color).map((b) => (horizontal ? box(b.cells).w : box(b.cells).h)));
       const span = horizontal ? spec.width : spec.height;
       if (len > span) continue;
-      const start = randInt(rng, span - len + 1);
+      let start = randInt(rng, span - len + 1);
+      if (anchor) {
+        const lo = Math.min(...anchor.block.cells.map((c) => (horizontal ? c.x : c.y)));
+        const hi = Math.max(...anchor.block.cells.map((c) => (horizontal ? c.x : c.y)));
+        // Çıkış bloğun izdüşümünü kapsasın; kenara sığacak şekilde kaydır.
+        start = Math.min(Math.max(0, hi - len + 1), lo, span - len);
+      }
       const cells: Cell[] = [];
       for (let i = 0; i < len; i++) {
         cells.push(horizontal ? { x: start + i, y: side === 'top' ? 0 : spec.height - 1 } : { x: side === 'left' ? 0 : spec.width - 1, y: start + i });

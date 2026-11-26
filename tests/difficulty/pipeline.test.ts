@@ -89,3 +89,19 @@ describe('timeLimitFor kancası', () => {
     expect(e2.timeLimitSec).toBe(99);
   });
 });
+
+describe('açgözlü bütçe ve çözümsüzde erken durma', () => {
+  const level = { ...board(['AB.', '...'], { A: 'red', B: 'blue' }, { exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'right', 2, 0)], timeLimitSec: 20 }), brief: {} };
+  it('greedyMaxStates 1 ile açgözlü doğrulanamaz, en kısa çözüm yine bulunur', () => {
+    const e = analyzeDifficulty(level, { sim: false, greedyMaxStates: 1 });
+    expect(e.engine!.greedyStatus).toBe('unverified');
+    expect(e.metrics!.optimalMoves).toBe(2);
+  });
+  it('stopOnUnsolvable: çözümsüz tahtada en kısa çözüm aranmaz', () => {
+    // Kırmızı bloğun çıkışı yok → çözümsüz.
+    const bad = { ...level, exits: [exit('eb', 'blue', 'right', 2, 0)] };
+    const e = analyzeDifficulty({ ...bad, blocks: bad.blocks }, { sim: false, stopOnUnsolvable: true });
+    expect(e.flags).toContain('çözümsüz');
+    expect(e.engine!.optimalStatus).toBe('skipped');
+  });
+});

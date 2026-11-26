@@ -36,6 +36,9 @@ export interface GenSpec {
   candidates?: number;
   keep?: number;
   rounds?: number;
+  /** Aday başına en kısa çözüm bütçesi. */
+  maxStates?: number;
+  timeLimitMs?: number;
 }
 
 export interface ResolvedSpec {
@@ -63,6 +66,8 @@ export interface ResolvedSpec {
   candidates: number;
   keep: number;
   rounds: number;
+  maxStates: number;
+  timeLimitMs: number;
 }
 
 const SIM_BAND: Record<SectionKey, Range> = { isinma: [0.9, 1], tanitim: [0.9, 1], nefes: [0.9, 1], normal: [0.7, 1], hard: [0.3, 0.8], superHard: [0.1, 0.5], reference: [0, 1] };
@@ -153,6 +158,8 @@ export function parseSpec(input: unknown): { spec: ResolvedSpec | null; errors: 
     candidates: num(o.candidates, 'candidates', 300, 1),
     keep: num(o.keep, 'keep', 5, 1),
     rounds: num(o.rounds, 'rounds', 3),
+    maxStates: num(o.maxStates, 'maxStates', 200_000, 1),
+    timeLimitMs: num(o.timeLimitMs, 'timeLimitMs', 2_000, 1),
   };
   return errors.length > 0 ? { spec: null, errors } : { spec, errors };
 }

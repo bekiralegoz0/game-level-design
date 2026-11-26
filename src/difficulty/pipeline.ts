@@ -64,6 +64,11 @@ export interface PipelineOptions {
   timeLimitFor?: (level: LevelRecord, optimal: OptimalResult) => number;
   /** Simülasyon ajanları; varsayılan AGENTS (src/sim/agents.ts). */
   agents?: Agent[];
+  /** Açgözlü çözücü bütçesi (core tabanlı, yavaş); varsayılan 300 bin durum / 20 s. */
+  greedyMaxStates?: number;
+  greedyTimeLimitMs?: number;
+  /** Açgözlü çözücü 'çözümsüz' derse en kısa çözüm, sıra ve simülasyon atlanır (üretici hunisi için). */
+  stopOnUnsolvable?: boolean;
 }
 
 export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions = {}): DifficultyEntry {
@@ -89,8 +94,11 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
     engine: null,
     timeLimitSec: level.timeLimitSec,
   };
-  const greedy: SolveResult = solveLevel(level, { maxStates: 300_000, timeLimitMs: 20_000, now });
+  const greedy: SolveResult = solveLevel(level, { maxStates: options.greedyMaxStates ?? 300_000, timeLimitMs: options.greedyTimeLimitMs ?? 20_000, now });
   if (greedy.status === 'invalid') return { ...base, flags: [`HATALI: ${greedy.error ?? ''}`] };
+  if (options.stopOnUnsolvable && greedy.status === 'unsolvable') {
+    return { ...base, flags: ['çözümsüz'], engine: { greedyStatus: 'unsolvable', optimalStatus: 'skipped', optimalExpanded: 0, scanComplete: false, ordersStatus: 'skipped', orderMacro: 0, orderMicro: 0, simRuns: 0, optimalMs: 0, ordersMs: 0, simMs: 0 } };
+  }
   const t1 = now();
   const optimal: OptimalResult = solveOptimal(level, {
     maxStates: options.maxStates ?? 2_000_000,

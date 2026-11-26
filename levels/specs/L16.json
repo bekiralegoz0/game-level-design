@@ -1,0 +1,44 @@
+{
+  "name": "L16",
+  "section": "superHard",
+  "levelId": "L16",
+  "order": 16,
+  "width": 6,
+  "height": 9,
+  "blocks": [
+    12,
+    15
+  ],
+  "colors": [
+    4,
+    5
+  ],
+  "walls": "corridor",
+  "obstacles": {
+    "ghost": [
+      1,
+      2
+    ],
+    "ice": [
+      2,
+      3
+    ],
+    "shutter": [
+      1,
+      1
+    ]
+  },
+  "targets": {
+    "repositions": [
+      3,
+      4
+    ],
+    "ghostRequired": true
+  },
+  "seed": 1,
+  "candidates": 300,
+  "keep": 5,
+  "rounds": 3,
+  "maxStates": 1000000,
+  "timeLimitMs": 10000
+}
