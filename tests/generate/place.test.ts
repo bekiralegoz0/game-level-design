@@ -60,7 +60,8 @@ describe('buildCandidate', () => {
     expect(withOpener / total).toBeGreaterThanOrEqual(0.8);
   });
   it('koridorda her bölmedeki her renk kendi bölmesinin kenarında çıkış bulur', () => {
-    const s2 = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, walls: 'corridor', blocks: [11, 15], colors: [3, 4] }).spec!;
+    // Ghost yokken (geçit hayaleti ve çapraz çıkış yok) her bölme kendi çıkışlarını alır.
+    const s2 = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, walls: 'corridor', blocks: [11, 15], colors: [3, 4], obstacles: { ghost: [0, 0] } }).spec!;
     let checked = 0;
     for (let s = 1; s <= 30; s++) {
       const l = buildCandidate(mulberry32(s), s2);
@@ -131,6 +132,30 @@ describe('buildCandidate', () => {
       expect(counters[0]!.ghostCounter!).toBeLessThanOrEqual(l.blocks.length - 2);
     }
     expect(checked).toBeGreaterThan(0);
+  });
+  it('koridor + ghost: hayalet geçitte durur, en az bir rengin çıkışı öbür bölmededir (L05 deseni)', () => {
+    const g = parseSpec({ name: 't', section: 'hard', levelId: 'L08', order: 8, width: 6, height: 7, walls: 'corridor', blocks: [10, 13], colors: [4, 5], obstacles: { ghost: [1, 1], counterGhost: [1, 1] } }).spec!;
+    let atGap = 0;
+    let cross = 0;
+    let total = 0;
+    for (let s = 1; s <= 40; s++) {
+      const l = buildCandidate(mulberry32(s), g);
+      if (!l) continue;
+      total++;
+      const wallY = l.walls[0]!.y;
+      const gapX = [0, 1, 2, 3, 4, 5].find((x) => !l.walls.some((w) => w.x === x && w.y === wallY))!;
+      const ghost = l.blocks.find((b) => b.ghost)!;
+      const ghostAtGap = ghost.cells.length === 1 && ghost.cells[0]!.x === gapX && ghost.cells[0]!.y === wallY;
+      if (ghostAtGap) atGap++;
+      // Bir bloğun tüm hücreleri bir bölmedeyken rengi için yalnız öbür bölmenin kenarında çıkış varsa "çapraz".
+      const side = (y: number): 'up' | 'down' => (y < wallY ? 'up' : 'down');
+      const exitSide = (e: (typeof l.exits)[number]): 'up' | 'down' => (e.side === 'top' ? 'up' : e.side === 'bottom' ? 'down' : side(e.y));
+      const hasCross = l.blocks.some((b) => b !== ghost && b.cells.every((c) => c.y !== wallY) && l.exits.filter((e) => e.color === b.color).every((e) => exitSide(e) !== side(b.cells[0]!.y)));
+      if (hasCross) cross++;
+    }
+    expect(total).toBeGreaterThan(0);
+    expect(atGap / total).toBeGreaterThanOrEqual(0.7);
+    expect(cross / total).toBeGreaterThanOrEqual(0.4);
   });
   it('sığmayan brief null döner', () => {
     const s3 = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [28, 30], colors: [5, 5] }).spec!;

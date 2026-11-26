@@ -13,6 +13,10 @@ const LETTER: Record<Color, string> = { red: 'r', blue: 'b', green: 'g', yellow:
 const SIDES: Side[] = ['top', 'bottom', 'left', 'right'];
 /** Çıkışın kenara değen bir bloğa yaslanma olasılığı. */
 const EDGE_BIAS = 0.8;
+/** Koridor + ghost: hayaletin geçit hücresine konma olasılığı (L05 deseni: iki bölmeyi yalnız hayalet bağlar). */
+const GAP_GHOST_BIAS = 0.85;
+/** Geçit hayaleti varken 1 genişlikli bir rengin çıkışının öbür bölmeye konma olasılığı (geçiş zorunlu olsun). */
+const CROSS_EXIT_BIAS = 0.8;
 
 const key = (c: Cell): string => `${c.x},${c.y}`;
 const between = (rng: Rng, [a, b]: [number, number]): number => a + randInt(rng, b - a + 1);
@@ -31,6 +35,14 @@ function shapeKey(cells: Cell[]): string {
   const mx = Math.min(...cells.map((c) => c.x));
   const my = Math.min(...cells.map((c) => c.y));
   return cells.map((c) => `${c.x - mx},${c.y - my}`).sort().join(' ');
+}
+
+/** Koridor duvar satırındaki geçit hücresi; koridor yoksa null. */
+function corridorGap(spec: ResolvedSpec, walls: Cell[]): Cell | null {
+  if (walls.length === 0) return null;
+  const y = walls[0]!.y;
+  for (let x = 0; x < spec.width; x++) if (!walls.some((w) => w.x === x && w.y === y)) return { x, y };
+  return null;
 }
 
 function box(cells: Cell[]): { w: number; h: number } {
@@ -95,17 +107,23 @@ function compartments(spec: ResolvedSpec, walls: Cell[]): Compartment[] {
 }
 
 /** Her bölmedeki her renge o bölmenin kenarında en az bir çıkış; çoğunlukla kenara değen bir bloğa yaslanır. */
-function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: BlockDef[], walls: Cell[]): ExitDef[] | null {
+function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: BlockDef[], walls: Cell[], gapGhost = false): ExitDef[] | null {
   const exits: ExitDef[] = [];
   const used = new Set<string>();
-  for (const comp of compartments(spec, walls)) {
-    const inComp = (c: Cell): boolean => c.y >= comp.rows[0] && c.y <= comp.rows[1];
+  const comps = compartments(spec, walls);
+  for (const own of comps) {
+    const inComp = (c: Cell): boolean => c.y >= own.rows[0] && c.y <= own.rows[1];
     const compBlocks = blocks.filter((b) => b.cells.every(inComp));
     const colors = [...new Set(compBlocks.map((b) => b.color))];
     for (const color of colors) {
+      // Geçit hayaleti varsa ve bu rengin buradaki blokları 1 genişlikliyse çıkış öbür bölmeye konabilir: geçiş zorunlu olur.
+      const narrow = compBlocks.filter((b) => b.color === color).every((b) => box(b.cells).w === 1);
+      const other = comps.find((c) => c !== own);
+      const cross = gapGhost && other !== undefined && narrow && rng() < CROSS_EXIT_BIAS;
+      const comp = cross ? other : own;
       let placed = false;
       for (let attempt = 0; attempt < 40 && !placed; attempt++) {
-        const touching = compBlocks.filter((b) => b.color === color).flatMap((b) => comp.sides.filter((sd) => b.cells.some((c) => (sd === 'top' ? c.y === 0 : sd === 'bottom' ? c.y === spec.height - 1 : sd === 'left' ? c.x === 0 : c.x === spec.width - 1))).map((sd) => ({ block: b, side: sd })));
+        const touching = cross ? [] : compBlocks.filter((b) => b.color === color).flatMap((b) => comp.sides.filter((sd) => b.cells.some((c) => (sd === 'top' ? c.y === 0 : sd === 'bottom' ? c.y === spec.height - 1 : sd === 'left' ? c.x === 0 : c.x === spec.width - 1))).map((sd) => ({ block: b, side: sd })));
         const anchor = touching.length > 0 && rng() < EDGE_BIAS ? pick(rng, touching) : null;
         const side = anchor ? anchor.side : pick(rng, comp.sides);
         const horizontal = side === 'top' || side === 'bottom';
@@ -203,11 +221,17 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
   const walls = wallsFor(rng, spec);
   const wallSet = new Set(walls.map(key));
   const floor: boolean[][] = Array.from({ length: spec.height }, (_, y) => Array.from({ length: spec.width }, (_, x) => !wallSet.has(key({ x, y }))));
+  // Koridor + ghost: geçit hücresi tek başına 1x1 parça olur ve (çoğunlukla) hayalet oraya konur.
+  const gap = corridorGap(spec, walls);
+  const gapGhost = gap !== null && spec.obstacles.ghost[1] > 0 && rng() < GAP_GHOST_BIAS;
+  const tilingFloor = gapGhost ? floor.map((row, y) => row.map((f, x) => f && !(x === gap!.x && y === gap!.y))) : floor;
   let pieces: Cell[][] | null = null;
   for (let attempt = 0; attempt < 30 && !pieces; attempt++) {
-    const tiled = tileFloor(rng, floor, { singleMax: spec.singleMax, attempts: 10 });
+    const tiled = tileFloor(rng, tilingFloor, { singleMax: spec.singleMax, attempts: 10 });
     if (!tiled) continue;
-    pieces = spec.emptyCells ? thinToRange(rng, tiled, spec.blocks) : mergeToRange(rng, tiled, spec.blocks);
+    const range: [number, number] = gapGhost ? [Math.max(1, spec.blocks[0] - 1), Math.max(1, spec.blocks[1] - 1)] : spec.blocks;
+    const fitted = spec.emptyCells ? thinToRange(rng, tiled, range) : mergeToRange(rng, tiled, range);
+    pieces = fitted && gapGhost ? [...fitted, [gap!]] : fitted;
   }
   if (!pieces) {
     why?.push('döşeme blok aralığına sığmadı');
@@ -232,7 +256,7 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
     counters[color] = c;
     return { id: `${LETTER[color]}${c}`, color, cells: cells.slice().sort((a, b) => a.y - b.y || a.x - b.x) };
   });
-  const exits = placeExits(rng, spec, floor, blocks, walls);
+  const exits = placeExits(rng, spec, floor, blocks, walls, gapGhost);
   if (!exits) {
     why?.push('çıkış yerleşmedi');
     return null;
@@ -249,13 +273,18 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
     why?.push('shutter yerleşmedi');
     return null;
   }
-  const ghostCount = Math.min(between(rng, spec.obstacles.ghost), n, 2);
+  const ghostCount = Math.min(Math.max(gapGhost ? 1 : 0, between(rng, spec.obstacles.ghost)), n, 2);
   const ghostIdx = blocks.map((_, i) => i);
-  for (let i = 0; i < ghostCount; i++) {
+  if (gapGhost) {
+    // Geçit parçası son eklendi: ilk hayalet o olsun (sayaç da ona gider).
+    const gi = blocks.findIndex((b) => b.cells.length === 1 && b.cells[0]!.x === gap!.x && b.cells[0]!.y === gap!.y);
+    if (gi >= 0) [ghostIdx[0], ghostIdx[gi]] = [ghostIdx[gi]!, ghostIdx[0]!];
+  }
+  for (let i = gapGhost ? 1 : 0; i < ghostCount; i++) {
     const j = i + randInt(rng, ghostIdx.length - i);
     [ghostIdx[i], ghostIdx[j]] = [ghostIdx[j]!, ghostIdx[i]!];
-    blocks[ghostIdx[i]!]!.ghost = true;
   }
+  for (let i = 0; i < ghostCount; i++) blocks[ghostIdx[i]!]!.ghost = true;
   // Sayaçlı Ghost (RULES §13): ghost'ların bir kısmına sayaç [1, N − 2]; sayaç diğer blok sayısından az kalsın ki katılaşabilsin.
   const counterCount = Math.min(between(rng, spec.obstacles.counterGhost), ghostCount);
   for (let i = 0; i < counterCount; i++) blocks[ghostIdx[i]!]!.ghostCounter = 1 + randInt(rng, Math.max(1, n - 2));
