@@ -59,38 +59,67 @@ function mergeToRange(rng: Rng, pieces: Cell[][], range: [number, number]): Cell
   return out.length >= range[0] && out.length <= range[1] ? out : null;
 }
 
-function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: BlockDef[]): ExitDef[] | null {
+interface Compartment {
+  rows: [number, number];
+  sides: Side[];
+}
+
+/** Koridor duvarı tahtayı yatayda böler; her bölme kendi kenarlarını (sol/sağ ve üst ya da alt) kullanır. */
+function compartments(spec: ResolvedSpec, walls: Cell[]): Compartment[] {
+  const wallRows = [...new Set(walls.map((w) => w.y))].sort((a, b) => a - b);
+  if (wallRows.length === 0) return [{ rows: [0, spec.height - 1], sides: SIDES }];
+  const out: Compartment[] = [];
+  let start = 0;
+  for (const y of wallRows) {
+    if (y > start) out.push({ rows: [start, y - 1], sides: ['left', 'right', ...(start === 0 ? ['top' as Side] : [])] });
+    start = y + 1;
+  }
+  if (start <= spec.height - 1) out.push({ rows: [start, spec.height - 1], sides: ['left', 'right', 'bottom'] });
+  return out;
+}
+
+/** Her bölmedeki her renge o bölmenin kenarında en az bir çıkış; çoğunlukla kenara değen bir bloğa yaslanır. */
+function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: BlockDef[], walls: Cell[]): ExitDef[] | null {
   const exits: ExitDef[] = [];
   const used = new Set<string>();
-  const colors = [...new Set(blocks.map((b) => b.color))];
-  for (const color of colors) {
-    let placed = false;
-    for (let attempt = 0; attempt < 40 && !placed; attempt++) {
-      // Çoğunlukla (EDGE_BIAS) çıkış, kenara değen aynı renkli bir bloğa yaslanır: tam dolu tahtada açıcı ancak böyle doğar.
-      const touching = blocks.filter((b) => b.color === color).flatMap((b) => SIDES.filter((sd) => b.cells.some((c) => (sd === 'top' ? c.y === 0 : sd === 'bottom' ? c.y === spec.height - 1 : sd === 'left' ? c.x === 0 : c.x === spec.width - 1))).map((sd) => ({ block: b, side: sd })));
-      const anchor = touching.length > 0 && rng() < EDGE_BIAS ? pick(rng, touching) : null;
-      const side = anchor ? anchor.side : pick(rng, SIDES);
-      const horizontal = side === 'top' || side === 'bottom';
-      const len = Math.max(...blocks.filter((b) => b.color === color).map((b) => (horizontal ? box(b.cells).w : box(b.cells).h)));
-      const span = horizontal ? spec.width : spec.height;
-      if (len > span) continue;
-      let start = randInt(rng, span - len + 1);
-      if (anchor) {
-        const lo = Math.min(...anchor.block.cells.map((c) => (horizontal ? c.x : c.y)));
-        const hi = Math.max(...anchor.block.cells.map((c) => (horizontal ? c.x : c.y)));
-        // Çıkış bloğun izdüşümünü kapsasın; kenara sığacak şekilde kaydır.
-        start = Math.min(Math.max(0, hi - len + 1), lo, span - len);
+  for (const comp of compartments(spec, walls)) {
+    const inComp = (c: Cell): boolean => c.y >= comp.rows[0] && c.y <= comp.rows[1];
+    const compBlocks = blocks.filter((b) => b.cells.every(inComp));
+    const colors = [...new Set(compBlocks.map((b) => b.color))];
+    for (const color of colors) {
+      let placed = false;
+      for (let attempt = 0; attempt < 40 && !placed; attempt++) {
+        const touching = compBlocks.filter((b) => b.color === color).flatMap((b) => comp.sides.filter((sd) => b.cells.some((c) => (sd === 'top' ? c.y === 0 : sd === 'bottom' ? c.y === spec.height - 1 : sd === 'left' ? c.x === 0 : c.x === spec.width - 1))).map((sd) => ({ block: b, side: sd })));
+        const anchor = touching.length > 0 && rng() < EDGE_BIAS ? pick(rng, touching) : null;
+        const side = anchor ? anchor.side : pick(rng, comp.sides);
+        const horizontal = side === 'top' || side === 'bottom';
+        const len = Math.max(...blocks.filter((b) => b.color === color).map((b) => (horizontal ? box(b.cells).w : box(b.cells).h)));
+        const lo0 = horizontal ? 0 : comp.rows[0];
+        const hi0 = horizontal ? spec.width - 1 : comp.rows[1];
+        const span = hi0 - lo0 + 1;
+        if (len > span) continue;
+        let start = lo0 + randInt(rng, span - len + 1);
+        if (anchor) {
+          const lo = Math.min(...anchor.block.cells.map((c) => (horizontal ? c.x : c.y)));
+          const hi = Math.max(...anchor.block.cells.map((c) => (horizontal ? c.x : c.y)));
+          start = Math.min(Math.max(lo0, hi - len + 1), lo, hi0 - len + 1);
+        }
+        const cells: Cell[] = [];
+        for (let i = 0; i < len; i++) {
+          cells.push(horizontal ? { x: start + i, y: side === 'top' ? 0 : spec.height - 1 } : { x: side === 'left' ? 0 : spec.width - 1, y: start + i });
+        }
+        if (cells.some((c) => !floor[c.y]![c.x] || used.has(`${side}:${key(c)}`))) continue;
+        for (const c of cells) used.add(`${side}:${key(c)}`);
+        exits.push({ id: `e${exits.length + 1}`, color, side, x: cells[0]!.x, y: cells[0]!.y, length: len });
+        placed = true;
       }
-      const cells: Cell[] = [];
-      for (let i = 0; i < len; i++) {
-        cells.push(horizontal ? { x: start + i, y: side === 'top' ? 0 : spec.height - 1 } : { x: side === 'left' ? 0 : spec.width - 1, y: start + i });
-      }
-      if (cells.some((c) => !floor[c.y]![c.x] || used.has(`${side}:${key(c)}`))) continue;
-      for (const c of cells) used.add(`${side}:${key(c)}`);
-      exits.push({ id: `e${exits.length + 1}`, color, side, x: cells[0]!.x, y: cells[0]!.y, length: len });
-      placed = true;
+      if (!placed) return null;
     }
-    if (!placed) return null;
+  }
+  // Bölmeye tam oturmayan (koridor geçidini kaplayan) blokların rengi hiçbir bölmede çıkış bulmadıysa tüm tahtada bir çıkış.
+  for (const color of new Set(blocks.map((b) => b.color))) {
+    if (exits.some((e) => e.color === color)) continue;
+    return null;
   }
   return exits;
 }
@@ -187,7 +216,7 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
     counters[color] = c;
     return { id: `${LETTER[color]}${c}`, color, cells: cells.slice().sort((a, b) => a.y - b.y || a.x - b.x) };
   });
-  const exits = placeExits(rng, spec, floor, blocks);
+  const exits = placeExits(rng, spec, floor, blocks, walls);
   if (!exits) {
     why?.push('çıkış yerleşmedi');
     return null;

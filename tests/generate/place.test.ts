@@ -32,10 +32,12 @@ describe('buildCandidate', () => {
   });
   it('koridor şablonu iki bölme kurar', () => {
     const s2 = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, walls: 'corridor' }).spec!;
-    const l = buildCandidate(mulberry32(4), s2)!;
-    const rows = new Set(l.walls.map((w) => w.y));
+    let l = null;
+    for (let s = 1; s <= 20 && !l; s++) l = buildCandidate(mulberry32(s), s2);
+    expect(l).not.toBeNull();
+    const rows = new Set(l!.walls.map((w) => w.y));
     expect(rows.size).toBe(1);
-    expect(l.walls.length).toBe(l.width - 1);
+    expect(l!.walls.length).toBe(l!.width - 1);
   });
   it('çıkışlar çoğunlukla kenara değen bir bloğa yaslanır (açıcı)', () => {
     let withOpener = 0;
@@ -51,6 +53,25 @@ describe('buildCandidate', () => {
       if (opener) withOpener++;
     }
     expect(withOpener / total).toBeGreaterThanOrEqual(0.8);
+  });
+  it('koridorda her bölmedeki her renk kendi bölmesinin kenarında çıkış bulur', () => {
+    const s2 = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, walls: 'corridor', blocks: [9, 12], colors: [3, 4] }).spec!;
+    let checked = 0;
+    for (let s = 1; s <= 30; s++) {
+      const l = buildCandidate(mulberry32(s), s2);
+      if (!l) continue;
+      checked++;
+      const wallY = l.walls[0]!.y;
+      for (const upper of [true, false]) {
+        const inside = (y: number): boolean => (upper ? y < wallY : y > wallY);
+        const colors = new Set(l.blocks.filter((b) => b.cells.every((c) => inside(c.y))).map((b) => b.color));
+        for (const color of colors) {
+          const ok = l.exits.some((e) => e.color === color && (e.side === 'left' || e.side === 'right' ? inside(e.y) : upper ? e.side === 'top' : e.side === 'bottom'));
+          expect(ok, `tohum ${s} ${upper ? 'üst' : 'alt'} ${color}`).toBe(true);
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
   });
   it('sığmayan brief null döner', () => {
     const s3 = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [28, 30], colors: [5, 5] }).spec!;

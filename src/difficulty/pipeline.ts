@@ -72,6 +72,8 @@ export interface PipelineOptions {
   /** Sıra taraması bütçesi; varsayılan 6 M mikro durum / 30 s. */
   ordersMaxMicro?: number;
   ordersTimeLimitMs?: number;
+  /** Simülasyon yalnız en kısa çözüm 'solved' ise koşar (doğrulanamayan tahtada boşa süre yakmamak için). */
+  simOnlyIfSolved?: boolean;
 }
 
 export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions = {}): DifficultyEntry {
@@ -124,7 +126,7 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
   const gates = orders ? gateStructure(level, orders) : null;
   if (options.timeLimitFor && optimal.status === 'solved') level = { ...level, timeLimitSec: options.timeLimitFor(level, optimal) };
   const t3 = now();
-  const simRuns = options.sim === false ? 0 : (options.simRuns ?? 200);
+  const simRuns = options.sim === false || (options.simOnlyIfSolved && optimal.status !== 'solved') ? 0 : (options.simRuns ?? 200);
   const sims = simRuns > 0 && optimal.status !== 'invalid' ? runAllAgents(level, { runs: simRuns, seed: options.seed ?? 1, optimalMoves: optimal.moves, timeModel: options.timeModel, agents: options.agents }) : null;
   const simMs = now() - t3;
   const metrics = computeLevelMetrics(level, { greedy, optimal, orders, gates, sims, timeModel: options.timeModel ?? DEFAULT_TIME_MODEL });

@@ -75,6 +75,7 @@ export function evaluateCandidate(level: LevelRecord, spec: ResolvedSpec, opts: 
     greedyMaxStates: Math.min(GREEDY_MAX_STATES, maxStates),
     greedyTimeLimitMs: timeLimitMs,
     stopOnUnsolvable: true,
+    simOnlyIfSolved: true,
     ordersMaxMicro: Math.min(ORDERS_MAX_MICRO, maxStates),
     ordersTimeLimitMs: timeLimitMs,
     simRuns: opts.simRuns ?? DEFAULT_SIM_RUNS,

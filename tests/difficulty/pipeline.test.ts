@@ -114,3 +114,13 @@ describe('sıra taraması bütçesi', () => {
     expect(e.index).not.toBeNull();
   });
 });
+
+describe('simOnlyIfSolved', () => {
+  it('en kısa çözüm doğrulanamadıysa simülasyon koşmaz', () => {
+    const level = { ...board(['AB.', 'C..'], { A: 'red', B: 'blue', C: 'green' }, { exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'right', 2, 0), exit('ec', 'green', 'bottom', 0, 1)], timeLimitSec: 30 }), brief: {} };
+    const e = analyzeDifficulty(level, { maxStates: 1, simRuns: 10, simOnlyIfSolved: true });
+    expect(e.engine!.optimalStatus).toBe('unverified');
+    expect(e.engine!.simRuns).toBe(0);
+    expect(e.sims).toBeNull();
+  });
+});
