@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { solveLevel } from '../../src/solver/solve';
+import { createGame } from '../../src/core/board';
+import { solveLevel, stateKey } from '../../src/solver/solve';
 import { board, exit, shutter } from '../helpers';
 
 describe('çözücü', () => {
@@ -80,5 +81,11 @@ describe('çözücü', () => {
     const r = solveLevel(level);
     expect(r.status).toBe('invalid');
     expect(r.error).toMatch(/A/);
+  });
+
+  it('stateKey: sayaçlı ghost sayaçsız ghost ile aynı sınıf değildir', () => {
+    const a = board(['G.H'], { G: 'red', H: 'red' }, { ghosts: ['G', 'H'] });
+    const b = board(['G.H'], { G: 'red', H: 'red' }, { ghosts: ['G', 'H'], ghostCounters: { H: 2 } });
+    expect(stateKey(createGame(a))).not.toBe(stateKey(createGame(b)));
   });
 });

@@ -58,6 +58,8 @@ export interface StepMetrics {
 }
 
 export interface OptimalResult {
+  /** Çıkış-önce budaması kullanıldı (kilitleyen öğe yok). */
+  pruned: boolean;
   status: OptimalStatus;
   /** En kısa çözüm hamle sayısı (N + yer değiştirme). */
   moves: number | null;
@@ -361,6 +363,7 @@ export function solveOptimal(level: LevelDef, options: OptimalOptions = {}): Opt
   const t0 = opts.now();
   const base: OptimalResult = {
     status: 'invalid',
+    pruned: false,
     moves: null,
     repositions: null,
     lowerBound: 0,
@@ -388,6 +391,7 @@ export function solveOptimal(level: LevelDef, options: OptimalOptions = {}): Opt
     return { ...base, error: e instanceof Error ? e.message : String(e), elapsedMs: opts.now() - t0 };
   }
   const N = cl.blockCount;
+  base.pruned = !cl.hasLocking;
   base.maxExitOrders = maxExitOrdersOf(cl);
   base.lowerBound = N;
   if (N === 0) {
@@ -395,7 +399,8 @@ export function solveOptimal(level: LevelDef, options: OptimalOptions = {}): Opt
   }
   const deadline = t0 + opts.timeLimitMs;
   const start = initialState(cl);
-  const s1 = astar(cl, start, { maxStates: opts.maxStates, deadline, now: opts.now, exitFirst: true, drain: false, maxF: 255 });
+  // Kilitleyen öğe (sayaçlı ghost) varsa 'çıkışlar her zaman güvenlidir' teoremi geçerli değil: budama kapalı.
+  const s1 = astar(cl, start, { maxStates: opts.maxStates, deadline, now: opts.now, exitFirst: !cl.hasLocking, drain: false, maxF: 255 });
   base.statesExpanded = s1.expanded;
   base.statesStored = s1.table.size;
   if (s1.outcome === 'unsolvable') return { ...base, status: 'unsolvable', elapsedMs: opts.now() - t0 };

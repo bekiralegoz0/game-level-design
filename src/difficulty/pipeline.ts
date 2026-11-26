@@ -12,6 +12,7 @@ import { solveLevel, type SolveResult, type Step } from '../solver/solve';
 import { featurize, type FeatureName, type Features } from './features';
 import { DEFAULT_WEIGHTS, predictIndex, type Weights } from './index';
 import { computeLevelMetrics, type LevelMetrics } from './metrics';
+import { hasLockingElements } from '../core/ghost';
 
 export interface EngineInfo {
   greedyStatus: string;
@@ -148,7 +149,7 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
   if (optimal.status === 'invalid') flags.push(`HATALI: ${optimal.error ?? ''}`);
   if (optimal.status === 'solved' && !optimal.scanComplete) flags.push('optimal tarama eksik');
   if (orders && orders.status === 'partial') flags.push('sıra taraması eksik');
-  if (orders && orders.fullScan && orders.deadEnds.length > 0) flags.push('HATALI: kilit');
+  if (orders && orders.fullScan && orders.deadEnds.length > 0 && !hasLockingElements(level)) flags.push('HATALI: kilit');
   if (gates && gates.gates.some((g) => !g.reachable)) flags.push('açılamayan kapı');
   return {
     ...base,

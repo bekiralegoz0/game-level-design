@@ -133,6 +133,32 @@ describe('en kısa çözüm çözücüsü', () => {
     expect(optional.ghostPassesInPath).toBe(0);
   });
 
+  it('sayaçlı ghost: çıkış-önce budaması kapalı, kaba kuvvet BFS ile aynı uzunluk; sayaçsızda pruned true', () => {
+    const rng = mulberry32(93);
+    let checked = 0;
+    for (let n = 0; n < 400 && checked < 15; n++) {
+      const level = someRandomBoard(rng, { maxSize: 4, maxBlocks: 3, ghostCounters: true });
+      if (!level.blocks.some((b) => b.ghostCounter !== undefined)) continue;
+      let brute: number | null;
+      try {
+        brute = bruteForce(level);
+      } catch {
+        continue;
+      }
+      const r = solveOptimal(level);
+      expect(r.pruned, `tahta ${n}`).toBe(false);
+      if (brute === null) expect(r.status, `tahta ${n}`).toBe('unsolvable');
+      else {
+        expect(r.status, `tahta ${n}`).toBe('solved');
+        expect(r.moves, `tahta ${n}`).toBe(brute);
+      }
+      checked++;
+    }
+    expect(checked).toBeGreaterThanOrEqual(8);
+    const plain = board(['A..'], { A: 'red' }, { exits: [exit('e', 'red', 'right', 2, 0)] });
+    expect(solveOptimal(plain).pruned).toBe(true);
+  });
+
   it('rastgele küçük tahtalarda kaba kuvvet BFS ile aynı en kısa uzunluk', () => {
     const rng = mulberry32(31);
     let checked = 0;

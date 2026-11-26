@@ -27,6 +27,7 @@ import {
   type FastState,
 } from '../engine';
 import { orderFreedom } from './optimal';
+import { hasLockingElements } from '../core/ghost';
 
 export interface OrderOptions {
   /** Adım başına (temiz yerleşimden) en fazla yer değiştirme; 255 = sınırsız (tam bileşen). */
@@ -71,8 +72,10 @@ export interface OrderNode {
 }
 
 export interface OrderGraph {
-  status: 'complete' | 'partial' | 'invalid';
+  status: 'complete' | 'partial' | 'invalid' | 'skipped';
   error?: string;
+  /** 'skipped': kilitleyen öğe (sayaçlı ghost) var; tekdüzelik ve tek bileşen önermeleri geçerli değil. */
+  skippedReason?: 'locking';
   blockIds: string[];
   nodes: OrderNode[];
   fullIndex: number | null;
@@ -117,6 +120,31 @@ export function scanOrders(level: LevelDef, options: OrderOptions = {}): OrderGr
   const opts = { ...DEFAULTS, now: Date.now, keepStates: false, ...options };
   const t0 = opts.now();
   const deadline = t0 + opts.timeLimitMs;
+  if (hasLockingElements(level)) {
+    return {
+      status: 'skipped',
+      skippedReason: 'locking',
+      blockIds: level.blocks.map((b) => b.id),
+      nodes: [],
+      fullIndex: null,
+      macroStates: 0,
+      edges: 0,
+      exitOrdersTotal: null,
+      maxExitOrders: 1,
+      orderFreedom: null,
+      deadEnds: [],
+      fullScan: false,
+      maxRepos: opts.maxRepos,
+      earliestExit: [],
+      latestExit: [],
+      mustPrecede: [],
+      forcedSteps: 0,
+      microStates: 0,
+      microComplete: false,
+      componentSizes: { min: 0, median: 0, max: 0 },
+      elapsedMs: opts.now() - t0,
+    };
+  }
   const base: OrderGraph = {
     status: 'invalid',
     blockIds: [],

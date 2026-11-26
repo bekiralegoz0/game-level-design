@@ -75,6 +75,18 @@ describe('çıkış sırası grafiği', () => {
     expect(g.earliestExit).toEqual([null]);
   });
 
+  it('kilitleyen öğeli level\'da sıra taraması atlanır (tekdüzelik geçerli değil)', () => {
+    const level = board(['AG.', 'B#.'], { A: 'red', G: 'green', B: 'blue' }, {
+      ghosts: ['G'], ghostCounters: { G: 1 },
+      exits: [exit('ea', 'red', 'right', 2, 0), exit('eb', 'blue', 'left', 0, 1), exit('eg', 'green', 'bottom', 2, 1)],
+    });
+    const g = scanOrders(level, { maxRepos: 255 });
+    expect(g.status).toBe('skipped');
+    expect(g.skippedReason).toBe('locking');
+    expect(g.deadEnds).toEqual([]);
+    expect(g.fullScan).toBe(false);
+  });
+
   it('teorem sağlaması: çözülebilir rastgele tahtalarda tam taramada ölü uç yok', () => {
     const rng = mulberry32(77);
     let checked = 0;

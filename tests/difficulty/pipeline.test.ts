@@ -141,3 +141,16 @@ describe('optimalFirst', () => {
     expect(e.metrics!.optimalMoves).toBe(2);
   });
 });
+
+describe('kilitleyen öğeli level', () => {
+  it('sıra taraması atlanır ve HATALI: kilit bayrağı çıkmaz', () => {
+    const level = { ...board(['AG.', 'B#.'], { A: 'red', G: 'green', B: 'blue' }, {
+      ghosts: ['G'], ghostCounters: { G: 1 },
+      exits: [exit('ea', 'red', 'right', 2, 0), exit('eb', 'blue', 'left', 0, 1), exit('eg', 'green', 'bottom', 2, 1)],
+    }), brief: {} };
+    const e = analyzeDifficulty(level, { sim: false });
+    expect(e.engine!.ordersStatus).toBe('skipped');
+    expect(e.flags).not.toContain('HATALI: kilit');
+    expect(e.metrics!.optimalMoves).toBe(3);
+  });
+});

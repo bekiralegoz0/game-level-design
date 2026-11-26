@@ -35,12 +35,12 @@ export interface SolveResult {
 
 const DEFAULTS = { maxStates: 200_000, timeLimitMs: 10_000 };
 
-/** Aynı şekil ve renkteki bloklar eşdeğerdir: anahtar kimlikten bağımsızdır. */
-function stateKey(state: GameState): string {
+/** Aynı şekil, renk ve ghost sayacındaki bloklar eşdeğerdir: anahtar kimlikten bağımsızdır. */
+export function stateKey(state: GameState): string {
   return state.blocks
     .map((b) => {
       const shape = b.shape.map((c) => `${c.x}.${c.y}`).join('');
-      return `${shape}${b.color[0]}${b.ghost ? 'g' : ''}:${b.exited ? 'x' : `${b.x},${b.y}`}`;
+      return `${shape}${b.color[0]}${b.ghost ? `g${b.ghostCounter ?? ''}` : ''}:${b.exited ? 'x' : `${b.x},${b.y}`}`;
     })
     .sort()
     .join('|');
@@ -157,7 +157,7 @@ export function solveLevel(level: LevelDef, options: SolveOptions = {}): SolveRe
   const hasGhost = level.blocks.some((b) => b.ghost);
   if (!hasGhost) result.ghostRequired = false;
   else if (outcome.status === 'solved') {
-    const solidLevel: LevelDef = { ...level, blocks: level.blocks.map((b) => ({ ...b, ghost: false })) };
+    const solidLevel: LevelDef = { ...level, blocks: level.blocks.map(({ ghostCounter: _c, ...b }) => ({ ...b, ghost: false })) };
     const solid = search(createGame(solidLevel), opts);
     result.ghostRequired = solid.status === 'unsolvable' ? true : solid.status === 'solved' ? false : null;
   }
