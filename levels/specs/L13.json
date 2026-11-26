@@ -36,9 +36,9 @@
     "ghostRequired": true
   },
   "seed": 1,
-  "candidates": 300,
+  "candidates": 1000,
   "keep": 5,
-  "rounds": 3,
+  "rounds": 8,
   "maxStates": 1000000,
   "timeLimitMs": 10000
 }

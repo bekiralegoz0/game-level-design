@@ -1,0 +1,104 @@
+{
+  "name": "L16",
+  "seed": 1,
+  "generatedAt": "2026-11-26T07:17:41.318Z",
+  "candidates": 1248,
+  "unique": 890,
+  "duplicates": 19,
+  "rounds": 8,
+  "funnel": {
+    "schema": {
+      "in": 1248,
+      "out": 358
+    },
+    "solvable": {
+      "in": 890,
+      "out": 616
+    },
+    "optimal": {
+      "in": 274,
+      "out": 6
+    },
+    "locks": {
+      "in": 268,
+      "out": 16
+    },
+    "bands": {
+      "in": 252,
+      "out": 190
+    },
+    "sim": {
+      "in": 62,
+      "out": 1
+    },
+    "diversity": {
+      "in": 61,
+      "out": 56
+    }
+  },
+  "unverified": 6,
+  "rejections": {
+    "solvable": {
+      "çözümsüz": 616
+    },
+    "bands": {
+      "yer değiştirme": 116,
+      "indeks": 189,
+      "ghost zorunlu hayır": 109,
+      "açıcı": 82,
+      "ghost zorunlu bilinmiyor": 11
+    },
+    "locks": {
+      "açılamayan kapı": 16
+    },
+    "optimal": {
+      "en kısa çözüm bütçede doğrulanamadı": 6
+    },
+    "sim": {
+      "dalgın geçme": 1
+    }
+  },
+  "kept": [
+    {
+      "variant": "a",
+      "fitness": 0.15287588289859944,
+      "index": 6.671241171014006,
+      "repositions": 4,
+      "openers": 2,
+      "simNoisy": 0.32
+    },
+    {
+      "variant": "b",
+      "fitness": 0.32048232678197736,
+      "index": 6.195176732180227,
+      "repositions": 3,
+      "openers": 2,
+      "simNoisy": 0.44
+    },
+    {
+      "variant": "c",
+      "fitness": 0.39427414772727276,
+      "index": 6.057258522727272,
+      "repositions": 3,
+      "openers": 2,
+      "simNoisy": 0.5
+    },
+    {
+      "variant": "d",
+      "fitness": 0.1886075700528709,
+      "index": 6.713924299471291,
+      "repositions": 4,
+      "openers": 1,
+      "simNoisy": 0.36
+    },
+    {
+      "variant": "e",
+      "fitness": 0.2573543839504068,
+      "index": 6.626456160495932,
+      "repositions": 4,
+      "openers": 2,
+      "simNoisy": 0.42
+    }
+  ],
+  "elapsedMs": 15520
+}
