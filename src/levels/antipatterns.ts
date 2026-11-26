@@ -117,7 +117,7 @@ export function detectAntiPatterns(level: LevelRecord, ctx: AntiPatternContext =
   // çözücü
   if (d) {
     if (d.flags.some((f) => f.startsWith('HATALI'))) out.push({ code: 'solver.invalid', severity: 'error', message: `Zorluk raporu hata işaretli: ${d.flags.join('; ')}.` });
-    else if (m === null || m.optimalMoves === null || d.flags.some((f) => f.includes('doğrulanamadı') || f.includes('tarama eksik'))) {
+    else if (m === null || m.optimalMoves === null || m.locksStatus === 'partial' || d.flags.some((f) => f.includes('doğrulanamadı') || f.includes('tarama eksik'))) {
       out.push({ code: 'solver.unverified', severity: 'warn', message: `En kısa çözüm doğrulanamadı${m?.lowerBound ? ` (en az ${m.lowerBound} hamle)` : ''}; raporu daha yüksek bütçeyle yenile.` });
     }
     if (m && m.solvable === false) out.push({ code: 'solver.unsolvable', severity: 'error', message: 'Çözücü çözüm bulamadı.' });
@@ -133,6 +133,11 @@ export function detectAntiPatterns(level: LevelRecord, ctx: AntiPatternContext =
     } else if (g.debt > 0) {
       out.push({ code: 'gate.debt', severity: 'info', message: `Borçlu kapı ${g.id}: sayaç ${g.count}, bölgeden ${g.regionSupply.length} blok; açılması için ${g.debt} çıkış başka bölmeden gelmeli (ardında: ${g.blocksBehind.join(', ') || '–'}).` });
     }
+  }
+  // kilit payı (RULES §5): bölüm bandının üstünde ise uyarı
+  if (m && m.lockShare !== null && m.lockShare !== undefined && m.locksStatus === 'complete' && spec?.lockBand) {
+    const [, hi] = spec.lockBand;
+    if (m.lockShare > hi) out.push({ code: 'lock.offBand', severity: 'warn', message: `Kilit payı %${Math.round(m.lockShare * 100)}; ${spec.label} için en çok %${Math.round(hi * 100)}. Yanlış sırada oyuncu kilitlenir ve yeniden başlar.` });
   }
   if (m && m.deadEnds > 0) out.push({ code: 'order.deadEnd', severity: 'warn', message: `${m.deadEnds} ölü uç: bazı çıkış sıraları taramada izin verilenden çok yer değiştirme istiyor.` });
 

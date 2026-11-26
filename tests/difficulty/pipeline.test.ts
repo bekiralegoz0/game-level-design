@@ -152,5 +152,18 @@ describe('kilitleyen öğeli level', () => {
     expect(e.engine!.ordersStatus).toBe('skipped');
     expect(e.flags).not.toContain('HATALI: kilit');
     expect(e.metrics!.optimalMoves).toBe(3);
+    // Kilit payı ölçülür ve özelliğe girer.
+    expect(e.metrics!.lockShare!).toBeGreaterThan(0);
+    expect(e.metrics!.locksStatus).toBe('complete');
+    expect(e.features!.lock).toBeGreaterThan(0);
+    expect(e.engine!.locksMs).toBeGreaterThanOrEqual(0);
+  });
+  it('kilitleyen öğe yoksa kilit payı 0 ve lock özelliği 0', () => {
+    const plain = { ...board(['AB.', '...'], { A: 'red', B: 'blue' }, { exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'right', 2, 0)], timeLimitSec: 20 }), brief: {} };
+    const e = analyzeDifficulty(plain, { sim: false });
+    expect(e.metrics!.lockShare).toBe(0);
+    expect(e.metrics!.locksStatus).toBe('none');
+    expect(e.features!.lock).toBe(0);
+    expect(FEATURE_NAMES).toContain('lock');
   });
 });

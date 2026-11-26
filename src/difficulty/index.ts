@@ -5,17 +5,18 @@ import { FEATURE_NAMES, type FeatureName, type Features } from './features';
 export type Weights = Record<FeatureName, number>;
 
 export const DEFAULT_WEIGHTS: Weights = {
-  moves: 0.08,
-  repo: 0.14,
-  openers: 0.1,
-  decision: 0.1,
-  options: 0.08,
-  freedom: 0.08,
-  gates: 0.06,
-  ghost: 0.1,
-  time: 0.08,
-  sim: 0.12,
-  random: 0.06,
+  moves: 0.072,
+  repo: 0.126,
+  openers: 0.09,
+  decision: 0.09,
+  options: 0.072,
+  freedom: 0.072,
+  gates: 0.054,
+  ghost: 0.09,
+  time: 0.072,
+  sim: 0.108,
+  random: 0.054,
+  lock: 0.1,
 };
 
 export interface IndexResult {

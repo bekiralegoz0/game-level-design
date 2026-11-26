@@ -12,16 +12,18 @@ export interface SectionSpec {
   maxOpeners: number | null;
   /** Süre sınırı / tahmini en kısa çözüm süresi bandı. */
   timeBand: [number, number] | null;
+  /** Kilit payı bandı (RULES §5): kilitleyen öğeli level'da izin verilen en çok pay. */
+  lockBand: [number, number] | null;
 }
 
 export const SECTIONS: Record<SectionKey, SectionSpec> = {
-  isinma: { key: 'isinma', label: 'Isınma', targetAttempts: [1, 1], maxOpeners: null, timeBand: [1.8, 8] },
-  tanitim: { key: 'tanitim', label: 'Tanıtım', targetAttempts: [1, 1], maxOpeners: 3, timeBand: [1.8, 8] },
-  nefes: { key: 'nefes', label: 'Nefes', targetAttempts: [1, 1], maxOpeners: null, timeBand: [1.8, 8] },
-  normal: { key: 'normal', label: 'Normal', targetAttempts: [1, 2], maxOpeners: 4, timeBand: [1.8, 4] },
-  hard: { key: 'hard', label: 'Hard', targetAttempts: [3, 4], maxOpeners: 3, timeBand: [1.8, 4] },
-  superHard: { key: 'superHard', label: 'Super Hard', targetAttempts: [5, 6], maxOpeners: 2, timeBand: [1.8, 4] },
-  reference: { key: 'reference', label: 'Referans', targetAttempts: null, maxOpeners: null, timeBand: null },
+  isinma: { key: 'isinma', label: 'Isınma', targetAttempts: [1, 1], maxOpeners: null, timeBand: [1.8, 8], lockBand: [0, 0] },
+  tanitim: { key: 'tanitim', label: 'Tanıtım', targetAttempts: [1, 1], maxOpeners: 3, timeBand: [1.8, 8], lockBand: [0, 0] },
+  nefes: { key: 'nefes', label: 'Nefes', targetAttempts: [1, 1], maxOpeners: null, timeBand: [1.8, 8], lockBand: [0, 0] },
+  normal: { key: 'normal', label: 'Normal', targetAttempts: [1, 2], maxOpeners: 4, timeBand: [1.8, 4], lockBand: [0, 0] },
+  hard: { key: 'hard', label: 'Hard', targetAttempts: [3, 4], maxOpeners: 3, timeBand: [1.8, 4], lockBand: [0, 0.3] },
+  superHard: { key: 'superHard', label: 'Super Hard', targetAttempts: [5, 6], maxOpeners: 2, timeBand: [1.8, 4], lockBand: [0, 0.6] },
+  reference: { key: 'reference', label: 'Referans', targetAttempts: null, maxOpeners: null, timeBand: null, lockBand: null },
 };
 
 export const SECTION_ORDER: SectionKey[] = ['isinma', 'tanitim', 'nefes', 'normal', 'hard', 'superHard', 'reference'];

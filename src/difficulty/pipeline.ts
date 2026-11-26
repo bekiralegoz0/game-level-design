@@ -7,6 +7,7 @@ import { runAllAgents, type SimSummary } from '../sim/run';
 import { DEFAULT_TIME_MODEL, type TimeModel } from '../sim/timeModel';
 import { gateStructure, type GateReport } from '../solver/gates';
 import { solveOptimal, type OptimalResult } from '../solver/optimal';
+import { scanLocks } from '../solver/locks';
 import { scanOrders, type OrderGraph } from '../solver/orders';
 import { solveLevel, type SolveResult, type Step } from '../solver/solve';
 import { featurize, type FeatureName, type Features } from './features';
@@ -26,6 +27,7 @@ export interface EngineInfo {
   optimalMs: number;
   ordersMs: number;
   simMs: number;
+  locksMs: number;
 }
 
 export interface DifficultyEntry {
@@ -70,6 +72,8 @@ export interface PipelineOptions {
   greedyTimeLimitMs?: number;
   /** Açgözlü çözücü 'çözümsüz' derse en kısa çözüm, sıra ve simülasyon atlanır (üretici hunisi için). */
   stopOnUnsolvable?: boolean;
+  /** Kilit taraması durum bütçesi; varsayılan maxStates ya da 200 bin. */
+  locksMaxStates?: number;
   /** Sıra taraması bütçesi; varsayılan 6 M mikro durum / 30 s. */
   ordersMaxMicro?: number;
   ordersTimeLimitMs?: number;
@@ -102,7 +106,7 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
     engine: null,
     timeLimitSec: level.timeLimitSec,
   };
-  const skipped: EngineInfo = { greedyStatus: 'skipped', optimalStatus: 'skipped', optimalExpanded: 0, scanComplete: false, ordersStatus: 'skipped', orderMacro: 0, orderMicro: 0, simRuns: 0, optimalMs: 0, ordersMs: 0, simMs: 0 };
+  const skipped: EngineInfo = { greedyStatus: 'skipped', optimalStatus: 'skipped', optimalExpanded: 0, scanComplete: false, ordersStatus: 'skipped', orderMacro: 0, orderMicro: 0, simRuns: 0, optimalMs: 0, ordersMs: 0, simMs: 0, locksMs: 0 };
   const runGreedy = (): SolveResult => solveLevel(level, { maxStates: options.greedyMaxStates ?? 300_000, timeLimitMs: options.greedyTimeLimitMs ?? 20_000, now });
   let greedy: SolveResult | null = null;
   if (!options.optimalFirst) {
@@ -135,12 +139,16 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
   }
   const ordersMs = now() - t2;
   const gates = orders ? gateStructure(level, orders) : null;
+  // Kilit payı: yalnız kilitleyen öğeli ve çözülen level'da (RULES §5, §13).
+  const t2b = now();
+  const locks = hasLockingElements(level) && optimal.status === 'solved' ? scanLocks(level, { maxStates: options.locksMaxStates ?? options.maxStates ?? 200_000, timeLimitMs: options.timeLimitMs ?? 10_000, now }) : null;
+  const locksMs = now() - t2b;
   if (options.timeLimitFor && optimal.status === 'solved') level = { ...level, timeLimitSec: options.timeLimitFor(level, optimal) };
   const t3 = now();
   const simRuns = options.sim === false || (options.simOnlyIfSolved && optimal.status !== 'solved') ? 0 : (options.simRuns ?? 200);
   const sims = simRuns > 0 && optimal.status !== 'invalid' ? runAllAgents(level, { runs: simRuns, seed: options.seed ?? 1, optimalMoves: optimal.moves, timeModel: options.timeModel, agents: options.agents }) : null;
   const simMs = now() - t3;
-  const metrics = computeLevelMetrics(level, { greedy, optimal, orders, gates, sims, timeModel: options.timeModel ?? DEFAULT_TIME_MODEL });
+  const metrics = computeLevelMetrics(level, { greedy, optimal, orders, gates, sims, locks, timeModel: options.timeModel ?? DEFAULT_TIME_MODEL });
   const features = featurize(metrics);
   const { index, contributions } = predictIndex(features, weights);
   const flags: string[] = [];
@@ -151,6 +159,7 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
   if (orders && orders.status === 'partial') flags.push('sıra taraması eksik');
   if (orders && orders.fullScan && orders.deadEnds.length > 0 && !hasLockingElements(level)) flags.push('HATALI: kilit');
   if (gates && gates.gates.some((g) => !g.reachable)) flags.push('açılamayan kapı');
+  if (locks && locks.status === 'partial') flags.push('kilit payı doğrulanamadı');
   return {
     ...base,
     index: optimal.status === 'solved' ? index : null,
@@ -174,6 +183,7 @@ export function analyzeDifficulty(input: LevelRecord, options: PipelineOptions =
       optimalMs,
       ordersMs,
       simMs,
+      locksMs,
     },
   };
 }

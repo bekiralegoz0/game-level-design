@@ -112,3 +112,22 @@ describe('anti-pattern kuralları', () => {
     expect(codes(detectAntiPatterns(record(simple), { real: { ...real, smallSample: true }, difficulty: diff({}, { optimalMoves: 4 }) }))).not.toContain('real.offTarget');
   });
 });
+
+describe('kilit payı bandı', () => {
+  const lvl = board(['AG.', 'B#.'], { A: 'red', G: 'green', B: 'blue' }, {
+    ghosts: ['G'], ghostCounters: { G: 1 },
+    exits: [exit('ea', 'red', 'right', 2, 0), exit('eb', 'blue', 'left', 0, 1), exit('eg', 'green', 'bottom', 2, 1)],
+  });
+  it('normal bölümde kilit payı > 0 uyarı, hard bölümde %30 altı temiz', () => {
+    const normal = { ...lvl, levelId: 'L06', order: 6, variant: 'a', version: 1, status: 'draft' as const, brief: { section: 'normal', targetMedianAttempts: 2, intent: 'Kilit.' } };
+    const w = detectAntiPatterns(normal, { difficulty: diff({}, { ghosts: 1, lockShare: 0.2, locksStatus: 'complete' }) });
+    expect(codes(w)).toContain('lock.offBand');
+    const hard = { ...normal, brief: { section: 'hard', targetMedianAttempts: 3, intent: 'Kilit.' } };
+    expect(codes(detectAntiPatterns(hard, { difficulty: diff({}, { ghosts: 1, lockShare: 0.2, locksStatus: 'complete' }) }))).not.toContain('lock.offBand');
+    expect(codes(detectAntiPatterns(hard, { difficulty: diff({}, { ghosts: 1, lockShare: 0.5, locksStatus: 'complete' }) }))).toContain('lock.offBand');
+  });
+  it('kilit payı doğrulanamadıysa solver.unverified', () => {
+    const normal = { ...lvl, levelId: 'L06', order: 6, variant: 'a', version: 1, status: 'draft' as const, brief: { section: 'normal', intent: 'Kilit.' } };
+    expect(codes(detectAntiPatterns(normal, { difficulty: diff({}, { ghosts: 1, lockShare: null, locksStatus: 'partial' }) }))).toContain('solver.unverified');
+  });
+});

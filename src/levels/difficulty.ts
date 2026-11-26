@@ -40,6 +40,9 @@ export interface DifficultyMetrics {
   estimatedOptimalSec: number | null;
   timeBudgetRatio: number | null;
   simPass: Record<string, number>;
+  /** Kilit payı; eski raporlarda yok. */
+  lockShare?: number | null;
+  locksStatus?: 'complete' | 'partial' | 'none' | 'skipped';
 }
 
 export interface DifficultyLevel {

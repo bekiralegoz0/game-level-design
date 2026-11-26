@@ -136,7 +136,7 @@ export function renderCardsMarkdown(cards: Card[], opts: CardsRenderOptions): st
       L.push(`- Zorluk indeksi ${num(c.difficulty.index)} / 10${c.difficulty.flags.length ? ` (${c.difficulty.flags.join('; ')})` : ''}.`);
       L.push(`- En kısa çözüm ${m.optimalMoves ?? '–'} hamle, ${m.repositions ?? '–'} yer değiştirme; karar adımı ${m.decisionSteps}; zorunlu hamle ${pct(m.forcedShare)}.`);
       L.push(`- Açılışta çıkabilen ${m.openers}; sıra serbestliği ${pct(m.orderFreedom)}${m.exitOrdersTotal !== null ? ` (${m.exitOrdersTotal} sıra)` : ''}; ölü uç ${m.deadEnds}.`);
-      L.push(`- Ghost zorunlu: ${m.ghostRequired === null ? 'doğrulanamadı' : m.ghostRequired ? `evet, en az ${m.minGhostPasses ?? '–'} geçiş` : 'hayır'}. Kapı ${m.gates}, borç ${m.gateDebt}, açılamayan ${m.gatesUnreachable}.`);
+      L.push(`- Ghost zorunlu: ${m.ghostRequired === null ? 'doğrulanamadı' : m.ghostRequired ? `evet, en az ${m.minGhostPasses ?? '–'} geçiş` : 'hayır'}. Kapı ${m.gates}, borç ${m.gateDebt}, açılamayan ${m.gatesUnreachable}.${m.locksStatus && m.locksStatus !== 'none' ? ` Kilit payı ${m.lockShare === null || m.lockShare === undefined ? 'doğrulanamadı' : pct(m.lockShare)}.` : ''}`);
       L.push(`- Süre oranı ${num(m.timeBudgetRatio)}× (tahmini en kısa ${num(m.estimatedOptimalSec, 0)} s). Simüle geçme: dalgın ${pct(m.simPass.noisy25)}, rastgele ${pct(m.simPass.randomValid)}.`, '');
     }
     L.push('**Gerçek veri**', '');

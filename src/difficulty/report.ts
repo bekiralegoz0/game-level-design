@@ -38,11 +38,11 @@ export function renderDifficultyReport(entries: DifficultyEntry[], meta: Difficu
   L.push(`Üretim: ${meta.generatedAt.toISOString()}. Ağırlıklar: ${meta.weightsSource}. Simülasyon: ajan başına ${meta.simRuns} koşu. Gerçek veri: ${meta.realSource ?? 'yok'}.`);
   L.push('');
   L.push(
-    'İndeks = 10 × Σ ağırlık × özellik; her özellik 0–1, toplam ağırlık 1. Çıkışlar her zaman güvenlidir (bkz. docs/karar-gunlugu.md): zorluk yer değiştirme anlarından, çıkışı fark etmekten ve süreden gelir. Ağırlıklar ilk tahmindir; `--calibrate` gerçek medyan denemeyle uyarlar.',
+    'İndeks = 10 × Σ ağırlık × özellik; her özellik 0–1, toplam ağırlık 1. Kilitleyen öğesiz tahtalarda çıkışlar her zaman güvenlidir (bkz. docs/karar-gunlugu.md): zorluk yer değiştirme anlarından, çıkışı fark etmekten ve süreden gelir; sayaçlı Ghost olan tahtalarda kilit payı da sayılır. Ağırlıklar ilk tahmindir; `--calibrate` gerçek medyan denemeyle uyarlar.',
   );
   L.push('');
-  L.push('| Sıra | Level | Tahmini indeks | Hedef medyan deneme | Gerçek medyan deneme | En kısa (hamle / yer değ.) | Açılışta çıkabilen | Sıra serbestliği | Karar adımı | Ghost | Süre oranı | Sim geçme (dalgın / rastgele) | Durum |');
-  L.push('|---|---|---|---|---|---|---|---|---|---|---|---|---|');
+  L.push('| Sıra | Level | Tahmini indeks | Hedef medyan deneme | Gerçek medyan deneme | En kısa (hamle / yer değ.) | Açılışta çıkabilen | Sıra serbestliği | Karar adımı | Ghost | Kilit payı | Süre oranı | Sim geçme (dalgın / rastgele) | Durum |');
+  L.push('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const e of entries) {
     const m = e.metrics;
     const real = e.real ? `${e.real.medianAttempts ?? '-'}${e.real.smallSample ? '*' : ''} (n=${e.real.players})` : '-';
@@ -52,7 +52,7 @@ export function renderDifficultyReport(entries: DifficultyEntry[], meta: Difficu
         m?.optimalMoves !== null && m?.optimalMoves !== undefined ? `${m.optimalMoves} / ${m.repositions}` : m?.lowerBound ? `≥ ${m.lowerBound}` : '-'
       } | ${m?.openers ?? '-'} | ${fmtPct(m?.orderFreedom ?? m?.optimalOrderFreedom)} | ${m?.decisionSteps ?? '-'} | ${
         m ? (m.ghostRequired ? `zorunlu (${m.minGhostPasses ?? '?'} geçiş)` : m.ghosts > 0 ? 'var' : '-') : '-'
-      } | ${m?.timeBudgetRatio ? `${m.timeBudgetRatio.toFixed(1)}×` : '-'} | ${fmtPct(noisy)} / ${fmtPct(m?.simPass['randomValid'])} | ${statusOf(e)} |`,
+      } | ${m ? (m.locksStatus === 'none' || m.locksStatus === undefined ? '-' : m.lockShare === null ? '?' : fmtPct(m.lockShare)) : '-'} | ${m?.timeBudgetRatio ? `${m.timeBudgetRatio.toFixed(1)}×` : '-'} | ${fmtPct(noisy)} / ${fmtPct(m?.simPass['randomValid'])} | ${statusOf(e)} |`,
     );
   }
   L.push('');

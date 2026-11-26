@@ -8,6 +8,8 @@ import type { GateReport } from '../solver/gates';
 import type { OptimalResult } from '../solver/optimal';
 import type { OrderGraph } from '../solver/orders';
 import type { SolveResult } from '../solver/solve';
+import type { LockReport } from '../solver/locks';
+import { hasLockingElements } from '../core/ghost';
 
 export interface DecisionStep {
   step: number;
@@ -57,9 +59,13 @@ export interface LevelMetrics {
   simMedianTimeSec: Record<string, number | null>;
   simMedianWasted: Record<string, number | null>;
   simStuckRuns: Record<string, number>;
+  /** Kilit payı (RULES §5, §13): kilitleyen öğe yoksa 0; tarama bütçeyi aştıysa null. */
+  lockShare: number | null;
+  locksStatus: 'complete' | 'partial' | 'none' | 'skipped';
 }
 
 export interface MetricParts {
+  locks?: LockReport | null;
   greedy: SolveResult | null;
   optimal: OptimalResult | null;
   orders: OrderGraph | null;
@@ -145,5 +151,7 @@ export function computeLevelMetrics(level: LevelDef, parts: MetricParts): LevelM
     simMedianTimeSec,
     simMedianWasted,
     simStuckRuns,
+    lockShare: parts.locks ? parts.locks.lockShare : hasLockingElements(level) ? null : 0,
+    locksStatus: parts.locks ? parts.locks.status : hasLockingElements(level) ? 'skipped' : 'none',
   };
 }

@@ -1,7 +1,7 @@
 // Özellikler: her biri [0, 1], büyüdükçe zor. İndeks = 10 × Σ ağırlık × özellik (index.ts).
 import type { LevelMetrics } from './metrics';
 
-export const FEATURE_NAMES = ['moves', 'repo', 'openers', 'decision', 'options', 'freedom', 'gates', 'ghost', 'time', 'sim', 'random'] as const;
+export const FEATURE_NAMES = ['moves', 'repo', 'openers', 'decision', 'options', 'freedom', 'gates', 'ghost', 'time', 'sim', 'random', 'lock'] as const;
 export type FeatureName = (typeof FEATURE_NAMES)[number];
 export type Features = Record<FeatureName, number>;
 
@@ -17,6 +17,7 @@ export const FEATURE_LABELS: Record<FeatureName, string> = {
   time: 'Süre baskısı',
   sim: 'Dalgın oyuncu kaybı',
   random: 'Rastgele oyuncu kaybı',
+  lock: 'Kilit payı',
 };
 
 export const FEATURE_FORMULAS: Record<FeatureName, string> = {
@@ -31,6 +32,7 @@ export const FEATURE_FORMULAS: Record<FeatureName, string> = {
   time: '(tahmini süre / limit − 0,2) / 0,8',
   sim: '1 − dalgın geçme',
   random: '1 − rastgele geçme',
+  lock: 'kilit payı / 0,6',
 };
 
 export const clamp01 = (v: number): number => (Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0);
@@ -54,5 +56,6 @@ export function featurize(m: LevelMetrics): Features {
     time: est === null || m.timeLimitSec <= 0 ? 0 : clamp01((est / m.timeLimitSec - 0.2) / 0.8),
     sim: noisy === undefined ? 0 : clamp01(1 - noisy),
     random: random === undefined ? 0 : clamp01(1 - random),
+    lock: clamp01((m.lockShare ?? 0) / 0.6),
   };
 }
