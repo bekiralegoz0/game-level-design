@@ -2126,7 +2126,7 @@
     "variant": "a",
     "version": 1,
     "status": "draft",
-    "width": 6,
+    "width": 5,
     "height": 7,
     "walls": [
       {
@@ -2156,24 +2156,20 @@
     ],
     "blocks": [
       {
-        "id": "p1",
-        "color": "purple",
+        "id": "r3",
+        "color": "red",
         "cells": [
           {
             "x": 0,
             "y": 0
           },
           {
-            "x": 1,
-            "y": 0
-          },
-          {
             "x": 0,
             "y": 1
           },
           {
-            "x": 1,
-            "y": 1
+            "x": 0,
+            "y": 2
           }
         ]
       },
@@ -2182,16 +2178,12 @@
         "color": "red",
         "cells": [
           {
-            "x": 3,
-            "y": 0
-          },
-          {
             "x": 4,
             "y": 0
           },
           {
-            "x": 5,
-            "y": 0
+            "x": 4,
+            "y": 1
           }
         ]
       },
@@ -2200,42 +2192,6 @@
         "color": "red",
         "cells": [
           {
-            "x": 3,
-            "y": 1
-          },
-          {
-            "x": 4,
-            "y": 1
-          }
-        ]
-      },
-      {
-        "id": "y1",
-        "color": "yellow",
-        "cells": [
-          {
-            "x": 5,
-            "y": 1
-          },
-          {
-            "x": 5,
-            "y": 2
-          },
-          {
-            "x": 5,
-            "y": 3
-          }
-        ]
-      },
-      {
-        "id": "r3",
-        "color": "red",
-        "cells": [
-          {
-            "x": 0,
-            "y": 2
-          },
-          {
             "x": 1,
             "y": 2
           },
@@ -2250,30 +2206,20 @@
         ]
       },
       {
-        "id": "y2",
-        "color": "yellow",
+        "id": "b2",
+        "color": "blue",
         "cells": [
           {
-            "x": 3,
-            "y": 2
+            "x": 0,
+            "y": 4
           },
           {
-            "x": 4,
-            "y": 2
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "color": "green",
-        "cells": [
-          {
-            "x": 3,
-            "y": 3
+            "x": 0,
+            "y": 5
           },
           {
-            "x": 4,
-            "y": 3
+            "x": 1,
+            "y": 5
           }
         ]
       },
@@ -2282,26 +2228,14 @@
         "color": "blue",
         "cells": [
           {
-            "x": 0,
-            "y": 4
-          },
-          {
             "x": 1,
             "y": 4
-          },
-          {
-            "x": 0,
-            "y": 5
-          },
-          {
-            "x": 1,
-            "y": 5
           }
         ]
       },
       {
-        "id": "p2",
-        "color": "purple",
+        "id": "g1",
+        "color": "green",
         "cells": [
           {
             "x": 2,
@@ -2316,11 +2250,12 @@
             "y": 6
           }
         ],
-        "ghost": true
+        "ghost": true,
+        "ghostCounter": 5
       },
       {
-        "id": "b2",
-        "color": "blue",
+        "id": "r4",
+        "color": "red",
         "cells": [
           {
             "x": 3,
@@ -2329,52 +2264,6 @@
           {
             "x": 4,
             "y": 4
-          },
-          {
-            "x": 3,
-            "y": 5
-          },
-          {
-            "x": 4,
-            "y": 5
-          }
-        ]
-      },
-      {
-        "id": "b3",
-        "color": "blue",
-        "cells": [
-          {
-            "x": 5,
-            "y": 4
-          },
-          {
-            "x": 5,
-            "y": 5
-          }
-        ]
-      },
-      {
-        "id": "y3",
-        "color": "yellow",
-        "cells": [
-          {
-            "x": 0,
-            "y": 6
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "color": "green",
-        "cells": [
-          {
-            "x": 4,
-            "y": 6
-          },
-          {
-            "x": 5,
-            "y": 6
           }
         ]
       }
@@ -2382,63 +2271,45 @@
     "exits": [
       {
         "id": "e1",
-        "color": "purple",
-        "side": "left",
-        "x": 0,
+        "color": "red",
+        "side": "right",
+        "x": 4,
         "y": 0,
-        "length": 2,
-        "iceCount": 10
+        "length": 3
       },
       {
         "id": "e2",
         "color": "red",
-        "side": "top",
-        "x": 3,
-        "y": 0,
-        "length": 3
-      },
-      {
-        "id": "e3",
-        "color": "yellow",
-        "side": "right",
-        "x": 5,
+        "side": "left",
+        "x": 0,
         "y": 1,
         "length": 3
       },
       {
-        "id": "e4",
+        "id": "e3",
         "color": "blue",
         "side": "right",
-        "x": 5,
-        "y": 4,
+        "x": 4,
+        "y": 3,
         "length": 2
       },
       {
-        "id": "e5",
-        "color": "purple",
+        "id": "e4",
+        "color": "green",
         "side": "bottom",
         "x": 2,
         "y": 6,
         "length": 1,
-        "iceCount": 12
-      },
-      {
-        "id": "e6",
-        "color": "green",
-        "side": "bottom",
-        "x": 4,
-        "y": 6,
-        "length": 2
+        "iceCount": 6
       }
     ],
     "shutters": [],
-    "timeLimitSec": 105,
+    "timeLimitSec": 39,
     "brief": {
-      "section": "hard",
-      "targetMedianAttempts": 3,
-      "targetFirstTryPass": 0.3,
-      "intent": "Borçlu sayaç: sol üstteki mor kapının sayacı 10, ama sol bölmede yalnızca dört blok var. Kapı ancak sağ bölme boşalıp soldaki bloklar hayaletten geçerek çıkınca açılır.",
-      "notes": "Hayalet duvarlarla sabitlenmiştir. Geçiş olmadan en fazla sekiz blok çıkabilir, mor kapı ise on ister."
+      "section": "tanitim",
+      "targetMedianAttempts": 1,
+      "intent": "√ºretici: L08, seed 1",
+      "notes": "uygunluk 0.16; indeks 2.3, en kƒ±sa 7 hamle / 0 yer deƒüi≈ütirme, a√ßƒ±cƒ± 2, dalgƒ±n ge√ßme 1, s√ºre oranƒ± 4.8√ó, kilit payƒ± 0"
     }
   },
   {

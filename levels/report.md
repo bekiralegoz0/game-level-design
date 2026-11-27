@@ -1,6 +1,6 @@
 # Level raporu
 
-Üretim: 2026-11-27T09:32:25.975Z
+Üretim: 2026-11-27T12:50:32.011Z
 
 | Sıra | Level | Varyant | Sürüm | Durum | Sonuç | Hamle | Açılışta çıkabilen | Ghost zorunlu | Taranan durum | En kısa (hamle / yer değ.) | Karar adımı | Sıra serbestliği | Ölü uç | Sim geçme (açgözlü / dalgın 25% / rastgele / ileri bakış 2 / temkinli) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@
 | 7 | L07 | a | 1 | draft | çözülebilir | 16 | 4 | hayır | 16 | 16 / 0 | 0 | 83% | 0 | 100% / 100% / 0% / 100% / 100% |
 | 7 | L07 | b | 1 | draft | çözülebilir | 17 | 5 | hayır | 27 | 17 / 1 | 1 | 83% | 0 | 100% / 100% / 0% / 100% / 100% |
 | 7 | L07 | c | 1 | draft | çözülebilir | 17 | 4 | hayır | 27 | 17 / 1 | 1 | 80% | 0 | 100% / 100% / 0% / 100% / 100% |
-| 8 | L08 | a | 1 | draft | çözülebilir | 13 | 4 | evet | 13 | 13 / 0 | 0 | 58% | 0 | 100% / 99% / 3% / 100% / 100% |
+| 8 | L08 | a | 1 | draft | çözülebilir | 7 | 2 | evet | 7 | 7 / 0 | 0 | - | ? | 100% / 100% / 5% / 100% / 100% |
 | 9 | L09 | a | 1 | draft | çözülebilir | 4 | 2 | hayır | 4 | 4 / 0 | 0 | 44% | 0 | 100% / 100% / 18% / 100% / 100% |
 | 10 | L10 | a | 1 | draft | çözülebilir | 8 | 5 | evet | 8 | 8 / 0 | 0 | 55% | 0 | 100% / 100% / 52% / 100% / 100% |
 | 75 | L75 | a | 1 | draft | çözülebilir | 26 | 1 | hayır | 135 | 24 / 4 | 4 | 52% | 0 | 88% / 74% / 0% / 100% / 100% |
@@ -204,26 +204,23 @@
 
 ## L08 (a)
 
-- Seçenek eğrisi (her hamleden önce çıkabilen blok): 4 → 4 → 3 → 3 → 2 → 2 → 2 → 2 → 1 → 1 → 2 → 1 → 1
-- Çözüm: r1↗, r2↗, y1↗, y2↗, b3↗, b2↗, b1↗, y3↗, g2↗, g1↗, p1↗, r3↗, p2↗
-- En kısa çözüm: 13 hamle (0 yer değiştirme); açgözlü çözüm 13 hamle. Çıkışlar her zaman güvenlidir; karar noktaları yalnız yer değiştirme adımlarıdır.
-- Karar adımı (çıkış yokken yer değiştirme): 0; zorunlu hamle payı 23%; en az ghost geçişi 3; sıra serbestliği 50% (farklı çıkış sırası 38574 (üst sınır) / en fazla 1556755200); en kısa çözümde kalan durum 114.
-- En kısa yol: r1↗, r2↗, y1↗, y2↗, b3↗, b2↗, b1↗, y3↗, g2↗, g1↗, p1↗, r3↗, p2↗
-- Adım seçenekleri (çıkabilen blok / toplam hamle / en kısada kalan): 4/4/4 → 4/8/5 → 3/7/3 → 3/16/4 → 2/17/2 → 2/10/2 → 2/19/2 → 2/47/4 → 1/24/1 → 1/20/1 → 2/16/3 → 1/17/2 → 1/1/1
-- Çıkış sıraları (adım başına en fazla 2 yer değiştirme): 435298 farklı sıra / en fazla 6227020800; sıra serbestliği 58%; tek seçenekli adım 12; makro durum 340, mikro durum 100376.
-- Zorunlu öncelikler (her sırada): p1 → p2, r1 → p1, r1 → r3, r2 → p2, y1 → p2, r3 → p2, y2 → p2, g1 → p2, b1 → p1, b1 → r3, b2 → p1, b2 → r3, b3 → p2, y3 → p2, g2 → p2
-- En erken çıkış (önce kaç blok çıkmalı): r2 1, y2 1, b2 1, b1 2, g1 3, y3 3, r3 7, p1 10, p2 12
+- Seçenek eğrisi (her hamleden önce çıkabilen blok): 2 → 1 → 1 → 1 → 1 → 1 → 1
+- Çözüm: r1↗, r4↗, b1↗, b2↗, r2↗, r3↗, g1↗
+- En kısa çözüm: 7 hamle (0 yer değiştirme); açgözlü çözüm 7 hamle. Çıkışlar her zaman güvenlidir; karar noktaları yalnız yer değiştirme adımlarıdır.
+- Karar adımı (çıkış yokken yer değiştirme): 0; zorunlu hamle payı 43%; en az ghost geçişi 3; sıra serbestliği 16% (farklı çıkış sırası 4 / en fazla 5040); en kısa çözümde kalan durum 11.
+- En kısa yol: r1↗, r4↗, b1↗, b2↗, r2↗, r3↗, g1↗
+- Adım seçenekleri (çıkabilen blok / toplam hamle / en kısada kalan): 2/14/3 → 1/11/3 → 1/15/2 → 1/6/1 → 1/9/2 → 1/9/1 → 1/1/1
+- Çıkış sıraları (adım başına en fazla 2 yer değiştirme): tarama eksik farklı sıra / en fazla 1; sıra serbestliği -; tek seçenekli adım 0; makro durum 0, mikro durum 0.
+- En erken çıkış (önce kaç blok çıkmalı): r3 çıkamıyor, r1 çıkamıyor, r2 çıkamıyor, b2 çıkamıyor, b1 çıkamıyor, g1 çıkamıyor, r4 çıkamıyor
 - Simüle oyuncular (200 koşu, süre modeli varsayılan):
-  - açgözlü: geçme 100%, medyan hamle 13 (en kısadan +0), medyan süre 20 s; ilk dokunuş r1 26%, y1 26%, b3 26%, g2 24%; ilk çıkış r1 26%, y1 26%, b3 26%, g2 24%
-  - dalgın 25%: geçme 99%, medyan hamle 16 (en kısadan +3), medyan süre 26 s, süre aşımı 2, takılma 1, kayıpta medyan çıkan 9.5; ilk dokunuş y1 27%, b3 25%, r1 25%, g2 24%; ilk çıkış y1 27%, b3 25%, r1 25%, g2 24%
-    takılma noktaları (çıkmışken): {r1, r2, y1, y2, b1, b2, b3, g2} ×1
-  - rastgele: geçme 3%, medyan hamle 51 (en kısadan +38), medyan süre 100 s, süre aşımı 194, takılma 42, kayıpta medyan çıkan 7; ilk dokunuş r1 26%, y1 26%, b3 26%, g2 24%; ilk çıkış r1 26%, y1 26%, b3 26%, g2 24%
-    takılma noktaları (çıkmışken): {r1, r2, y1, y2, b3, g2} ×6, {r1, r2, y1, y2, b2, b3, g2} ×4, {r1, r2, y1, y2, g2} ×3, {y1, y2, b3, g2} ×2, {r1, r2, y1, g2} ×2
-  - ileri bakış 2: geçme 100%, medyan hamle 13 (en kısadan +0), medyan süre 22 s; ilk dokunuş y1 36%, r1 34%, b3 31%; ilk çıkış y1 36%, r1 34%, b3 31%
-  - temkinli: geçme 100%, medyan hamle 13 (en kısadan +0), medyan süre 20 s; ilk dokunuş r1 26%, y1 26%, b3 26%, g2 24%; ilk çıkış r1 26%, y1 26%, b3 26%, g2 24%
+  - açgözlü: geçme 100%, medyan hamle 7 (en kısadan +0), medyan süre 8 s; ilk dokunuş r1 51%, r4 49%; ilk çıkış r1 51%, r4 49%
+  - dalgın 25%: geçme 100%, medyan hamle 8 (en kısadan +1), medyan süre 11 s; ilk dokunuş r1 50%, r4 45%, b1 6%; ilk çıkış r1 55%, r4 44%, b1 2%
+  - rastgele: geçme 5%, medyan hamle 19 (en kısadan +12), medyan süre 33 s, süre aşımı 191, takılma 42, kayıpta medyan çıkan 3; ilk dokunuş r1 46%, r4 29%, b1 25%; ilk çıkış r1 52%, r4 27%, b1 17%, b2 1%
+    takılma noktaları (çıkmışken): {başlangıç} ×18, {r1} ×7, {r4} ×4, {r1, b1, r4} ×4, {r1, b1} ×3
+  - ileri bakış 2: geçme 100%, medyan hamle 7 (en kısadan +0), medyan süre 9 s; ilk dokunuş r4 100%; ilk çıkış r4 100%
+  - temkinli: geçme 100%, medyan hamle 7 (en kısadan +0), medyan süre 8 s; ilk dokunuş r1 51%, r4 49%; ilk çıkış r1 51%, r4 49%
 - Kapılar (bölge sayısı 2):
-  - e1 (Ice Door, mor, sayaç 10): bölge 1, bölgede arz 3 (r3, b1, y3), borç 7 (borçlu sayaç: başka bölgeden en az 7 çıkış gerekir), açılabilir: evet; ardında: p1; açıldığı anda her sırada çıkmış: b1, b2, r1; çıkmış olabilir: b1, b2, b3, g1, g2, r1, r2, r3, y1, y2, y3
-  - e5 (Ice Door, mor, sayaç 12): bölge ?, bölgede arz 0 (yok), borç 12 (borçlu sayaç: başka bölgeden en az 12 çıkış gerekir), açılabilir: evet; ardında: p2; açıldığı anda her sırada çıkmış: b1, b2, b3, g1, g2, p1, r1, r2, r3, y1, y2, y3; çıkmış olabilir: b1, b2, b3, g1, g2, p1, r1, r2, r3, y1, y2, y3
+  - e4 (Ice Door, yeşil, sayaç 6): bölge ?, bölgede arz 0 (yok), borç 6 (borçlu sayaç: başka bölgeden en az 6 çıkış gerekir), açılabilir: HAYIR; ardında: g1; açıldığı anda her sırada çıkmış: yok; çıkmış olabilir: yok
 
 ## L09 (a)
 
