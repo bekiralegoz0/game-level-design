@@ -130,8 +130,12 @@ ${a.rows.map((r) => `<tr><td>${esc(r.step)}</td><td class="${r.mode === 'otomati
 ${panel(flowChart('Ghost bulgusu', a.chain.map((c) => c.title)))}
 <ul>${a.chain.map((c) => `<li><strong>${esc(c.title)}:</strong> <span class="evidence">${esc(c.evidence)}</span></li>`).join('')}</ul>
 <p class="evidence">${esc(a.secondExample)}</p>
-<h3>Yapay zekayla çalışma biçimi</h3>
-<ul>${a.aiMethod.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+<h3>Yapılanlar ve iterasyonlar</h3>
+<table><tr><th>Adım</th><th>Neden</th><th>Sonuç</th></tr>
+${a.iterations.map((i) => `<tr><td><strong>${esc(i.title)}</strong></td><td>${esc(i.why)}</td><td>${esc(i.result)}</td></tr>`).join('')}</table>
+<h3>Canlıda otomasyon haritası</h3>
+<table><tr><th>Otomasyon</th><th>Tetik</th><th>Bugün</th><th>Canlıda</th><th>Ölçüt</th></tr>
+${a.production.map((p) => `<tr><td><strong>${esc(p.title)}</strong></td><td>${esc(p.trigger)}</td><td>${esc(p.today)}</td><td>${esc(p.live)}</td><td>${esc(p.measure)}</td></tr>`).join('')}</table>
 <h3>Sıradaki üç otomasyon</h3>
 <div class="nexts">${a.next.map((n) => `<div class="x"><div class="t">${esc(n.title)}</div><div>Neye dayanır: ${esc(n.basis)}</div><div>Neyi ölçer: ${esc(n.measures)}</div></div>`).join('')}</div>
 <div class="own">${esc(a.ownership)}</div>

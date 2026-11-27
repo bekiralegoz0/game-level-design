@@ -19,6 +19,22 @@ export interface NextItem {
   measures: string;
 }
 
+/** Canlıda otomasyon haritası satırı: ne tetikler, bugün nasıl, canlıda ne olur, neyi ölçer. */
+export interface ProductionItem {
+  title: string;
+  trigger: string;
+  today: string;
+  live: string;
+  measure: string;
+}
+
+/** Yapılan iş ve iterasyonu: neden gerekti, ne çıktı. */
+export interface IterationItem {
+  title: string;
+  why: string;
+  result: string;
+}
+
 export interface AutomationContent {
   /** Üç büyük sayı. */
   big: { label: string; value: string }[];
@@ -26,32 +42,34 @@ export interface AutomationContent {
   cycle: string[];
   chain: ChainStep[];
   secondExample: string;
-  aiMethod: string[];
+  production: ProductionItem[];
+  iterations: IterationItem[];
   next: NextItem[];
   ownership: string;
   limits: string[];
 }
 
 export function automationContent(repo: RepoFacts, realPlayers: number, mechanics: readonly string[]): AutomationContent {
-  const bin = Math.round(repo.srcLines / 1000);
+  void repo.srcLines;
+  const rows: AutomationRow[] = [
+    { step: 'Çözülebilirlik ve en kısa çözüm', mode: 'otomatik', command: 'npm run levels:check -- --difficulty' },
+    { step: 'Zorluk indeksi ve simüle oyuncu geçme oranı', mode: 'otomatik', command: 'npm run levels:difficulty' },
+    { step: "Brief'ten aday üretimi ve eleme hunisi", mode: 'otomatik', command: 'npm run levels:generate' },
+    { step: 'Anti-pattern uyarıları ve inceleme kartları', mode: 'otomatik', command: 'npm run levels:cards' },
+    { step: 'Veri kalite kontrolü, istatistik, sürüm ve varyant karşılaştırması', mode: 'otomatik', command: 'npm run analyze' },
+    { step: 'Karar günlüğü şablonu', mode: 'otomatik', command: 'docs/karar-gunlugu.md' },
+    { step: "Brief'i yazmak", mode: 'elle', command: null },
+    { step: "Adayı seçip Sheet'te düzeltmek", mode: 'elle', command: null },
+    { step: 'Telefonda oynamak', mode: 'elle', command: null },
+    { step: 'Kuralı değiştirmek (RULES.md)', mode: 'elle', command: null },
+  ];
   return {
     big: [
-      { label: 'commit', value: String(repo.commits) },
-      { label: 'test', value: String(repo.tests) },
-      { label: 'gün', value: String(repo.days) },
+      { label: 'otomatik kontrol (test)', value: String(repo.tests) },
+      { label: 'otomatik adım', value: String(rows.filter((r) => r.mode === 'otomatik').length) },
+      { label: 'elle adım', value: String(rows.filter((r) => r.mode === 'elle').length) },
     ],
-    rows: [
-      { step: 'Çözülebilirlik ve en kısa çözüm', mode: 'otomatik', command: 'npm run levels:check -- --difficulty' },
-      { step: 'Zorluk indeksi ve simüle oyuncu geçme oranı', mode: 'otomatik', command: 'npm run levels:difficulty' },
-      { step: "Brief'ten aday üretimi ve eleme hunisi", mode: 'otomatik', command: 'npm run levels:generate' },
-      { step: 'Anti-pattern uyarıları ve inceleme kartları', mode: 'otomatik', command: 'npm run levels:cards' },
-      { step: 'Veri kalite kontrolü, istatistik, sürüm ve varyant karşılaştırması', mode: 'otomatik', command: 'npm run analyze' },
-      { step: 'Karar günlüğü şablonu', mode: 'otomatik', command: 'docs/karar-gunlugu.md' },
-      { step: "Brief'i yazmak", mode: 'elle', command: null },
-      { step: "Adayı seçip Sheet'te düzeltmek", mode: 'elle', command: null },
-      { step: 'Telefonda oynamak', mode: 'elle', command: null },
-      { step: 'Kuralı değiştirmek (RULES.md)', mode: 'elle', command: null },
-    ],
+    rows,
     cycle: [
       "Sheet'te çizilen level bir dakika içinde telefonda tasarımcı modunda oynanır (PLAN.md 2. aşama bitti ölçütü).",
       'Yayın tek komut: npm run deploy kontrol, derleme ve push\'u yapar.',
@@ -67,13 +85,93 @@ export function automationContent(repo: RepoFacts, realPlayers: number, mechanic
     ],
     secondExample:
       'Rastgele tahta fuzz testi iki çekirdek hatası buldu: iç duvar çıkışının öbür tarafı ve aynı şeritte iki çıkış (docs/karar-gunlugu.md, 2026-11-24). Mevcut level\'larda ikisi de görünmüyordu; test olmasa yayına girerdi.',
-    aiMethod: [
-      `Kod yazmadan ${repo.days} günde ${repo.commits} commit, ${repo.tests} test, ${bin} bin satır.`,
-      'Tek doğru kaynak: RULES.md; belirsiz madde varsayılmaz, sorulur.',
-      "Değişmez kurallar: CLAUDE.md (tek kural motoru, level'lar veridir, son söz tasarımcıda).",
-      'Her kural maddesine en az bir test; motor aynasına diferansiyel fuzz (300 rastgele tahta).',
-      'Her iş tasarım dokümanı ve planla; her karar karar günlüğünde gerekçesiyle.',
-      "Yapay zekanın çıktısını güvenilir kılan şey kurallar ve ölçümdür; PM'in işi bunları kurmaktır.",
+    production: [
+      {
+        title: 'Yayın kapısı',
+        trigger: "Sheet'te bir level değişir ya da yeni level eklenir.",
+        today: "Tasarımcı 'npm run levels:check -- --difficulty' çalıştırır; hata varsa yayın elle durdurulur.",
+        live: 'Sheet değişince kontrol kendiliğinden koşar: çözülebilirlik, en kısa çözüm, kilit payı, bölüm bandı, anti-pattern. Hata ya da bant dışı varsa yayın kapısı kapanır ve tasarımcıya hücre adresiyle söylenir.',
+        measure: 'Yayına giden hatalı level sayısı (hedef 0) ve kapının açılma süresi.',
+      },
+      {
+        title: 'Haftalık teslimat üretimi',
+        trigger: 'Yeni bölüm ya da level sırası için hedef zorluk eğrisi.',
+        today: "Her level için brief dosyası elle yazılır, 'npm run levels:generate' adayları üretir, tasarımcı seçer.",
+        live: 'Hedef eğriden brief dosyaları türetilir; bir komut 16 level için aday turunu koşar, kartları ve huni özetini üretir. Tasarımcı yalnız seçer ve düzeltir.',
+        measure: 'Teslimat başına tasarımcı saati; seçilen aday başına üretilen aday sayısı.',
+      },
+      {
+        title: 'Zorluk eğrisi bekçisi',
+        trigger: 'Her yayın ve her haftalık rapor.',
+        today: "Kartlar ('npm run levels:cards') bant dışı level'ı uyarıyla işaretler; bakmak tasarımcıya kalır.",
+        live: 'Tahmini indeks ve gerçek medyan deneme bölüm bandının dışına çıkınca uyarı gider; eğri grafiği raporla birlikte güncellenir.',
+        measure: 'Bant dışı level sayısı ve ne kadar süre bant dışında kaldığı.',
+      },
+      {
+        title: 'Gerçek veriyle kalibrasyon',
+        trigger: 'Bir level-sürüm 30 oyuncuya ulaşır.',
+        today: "'npm run levels:difficulty -- --calibrate' elle çalıştırılır; ağırlıklar dosyaya elle yazılır.",
+        live: 'Zorluk ağırlıkları ve simüle oyuncu zaman modeli gerçek medyan deneme, ilk denemede geçme ve hamle kayıtlarıyla her hafta yeniden uyarlanır; tahmin ile gerçek arasındaki fark raporlanır.',
+        measure: 'Tahmini indeks ile gerçek medyan deneme arasındaki sıra korelasyonu.',
+      },
+      {
+        title: 'Ayar gerektiren level uyarısı',
+        trigger: "Günlük olay analizi ('npm run analyze').",
+        today: 'Rapor üretilir; sürüm ve varyant karşılaştırması okunur, karar günlüğüne elle yazılır.',
+        live: 'Veri kalitesi temizse hedef bandın dışına çıkan level, varyant kayması (SRM) ve kırılmış şema otomatik uyarı olur; karar günlüğüne taslak giriş düşer, tasarımcı onaylar.',
+        measure: 'Uyarıdan ayara geçen süre; ayardan sonra bant içine dönen level payı.',
+      },
+      {
+        title: 'Varyant testi',
+        trigger: 'Bir level için konum ya da sayaç kararı (L07 a/b/c gibi).',
+        today: "Varyantlar Sheet'te elle çizilir; atama ve Holm düzeltmeli karşılaştırma analizde hazır.",
+        live: "Üretici aynı tahtanın varyantlarını (hayalet konumu, sayaç değeri) türetir; atama otomatik, 30 oyuncuda sonuç ve kazanan varyant raporda; kaybeden varyant yayından düşer.",
+        measure: 'Varyant başına gerekli oyuncu sayısı ve karar süresi.',
+      },
+      {
+        title: 'Takılma noktası haritası',
+        trigger: 'Hamle kaydı olan her deneme.',
+        today: 'Rapor boşa hamle, ilk çıkışa kadar süre ve takılma noktalarını level başına yazar; kartta ısı katmanı.',
+        live: 'Her level için takılma ve dokunuş ısısı otomatik kartlanır; aynı noktada üst üste takılan level ayar listesine girer.',
+        measure: 'Dondu payı (son bekleme sürenin dörtte birini aşan kayıplar) ve boşa hamle payı.',
+      },
+    ],
+    iterations: [
+      {
+        title: 'Kural motoru ve Sheet hattı',
+        why: "Level'lar veri olmalı: tasarımcı Sheet'te çizer, oyun ve araçlar aynı kuralı kullanır.",
+        result: "Sheet'te çizilen level bir dakika içinde telefonda tasarımcı modunda oynanır; kural motoru saf, her kural maddesine test.",
+      },
+      {
+        title: 'Olay kaydı ve veri kalitesi',
+        why: 'Karar vermek için ölçüm, ölçüme güvenmek için kalite kontrolü gerekir.',
+        result: "17 adlı kontrol; ilk gerçek veride L01'in sürüm artmadan değiştiği ve test cihazının gerçek sayıldığı yakalandı.",
+      },
+      {
+        title: 'Hızlı çözücü ve sıra taraması',
+        why: 'Çözülebilir mi sorusu yetmedi; en kısa çözüm, açıcı sayısı ve sıra serbestliği gerekti.',
+        result: "Core ile birebir test edilen hızlı ayna; 'çıkışlar her zaman güvenlidir' teoremi; rastgele tahta testi iki çekirdek hatası buldu, yayına girmedi.",
+      },
+      {
+        title: 'Zorluk indeksi ve simüle oyuncular',
+        why: "Oyuncu verisi gelmeden level'ı sıralamak gerekti.",
+        result: '12 özellikli indeks, dört simüle oyuncu, bölüm bantları ve inceleme kartları; gerçek veriyle kalibrasyon kancası hazır.',
+      },
+      {
+        title: 'Ghost ölçümü ve Sayaçlı Ghost',
+        why: 'Ghost olan hiçbir level yer değiştirme istemiyordu; mekanik kısıt kaldırıyordu, zorluk eklemiyordu.',
+        result: "Sayaçlı Ghost tasarlandı (sıfırda katılaşır); ilk kilitleyen öğe olduğu için kilit politikası ve kilit payı ölçümü eklendi; L11 örneğinde dalgın oyuncu geçmesi %87'den %22'ye indi.",
+      },
+      {
+        title: 'Üretici: dört iterasyon',
+        why: "Elle çizim her mekanikte tekrar eder; brief'ten aday üretip ölçümle elemek gerekti.",
+        result: "Rastgele döşeme → palete sabit şekiller → kenara yaslanan çıkış → köprü şablonu (iki bölmeyi yalnız hayalet bağlar). Her adım hunideki eleme nedeninden çıktı; 12 level için 5'er aday.",
+      },
+      {
+        title: 'Hamle kaydı ve canlı ölçüm',
+        why: 'Oyuncunun nerede takıldığı toplam sayılardan görünmüyordu.',
+        result: 'Her denemede hamle kaydı; boşa hamle, ilk çıkışa kadar süre, takılma noktaları ve dokunuş ısısı raporda ve tasarımcı modunda canlı.',
+      },
     ],
     next: [
       { title: 'Simüle oyuncuları gerçek hamle kayıtlarıyla kalibre etmek', basis: 'mevcut --calibrate ve moveLog (olay şeması v2)', measures: 'simüle geçme ile gerçek ilk denemede geçme arasındaki fark' },
