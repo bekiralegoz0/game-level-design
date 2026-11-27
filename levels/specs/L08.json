@@ -1,48 +1,46 @@
 {
   "name": "L08",
-  "section": "hard",
+  "section": "tanitim",
   "levelId": "L08",
   "order": 8,
-  "width": 6,
+  "width": 5,
   "height": 7,
   "walls": "bridge",
   "blocks": [
-    10,
-    13
+    5,
+    8
   ],
   "colors": [
-    4,
-    5
+    3,
+    4
   ],
   "obstacles": {
     "ghost": [
       1,
       1
     ],
-    "ice": [
-      2,
-      2
-    ],
     "counterGhost": [
       1,
       1
+    ],
+    "ice": [
+      0,
+      1
+    ],
+    "shutter": [
+      0,
+      0
     ]
   },
   "targets": {
     "repositions": [
-      2,
-      3
+      0,
+      1
     ],
-    "ghostRequired": true,
-    "lockShare": [
-      0.05,
-      0.3
-    ]
+    "ghostRequired": true
   },
   "seed": 1,
   "candidates": 1000,
   "keep": 5,
-  "rounds": 8,
-  "maxStates": 1000000,
-  "timeLimitMs": 10000
+  "rounds": 8
 }

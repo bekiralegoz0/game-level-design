@@ -169,6 +169,7 @@ describe('buildCandidate', () => {
       const gx = ghost.cells[0]!.x;
       expect(ghost.cells.every((c) => c.x === gx)).toBe(true);
       expect(ghost.ghostCounter).toBeDefined();
+      expect(ghost.ghostCounter!).toBeGreaterThanOrEqual(Math.max(1, l.blocks.length - 5));
       // Sütunun geri kalanı duvar, hayaletin altı tahta kenarı, alt köşeler duvar.
       const ys = ghost.cells.map((c) => c.y);
       expect(Math.max(...ys)).toBe(l.height - 1);

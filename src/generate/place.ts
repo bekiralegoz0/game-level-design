@@ -141,12 +141,13 @@ function compartments(spec: ResolvedSpec, walls: Cell[]): Compartment[] {
 
 /** Her bölmedeki her renge o bölmenin kenarında en az bir çıkış; çoğunlukla kenara değen bir bloğa yaslanır.
  *  Geçit hayaleti varsa, tek bölmede ve 1 genişlikli olan renklerin çıkışı çoğunlukla öbür bölmeye konur (geçiş zorunlu olsun). */
-function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: BlockDef[], walls: Cell[], crossing: { narrow: (b: BlockDef) => boolean } | null = null, skipColor: Color | null = null): ExitDef[] | null {
+/** crossing.lane: köprüde geçiş renginin çıkışı öbür bölmenin dikey kenarında, hayalet satırlarında olur (tek sürüklemeyle hayaletin içinden geçip çıkma, L05 gibi). */
+function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: BlockDef[], walls: Cell[], crossing: { narrow: (b: BlockDef) => boolean; lane?: [number, number] } | null = null, skipColor: Color | null = null): ExitDef[] | null {
   const exits: ExitDef[] = [];
   const used = new Set<string>();
   const comps = compartments(spec, walls);
   const compOf = (b: BlockDef): Compartment | null => comps.find((c) => b.cells.every((cell) => cell.y >= c.rows[0] && cell.y <= c.rows[1] && cell.x >= c.cols[0] && cell.x <= c.cols[1])) ?? null;
-  const jobs: { color: Color; comp: Compartment; anchors: BlockDef[] }[] = [];
+  const jobs: { color: Color; comp: Compartment; anchors: BlockDef[]; lane?: [number, number] }[] = [];
   for (const color of new Set(blocks.map((b) => b.color))) {
     if (color === skipColor) continue;
     const mine = blocks.filter((b) => b.color === color);
@@ -154,7 +155,7 @@ function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: Bl
     const narrow = crossing !== null && mine.every(crossing.narrow);
     const other = homes.length === 1 ? comps.find((c) => c !== homes[0]) : undefined;
     if (crossing && other && narrow && rng() < CROSS_EXIT_BIAS) {
-      jobs.push({ color, comp: other, anchors: [] });
+      jobs.push({ color, comp: other, anchors: [], ...(crossing.lane ? { lane: crossing.lane } : {}) });
       continue;
     }
     for (const comp of homes) jobs.push({ color, comp, anchors: mine.filter((b) => compOf(b) === comp) });
@@ -166,11 +167,12 @@ function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: Bl
     for (let attempt = 0; attempt < 40 && !placed; attempt++) {
       const touching = job.anchors.flatMap((b) => comp.sides.filter((sd) => b.cells.some((c) => (sd === 'top' ? c.y === 0 : sd === 'bottom' ? c.y === spec.height - 1 : sd === 'left' ? c.x === 0 : c.x === spec.width - 1))).map((sd) => ({ block: b, side: sd })));
       const anchor = touching.length > 0 && rng() < EDGE_BIAS ? pick(rng, touching) : null;
-      const side = anchor ? anchor.side : pick(rng, comp.sides);
+      const laneSide = job.lane ? comp.sides.find((sd) => sd === 'left' || sd === 'right') : undefined;
+      const side = laneSide ?? (anchor ? anchor.side : pick(rng, comp.sides));
       const horizontal = side === 'top' || side === 'bottom';
       const len = Math.max(...blocks.filter((b) => b.color === color).map((b) => (horizontal ? box(b.cells).w : box(b.cells).h)));
-      const lo0 = horizontal ? comp.cols[0] : comp.rows[0];
-      const hi0 = horizontal ? comp.cols[1] : comp.rows[1];
+      const lo0 = horizontal ? comp.cols[0] : job.lane ? job.lane[0] : comp.rows[0];
+      const hi0 = horizontal ? comp.cols[1] : job.lane ? job.lane[1] : comp.rows[1];
       const span = hi0 - lo0 + 1;
       if (len > span) continue;
       let start = lo0 + randInt(rng, span - len + 1);
@@ -310,13 +312,17 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
     const crossSlot = bridge ? colorCount - 2 : colorCount - 1;
     if (crossSlot >= 1) {
       const side = rng() < 0.5 ? 'a' : 'b';
-      const narrowIdx = pieces.map((_, i) => i).filter((i) => i !== reservedIdx && narrowFor(pieces[i]!) && sideOf(pieces[i]!) === side);
+      const touchesGhost = (cells: Cell[]): boolean => cells.some((c) => reservedSet.has(key({ x: c.x + 1, y: c.y })) || reservedSet.has(key({ x: c.x - 1, y: c.y })) || reservedSet.has(key({ x: c.x, y: c.y + 1 })) || reservedSet.has(key({ x: c.x, y: c.y - 1 })));
+      const eligible = pieces.map((_, i) => i).filter((i) => i !== reservedIdx && narrowFor(pieces[i]!) && sideOf(pieces[i]!) === side);
+      // Hayalete bitişik dar bloklar önce: tek sürüklemeyle geçip çıkabilsinler (L05 deseni); yoksa bölmedeki herhangi dar blok.
+      const adjacent = eligible.filter((i) => touchesGhost(pieces[i]!));
+      const narrowIdx = adjacent.length > 0 ? adjacent : eligible;
       if (narrowIdx.length > 0) {
         for (let i = narrowIdx.length - 1; i > 0; i--) {
           const j = randInt(rng, i + 1);
           [narrowIdx[i], narrowIdx[j]] = [narrowIdx[j]!, narrowIdx[i]!];
         }
-        const k = 1 + randInt(rng, Math.min(3, narrowIdx.length));
+        const k = 1 + randInt(rng, Math.min(2, narrowIdx.length));
         exclusive(palette[crossSlot]!, new Set(narrowIdx.slice(0, k)));
       }
     }
@@ -328,7 +334,7 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
     counters[color] = c;
     return { id: `${LETTER[color]}${c}`, color, cells: cells.slice().sort((a, b) => a.y - b.y || a.x - b.x) };
   });
-  const exits = placeExits(rng, spec, floor, blocks, walls, reserved ? { narrow: (b) => narrowFor(b.cells) } : null, ghostColor);
+  const exits = placeExits(rng, spec, floor, blocks, walls, reserved ? { narrow: (b) => narrowFor(b.cells), ...(bridge ? { lane: bridge.rows } : {}) } : null, ghostColor);
   if (!exits) {
     why?.push('çıkış yerleşmedi');
     return null;
@@ -362,7 +368,8 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
   for (let i = 0; i < ghostCount; i++) blocks[ghostIdx[i]!]!.ghost = true;
   // Sayaçlı Ghost (RULES §13): ghost'ların bir kısmına sayaç [1, N − 2]; sayaç diğer blok sayısından az kalsın ki katılaşabilsin.
   const counterCount = Math.min(between(rng, spec.obstacles.counterGhost), ghostCount);
-  for (let i = 0; i < counterCount; i++) blocks[ghostIdx[i]!]!.ghostCounter = 1 + randInt(rng, Math.max(1, n - 2));
+  // Köprüde sayaç yüksek aralıktan [n − 5, n − 2]: dikkatsiz sıraların çoğu yine kazansın, kilit payı bantta kalsın.
+  for (let i = 0; i < counterCount; i++) blocks[ghostIdx[i]!]!.ghostCounter = bridge ? Math.max(1, n - 5) + randInt(rng, Math.max(1, Math.min(4, n - 2))) : 1 + randInt(rng, Math.max(1, n - 2));
   const level: LevelRecord = {
     levelId: spec.levelId,
     order: spec.order,
