@@ -140,6 +140,6 @@ Aşağıdaki maddeler 1. aşama başında sorulmuş ve proje sahibi tarafından 
 - Sayı sıfır olunca ghost katılaşır: artık normal bir bloktur, içinden geçilmez, hücreleri doludur. Kendi rengindeki çıkıştan yine çıkar ve çıkışı sayılır.
 - Katılaşma geri dönmez.
 - Katılaşma anında hiçbir blok ghost'un içinde olamaz (bloklar ghost içinde duramaz, çıkış sürüklemeyi bitirir). Sürükleme sırasında katılaşırsa sürüklenen blok en yakın geçerli konuma oturur.
-- Sayaçsız ghost §9'daki gibidir. "En fazla iki ghost" sınırı sayaçlı ghost için de geçerlidir. Sayaç blok sayısından büyükse ghost hiç katılaşmaz; araç bunu uyarı olarak söyler.
+- Sayaçsız ghost §9'daki gibidir. "En fazla iki ghost" sınırı sayaçlı ghost için de geçerlidir. Sayaç diğer blok sayısından büyükse ghost hiç katılaşmaz; araç bunu uyarı olarak söyler.
 - Sheet hücre kodu: `g1*3` (yıldızdan sonra sayı; bloğun her hücresinde aynı).
 - Tanıtım cümlesi: "Sayı sıfırlanınca hayalet katılaşır."

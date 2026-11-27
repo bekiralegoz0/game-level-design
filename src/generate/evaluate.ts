@@ -37,7 +37,7 @@ export const GREEDY_MAX_STATES = 5_000;
 export const TIME_SAFETY_FACTOR = 20;
 /** Sıra taraması bütçesi; eksik tarama elemez, yalnız sıra serbestliğini belirsiz bırakır. */
 export const ORDERS_MAX_MICRO = 300_000;
-/** Tam kilit taraması bütçesi; aşılırsa en kısa yol boyunca kestirim (scanLocks). */
+/** Tam kilit taraması bütçesi; aşılırsa kilit payı yalnız dikkatsiz oyunlardan kestirilir (scanLocks). */
 export const LOCKS_MAX_STATES = 100_000;
 /** Simülasyonda noisy25 anahtarı (Agent.name). */
 export const SIM_AGENT = 'noisy25';

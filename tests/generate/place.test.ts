@@ -178,7 +178,9 @@ describe('buildCandidate', () => {
       expect(l.walls.some((w) => w.x === gx + 1 && w.y === l.height - 1)).toBe(true);
       const ge = l.exits.find((e) => e.color === ghost.color && e.side === 'bottom' && e.x === gx)!;
       expect(ge).toBeDefined();
-      expect((ge.iceCount ?? 0)).toBeGreaterThanOrEqual(1);
+      expect((ge.iceCount ?? 0)).toBe(l.blocks.length - 1);
+      // Köprü Ice Door'u brief'teki ice bandına sayılır: toplam Ice Door bandın üstüne çıkmaz.
+      expect(l.exits.filter((e) => (e.iceCount ?? 0) > 0).length).toBeLessThanOrEqual(Math.max(1, g.obstacles.ice[1]));
       const side = (x: number): 'l' | 'r' => (x < gx ? 'l' : 'r');
       const exitSide = (e: (typeof l.exits)[number]): 'l' | 'r' | 'm' => (e.side === 'left' ? 'l' : e.side === 'right' ? 'r' : e.x === gx ? 'm' : side(e.x));
       if (l.blocks.some((b) => b !== ghost && l.exits.filter((e) => e.color === b.color).every((e) => exitSide(e) !== side(b.cells[0]!.x)))) cross++;

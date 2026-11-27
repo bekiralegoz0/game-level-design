@@ -101,7 +101,10 @@ function applyMutation(rng: Rng, level: LevelRecord, spec: ResolvedSpec, kind: M
       return l;
     }
     case 'iceCount': {
-      const iced = l.exits.filter((e) => (e.iceCount ?? 0) > 0);
+      // Hayaletin kendi çıkışına (çıkış hücresinde ghost duran) dokunulmaz: köprü değişmezi (hayalet en sona kadar sıkışık) korunur.
+      const ghostCells = new Set(l.blocks.filter((b) => b.ghost).flatMap((b) => b.cells.map(key)));
+      const isGhostExit = (e: ExitDef): boolean => ghostCells.has(key({ x: e.x, y: e.y }));
+      const iced = l.exits.filter((e) => (e.iceCount ?? 0) > 0 && !isGhostExit(e));
       const [lo, hi] = spec.obstacles.ice;
       if (iced.length > 0 && (rng() < 0.7 || iced.length >= hi)) {
         const e = pick(rng, iced);
@@ -114,7 +117,7 @@ function applyMutation(rng: Rng, level: LevelRecord, spec: ResolvedSpec, kind: M
         else e.iceCount = v;
         return l;
       }
-      const plain = l.exits.filter((e) => !(e.iceCount && e.iceCount > 0));
+      const plain = l.exits.filter((e) => !(e.iceCount && e.iceCount > 0) && !isGhostExit(e));
       if (plain.length === 0 || iced.length >= hi) return null;
       pick(rng, plain).iceCount = 1 + randInt(rng, Math.max(1, n - 1));
       return l;
@@ -322,11 +325,15 @@ export async function generate(spec: ResolvedSpec, opts: GenerateOptions): Promi
 
   const initial: LevelRecord[] = [];
   for (let i = 0; i < spec.candidates; i++) {
-    const l = buildCandidate(rng, spec);
+    const why: string[] = [];
+    const l = buildCandidate(rng, spec, 'a', why);
     if (!l) {
       candidates++;
       funnel.schema.in++;
       funnel.schema.out++;
+      const bucket = (rejections['schema'] ??= {});
+      const k = (why[0] ?? 'kurulum').split(':')[0]!.trim();
+      bucket[k] = (bucket[k] ?? 0) + 1;
       continue;
     }
     initial.push(l);

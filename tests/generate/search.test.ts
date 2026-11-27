@@ -70,6 +70,25 @@ describe('search', () => {
     // Tur 1 koştu: huniye tur 0'dan fazla aday girdi.
     expect(r.funnel['schema']!.in).toBeGreaterThan(spec.candidates);
   });
+  it('iceCount mutasyonu köprü hayaletinin çıkışına dokunmaz', () => {
+    const g = parseSpec({ name: 't', section: 'hard', levelId: 'L11', order: 11, width: 6, height: 7, walls: 'bridge', blocks: [9, 12], colors: [4, 5], obstacles: { ghost: [1, 1], counterGhost: [1, 1], ice: [1, 3] } }).spec!;
+    let l = null;
+    for (let s = 1; s <= 20 && !l; s++) l = buildCandidate(mulberry32(s), g);
+    expect(l).not.toBeNull();
+    const ghost = l!.blocks.find((b) => b.ghost)!;
+    const bridgeExit = l!.exits.find((e) => e.color === ghost.color && e.side === 'bottom')!;
+    for (let s = 1; s <= 30; s++) {
+      const m = mutate(mulberry32(s), l!, g, 'iceCount');
+      if (!m) continue;
+      const e = m.exits.find((x) => x.id === bridgeExit.id)!;
+      expect(e.iceCount).toBe(bridgeExit.iceCount);
+    }
+  });
+  it('şema ret nedenleri huni özetine yazılır', async () => {
+    const tight = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, width: 5, height: 6, walls: 'bridge', blocks: [8, 9], colors: [4, 5], obstacles: { ghost: [1, 1], shutter: [1, 1] }, candidates: 30, keep: 2, rounds: 0 }).spec!;
+    const r = await generate(tight, { evaluate: fakeEval, now: () => 0 });
+    if (r.funnel['schema']!.out > 0) expect(Object.keys(r.rejections['schema'] ?? {}).length).toBeGreaterThan(0);
+  });
   it('selectDiverse en iyi fitness ile başlar', () => {
     const l = buildCandidate(mulberry32(1), spec)!;
     const mk = (f: number, v: number): Evaluation => ({ level: l, entry: { features: Object.fromEntries(FEATURE_NAMES.map((k) => [k, v])) } as never, stage: 'kept', reasons: [], fitness: f, unverified: false });

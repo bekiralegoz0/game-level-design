@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { scanLocks } from '../../src/solver/locks';
+import { quickDead, scanLocks } from '../../src/solver/locks';
+import { compileLevel, EXITED } from '../../src/engine';
+import { applyMoveCopy, initialState } from '../../src/engine/state';
 import { board, exit } from '../helpers';
 
 // Zemin tek bir koridor: (0,1)-(0,0)-(1,0)-(2,0)-(2,1). G ghost iken bloklar yer değiştirebilir; ilk çıkıştan sonra G katılaşır
@@ -12,8 +14,11 @@ describe('scanLocks (kilit payı)', () => {
     const r = scanLocks(counter);
     expect(r.status).toBe('complete');
     expect(r.deadStates).toBeGreaterThan(0);
-    expect(r.lockShare!).toBeGreaterThan(0);
-    expect(r.lockShare!).toBeLessThan(1);
+    // Tam taramada kenar payı (exactShare) > 0; kilit payının kendisi her durumda dikkatsiz sıra payıdır (tek tanım).
+    expect(r.exactShare!).toBeGreaterThan(0);
+    expect(r.exactShare!).toBeLessThan(1);
+    expect(r.lockShare).not.toBeNull();
+    expect(r.lockShare!).toBeGreaterThanOrEqual(0);
     expect(r.examples.length).toBeGreaterThan(0);
     for (const ex of r.examples) {
       expect(ex.exits.length).toBeGreaterThan(0);
@@ -35,7 +40,7 @@ describe('scanLocks (kilit payı)', () => {
     expect(r.lockShare).toBe(0);
     expect(r.deadStates).toBe(0);
   });
-  it('bütçe aşımı: tam tarama yerine en kısa yol boyunca kestirim (estimated), pay sayısal', () => {
+  it('bütçe aşımı: tam tarama yerine dikkatsiz oyun kestirimi (estimated), pay sayısal', () => {
     const r = scanLocks(counter, { maxStates: 20 });
     expect(r.status).toBe('estimated');
     expect(r.lockShare).not.toBeNull();
@@ -60,5 +65,24 @@ describe('scanLocks (kilit payı)', () => {
     expect(r.status).toBe('estimated');
     expect(r.lockShare!).toBeGreaterThan(0.2);
     expect(r.examples.some((e) => e.exits[0] === 'B' || e.exits[0] === 'C')).toBe(true);
+  });
+
+  it('quickDead canlı durumu ölü saymaz: çıkış duvarla kısmen örtülse de kalan hücreden çıkılır', () => {
+    // G yeşil ghost (sayaç 1), sıkışık; kırmızı çıkış sol kenarda 2 hücre, (0,1) G'nin hücresi ama (0,0) boş: B oradan çıkar.
+    const lvl = board(['B#C', 'GG#'], { B: 'red', C: 'yellow', G: 'green' }, { ghosts: ['G'], ghostCounters: { G: 1 }, exits: [exit('eb', 'red', 'left', 0, 0, 2), exit('ec', 'yellow', 'top', 2, 0), exit('eg', 'green', 'right', 1, 1, 1, 2)] });
+    const cl = compileLevel(lvl);
+    const after = applyMoveCopy(cl, initialState(cl), cl.blockIds.indexOf('C'), EXITED);
+    expect(quickDead(cl, after)).toBe(false);
+    const r = scanLocks(lvl);
+    expect(r.status).toBe('complete');
+    expect(r.deadStates).toBe(0);
+  });
+  it('kestirimde dikkatsiz oyun çıkış kalmayınca rastgele yer değiştirir (oyunlar başlangıçta bitmez)', () => {
+    // Açılışta hiç çıkış yok: A önce sağa kaymalı. Kestirim yine de oyun oynatmalı.
+    const lvl = board(['A.B', '...'], { A: 'red', B: 'blue' }, { exits: [exit('ea', 'red', 'bottom', 1, 1), exit('eb', 'blue', 'left', 0, 1)] });
+    const withGhost = { ...lvl, blocks: lvl.blocks.map((b) => (b.id === 'B' ? { ...b, ghost: true, ghostCounter: 1 } : b)) };
+    const r = scanLocks(withGhost, { maxStates: 5 });
+    expect(r.status).toBe('estimated');
+    expect(r.exitEdges).toBeGreaterThan(0);
   });
 });

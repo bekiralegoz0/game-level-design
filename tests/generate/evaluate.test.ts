@@ -37,12 +37,13 @@ describe('evaluateCandidate', () => {
     expect(TIME_SAFETY_FACTOR).toBeGreaterThanOrEqual(10);
   });
   it('kilit payı: normal bölümde locks aşamasında elenir, hard bölümde bant içindeyse geçer', () => {
-    const lock = { ...board(['AG.', 'B#.'], { A: 'red', G: 'green', B: 'blue' }, { ghosts: ['G'], ghostCounters: { G: 1 }, exits: [exit('ea', 'red', 'right', 2, 0), exit('eb', 'blue', 'left', 0, 1), exit('eg', 'green', 'bottom', 2, 1)], timeLimitSec: 20 }), brief: {} };
+    // Köprü deseni: dikkatsiz sıra (önce B ya da C çıkınca hayalet katılaşır) A'yı kilitler → kilit payı > 0.
+    const lock = { ...board(['A.#.C', 'B.#..', '..G..', '.#G#.'], { A: 'red', B: 'blue', C: 'green', G: 'purple' }, { ghosts: ['G'], ghostCounters: { G: 1 }, exits: [exit('ea', 'red', 'right', 4, 0), exit('eb', 'blue', 'left', 0, 1), exit('ec', 'green', 'right', 4, 1), exit('eg', 'purple', 'bottom', 2, 3, 1, 3)], timeLimitSec: 40 }), brief: {} };
     const normal = parseSpec({ name: 't', section: 'normal', levelId: 'L08', order: 8, width: 5, height: 6, obstacles: { ghost: [1, 1], counterGhost: [1, 1] }, targets: { repositions: [0, 4], indexBand: [0, 10], simNoisyPass: [0, 1], timeBand: [0, 100] } }).spec!;
     const e1 = evaluateCandidate(lock, normal, { simRuns: 10 });
     expect(e1.stage).toBe('locks');
     expect(e1.reasons[0]).toContain('kilit payı');
-    const hard = parseSpec({ name: 't', section: 'hard', levelId: 'L08', order: 8, width: 5, height: 6, obstacles: { ghost: [1, 1], counterGhost: [1, 1] }, targets: { repositions: [0, 4], indexBand: [0, 10], simNoisyPass: [0, 1], timeBand: [0, 100], openersMax: 9 } }).spec!;
+    const hard = parseSpec({ name: 't', section: 'hard', levelId: 'L08', order: 8, width: 5, height: 6, obstacles: { ghost: [1, 1], counterGhost: [1, 1] }, targets: { repositions: [0, 4], indexBand: [0, 10], simNoisyPass: [0, 1], timeBand: [0, 100], openersMax: 9, lockShare: [0.05, 1] } }).spec!;
     const e2 = evaluateCandidate(lock, hard, { simRuns: 10 });
     expect(['bands', 'sim', 'kept']).toContain(e2.stage);
     expect(e2.entry!.metrics!.lockShare!).toBeGreaterThan(0);

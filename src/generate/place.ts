@@ -343,7 +343,8 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
     // Köprü hayaletinin kendi çıkışı: sütunun altında, Ice Door ile en sona (n − 1 çıkış) kilitli; hayalet kıpırdayamaz, geçiş zorunlu olur.
     exits.push({ id: `e${exits.length + 1}`, color: ghostColor, side: 'bottom', x: bridge.x, y: spec.height - 1, length: 1, iceCount: Math.max(1, n - 1) });
   }
-  const iceCount = Math.min(between(rng, spec.obstacles.ice), exits.length);
+  // Köprü hayaletinin Ice Door'u brief'teki ice bandına sayılır.
+  const iceCount = Math.max(0, Math.min(between(rng, spec.obstacles.ice), exits.length) - (bridge && ghostColor ? 1 : 0));
   const iceIdx = exits.map((_, i) => i).filter((i) => exits[i]!.iceCount === undefined);
   for (let i = 0; i < Math.min(iceCount, iceIdx.length); i++) {
     const j = i + randInt(rng, iceIdx.length - i);

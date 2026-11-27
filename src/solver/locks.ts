@@ -10,7 +10,7 @@ import { blockCells, createGame } from '../core/board';
 import { exitCells } from '../core/exits';
 import { isGhostSolid } from '../core/ghost';
 import { blockMoves } from '../core/moves';
-import type { BlockDef, Cell, GameState, LevelDef } from '../core/types';
+import type { BlockDef, Cell, ExitDef, GameState, LevelDef } from '../core/types';
 
 export interface LockOptions {
   /** Tam tarama bütçesi; aşılırsa en kısa yol boyunca kestirime geçilir. */
@@ -27,15 +27,17 @@ export interface LockExample {
 }
 
 export interface LockReport {
-  /** complete: tam tarama; estimated: dikkatsiz oyuncu oyunlarının çözümsüz biten payı; partial: ölçülemedi; none: kilitleyen öğe yok. */
+  /** complete: tam tarama yapıldı (exactShare dolu); estimated: yalnız dikkatsiz oyunlar; partial: ölçülemedi; none: kilitleyen öğe yok. */
   status: 'complete' | 'estimated' | 'partial' | 'none';
   states: number;
   deadStates: number;
   /** Tam taramada: canlı durumlardan çıkan çıkış hamleleri ve ölü duruma götürenleri. Kestirimde: oynatılan oyun ve çözümsüz bitenler. */
   exitEdges: number;
   deadExitEdges: number;
-  /** deadExitEdges / exitEdges; partial → null; none → 0. */
+  /** Kilit payı (tek tanım): tohumlu dikkatsiz oyunların (rastgele çıkış, çıkış yoksa rastgele yer değiştirme) çözümsüz biten payı; partial → null; none → 0. */
   lockShare: number | null;
+  /** Yalnız tam taramada: canlı durumlardan yapılan çıkış hamlelerinin ölüye götüren payı (kenar payı). */
+  exactShare: number | null;
   examples: LockExample[];
   /** İlk birkaç ölü durumun kanonik anahtarı (hata ayıklama ve rapor). */
   deadSamples: string[];
@@ -46,12 +48,14 @@ const DEFAULTS = { maxStates: 200_000, estimateMaxStates: 50_000, timeLimitMs: 1
 /** Kestirimde oynatılan dikkatsiz oyun sayısı ve tohumu (determinist). */
 const PLAYOUTS = 32;
 const PLAYOUT_SEED = 7;
+/** Çıkış yokken ardışık rastgele yer değiştirme üst sınırı. */
+const PLAYOUT_REPOS = 3;
 const MAX_EXAMPLES = 3;
 
 export function scanLocks(level: LevelDef, options: LockOptions = {}): LockReport {
   const opts = { ...DEFAULTS, now: Date.now, ...options };
   const t0 = opts.now();
-  const empty = (status: LockReport['status'], lockShare: number | null): LockReport => ({ status, states: 0, deadStates: 0, exitEdges: 0, deadExitEdges: 0, lockShare, examples: [], deadSamples: [], elapsedMs: opts.now() - t0 });
+  const empty = (status: LockReport['status'], lockShare: number | null): LockReport => ({ status, states: 0, deadStates: 0, exitEdges: 0, deadExitEdges: 0, lockShare, exactShare: lockShare, examples: [], deadSamples: [], elapsedMs: opts.now() - t0 });
   if (!hasLockingElements(level)) return empty('none', 0);
   const cl = compileLevel(level);
   const N = cl.blockCount;
@@ -94,7 +98,7 @@ export function scanLocks(level: LevelDef, options: LockOptions = {}): LockRepor
     }
     succStart.push(succList.length);
   }
-  if (partial) return estimateByPlayouts(level, cl, opts, t0, table.size);
+  if (partial) return estimateByPlayouts(cl, opts, t0, table.size);
   const states = table.size;
   // Geriye canlılık: ters komşuluk (CSR).
   const indeg = new Int32Array(states + 1);
@@ -171,7 +175,10 @@ export function scanLocks(level: LevelDef, options: LockOptions = {}): LockRepor
     examples.push({ exits });
     if (examples.length >= MAX_EXAMPLES) break;
   }
-  return { status: 'complete', states, deadStates, exitEdges, deadExitEdges, lockShare: exitEdges === 0 ? 0 : deadExitEdges / exitEdges, examples, deadSamples, elapsedMs: opts.now() - t0 };
+  const exactShare = exitEdges === 0 ? 0 : deadExitEdges / exitEdges;
+  // Kilit payının kendisi tam taramada da dikkatsiz oyun payıdır (tek tanım, aynı bant); kenar payı ek bilgi.
+  const play = playouts(cl, opts, t0);
+  return { status: 'complete', states, deadStates, exitEdges, deadExitEdges, lockShare: play.played === 0 ? exactShare : play.dead / play.played, exactShare, examples: examples.length > 0 ? examples : play.examples, deadSamples, elapsedMs: opts.now() - t0 };
 }
 
 /** İki durum arasında çıkan blok: from'da tahtada, to'da çıkmış olan. */
@@ -225,11 +232,9 @@ function reachableWin(cl: CompiledLevel, start: FastState, maxStates: number): V
   }
 }
 
-/** Tam tarama bütçeye sığmadı: dikkatsiz oyuncu oyunları. Her oyunda mevcut çıkışlardan rastgele biri alınır (çıkış-önce, gerçek
- *  oyuncu gibi); çıkış kalmayınca durumun hâlâ kazanılabilir olup olmadığına bakılır. Kilit payı = çözümsüz biten oyun payı. */
-function estimateByPlayouts(level: LevelDef, cl: CompiledLevel, opts: Required<Pick<LockOptions, 'maxStates' | 'estimateMaxStates' | 'timeLimitMs'>> & { now: () => number }, t0: number, scanned: number): LockReport {
-  const fail = (): LockReport => ({ status: 'partial', states: scanned, deadStates: 0, exitEdges: 0, deadExitEdges: 0, lockShare: null, examples: [], deadSamples: [], elapsedMs: opts.now() - t0 });
-  void level;
+/** Dikkatsiz oyuncu oyunları: her adımda rastgele bir çıkış; çıkış yoksa en çok PLAYOUT_REPOS rastgele yer değiştirme denenir.
+ *  Oyun bitince durumun kazanılabilirliğine bakılır (ucuz ölü testi, sonra bütçeli arama). */
+function playouts(cl: CompiledLevel, opts: Required<Pick<LockOptions, 'estimateMaxStates' | 'timeLimitMs'>> & { now: () => number }, t0: number): { played: number; dead: number; unknown: number; examples: LockExample[]; deadSamples: string[] } {
   const N = cl.blockCount;
   const ws = createWorkspace(cl);
   const ml = createMoveList();
@@ -243,15 +248,27 @@ function estimateByPlayouts(level: LevelDef, cl: CompiledLevel, opts: Required<P
     if (opts.now() - t0 > opts.timeLimitMs) break;
     let state = initialState(cl);
     const exitsSoFar: string[] = [];
+    let repos = 0;
     for (;;) {
       if (state.exitedCount === N) break;
       generateMoves(cl, state, ws, ml);
       const exits: number[] = [];
-      for (let i = 0; i < ml.count; i++) if (ml.to[i] === EXITED) exits.push(ml.block[i]!);
-      if (exits.length === 0) break;
-      const b = exits[Math.floor(rng() * exits.length)]!;
-      exitsSoFar.push(cl.blockIds[b]!);
-      state = applyMoveCopy(cl, state, b, EXITED);
+      const moves: { block: number; to: number }[] = [];
+      for (let i = 0; i < ml.count; i++) {
+        if (ml.to[i] === EXITED) exits.push(ml.block[i]!);
+        else moves.push({ block: ml.block[i]!, to: ml.to[i]! });
+      }
+      if (exits.length > 0) {
+        const b = exits[Math.floor(rng() * exits.length)]!;
+        exitsSoFar.push(cl.blockIds[b]!);
+        state = applyMoveCopy(cl, state, b, EXITED);
+        repos = 0;
+        continue;
+      }
+      if (moves.length === 0 || repos >= PLAYOUT_REPOS) break;
+      const m = moves[Math.floor(rng() * moves.length)]!;
+      state = applyMoveCopy(cl, state, m.block, m.to);
+      repos++;
     }
     const v = state.exitedCount === N ? 'yes' : quickDead(cl, state) ? 'no' : reachableWin(cl, state, opts.estimateMaxStates);
     if (v === 'unknown') {
@@ -266,17 +283,35 @@ function estimateByPlayouts(level: LevelDef, cl: CompiledLevel, opts: Required<P
       if (deadSamples.length < 5) deadSamples.push(`${canonicalKey(cl, state)} (çıkmış ${state.exitedCount})`);
     }
   }
-  if (played === 0) return fail();
-  void unknown;
-  return { status: 'estimated', states: scanned, deadStates: dead, exitEdges: played, deadExitEdges: dead, lockShare: dead / played, examples, deadSamples, elapsedMs: opts.now() - t0 };
+  return { played, dead, unknown, examples, deadSamples };
+}
+
+/** Tam tarama bütçeye sığmadı: kilit payı yalnız dikkatsiz oyunlardan (status 'estimated'); hiç oyun değerlendirilemezse 'partial'. */
+function estimateByPlayouts(cl: CompiledLevel, opts: Required<Pick<LockOptions, 'estimateMaxStates' | 'timeLimitMs'>> & { now: () => number }, t0: number, scanned: number): LockReport {
+  const play = playouts(cl, opts, t0);
+  if (play.played === 0) return { status: 'partial', states: scanned, deadStates: 0, exitEdges: 0, deadExitEdges: 0, lockShare: null, exactShare: null, examples: [], deadSamples: [], elapsedMs: opts.now() - t0 };
+  return { status: 'estimated', states: scanned, deadStates: play.dead, exitEdges: play.played, deadExitEdges: play.dead, lockShare: play.dead / play.played, exactShare: null, examples: play.examples, deadSamples: play.deadSamples, elapsedMs: opts.now() - t0 };
 }
 
 /** Tek bloklu indirgenmiş tahtada bloğun hamleleri (diğer bloklar yok, verilen hücreler duvar); kurulamazsa null. */
 export function soloMoves(level: LevelDef, b: { id: string; color: BlockDef['color']; cells: Cell[]; ghost?: boolean; ghostCounter?: number }, extraWalls: Cell[], exitedCount: number): { exits: number; positions: number } | null {
   try {
     const wallSet = new Set(extraWalls.map((c) => `${c.x},${c.y}`));
-    // Duvar sayılan hücrelere bağlı çıkışlar (ör. sıkışmış hayaletin kendi çıkışı) indirgenmiş tahtada yok sayılır.
-    const exits = level.exits.filter((e) => !exitCells(e).some((c) => wallSet.has(`${c.x},${c.y}`)));
+    // Duvar sayılan hücrelere bağlı çıkış hücreleri kırpılır; kalan bitişik parçalar ayrı çıkış olur (uzun çıkışın boş kalan ucu kullanılabilir).
+    const exits: ExitDef[] = [];
+    for (const e of level.exits) {
+      const cells = exitCells(e);
+      let seg: Cell[] = [];
+      const flush = (): void => {
+        if (seg.length > 0) exits.push({ ...e, id: `${e.id}_${exits.length}`, x: seg[0]!.x, y: seg[0]!.y, length: seg.length });
+        seg = [];
+      };
+      for (const c of cells) {
+        if (wallSet.has(`${c.x},${c.y}`)) flush();
+        else seg.push(c);
+      }
+      flush();
+    }
     const reduced: LevelDef = { ...level, walls: [...level.walls, ...extraWalls], exits, blocks: [{ id: b.id, color: b.color, cells: b.cells, ...(b.ghost ? { ghost: true } : {}), ...(b.ghostCounter !== undefined ? { ghostCounter: b.ghostCounter } : {}) }], shutters: [] };
     const game: GameState = { ...createGame(reduced), exitedCount };
     const m = blockMoves(game, b.id);
