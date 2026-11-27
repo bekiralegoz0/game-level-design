@@ -104,8 +104,11 @@ function applyMutation(rng: Rng, level: LevelRecord, spec: ResolvedSpec, kind: M
       // Hayaletin kendi çıkışına (çıkış hücresinde ghost duran) dokunulmaz: köprü değişmezi (hayalet en sona kadar sıkışık) korunur.
       const ghostCells = new Set(l.blocks.filter((b) => b.ghost).flatMap((b) => b.cells.map(key)));
       const isGhostExit = (e: ExitDef): boolean => ghostCells.has(key({ x: e.x, y: e.y }));
+      const ghostIced = l.exits.filter((e) => (e.iceCount ?? 0) > 0 && isGhostExit(e)).length;
       const iced = l.exits.filter((e) => (e.iceCount ?? 0) > 0 && !isGhostExit(e));
-      const [lo, hi] = spec.obstacles.ice;
+      // Hayalet çıkışındaki Ice Door banda sayılır.
+      const lo = Math.max(0, spec.obstacles.ice[0] - ghostIced);
+      const hi = Math.max(0, spec.obstacles.ice[1] - ghostIced);
       if (iced.length > 0 && (rng() < 0.7 || iced.length >= hi)) {
         const e = pick(rng, iced);
         const d = rng() < 0.5 ? -1 : 1;

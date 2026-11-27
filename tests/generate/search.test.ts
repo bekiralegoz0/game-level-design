@@ -82,6 +82,8 @@ describe('search', () => {
       if (!m) continue;
       const e = m.exits.find((x) => x.id === bridgeExit.id)!;
       expect(e.iceCount).toBe(bridgeExit.iceCount);
+      // Köprü Ice Door'u banda sayılır: toplam Ice Door üst sınırı aşmaz.
+      expect(m.exits.filter((x) => (x.iceCount ?? 0) > 0).length).toBeLessThanOrEqual(g.obstacles.ice[1]);
     }
   });
   it('şema ret nedenleri huni özetine yazılır', async () => {
