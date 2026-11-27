@@ -39,8 +39,12 @@
         "color": "red",
         "cells": [
           {
-            "x": 4,
-            "y": 0
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
           }
         ]
       },
@@ -48,6 +52,74 @@
         "id": "r2",
         "color": "red",
         "cells": [
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "r4",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 3
+          },
           {
             "x": 4,
             "y": 3
@@ -59,40 +131,22 @@
         ]
       },
       {
-        "id": "r3",
-        "color": "red",
-        "cells": [
-          {
-            "x": 3,
-            "y": 0
-          },
-          {
-            "x": 3,
-            "y": 1
-          }
-        ]
-      },
-      {
-        "id": "r4",
-        "color": "red",
-        "cells": [
-          {
-            "x": 0,
-            "y": 0
-          },
-          {
-            "x": 1,
-            "y": 0
-          },
-          {
-            "x": 1,
-            "y": 1
-          }
-        ]
-      },
-      {
-        "id": "b1",
+        "id": "b2",
         "color": "blue",
+        "cells": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
         "cells": [
           {
             "x": 2,
@@ -108,58 +162,59 @@
           }
         ],
         "ghost": true,
-        "ghostCounter": 3
-      },
-      {
-        "id": "r5",
-        "color": "red",
-        "cells": [
-          {
-            "x": 4,
-            "y": 1
-          },
-          {
-            "x": 4,
-            "y": 2
-          }
-        ]
+        "ghostCounter": 6
       }
     ],
     "exits": [
       {
         "id": "e1",
         "color": "red",
-        "side": "right",
-        "x": 4,
-        "y": 2,
-        "length": 3,
-        "iceCount": 2
+        "side": "left",
+        "x": 0,
+        "y": 3,
+        "length": 3
       },
       {
         "id": "e2",
         "color": "red",
-        "side": "left",
-        "x": 0,
-        "y": 2,
+        "side": "right",
+        "x": 4,
+        "y": 1,
         "length": 3
       },
       {
         "id": "e3",
         "color": "blue",
         "side": "bottom",
+        "x": 0,
+        "y": 6,
+        "length": 1
+      },
+      {
+        "id": "e4",
+        "color": "green",
+        "side": "right",
+        "x": 4,
+        "y": 5,
+        "length": 1
+      },
+      {
+        "id": "e5",
+        "color": "yellow",
+        "side": "bottom",
         "x": 2,
         "y": 6,
         "length": 1,
-        "iceCount": 2
+        "iceCount": 7
       }
     ],
     "shutters": [],
-    "timeLimitSec": 42,
+    "timeLimitSec": 62,
     "brief": {
       "section": "tanitim",
       "targetMedianAttempts": 1,
       "intent": "üretici: L08, seed 1",
-      "notes": "uygunluk 0.06; indeks 1.4, en kısa 6 hamle / 0 yer değiştirme, açıcı 3, dalgın geçme 1, süre oranı 4.9×, kilit payı 0"
+      "notes": "uygunluk 0.06; indeks 1.7, en kısa 8 hamle / 0 yer değiştirme, açıcı 3, dalgın geçme 0.94, süre oranı 4.9×, kilit payı 0"
     }
   },
   {
@@ -188,10 +243,6 @@
         "y": 3
       },
       {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 1,
         "y": 6
       },
@@ -207,11 +258,21 @@
         "cells": [
           {
             "x": 4,
-            "y": 5
+            "y": 0
           },
           {
             "x": 4,
-            "y": 6
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 1,
+            "y": 4
           }
         ]
       },
@@ -220,20 +281,16 @@
         "color": "red",
         "cells": [
           {
-            "x": 0,
-            "y": 0
-          },
-          {
             "x": 1,
-            "y": 0
+            "y": 2
           },
           {
             "x": 0,
-            "y": 1
+            "y": 3
           },
           {
             "x": 1,
-            "y": 1
+            "y": 3
           }
         ]
       },
@@ -243,15 +300,15 @@
         "cells": [
           {
             "x": 0,
-            "y": 3
-          },
-          {
-            "x": 1,
-            "y": 3
+            "y": 0
           },
           {
             "x": 0,
-            "y": 4
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
           }
         ]
       },
@@ -260,15 +317,41 @@
         "color": "red",
         "cells": [
           {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
             "x": 1,
             "y": 5
           }
         ]
       },
       {
-        "id": "b1",
-        "color": "blue",
+        "id": "g1",
+        "color": "green",
         "cells": [
+          {
+            "x": 2,
+            "y": 4
+          },
           {
             "x": 2,
             "y": 5
@@ -279,7 +362,7 @@
           }
         ],
         "ghost": true,
-        "ghostCounter": 2
+        "ghostCounter": 5
       }
     ],
     "exits": [
@@ -288,35 +371,42 @@
         "color": "red",
         "side": "right",
         "x": 4,
-        "y": 5,
-        "length": 2
+        "y": 0,
+        "length": 3
       },
       {
         "id": "e2",
         "color": "red",
-        "side": "top",
+        "side": "left",
         "x": 0,
-        "y": 0,
-        "length": 2,
-        "iceCount": 2
+        "y": 1,
+        "length": 3
       },
       {
         "id": "e3",
         "color": "blue",
+        "side": "right",
+        "x": 4,
+        "y": 3,
+        "length": 2
+      },
+      {
+        "id": "e4",
+        "color": "green",
         "side": "bottom",
         "x": 2,
         "y": 6,
         "length": 1,
-        "iceCount": 4
+        "iceCount": 6
       }
     ],
     "shutters": [],
-    "timeLimitSec": 31,
+    "timeLimitSec": 39,
     "brief": {
       "section": "tanitim",
       "targetMedianAttempts": 1,
       "intent": "üretici: L08, seed 1",
-      "notes": "uygunluk 0.17; indeks 2.4, en kısa 5 hamle / 0 yer değiştirme, açıcı 1, dalgın geçme 1, süre oranı 5.0×, kilit payı 0"
+      "notes": "uygunluk 0.16; indeks 2.3, en kısa 7 hamle / 0 yer değiştirme, açıcı 2, dalgın geçme 1, süre oranı 4.8×, kilit payı 0"
     }
   },
   {
@@ -365,10 +455,16 @@
           {
             "x": 4,
             "y": 1
-          },
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
           {
-            "x": 4,
-            "y": 2
+            "x": 1,
+            "y": 4
           }
         ]
       },
@@ -377,12 +473,16 @@
         "color": "red",
         "cells": [
           {
-            "x": 4,
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 0,
             "y": 3
           },
           {
-            "x": 4,
-            "y": 4
+            "x": 1,
+            "y": 3
           }
         ]
       },
@@ -391,36 +491,54 @@
         "color": "red",
         "cells": [
           {
-            "x": 3,
+            "x": 0,
             "y": 0
           },
           {
-            "x": 3,
+            "x": 0,
             "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
           }
         ]
       },
       {
         "id": "r4",
-        "color": "red",
+        "color": "blue",
         "cells": [
           {
-            "x": 0,
-            "y": 0
+            "x": 3,
+            "y": 4
           },
           {
-            "x": 1,
-            "y": 0
-          },
-          {
-            "x": 1,
-            "y": 1
+            "x": 4,
+            "y": 4
           }
         ]
       },
       {
-        "id": "b1",
-        "color": "blue",
+        "id": "b2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
         "cells": [
           {
             "x": 2,
@@ -436,7 +554,7 @@
           }
         ],
         "ghost": true,
-        "ghostCounter": 3
+        "ghostCounter": 4
       }
     ],
     "exits": [
@@ -445,35 +563,42 @@
         "color": "red",
         "side": "right",
         "x": 4,
-        "y": 2,
-        "length": 3,
-        "iceCount": 3
+        "y": 0,
+        "length": 3
       },
       {
         "id": "e2",
         "color": "red",
         "side": "left",
         "x": 0,
-        "y": 2,
+        "y": 1,
         "length": 3
       },
       {
         "id": "e3",
         "color": "blue",
+        "side": "right",
+        "x": 4,
+        "y": 4,
+        "length": 2
+      },
+      {
+        "id": "e4",
+        "color": "green",
         "side": "bottom",
         "x": 2,
         "y": 6,
         "length": 1,
-        "iceCount": 4
+        "iceCount": 6
       }
     ],
     "shutters": [],
-    "timeLimitSec": 31,
+    "timeLimitSec": 49,
     "brief": {
       "section": "tanitim",
       "targetMedianAttempts": 1,
       "intent": "üretici: L08, seed 1",
-      "notes": "uygunluk 0.12; indeks 1.9, en kısa 5 hamle / 0 yer değiştirme, açıcı 3, dalgın geçme 1, süre oranı 5.0×, kilit payı 0"
+      "notes": "uygunluk 0.17; indeks 2.5, en kısa 8 hamle / 1 yer değiştirme, açıcı 3, dalgın geçme 1, süre oranı 4.9×, kilit payı 0"
     }
   },
   {
@@ -502,10 +627,6 @@
         "y": 3
       },
       {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 1,
         "y": 6
       },
@@ -520,16 +641,34 @@
         "color": "red",
         "cells": [
           {
-            "x": 1,
+            "x": 4,
             "y": 0
           },
           {
-            "x": 1,
+            "x": 4,
             "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 4
           },
           {
             "x": 1,
-            "y": 2
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
           }
         ]
       },
@@ -539,11 +678,15 @@
         "cells": [
           {
             "x": 1,
+            "y": 2
+          },
+          {
+            "x": 0,
             "y": 3
           },
           {
             "x": 1,
-            "y": 4
+            "y": 3
           }
         ]
       },
@@ -552,16 +695,16 @@
         "color": "red",
         "cells": [
           {
-            "x": 4,
-            "y": 4
+            "x": 0,
+            "y": 0
           },
           {
-            "x": 3,
-            "y": 5
+            "x": 0,
+            "y": 1
           },
           {
-            "x": 4,
-            "y": 5
+            "x": 0,
+            "y": 2
           }
         ]
       },
@@ -570,15 +713,19 @@
         "color": "red",
         "cells": [
           {
-            "x": 4,
-            "y": 6
+            "x": 3,
+            "y": 4
           }
         ]
       },
       {
-        "id": "b1",
-        "color": "blue",
+        "id": "g1",
+        "color": "green",
         "cells": [
+          {
+            "x": 2,
+            "y": 4
+          },
           {
             "x": 2,
             "y": 5
@@ -589,44 +736,61 @@
           }
         ],
         "ghost": true,
-        "ghostCounter": 3
+        "ghostCounter": 5
+      },
+      {
+        "id": "r5",
+        "color": "red",
+        "cells": [
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
       }
     ],
     "exits": [
       {
         "id": "e1",
         "color": "red",
-        "side": "top",
-        "x": 0,
+        "side": "right",
+        "x": 4,
         "y": 0,
-        "length": 2
+        "length": 3
       },
       {
         "id": "e2",
         "color": "red",
-        "side": "right",
-        "x": 4,
-        "y": 3,
-        "length": 3,
-        "iceCount": 3
+        "side": "left",
+        "x": 0,
+        "y": 2,
+        "length": 3
       },
       {
         "id": "e3",
         "color": "blue",
+        "side": "right",
+        "x": 4,
+        "y": 3,
+        "length": 2
+      },
+      {
+        "id": "e4",
+        "color": "green",
         "side": "bottom",
         "x": 2,
         "y": 6,
         "length": 1,
-        "iceCount": 4
+        "iceCount": 6
       }
     ],
     "shutters": [],
-    "timeLimitSec": 38,
+    "timeLimitSec": 39,
     "brief": {
       "section": "tanitim",
       "targetMedianAttempts": 1,
       "intent": "üretici: L08, seed 1",
-      "notes": "uygunluk 0.17; indeks 2.4, en kısa 6 hamle / 1 yer değiştirme, açıcı 2, dalgın geçme 1, süre oranı 4.9×, kilit payı 0"
+      "notes": "uygunluk 0.11; indeks 1.9, en kısa 7 hamle / 0 yer değiştirme, açıcı 3, dalgın geçme 1, süre oranı 4.8×, kilit payı 0"
     }
   },
   {
@@ -666,15 +830,15 @@
     "blocks": [
       {
         "id": "r1",
-        "color": "red",
+        "color": "blue",
         "cells": [
           {
             "x": 0,
-            "y": 5
+            "y": 3
           },
           {
-            "x": 1,
-            "y": 5
+            "x": 0,
+            "y": 4
           }
         ]
       },
@@ -683,9 +847,23 @@
         "color": "red",
         "cells": [
           {
-            "x": 1,
-            "y": 0
+            "x": 4,
+            "y": 1
           },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "red",
+        "cells": [
           {
             "x": 1,
             "y": 1
@@ -698,7 +876,7 @@
       },
       {
         "id": "r3",
-        "color": "red",
+        "color": "blue",
         "cells": [
           {
             "x": 0,
@@ -715,50 +893,54 @@
         ]
       },
       {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          }
+        ]
+      },
+      {
         "id": "r4",
         "color": "red",
         "cells": [
           {
-            "x": 0,
-            "y": 6
-          }
-        ]
-      },
-      {
-        "id": "b1",
-        "color": "blue",
-        "cells": [
-          {
-            "x": 0,
+            "x": 3,
             "y": 3
           },
           {
-            "x": 1,
+            "x": 4,
             "y": 3
           },
           {
-            "x": 0,
-            "y": 4
-          },
-          {
-            "x": 1,
+            "x": 4,
             "y": 4
           }
         ]
       },
       {
-        "id": "r5",
+        "id": "b2",
         "color": "red",
         "cells": [
           {
-            "x": 3,
-            "y": 0
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
           }
         ]
       },
       {
-        "id": "g1",
-        "color": "green",
+        "id": "y1",
+        "color": "yellow",
         "cells": [
           {
             "x": 2,
@@ -774,25 +956,7 @@
           }
         ],
         "ghost": true,
-        "ghostCounter": 5
-      },
-      {
-        "id": "r6",
-        "color": "red",
-        "cells": [
-          {
-            "x": 4,
-            "y": 0
-          },
-          {
-            "x": 3,
-            "y": 1
-          },
-          {
-            "x": 4,
-            "y": 1
-          }
-        ]
+        "ghostCounter": 6
       }
     ],
     "exits": [
@@ -801,42 +965,50 @@
         "color": "red",
         "side": "left",
         "x": 0,
-        "y": 3,
+        "y": 1,
         "length": 3
       },
       {
         "id": "e2",
         "color": "red",
-        "side": "top",
-        "x": 3,
-        "y": 0,
-        "length": 2
+        "side": "right",
+        "x": 4,
+        "y": 1,
+        "length": 3
       },
       {
         "id": "e3",
         "color": "blue",
-        "side": "right",
-        "x": 4,
-        "y": 3,
-        "length": 2
+        "side": "bottom",
+        "x": 0,
+        "y": 6,
+        "length": 1
       },
       {
         "id": "e4",
         "color": "green",
+        "side": "right",
+        "x": 4,
+        "y": 5,
+        "length": 1
+      },
+      {
+        "id": "e5",
+        "color": "yellow",
         "side": "bottom",
         "x": 2,
         "y": 6,
         "length": 1,
-        "iceCount": 5
+        "iceCount": 7
       }
     ],
     "shutters": [],
-    "timeLimitSec": 60,
+    "timeLimitSec": 57,
     "brief": {
       "section": "tanitim",
       "targetMedianAttempts": 1,
       "intent": "üretici: L08, seed 1",
-      "notes": "uygunluk 0.11; indeks 1.9, en kısa 8 hamle / 0 yer değiştirme, açıcı 2, dalgın geçme 1, süre oranı 4.9×, kilit payı 0"
+      "notes": "uygunluk 0.11; indeks 2.0, en kısa 8 hamle / 0 yer değiştirme, açıcı 2, dalgın geçme 0.98, süre oranı 4.9×, kilit payı 0"
     }
   }
 ]

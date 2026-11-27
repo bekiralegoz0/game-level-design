@@ -1,116 +1,119 @@
 {
   "name": "L08",
   "seed": 1,
-  "generatedAt": "2026-11-27T08:21:24.245Z",
-  "candidates": 1296,
-  "unique": 1181,
-  "duplicates": 53,
+  "generatedAt": "2026-11-27T08:36:43.914Z",
+  "candidates": 1211,
+  "unique": 1078,
+  "duplicates": 54,
   "rounds": 8,
   "funnel": {
     "schema": {
-      "in": 1296,
-      "out": 115
+      "in": 1211,
+      "out": 133
     },
     "solvable": {
-      "in": 1181,
-      "out": 472
+      "in": 1078,
+      "out": 332
     },
     "optimal": {
-      "in": 709,
-      "out": 71
+      "in": 746,
+      "out": 79
     },
     "locks": {
-      "in": 638,
-      "out": 254
+      "in": 667,
+      "out": 202
     },
     "bands": {
-      "in": 384,
-      "out": 279
+      "in": 465,
+      "out": 425
     },
     "sim": {
-      "in": 105,
-      "out": 2
+      "in": 40,
+      "out": 3
     },
     "diversity": {
-      "in": 103,
-      "out": 98
+      "in": 37,
+      "out": 32
     }
   },
-  "unverified": 71,
+  "unverified": 79,
   "rejections": {
-    "solvable": {
-      "çözümsüz": 472
-    },
-    "locks": {
-      "kilit payı": 254,
-      "ghost zorunlu hayır": 55,
-      "ghost zorunlu bilinmiyor": 100,
-      "indeks": 161,
-      "dalgın geçme": 181,
-      "yer değiştirme": 46,
-      "açıcı": 15
+    "schema": {
+      "çıkış yerleşmedi": 133
     },
     "bands": {
-      "ghost zorunlu hayır": 235,
-      "yer değiştirme": 9,
-      "indeks": 29,
-      "açıcı": 23,
-      "dalgın geçme": 27,
-      "ghost zorunlu bilinmiyor": 34
+      "ghost zorunlu hayır": 398,
+      "açıcı": 61,
+      "dalgın geçme": 26,
+      "ghost zorunlu bilinmiyor": 9,
+      "indeks": 20,
+      "yer değiştirme": 5
+    },
+    "solvable": {
+      "çözümsüz": 332
     },
     "optimal": {
-      "en kısa çözüm bütçede doğrulanamadı": 71
+      "en kısa çözüm bütçede doğrulanamadı": 79
+    },
+    "locks": {
+      "kilit payı": 202,
+      "ghost zorunlu bilinmiyor": 112,
+      "indeks": 185,
+      "dalgın geçme": 201,
+      "yer değiştirme": 44,
+      "açıcı": 30,
+      "ghost zorunlu hayır": 2
     },
     "sim": {
-      "dalgın geçme": 2
+      "dalgın geçme": 3
     }
   },
   "kept": [
     {
       "variant": "b",
-      "fitness": 0.0632458010156336,
-      "index": 1.3824580101563355,
+      "fitness": 0.05956966073474383,
+      "index": 1.7456966073474383,
       "repositions": 0,
       "openers": 3,
-      "simNoisy": 1,
+      "simNoisy": 0.94,
       "lockShare": 0
     },
     {
       "variant": "c",
-      "fitness": 0.16600230414746547,
-      "index": 2.410023041474654,
+      "fitness": 0.15708313784999697,
+      "index": 2.3208313784999692,
       "repositions": 0,
-      "openers": 1,
+      "openers": 2,
       "simNoisy": 1,
       "lockShare": 0
     },
     {
       "variant": "d",
-      "fitness": 0.11968295190878275,
-      "index": 1.946829519087827,
-      "repositions": 0,
+      "fitness": 0.17381365005341526,
+      "index": 2.4881365005341523,
+      "repositions": 1,
       "openers": 3,
       "simNoisy": 1,
       "lockShare": 0
     },
     {
       "variant": "e",
-      "fitness": 0.1666943655817882,
-      "index": 2.4169436558178816,
-      "repositions": 1,
-      "openers": 2,
+      "fitness": 0.11181949681378056,
+      "index": 1.8681949681378052,
+      "repositions": 0,
+      "openers": 3,
       "simNoisy": 1,
       "lockShare": 0
     },
     {
       "variant": "f",
-      "fitness": 0.11174501035368715,
-      "index": 1.8674501035368711,
+      "fitness": 0.10895397482828897,
+      "index": 2.0395397482828894,
       "repositions": 0,
       "openers": 2,
-      "simNoisy": 1,
+      "simNoisy": 0.98,
       "lockShare": 0
     }
   ],
-  "elapsedMs": 25283
+  "elapsedMs": 23057
 }
