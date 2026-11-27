@@ -1,0 +1,110 @@
+{
+  "name": "L11-deneme",
+  "seed": 1,
+  "generatedAt": "2026-11-27T13:05:52.019Z",
+  "candidates": 835,
+  "unique": 548,
+  "duplicates": 33,
+  "rounds": 8,
+  "funnel": {
+    "schema": {
+      "in": 835,
+      "out": 287
+    },
+    "solvable": {
+      "in": 548,
+      "out": 253
+    },
+    "optimal": {
+      "in": 295,
+      "out": 63
+    },
+    "locks": {
+      "in": 232,
+      "out": 169
+    },
+    "bands": {
+      "in": 63,
+      "out": 28
+    },
+    "sim": {
+      "in": 35,
+      "out": 4
+    },
+    "diversity": {
+      "in": 31,
+      "out": 27
+    }
+  },
+  "unverified": 63,
+  "rejections": {
+    "schema": {
+      "çıkış yerleşmedi": 287
+    },
+    "solvable": {
+      "çözümsüz": 253
+    },
+    "optimal": {
+      "en kısa çözüm bütçede doğrulanamadı": 63
+    },
+    "locks": {
+      "kilit payı": 169,
+      "yer değiştirme": 44,
+      "açıcı": 28,
+      "ghost zorunlu bilinmiyor": 58,
+      "indeks": 44,
+      "dalgın geçme": 94,
+      "ghost zorunlu hayır": 52
+    },
+    "bands": {
+      "açıcı": 12,
+      "ghost zorunlu bilinmiyor": 22,
+      "dalgın geçme": 8,
+      "yer değiştirme": 6,
+      "indeks": 6,
+      "ghost zorunlu hayır": 5
+    },
+    "sim": {
+      "dalgın geçme": 4
+    }
+  },
+  "kept": [
+    {
+      "variant": "a",
+      "fitness": 0.053460202967492876,
+      "index": 5.165397970325071,
+      "repositions": 1,
+      "openers": 1,
+      "simNoisy": 0.48,
+      "lockShare": 0.5625
+    },
+    {
+      "variant": "b",
+      "fitness": 0.2864005236519168,
+      "index": 5.235994763480832,
+      "repositions": 2,
+      "openers": 3,
+      "simNoisy": 0.24,
+      "lockShare": 0.25
+    },
+    {
+      "variant": "c",
+      "fitness": 0.17422791645991048,
+      "index": 4.357720835400896,
+      "repositions": 2,
+      "openers": 2,
+      "simNoisy": 0.56,
+      "lockShare": 0.28125
+    },
+    {
+      "variant": "d",
+      "fitness": 0.40456933606137435,
+      "index": 4.854306639386256,
+      "repositions": 1,
+      "openers": 1,
+      "simNoisy": 0.16,
+      "lockShare": 0.40625
+    }
+  ],
+  "elapsedMs": 58833
+}

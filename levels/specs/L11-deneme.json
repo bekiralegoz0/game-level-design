@@ -1,0 +1,60 @@
+{
+  "name": "L11-deneme",
+  "section": "hard",
+  "levelId": "L11",
+  "order": 11,
+  "width": 6,
+  "height": 7,
+  "walls": "bridge",
+  "blocks": [
+    10,
+    13
+  ],
+  "colors": [
+    4,
+    5
+  ],
+  "obstacles": {
+    "ghost": [
+      1,
+      1
+    ],
+    "counterGhost": [
+      1,
+      1
+    ],
+    "ice": [
+      1,
+      2
+    ],
+    "shutter": [
+      0,
+      1
+    ]
+  },
+  "targets": {
+    "repositions": [
+      1,
+      4
+    ],
+    "ghostRequired": true,
+    "lockShare": [
+      0.05,
+      0.7
+    ],
+    "simNoisyPass": [
+      0.1,
+      0.9
+    ],
+    "indexBand": [
+      3,
+      8
+    ]
+  },
+  "seed": 1,
+  "candidates": 600,
+  "keep": 4,
+  "rounds": 8,
+  "maxStates": 1000000,
+  "timeLimitMs": 10000
+}
