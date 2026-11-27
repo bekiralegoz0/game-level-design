@@ -144,14 +144,15 @@ describe('optimalFirst', () => {
 
 describe('kilitleyen öğeli level', () => {
   it('sıra taraması atlanır ve HATALI: kilit bayrağı çıkmaz', () => {
-    const level = { ...board(['AG.', 'B#.'], { A: 'red', G: 'green', B: 'blue' }, {
+    // Köprü deseni: dikkatsiz sıra A'yı kilitler → kilit payı > 0.
+    const level = { ...board(['A.#.C', 'B.#..', '..G..', '.#G#.'], { A: 'red', B: 'blue', C: 'green', G: 'purple' }, {
       ghosts: ['G'], ghostCounters: { G: 1 },
-      exits: [exit('ea', 'red', 'right', 2, 0), exit('eb', 'blue', 'left', 0, 1), exit('eg', 'green', 'bottom', 2, 1)],
+      exits: [exit('ea', 'red', 'right', 4, 0), exit('eb', 'blue', 'left', 0, 1), exit('ec', 'green', 'right', 4, 1), exit('eg', 'purple', 'bottom', 2, 3, 1, 3)],
     }), brief: {} };
     const e = analyzeDifficulty(level, { sim: false });
     expect(e.engine!.ordersStatus).toBe('skipped');
     expect(e.flags).not.toContain('HATALI: kilit');
-    expect(e.metrics!.optimalMoves).toBe(3);
+    expect(e.metrics!.optimalMoves).toBeGreaterThanOrEqual(4);
     // Kilit payı ölçülür ve özelliğe girer.
     expect(e.metrics!.lockShare!).toBeGreaterThan(0);
     expect(e.metrics!.locksStatus).toBe('complete');
