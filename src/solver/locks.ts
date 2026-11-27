@@ -4,7 +4,7 @@
 import { hasLockingElements } from '../core/ghost';
 import type { LevelDef } from '../core/types';
 import { compileLevel, createMoveList, createWorkspace, EXITED, generateMoves, StateTable, type CompiledLevel } from '../engine';
-import { solveOptimal } from './optimal';
+import { mulberry32 } from '../sim/rng';
 import { applyMoveCopy, applyMoveInPlace, canonicalKey, cloneState, copyState, encodeMove, initialState, moveBlock, moveTo, restoreState, type FastState } from '../engine/state';
 
 export interface LockOptions {
@@ -22,11 +22,11 @@ export interface LockExample {
 }
 
 export interface LockReport {
-  /** complete: tam tarama; estimated: en kısa çözüm yolu boyunca yanlış çıkış payı; partial: ölçülemedi; none: kilitleyen öğe yok. */
+  /** complete: tam tarama; estimated: dikkatsiz oyuncu oyunlarının çözümsüz biten payı; partial: ölçülemedi; none: kilitleyen öğe yok. */
   status: 'complete' | 'estimated' | 'partial' | 'none';
   states: number;
   deadStates: number;
-  /** Canlı durumlardan çıkan çıkış hamleleri ve ölü duruma götürenleri. */
+  /** Tam taramada: canlı durumlardan çıkan çıkış hamleleri ve ölü duruma götürenleri. Kestirimde: oynatılan oyun ve çözümsüz bitenler. */
   exitEdges: number;
   deadExitEdges: number;
   /** deadExitEdges / exitEdges; partial → null; none → 0. */
@@ -38,6 +38,9 @@ export interface LockReport {
 }
 
 const DEFAULTS = { maxStates: 200_000, estimateMaxStates: 50_000, timeLimitMs: 10_000 };
+/** Kestirimde oynatılan dikkatsiz oyun sayısı ve tohumu (determinist). */
+const PLAYOUTS = 32;
+const PLAYOUT_SEED = 7;
 const MAX_EXAMPLES = 3;
 
 export function scanLocks(level: LevelDef, options: LockOptions = {}): LockReport {
@@ -86,7 +89,7 @@ export function scanLocks(level: LevelDef, options: LockOptions = {}): LockRepor
     }
     succStart.push(succList.length);
   }
-  if (partial) return estimateAlongPath(level, cl, opts, t0, table.size);
+  if (partial) return estimateByPlayouts(level, cl, opts, t0, table.size);
   const states = table.size;
   // Geriye canlılık: ters komşuluk (CSR).
   const indeg = new Int32Array(states + 1);
@@ -217,46 +220,48 @@ function reachableWin(cl: CompiledLevel, start: FastState, maxStates: number): V
   }
 }
 
-/** Tam tarama bütçeye sığmadı: en kısa çözüm yolu boyunca her adımda mevcut çıkışların kaçı çözümsüz duruma götürüyor. */
-function estimateAlongPath(level: LevelDef, cl: CompiledLevel, opts: Required<Pick<LockOptions, 'maxStates' | 'estimateMaxStates' | 'timeLimitMs'>> & { now: () => number }, t0: number, scanned: number): LockReport {
+/** Tam tarama bütçeye sığmadı: dikkatsiz oyuncu oyunları. Her oyunda mevcut çıkışlardan rastgele biri alınır (çıkış-önce, gerçek
+ *  oyuncu gibi); çıkış kalmayınca durumun hâlâ kazanılabilir olup olmadığına bakılır. Kilit payı = çözümsüz biten oyun payı. */
+function estimateByPlayouts(level: LevelDef, cl: CompiledLevel, opts: Required<Pick<LockOptions, 'maxStates' | 'estimateMaxStates' | 'timeLimitMs'>> & { now: () => number }, t0: number, scanned: number): LockReport {
   const fail = (): LockReport => ({ status: 'partial', states: scanned, deadStates: 0, exitEdges: 0, deadExitEdges: 0, lockShare: null, examples: [], deadSamples: [], elapsedMs: opts.now() - t0 });
-  const opt = solveOptimal(level, { maxStates: opts.maxStates, timeLimitMs: Math.max(1, opts.timeLimitMs - (opts.now() - t0)), scan: false, now: opts.now });
-  if (opt.status !== 'solved') return fail();
+  void level;
   const N = cl.blockCount;
   const ws = createWorkspace(cl);
   const ml = createMoveList();
-  let state = initialState(cl);
-  const exitsSoFar: string[] = [];
-  let exitEdges = 0;
-  let deadExitEdges = 0;
+  const rng = mulberry32(PLAYOUT_SEED);
+  let played = 0;
+  let dead = 0;
   let unknown = 0;
   const examples: LockExample[] = [];
   const deadSamples: string[] = [];
-  for (const step of opt.path) {
-    if (state.exitedCount === N) break;
-    generateMoves(cl, state, ws, ml);
-    const moves: { block: number; to: number }[] = [];
-    for (let i = 0; i < ml.count; i++) moves.push({ block: ml.block[i]!, to: ml.to[i]! });
-    for (const m of moves) {
-      if (m.to !== EXITED) continue;
-      const succ = applyMoveCopy(cl, state, m.block, m.to);
-      const v = reachableWin(cl, succ, opts.estimateMaxStates);
-      if (v === 'unknown') {
-        unknown++;
-        continue;
-      }
-      exitEdges++;
-      if (v === 'no') {
-        deadExitEdges++;
-        if (examples.length < MAX_EXAMPLES) examples.push({ exits: [...exitsSoFar, cl.blockIds[m.block]!] });
-        if (deadSamples.length < 5) deadSamples.push(`${canonicalKey(cl, succ)} (çıkmış ${succ.exitedCount})`);
-      }
+  for (let run = 0; run < PLAYOUTS; run++) {
+    if (opts.now() - t0 > opts.timeLimitMs) break;
+    let state = initialState(cl);
+    const exitsSoFar: string[] = [];
+    for (;;) {
+      if (state.exitedCount === N) break;
+      generateMoves(cl, state, ws, ml);
+      const exits: number[] = [];
+      for (let i = 0; i < ml.count; i++) if (ml.to[i] === EXITED) exits.push(ml.block[i]!);
+      if (exits.length === 0) break;
+      const b = exits[Math.floor(rng() * exits.length)]!;
+      exitsSoFar.push(cl.blockIds[b]!);
+      state = applyMoveCopy(cl, state, b, EXITED);
     }
-    const b = cl.blockIds.indexOf(step.blockId);
-    const to = step.kind === 'exit' ? EXITED : step.y! * cl.width + step.x!;
-    if (step.kind === 'exit') exitsSoFar.push(step.blockId);
-    state = applyMoveCopy(cl, state, b, to);
+    const v = state.exitedCount === N ? 'yes' : reachableWin(cl, state, opts.estimateMaxStates);
+    if (v === 'unknown') {
+      unknown++;
+      continue;
+    }
+    played++;
+    if (v === 'no') {
+      dead++;
+      const keyStr = exitsSoFar.join('>');
+      if (examples.length < MAX_EXAMPLES && !examples.some((e) => e.exits.join('>') === keyStr)) examples.push({ exits: exitsSoFar.slice() });
+      if (deadSamples.length < 5) deadSamples.push(`${canonicalKey(cl, state)} (çıkmış ${state.exitedCount})`);
+    }
   }
-  if (exitEdges === 0) return unknown > 0 ? fail() : { status: 'estimated', states: scanned, deadStates: 0, exitEdges: 0, deadExitEdges: 0, lockShare: 0, examples: [], deadSamples: [], elapsedMs: opts.now() - t0 };
-  return { status: 'estimated', states: scanned, deadStates: deadExitEdges, exitEdges, deadExitEdges, lockShare: deadExitEdges / exitEdges, examples, deadSamples, elapsedMs: opts.now() - t0 };
+  if (played === 0) return fail();
+  void unknown;
+  return { status: 'estimated', states: scanned, deadStates: dead, exitEdges: played, deadExitEdges: dead, lockShare: dead / played, examples, deadSamples, elapsedMs: opts.now() - t0 };
 }
