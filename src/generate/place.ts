@@ -23,12 +23,36 @@ const between = (rng: Rng, [a, b]: [number, number]): number => a + randInt(rng,
 
 /** 'none' boş; 'corridor' tahtayı yatayda iki bölmeye ayıran, 1 hücrelik geçit bırakan duvar satırı. */
 export function wallsFor(rng: Rng, spec: ResolvedSpec): Cell[] {
-  if (spec.walls !== 'corridor') return [];
-  const y = 2 + randInt(rng, spec.height - 4);
-  const gap = randInt(rng, spec.width);
-  const walls: Cell[] = [];
-  for (let x = 0; x < spec.width; x++) if (x !== gap) walls.push({ x, y });
-  return walls;
+  if (spec.walls === 'corridor') {
+    const y = 2 + randInt(rng, spec.height - 4);
+    const gap = randInt(rng, spec.width);
+    const walls: Cell[] = [];
+    for (let x = 0; x < spec.width; x++) if (x !== gap) walls.push({ x, y });
+    return walls;
+  }
+  if (spec.walls === 'bridge') {
+    // Dikey duvar sütunu; en alttaki k hücre boş kalır (köprü hayaleti), alt köşeler duvar: hayalet kıpırdayamaz.
+    const x = 2 + randInt(rng, Math.max(1, spec.width - 4));
+    const k = 2 + randInt(rng, 2);
+    const walls: Cell[] = [];
+    for (let y = 0; y < spec.height - k; y++) walls.push({ x, y });
+    walls.push({ x: x - 1, y: spec.height - 1 }, { x: x + 1, y: spec.height - 1 });
+    return walls;
+  }
+  return [];
+}
+
+/** Köprü şablonu: hayaletin dolduracağı sütun ve satır aralığı; köprü yoksa null. */
+export function bridgeOf(spec: ResolvedSpec, walls: Cell[]): { x: number; rows: [number, number] } | null {
+  if (spec.walls !== 'bridge') return null;
+  const has = (x: number, y: number): boolean => walls.some((w) => w.x === x && w.y === y);
+  for (let x = 1; x < spec.width - 1; x++) {
+    if (!has(x, 0) || !has(x - 1, spec.height - 1) || !has(x + 1, spec.height - 1)) continue;
+    let y = 0;
+    while (y < spec.height && has(x, y)) y++;
+    return { x, rows: [y, spec.height - 1] };
+  }
+  return null;
 }
 
 function shapeKey(cells: Cell[]): string {
@@ -89,37 +113,47 @@ function mergeToRange(rng: Rng, pieces: Cell[][], range: [number, number]): Cell
 
 interface Compartment {
   rows: [number, number];
+  cols: [number, number];
   sides: Side[];
 }
 
-/** Koridor duvarı tahtayı yatayda böler; her bölme kendi kenarlarını (sol/sağ ve üst ya da alt) kullanır. */
+/** Koridor: duvar satırları tahtayı yatayda böler. Köprü: duvar sütunu dikeyde böler. Her bölme kendi kenarlarını kullanır. */
 function compartments(spec: ResolvedSpec, walls: Cell[]): Compartment[] {
+  const bridge = bridgeOf(spec, walls);
+  if (bridge) {
+    return [
+      { rows: [0, spec.height - 1], cols: [0, bridge.x - 1], sides: ['left', 'top', 'bottom'] },
+      { rows: [0, spec.height - 1], cols: [bridge.x + 1, spec.width - 1], sides: ['right', 'top', 'bottom'] },
+    ];
+  }
   const wallRows = [...new Set(walls.map((w) => w.y))].sort((a, b) => a - b);
-  if (wallRows.length === 0) return [{ rows: [0, spec.height - 1], sides: SIDES }];
+  const cols: [number, number] = [0, spec.width - 1];
+  if (wallRows.length === 0) return [{ rows: [0, spec.height - 1], cols, sides: SIDES }];
   const out: Compartment[] = [];
   let start = 0;
   for (const y of wallRows) {
-    if (y > start) out.push({ rows: [start, y - 1], sides: ['left', 'right', ...(start === 0 ? ['top' as Side] : [])] });
+    if (y > start) out.push({ rows: [start, y - 1], cols, sides: ['left', 'right', ...(start === 0 ? ['top' as Side] : [])] });
     start = y + 1;
   }
-  if (start <= spec.height - 1) out.push({ rows: [start, spec.height - 1], sides: ['left', 'right', 'bottom'] });
+  if (start <= spec.height - 1) out.push({ rows: [start, spec.height - 1], cols, sides: ['left', 'right', 'bottom'] });
   return out;
 }
 
 /** Her bölmedeki her renge o bölmenin kenarında en az bir çıkış; çoğunlukla kenara değen bir bloğa yaslanır.
  *  Geçit hayaleti varsa, tek bölmede ve 1 genişlikli olan renklerin çıkışı çoğunlukla öbür bölmeye konur (geçiş zorunlu olsun). */
-function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: BlockDef[], walls: Cell[], gapGhost = false): ExitDef[] | null {
+function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: BlockDef[], walls: Cell[], crossing: { narrow: (b: BlockDef) => boolean } | null = null, skipColor: Color | null = null): ExitDef[] | null {
   const exits: ExitDef[] = [];
   const used = new Set<string>();
   const comps = compartments(spec, walls);
-  const compOf = (b: BlockDef): Compartment | null => comps.find((c) => b.cells.every((cell) => cell.y >= c.rows[0] && cell.y <= c.rows[1])) ?? null;
+  const compOf = (b: BlockDef): Compartment | null => comps.find((c) => b.cells.every((cell) => cell.y >= c.rows[0] && cell.y <= c.rows[1] && cell.x >= c.cols[0] && cell.x <= c.cols[1])) ?? null;
   const jobs: { color: Color; comp: Compartment; anchors: BlockDef[] }[] = [];
   for (const color of new Set(blocks.map((b) => b.color))) {
+    if (color === skipColor) continue;
     const mine = blocks.filter((b) => b.color === color);
     const homes = [...new Set(mine.map(compOf).filter((c): c is Compartment => c !== null))];
-    const narrow = mine.every((b) => box(b.cells).w === 1);
+    const narrow = crossing !== null && mine.every(crossing.narrow);
     const other = homes.length === 1 ? comps.find((c) => c !== homes[0]) : undefined;
-    if (gapGhost && other && narrow && rng() < CROSS_EXIT_BIAS) {
+    if (crossing && other && narrow && rng() < CROSS_EXIT_BIAS) {
       jobs.push({ color, comp: other, anchors: [] });
       continue;
     }
@@ -135,8 +169,8 @@ function placeExits(rng: Rng, spec: ResolvedSpec, floor: boolean[][], blocks: Bl
       const side = anchor ? anchor.side : pick(rng, comp.sides);
       const horizontal = side === 'top' || side === 'bottom';
       const len = Math.max(...blocks.filter((b) => b.color === color).map((b) => (horizontal ? box(b.cells).w : box(b.cells).h)));
-      const lo0 = horizontal ? 0 : comp.rows[0];
-      const hi0 = horizontal ? spec.width - 1 : comp.rows[1];
+      const lo0 = horizontal ? comp.cols[0] : comp.rows[0];
+      const hi0 = horizontal ? comp.cols[1] : comp.rows[1];
       const span = hi0 - lo0 + 1;
       if (len > span) continue;
       let start = lo0 + randInt(rng, span - len + 1);
@@ -222,23 +256,27 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
   const walls = wallsFor(rng, spec);
   const wallSet = new Set(walls.map(key));
   const floor: boolean[][] = Array.from({ length: spec.height }, (_, y) => Array.from({ length: spec.width }, (_, x) => !wallSet.has(key({ x, y }))));
-  // Koridor + ghost: geçit hücresi tek başına 1x1 parça olur ve (çoğunlukla) hayalet oraya konur.
+  // Ayrılmış parça: koridorda geçit hücresi (1x1), köprüde duvar sütununun alt boşluğu (1xk dikey). Hayalet oraya konur.
   const gap = corridorGap(spec, walls);
+  const bridge = bridgeOf(spec, walls);
   const gapGhost = gap !== null && spec.obstacles.ghost[1] > 0 && rng() < GAP_GHOST_BIAS;
-  const tilingFloor = gapGhost ? floor.map((row, y) => row.map((f, x) => f && !(x === gap!.x && y === gap!.y))) : floor;
+  const reserved: Cell[] | null = bridge ? Array.from({ length: bridge.rows[1] - bridge.rows[0] + 1 }, (_, i) => ({ x: bridge.x, y: bridge.rows[0] + i })) : gapGhost ? [gap!] : null;
+  const reservedSet = new Set((reserved ?? []).map(key));
+  const tilingFloor = reserved ? floor.map((row, y) => row.map((f, x) => f && !reservedSet.has(key({ x, y })))) : floor;
   let pieces: Cell[][] | null = null;
   for (let attempt = 0; attempt < 30 && !pieces; attempt++) {
     const tiled = tileFloor(rng, tilingFloor, { singleMax: spec.singleMax, attempts: 10 });
     if (!tiled) continue;
-    const range: [number, number] = gapGhost ? [Math.max(1, spec.blocks[0] - 1), Math.max(1, spec.blocks[1] - 1)] : spec.blocks;
+    const range: [number, number] = reserved ? [Math.max(1, spec.blocks[0] - 1), Math.max(1, spec.blocks[1] - 1)] : spec.blocks;
     const fitted = spec.emptyCells ? thinToRange(rng, tiled, range) : mergeToRange(rng, tiled, range);
-    pieces = fitted && gapGhost ? [...fitted, [gap!]] : fitted;
+    pieces = fitted && reserved ? [...fitted, reserved] : fitted;
   }
   if (!pieces) {
     why?.push('döşeme blok aralığına sığmadı');
     return null;
   }
   const n = pieces.length;
+  const reservedIdx = reserved ? n - 1 : -1;
   const colorCount = Math.min(between(rng, spec.colors), COLORS.length, Math.max(1, Math.floor(n / 2)));
   const palette = COLORS.slice().sort(() => 0).slice(0, colorCount);
   const order = pieces.map((_, i) => i);
@@ -250,25 +288,37 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
   order.forEach((idx, k) => {
     colorOf[idx] = k < 2 * colorCount ? palette[k % colorCount]! : pick(rng, palette);
   });
-  // Geçit hayaleti varsa bir bölmedeki 1 genişlikli bloklara özel bir "geçiş rengi" verilir: çıkışı öbür bölmeye konur.
-  if (gapGhost && colorCount >= 2) {
-    const wallY = gap!.y;
-    const upper = rng() < 0.5;
-    const narrowIdx = pieces.map((cells, i) => i).filter((i) => {
-      const cells = pieces[i]!;
-      if (cells.length === 1 && cells[0]!.x === gap!.x && cells[0]!.y === gap!.y) return false;
-      return box(cells).w === 1 && cells.every((c) => (upper ? c.y < wallY : c.y > wallY));
-    });
-    if (narrowIdx.length > 0) {
-      const crossColor = palette[colorCount - 1]!;
-      const others = palette.slice(0, colorCount - 1);
-      for (let i = 0; i < n; i++) if (colorOf[i] === crossColor) colorOf[i] = pick(rng, others);
-      const k = 1 + randInt(rng, Math.min(3, narrowIdx.length));
-      for (let i = narrowIdx.length - 1; i > 0; i--) {
-        const j = randInt(rng, i + 1);
-        [narrowIdx[i], narrowIdx[j]] = [narrowIdx[j]!, narrowIdx[i]!];
+  // Geçiş deseni: ayrılmış hayalet iki bölmeyi bağlar. Geçebilecek bloklar (koridorda 1 genişlik, köprüde hayalet boyunu aşmayan yükseklik)
+  // bir bölmede özel bir "geçiş rengi" alır ve çıkışı öbür bölmeye konur. Köprü hayaletinin rengi de yalnız ona aittir.
+  const narrowFor = (cells: Cell[]): boolean => (bridge ? box(cells).h <= bridge.rows[1] - bridge.rows[0] + 1 : box(cells).w === 1);
+  const sideOf = (cells: Cell[]): 'a' | 'b' | null => {
+    if (bridge) return cells.every((c) => c.x < bridge.x) ? 'a' : cells.every((c) => c.x > bridge.x) ? 'b' : null;
+    if (gap) return cells.every((c) => c.y < gap.y) ? 'a' : cells.every((c) => c.y > gap.y) ? 'b' : null;
+    return null;
+  };
+  let ghostColor: Color | null = null;
+  if (reserved && colorCount >= 2) {
+    const exclusive = (color: Color, keep: Set<number>): void => {
+      const others = palette.filter((c) => c !== color && c !== ghostColor);
+      for (let i = 0; i < n; i++) if (colorOf[i] === color && !keep.has(i)) colorOf[i] = pick(rng, others);
+      for (const i of keep) colorOf[i] = color;
+    };
+    if (bridge) {
+      ghostColor = palette[colorCount - 1]!;
+      exclusive(ghostColor, new Set([reservedIdx]));
+    }
+    const crossSlot = bridge ? colorCount - 2 : colorCount - 1;
+    if (crossSlot >= 1) {
+      const side = rng() < 0.5 ? 'a' : 'b';
+      const narrowIdx = pieces.map((_, i) => i).filter((i) => i !== reservedIdx && narrowFor(pieces[i]!) && sideOf(pieces[i]!) === side);
+      if (narrowIdx.length > 0) {
+        for (let i = narrowIdx.length - 1; i > 0; i--) {
+          const j = randInt(rng, i + 1);
+          [narrowIdx[i], narrowIdx[j]] = [narrowIdx[j]!, narrowIdx[i]!];
+        }
+        const k = 1 + randInt(rng, Math.min(3, narrowIdx.length));
+        exclusive(palette[crossSlot]!, new Set(narrowIdx.slice(0, k)));
       }
-      for (const i of narrowIdx.slice(0, k)) colorOf[i] = crossColor;
     }
   }
   const counters: Partial<Record<Color, number>> = {};
@@ -278,14 +328,18 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
     counters[color] = c;
     return { id: `${LETTER[color]}${c}`, color, cells: cells.slice().sort((a, b) => a.y - b.y || a.x - b.x) };
   });
-  const exits = placeExits(rng, spec, floor, blocks, walls, gapGhost);
+  const exits = placeExits(rng, spec, floor, blocks, walls, reserved ? { narrow: (b) => narrowFor(b.cells) } : null, ghostColor);
   if (!exits) {
     why?.push('çıkış yerleşmedi');
     return null;
   }
+  if (bridge && ghostColor) {
+    // Köprü hayaletinin kendi çıkışı: sütunun altında, Ice Door ile en sona (n − 1 çıkış) kilitli; hayalet kıpırdayamaz, geçiş zorunlu olur.
+    exits.push({ id: `e${exits.length + 1}`, color: ghostColor, side: 'bottom', x: bridge.x, y: spec.height - 1, length: 1, iceCount: Math.max(1, n - 1) });
+  }
   const iceCount = Math.min(between(rng, spec.obstacles.ice), exits.length);
-  const iceIdx = exits.map((_, i) => i);
-  for (let i = 0; i < iceCount; i++) {
+  const iceIdx = exits.map((_, i) => i).filter((i) => exits[i]!.iceCount === undefined);
+  for (let i = 0; i < Math.min(iceCount, iceIdx.length); i++) {
     const j = i + randInt(rng, iceIdx.length - i);
     [iceIdx[i], iceIdx[j]] = [iceIdx[j]!, iceIdx[i]!];
     exits[iceIdx[i]!]!.iceCount = 1 + randInt(rng, Math.max(1, n - 1));
@@ -295,14 +349,13 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
     why?.push('shutter yerleşmedi');
     return null;
   }
-  const ghostCount = Math.min(Math.max(gapGhost ? 1 : 0, between(rng, spec.obstacles.ghost)), n, 2);
+  const ghostCount = Math.min(Math.max(reserved ? 1 : 0, between(rng, spec.obstacles.ghost)), n, 2);
   const ghostIdx = blocks.map((_, i) => i);
-  if (gapGhost) {
-    // Geçit parçası son eklendi: ilk hayalet o olsun (sayaç da ona gider).
-    const gi = blocks.findIndex((b) => b.cells.length === 1 && b.cells[0]!.x === gap!.x && b.cells[0]!.y === gap!.y);
-    if (gi >= 0) [ghostIdx[0], ghostIdx[gi]] = [ghostIdx[gi]!, ghostIdx[0]!];
+  if (reserved) {
+    // Ayrılmış parça son eklendi: ilk hayalet o olsun (sayaç da ona gider).
+    [ghostIdx[0], ghostIdx[reservedIdx]] = [ghostIdx[reservedIdx]!, ghostIdx[0]!];
   }
-  for (let i = gapGhost ? 1 : 0; i < ghostCount; i++) {
+  for (let i = reserved ? 1 : 0; i < ghostCount; i++) {
     const j = i + randInt(rng, ghostIdx.length - i);
     [ghostIdx[i], ghostIdx[j]] = [ghostIdx[j]!, ghostIdx[i]!];
   }

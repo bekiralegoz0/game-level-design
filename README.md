@@ -292,7 +292,7 @@ Brief dosyasından aday level üretir, çözücü ve simülasyonla eler, en iyi 
 | `width`, `height` | Tahta boyutu (5–6 × 6–9) | 6 × 8 |
 | `blocks` | Blok sayısı aralığı `[en az, en çok]`; şekiller RULES §2 paletinden (en çok 4 hücre), tam dolu tahta sığmazsa araç söyler | tam dolu: zemin/4 – zemin/2 (6x8 için `[12, 24]`); boş hücreli: `[3, 6]` |
 | `colors` | Renk sayısı aralığı (1–5) | `[3, 5]` |
-| `walls` | `none` ya da `corridor` (iki bölme, 1 hücrelik geçit) | `none` |
+| `walls` | `none`; `corridor` (yatay duvar satırı, 1 hücrelik geçit); `bridge` (dikey duvar sütunu, alttaki boşluğu sıkışmış bir hayalet doldurur ve iki bölmeyi yalnız o bağlar: sayaçlı ghost için önerilen şablon) | `none` |
 | `singleMax` | 1x1 blok payı üst sınırı | `0.25` |
 | `emptyCells` | Boş hücre bırak (az bloklu tahta); yalnız ısınma, tanıtım ve nefeste (RULES §1) | o bölümlerde `true`, diğerlerinde `false` |
 | `obstacles` | `ghost`, `counterGhost` (sayaçlı ghost; ghost sayısını aşamaz), `ice`, `shutter` aralıkları; `arrow`, `lockKey`, `fixed` motora girene kadar `[0, 0]` | ghost `[0, 1]`, diğerleri `[0, 0]` |

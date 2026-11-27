@@ -21,7 +21,8 @@ export interface GenSpec {
   height?: number;
   blocks?: Range;
   colors?: Range;
-  walls?: 'none' | 'corridor';
+  /** 'corridor': yatay duvar satırı, 1 hücrelik geçit. 'bridge': dikey duvar sütunu, alttaki boşluğu sıkışmış bir hayalet doldurur (L05 deseni). */
+  walls?: 'none' | 'corridor' | 'bridge';
   singleMax?: number;
   /** Boş hücre bırak (az bloklu tahta); yalnız ısınma, tanıtım ve nefeste (RULES §1). Varsayılan o bölümlerde true. */
   emptyCells?: boolean;
@@ -54,7 +55,7 @@ export interface ResolvedSpec {
   height: number;
   blocks: Range;
   colors: Range;
-  walls: 'none' | 'corridor';
+  walls: 'none' | 'corridor' | 'bridge';
   singleMax: number;
   emptyCells: boolean;
   obstacles: Record<ObstacleKey, Range>;
@@ -112,18 +113,19 @@ export function parseSpec(input: unknown): { spec: ResolvedSpec | null; errors: 
   if (o.emptyCells !== undefined && typeof o.emptyCells !== 'boolean') errors.push("'emptyCells' true/false olmalı");
   if (emptyCells && !warm) errors.push("emptyCells: boş hücre yalnız ısınma, tanıtım ve nefes level'larında olabilir (RULES §1)");
   // Varsayılan blok aralığı: boş hücreli tahtada 3–6; tam dolu tahtada zemin/4 (paletteki en büyük şekil) – zemin/2.
-  const floorForDefault = isInt(width) && isInt(height) ? width * height - (o.walls === 'corridor' ? width - 1 : 0) : 48;
+  const wallCount = (w: number, h: number): number => (o.walls === 'corridor' ? w - 1 : o.walls === 'bridge' ? h : 0);
+  const floorForDefault = isInt(width) && isInt(height) ? width * height - wallCount(width, height) : 48;
   const blocks = range(o.blocks, 'blocks', errors, emptyCells ? [3, 6] : [Math.ceil(floorForDefault / MAX_CELLS_PER_BLOCK), Math.ceil(floorForDefault / 2)]);
   const colors = range(o.colors, 'colors', errors, [3, 5]);
   if (!emptyCells && isInt(width) && isInt(height)) {
-    const floorCells = width * height - (o.walls === 'corridor' ? width - 1 : 0);
+    const floorCells = width * height - wallCount(width, height);
     const minBlocks = Math.ceil(floorCells / MAX_CELLS_PER_BLOCK);
     if (blocks[1] < minBlocks) errors.push(`blocks: ${width}x${height} tahta için en az ${minBlocks} blok gerekir (parça başına en çok ${MAX_CELLS_PER_BLOCK} hücre)`);
   }
   if (colors[1] > COLORS.length) errors.push(`'colors' üst sınırı ${COLORS.length}`);
   if (colors[0] < 1) errors.push("'colors' alt sınırı 1");
   const walls = o.walls === undefined ? 'none' : o.walls;
-  if (walls !== 'none' && walls !== 'corridor') errors.push("'walls' none ya da corridor olmalı");
+  if (walls !== 'none' && walls !== 'corridor' && walls !== 'bridge') errors.push("'walls' none, corridor ya da bridge olmalı");
   const singleMax = o.singleMax === undefined ? 0.25 : o.singleMax;
   if (typeof singleMax !== 'number' || singleMax < 0 || singleMax > 1) errors.push("'singleMax' 0–1 olmalı");
   const obstacles = {} as Record<ObstacleKey, Range>;
@@ -134,6 +136,8 @@ export function parseSpec(input: unknown): { spec: ResolvedSpec | null; errors: 
     if (!SUPPORTED_OBSTACLES.has(key) && (obstacles[key][0] !== 0 || obstacles[key][1] !== 0)) errors.push(`${key}: bu engel henüz motorda yok, aralık [0, 0] olmalı`);
   }
   if (obstacles.ghost[1] > 2) errors.push("obstacles.ghost üst sınırı 2 (RULES §9)");
+  if (walls === 'bridge' && obstacles.ghost[1] < 1) errors.push("walls: bridge en az bir ghost ister (köprü hayaleti)");
+  if (walls === 'bridge' && (!isInt(width) || width < 5)) errors.push("walls: bridge için genişlik en az 5");
   if (obstacles.counterGhost[1] > obstacles.ghost[1] || obstacles.counterGhost[0] > obstacles.ghost[1]) errors.push("obstacles.counterGhost ghost sayısını aşamaz");
   const t = isObj(o.targets) ? o.targets : {};
   const sec = section && section !== 'reference' ? section : 'normal';
@@ -165,7 +169,7 @@ export function parseSpec(input: unknown): { spec: ResolvedSpec | null; errors: 
     height: isInt(height) ? height : 8,
     blocks,
     colors,
-    walls: walls === 'corridor' ? 'corridor' : 'none',
+    walls: walls === 'corridor' ? 'corridor' : walls === 'bridge' ? 'bridge' : 'none',
     singleMax: typeof singleMax === 'number' ? singleMax : 0.25,
     emptyCells,
     obstacles,

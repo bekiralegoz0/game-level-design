@@ -55,6 +55,11 @@ describe('parseSpec', () => {
     // Boş hücreli tahtada sığma kuralı uygulanmaz.
     expect(parseSpec({ ...base, section: 'isinma', width: 5, height: 6, blocks: [3, 4] }).errors).toEqual([]);
   });
+  it("walls: 'bridge' kabul edilir ve sığma kuralı köprü duvarlarını düşer", () => {
+    const { spec, errors } = parseSpec({ ...base, width: 6, height: 7, walls: 'bridge', blocks: [9, 12] });
+    expect(errors).toEqual([]);
+    expect(spec!.walls).toBe('bridge');
+  });
   it('hedefler bölümü ezer', () => {
     const { spec } = parseSpec({ ...base, targets: { openersMax: 5, simNoisyPass: [0.5, 0.6] } });
     expect(spec!.targets.openersMax).toBe(5);

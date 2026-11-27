@@ -157,6 +157,34 @@ describe('buildCandidate', () => {
     expect(atGap / total).toBeGreaterThanOrEqual(0.7);
     expect(cross / total).toBeGreaterThanOrEqual(0.4);
   });
+  it("köprü şablonu: hayalet duvar sütunundaki boşluğu tam doldurur, köşeler duvarlı, çıkışı Ice Door'lu, bir rengin çıkışı öbür tarafta", () => {
+    const g = parseSpec({ name: 't', section: 'hard', levelId: 'L08', order: 8, width: 6, height: 7, walls: 'bridge', blocks: [9, 12], colors: [4, 5], obstacles: { ghost: [1, 1], counterGhost: [1, 1] } }).spec!;
+    let total = 0;
+    let cross = 0;
+    for (let s = 1; s <= 30; s++) {
+      const l = buildCandidate(mulberry32(s), g);
+      if (!l) continue;
+      total++;
+      const ghost = l.blocks.find((b) => b.ghost)!;
+      const gx = ghost.cells[0]!.x;
+      expect(ghost.cells.every((c) => c.x === gx)).toBe(true);
+      expect(ghost.ghostCounter).toBeDefined();
+      // Sütunun geri kalanı duvar, hayaletin altı tahta kenarı, alt köşeler duvar.
+      const ys = ghost.cells.map((c) => c.y);
+      expect(Math.max(...ys)).toBe(l.height - 1);
+      for (let y = 0; y < Math.min(...ys); y++) expect(l.walls.some((w) => w.x === gx && w.y === y), `duvar (${gx},${y}) tohum ${s}`).toBe(true);
+      expect(l.walls.some((w) => w.x === gx - 1 && w.y === l.height - 1)).toBe(true);
+      expect(l.walls.some((w) => w.x === gx + 1 && w.y === l.height - 1)).toBe(true);
+      const ge = l.exits.find((e) => e.color === ghost.color && e.side === 'bottom' && e.x === gx)!;
+      expect(ge).toBeDefined();
+      expect((ge.iceCount ?? 0)).toBeGreaterThanOrEqual(1);
+      const side = (x: number): 'l' | 'r' => (x < gx ? 'l' : 'r');
+      const exitSide = (e: (typeof l.exits)[number]): 'l' | 'r' | 'm' => (e.side === 'left' ? 'l' : e.side === 'right' ? 'r' : e.x === gx ? 'm' : side(e.x));
+      if (l.blocks.some((b) => b !== ghost && l.exits.filter((e) => e.color === b.color).every((e) => exitSide(e) !== side(b.cells[0]!.x)))) cross++;
+    }
+    expect(total).toBeGreaterThanOrEqual(10);
+    expect(cross / total).toBeGreaterThanOrEqual(0.5);
+  });
   it('sığmayan brief null döner', () => {
     const s3 = parseSpec({ name: 't', section: 'normal', levelId: 'L07', order: 7, width: 5, height: 6, blocks: [28, 30], colors: [5, 5] }).spec!;
     expect(buildCandidate(mulberry32(1), s3)).toBeNull();
