@@ -1,6 +1,6 @@
 # Level raporu
 
-Üretim: 2026-11-27T12:50:32.011Z
+Üretim: 2026-11-27T13:17:50.299Z
 
 | Sıra | Level | Varyant | Sürüm | Durum | Sonuç | Hamle | Açılışta çıkabilen | Ghost zorunlu | Taranan durum | En kısa (hamle / yer değ.) | Karar adımı | Sıra serbestliği | Ölü uç | Sim geçme (açgözlü / dalgın 25% / rastgele / ileri bakış 2 / temkinli) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -16,6 +16,7 @@
 | 8 | L08 | a | 1 | draft | çözülebilir | 7 | 2 | evet | 7 | 7 / 0 | 0 | - | ? | 100% / 100% / 5% / 100% / 100% |
 | 9 | L09 | a | 1 | draft | çözülebilir | 4 | 2 | hayır | 4 | 4 / 0 | 0 | 44% | 0 | 100% / 100% / 18% / 100% / 100% |
 | 10 | L10 | a | 1 | draft | çözülebilir | 8 | 5 | evet | 8 | 8 / 0 | 0 | 55% | 0 | 100% / 100% / 52% / 100% / 100% |
+| 11 | L11 | a | 1 | draft | çözülebilir | 14 | 3 | evet | 29 | 14 / 2 | 2 | - | ? | 30% / 22% / 0% / 100% / 59% |
 | 75 | L75 | a | 1 | draft | çözülebilir | 26 | 1 | hayır | 135 | 24 / 4 | 4 | 52% | 0 | 88% / 74% / 0% / 100% / 100% |
 
 ## L01 (a)
@@ -265,6 +266,31 @@
 - Kapılar (bölge sayısı 2):
   - e5 (Ice Door, mor, sayaç 7): bölge ?, bölgede arz 0 (yok), borç 7 (borçlu sayaç: başka bölgeden en az 7 çıkış gerekir), açılabilir: evet; ardında: p1; açıldığı anda her sırada çıkmış: b1, b2, b3, g1, r1, r2, y1; çıkmış olabilir: b1, b2, b3, g1, r1, r2, y1
   - S4 (Shutter, sayaç 4): bölge 2, bölgede arz 3 (y1, b2, b3), borç 1 (borçlu sayaç: başka bölgeden en az 1 çıkış gerekir), açılabilir: evet; ardında: p1; açıldığı anda her sırada çıkmış: yok; çıkmış olabilir: b2, b3, g1, r1, y1
+
+## L11 (a)
+
+- Seçenek eğrisi (her hamleden önce çıkabilen blok): 3 → 2 → 1 → 3 → 2 → 1 → 0 → 1 → 2 → 1 → 0 → 1 → 1 → 1
+- Çözüm: r1↗, b4↗, b5↗, g1↗, r2↗, y1↗, b3→(0,0), r3↗, b3↗, b2↗, g2→(4,6), b1↗, g2↗, p1↗
+- En kısa çözüm: 14 hamle (2 yer değiştirme); açgözlü çözüm 14 hamle. Çıkışlar her zaman güvenlidir; karar noktaları yalnız yer değiştirme adımlarıdır.
+- Karar adımı (çıkış yokken yer değiştirme): 2; zorunlu hamle payı 64%; en az ghost geçişi 2; sıra serbestliği 21% (farklı çıkış sırası 48 (üst sınır) / en fazla 119750400); en kısa çözümde kalan durum 25.
+- En kısa yol: r1↗, b4↗, b5↗, g1↗, r2↗, y1↗, b3→(0,0), r3↗, b3↗, b2↗, g2→(4,6), b1↗, g2↗, p1↗
+- Adım seçenekleri (çıkabilen blok / toplam hamle / en kısada kalan): 3/3/3 → 2/5/2 → 1/6/1 → 3/8/3 → 2/9/2 → 1/10/2 → 0/8/1 → 1/12/1 → 2/19/1 → 1/8/1 → 0/10/1 → 1/16/1 → 1/13/1 → 1/1/1
+- Çıkış sıraları (adım başına en fazla 2 yer değiştirme): tarama eksik farklı sıra / en fazla 1; sıra serbestliği -; tek seçenekli adım 0; makro durum 0, mikro durum 0.
+- En erken çıkış (önce kaç blok çıkmalı): g1 çıkamıyor, b1 çıkamıyor, g2 çıkamıyor, r1 çıkamıyor, r2 çıkamıyor, b2 çıkamıyor, y1 çıkamıyor, b3 çıkamıyor, p1 çıkamıyor, r3 çıkamıyor, b4 çıkamıyor, b5 çıkamıyor
+- Simüle oyuncular (200 koşu, süre modeli varsayılan):
+  - açgözlü: geçme 30%, medyan hamle 22 (en kısadan +8), medyan süre 39 s, süre aşımı 141, takılma 55, kayıpta medyan çıkan 8; ilk dokunuş b4 36%, r1 34%, b5 31%; ilk çıkış b4 36%, r1 34%, b5 31%
+    takılma noktaları (çıkmışken): {g1, b1, g2, r1, r2, b2, y1, r3, b4, b5} ×37, {g1, r1, r2, b2, y1, b3, b4, b5} ×6, {g1, r1, r2, b2, y1, b3, r3, b4, b5} ×5, {g1, r1, r2, y1, b4, b5} ×4, {g1, r1, r2, b2, y1, r3, b4, b5} ×2
+  - dalgın 25%: geçme 22%, medyan hamle 24 (en kısadan +10), medyan süre 48 s, süre aşımı 157, takılma 66, kayıpta medyan çıkan 9; ilk dokunuş b4 37%, r1 33%, b5 31%; ilk çıkış b4 37%, r1 33%, b5 31%
+    takılma noktaları (çıkmışken): {g1, b1, g2, r1, r2, b2, y1, r3, b4, b5} ×39, {g1, r1, r2, b2, y1, b3, r3, b4, b5} ×11, {g1, r1, r2, y1, b4, b5} ×8, {g1, r1, r2, b2, y1, b3, b4, b5} ×3, {g1, b1, r1, r2, b2, y1, r3, b4, b5} ×2
+  - rastgele: geçme 0%, süre aşımı 200, takılma 79, kayıpta medyan çıkan 6; ilk dokunuş b4 36%, r1 34%, b5 31%; ilk çıkış b4 36%, r1 34%, b5 31%
+    takılma noktaları (çıkmışken): {b4, b5} ×15, {r1, b4} ×14, {g1, r1, r2, y1, b4, b5} ×11, {g1, r1, y1, b4, b5} ×7, {r1, r2, y1, b4, b5} ×6
+  - ileri bakış 2: geçme 100%, medyan hamle 14 (en kısadan +0), medyan süre 23 s; ilk dokunuş b4 36%, r1 34%, b5 31%; ilk çıkış b4 36%, r1 34%, b5 31%
+  - temkinli: geçme 59%, medyan hamle 14 (en kısadan +0), medyan süre 23 s, süre aşımı 83, takılma 83, kayıpta medyan çıkan 10; ilk dokunuş b4 36%, r1 34%, b5 31%; ilk çıkış b4 36%, r1 34%, b5 31%
+    takılma noktaları (çıkmışken): {g1, b1, g2, r1, r2, b2, y1, r3, b4, b5} ×83
+- Kapılar (bölge sayısı 2):
+  - e7 (Ice Door, mor, sayaç 11): bölge ?, bölgede arz 0 (yok), borç 11 (borçlu sayaç: başka bölgeden en az 11 çıkış gerekir), açılabilir: HAYIR; ardında: p1; açıldığı anda her sırada çıkmış: yok; çıkmış olabilir: yok
+  - e8 (Ice Door, sarı, sayaç 3): bölge 1, bölgede arz 0 (yok), borç 3 (borçlu sayaç: başka bölgeden en az 3 çıkış gerekir), açılabilir: HAYIR; ardında: y1; açıldığı anda her sırada çıkmış: yok; çıkmış olabilir: yok
+  - S3 (Shutter, sayaç 3): bölge 2, bölgede arz 0 (yok), borç 3 (borçlu sayaç: başka bölgeden en az 3 çıkış gerekir), açılabilir: HAYIR; ardında: g1, r2; açıldığı anda her sırada çıkmış: yok; çıkmış olabilir: yok
 
 ## L75 (a)
 

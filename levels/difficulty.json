@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T13:04:03.464Z",
+  "generatedAt": "2026-11-27T13:18:12.762Z",
   "weights": {
     "moves": 0.072,
     "repo": 0.126,
@@ -341,8 +341,8 @@
         "orderMacro": 8,
         "orderMicro": 63,
         "simRuns": 200,
-        "optimalMs": 8,
-        "ordersMs": 1,
+        "optimalMs": 5,
+        "ordersMs": 0,
         "simMs": 40,
         "locksMs": 0
       }
@@ -719,9 +719,9 @@
         "orderMacro": 566,
         "orderMicro": 19278,
         "simRuns": 200,
-        "optimalMs": 15,
-        "ordersMs": 37,
-        "simMs": 48,
+        "optimalMs": 6,
+        "ordersMs": 35,
+        "simMs": 45,
         "locksMs": 0
       }
     },
@@ -1067,9 +1067,9 @@
         "orderMacro": 9,
         "orderMicro": 4598,
         "simRuns": 200,
-        "optimalMs": 8,
-        "ordersMs": 14,
-        "simMs": 42,
+        "optimalMs": 6,
+        "ordersMs": 13,
+        "simMs": 36,
         "locksMs": 0
       }
     },
@@ -1496,9 +1496,9 @@
         "orderMacro": 697,
         "orderMicro": 29547,
         "simRuns": 200,
-        "optimalMs": 8,
-        "ordersMs": 43,
-        "simMs": 56,
+        "optimalMs": 6,
+        "ordersMs": 39,
+        "simMs": 46,
         "locksMs": 0
       }
     },
@@ -1834,9 +1834,9 @@
         "orderMacro": 6,
         "orderMicro": 74,
         "simRuns": 200,
-        "optimalMs": 7,
+        "optimalMs": 4,
         "ordersMs": 0,
-        "simMs": 17,
+        "simMs": 11,
         "locksMs": 0
       }
     },
@@ -2361,9 +2361,9 @@
         "orderMacro": 18,
         "orderMicro": 9095,
         "simRuns": 200,
-        "optimalMs": 5,
-        "ordersMs": 28,
-        "simMs": 59,
+        "optimalMs": 3,
+        "ordersMs": 26,
+        "simMs": 50,
         "locksMs": 0
       }
     },
@@ -2821,9 +2821,9 @@
         "orderMacro": 24561,
         "orderMicro": 2137636,
         "simRuns": 200,
-        "optimalMs": 25,
-        "ordersMs": 3974,
-        "simMs": 148,
+        "optimalMs": 18,
+        "ordersMs": 3911,
+        "simMs": 144,
         "locksMs": 0
       }
     },
@@ -3308,9 +3308,9 @@
         "orderMacro": 17039,
         "orderMicro": 3551515,
         "simRuns": 200,
-        "optimalMs": 213,
-        "ordersMs": 6725,
-        "simMs": 646,
+        "optimalMs": 186,
+        "ordersMs": 6696,
+        "simMs": 629,
         "locksMs": 0
       }
     },
@@ -3779,9 +3779,9 @@
         "orderMacro": 15015,
         "orderMicro": 2861804,
         "simRuns": 200,
-        "optimalMs": 81,
-        "ordersMs": 3970,
-        "simMs": 604,
+        "optimalMs": 87,
+        "ordersMs": 4055,
+        "simMs": 607,
         "locksMs": 0
       }
     },
@@ -3887,7 +3887,7 @@
       "brief": {
         "section": "tanitim",
         "targetMedianAttempts": 1,
-        "intent": "√ºretici: L08, seed 1",
+        "intent": "Sayaçlı Ghost tanıtımı: köprüdeki hayaletin sayısı her çıkışta azalır, sıfırda katılaşır.",
         "notes": "uygunluk 0.16; indeks 2.3, en kƒ±sa 7 hamle / 0 yer deƒüi≈ütirme, a√ßƒ±cƒ± 2, dalgƒ±n ge√ßme 1, s√ºre oranƒ± 4.8√ó, kilit payƒ± 0"
       },
       "real": null,
@@ -4079,10 +4079,10 @@
         "orderMacro": 0,
         "orderMicro": 0,
         "simRuns": 200,
-        "optimalMs": 6,
+        "optimalMs": 4,
         "ordersMs": 0,
         "simMs": 17,
-        "locksMs": 368
+        "locksMs": 377
       }
     },
     {
@@ -4414,7 +4414,7 @@
         "simRuns": 200,
         "optimalMs": 9,
         "ordersMs": 0,
-        "simMs": 19,
+        "simMs": 20,
         "locksMs": 0
       }
     },
@@ -4880,6 +4880,522 @@
         "ordersMs": 1,
         "simMs": 19,
         "locksMs": 0
+      }
+    },
+    {
+      "levelId": "L11",
+      "variant": "a",
+      "version": 1,
+      "order": 11,
+      "status": "draft",
+      "index": 5.802994763480832,
+      "flags": [],
+      "features": {
+        "moves": 0.5238095238095238,
+        "repo": 0.5,
+        "openers": 0.5,
+        "decision": 0.3333333333333333,
+        "options": 0.8875,
+        "freedom": 0.7918812089451934,
+        "gates": 0,
+        "ghost": 1,
+        "time": 0.18365384615384608,
+        "sim": 0.785,
+        "random": 1,
+        "lock": 0.4166666666666667
+      },
+      "contributions": {
+        "moves": 0.37714285714285717,
+        "repo": 0.63,
+        "openers": 0.44999999999999996,
+        "decision": 0.29999999999999993,
+        "options": 0.6389999999999999,
+        "freedom": 0.5701544704405392,
+        "gates": 0,
+        "ghost": 0.8999999999999999,
+        "time": 0.13223076923076918,
+        "sim": 0.8478000000000001,
+        "random": 0.54,
+        "lock": 0.4166666666666667
+      },
+      "metrics": {
+        "blocks": 12,
+        "exits": 8,
+        "ghosts": 1,
+        "iceDoors": 2,
+        "shutters": 1,
+        "timeLimitSec": 65,
+        "openers": 3,
+        "solvable": true,
+        "ghostRequired": true,
+        "optimalMoves": 14,
+        "repositions": 2,
+        "lowerBound": 14,
+        "decisionSteps": 2,
+        "decisions": [
+          {
+            "step": 7,
+            "blockId": "b3",
+            "movesAvailable": 8,
+            "optimalMoves": 1
+          },
+          {
+            "step": 11,
+            "blockId": "g2",
+            "movesAvailable": 10,
+            "optimalMoves": 1
+          }
+        ],
+        "optionRatio": 0.8875,
+        "forcedShare": 0.6428571428571429,
+        "optimalStates": 25,
+        "minGhostPasses": 2,
+        "ghostPassesInPath": 2,
+        "optimalOrderFreedom": 0.20811879105480663,
+        "orderFreedom": null,
+        "exitOrdersTotal": null,
+        "maxExitOrders": 1,
+        "mustPrecede": 0,
+        "deadEnds": 0,
+        "orderMaxRepos": 2,
+        "gates": 0,
+        "gateDebt": 0,
+        "gatesUnreachable": 0,
+        "estimatedOptimalSec": 22.549999999999997,
+        "timeBudgetRatio": 2.8824833702882486,
+        "simPass": {
+          "greedyExit": 0.295,
+          "noisy25": 0.215,
+          "randomValid": 0,
+          "lookahead2": 1,
+          "cautious": 0.585
+        },
+        "simMedianTimeSec": {
+          "greedyExit": 38.79999999999999,
+          "noisy25": 47.55,
+          "randomValid": null,
+          "lookahead2": 22.799999999999997,
+          "cautious": 22.799999999999997
+        },
+        "simMedianWasted": {
+          "greedyExit": 8,
+          "noisy25": 10,
+          "randomValid": null,
+          "lookahead2": 0,
+          "cautious": 0
+        },
+        "simStuckRuns": {
+          "greedyExit": 55,
+          "noisy25": 66,
+          "randomValid": 79,
+          "lookahead2": 0,
+          "cautious": 83
+        },
+        "lockShare": 0.25,
+        "locksStatus": "complete"
+      },
+      "brief": {
+        "section": "hard",
+        "targetMedianAttempts": 3,
+        "intent": "Sayaçlı Ghost tanıtımı: köprüdeki hayaletin sayısı her çıkışta azalır, sıfırda katılaşır.",
+        "notes": "uygunluk 0.29; indeks 5.2, en kısa 14 hamle / 2 yer değiştirme, açıcı 3, dalgın geçme 0.24, süre oranı 2.9×, kilit payı 0.25"
+      },
+      "real": null,
+      "path": [
+        {
+          "blockId": "r1",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b4",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b5",
+          "kind": "exit"
+        },
+        {
+          "blockId": "g1",
+          "kind": "exit"
+        },
+        {
+          "blockId": "r2",
+          "kind": "exit"
+        },
+        {
+          "blockId": "y1",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b3",
+          "kind": "move",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "blockId": "r3",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b3",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b2",
+          "kind": "exit"
+        },
+        {
+          "blockId": "g2",
+          "kind": "move",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "blockId": "b1",
+          "kind": "exit"
+        },
+        {
+          "blockId": "g2",
+          "kind": "exit"
+        },
+        {
+          "blockId": "p1",
+          "kind": "exit"
+        }
+      ],
+      "gates": null,
+      "sims": [
+        {
+          "agent": "greedyExit",
+          "label": "açgözlü",
+          "runs": 200,
+          "passRate": 0.295,
+          "medianMoves": 22,
+          "medianWastedMoves": 8,
+          "medianTimeSec": 38.79999999999999,
+          "timeouts": 141,
+          "limits": 0,
+          "stuckRuns": 55,
+          "stuckPoints": [
+            {
+              "exited": [
+                "g1",
+                "b1",
+                "g2",
+                "r1",
+                "r2",
+                "b2",
+                "y1",
+                "r3",
+                "b4",
+                "b5"
+              ],
+              "count": 37
+            },
+            {
+              "exited": [
+                "g1",
+                "r1",
+                "r2",
+                "b2",
+                "y1",
+                "b3",
+                "b4",
+                "b5"
+              ],
+              "count": 6
+            },
+            {
+              "exited": [
+                "g1",
+                "r1",
+                "r2",
+                "b2",
+                "y1",
+                "b3",
+                "r3",
+                "b4",
+                "b5"
+              ],
+              "count": 5
+            },
+            {
+              "exited": [
+                "g1",
+                "r1",
+                "r2",
+                "y1",
+                "b4",
+                "b5"
+              ],
+              "count": 4
+            },
+            {
+              "exited": [
+                "g1",
+                "r1",
+                "r2",
+                "b2",
+                "y1",
+                "r3",
+                "b4",
+                "b5"
+              ],
+              "count": 2
+            }
+          ],
+          "medianExitedOnLoss": 8,
+          "firstTouch": {
+            "b5": 62,
+            "r1": 67,
+            "b4": 71
+          },
+          "firstExit": {
+            "b5": 62,
+            "r1": 67,
+            "b4": 71
+          }
+        },
+        {
+          "agent": "noisy25",
+          "label": "dalgın 25%",
+          "runs": 200,
+          "passRate": 0.215,
+          "medianMoves": 24,
+          "medianWastedMoves": 10,
+          "medianTimeSec": 47.55,
+          "timeouts": 157,
+          "limits": 0,
+          "stuckRuns": 66,
+          "stuckPoints": [
+            {
+              "exited": [
+                "g1",
+                "b1",
+                "g2",
+                "r1",
+                "r2",
+                "b2",
+                "y1",
+                "r3",
+                "b4",
+                "b5"
+              ],
+              "count": 39
+            },
+            {
+              "exited": [
+                "g1",
+                "r1",
+                "r2",
+                "b2",
+                "y1",
+                "b3",
+                "r3",
+                "b4",
+                "b5"
+              ],
+              "count": 11
+            },
+            {
+              "exited": [
+                "g1",
+                "r1",
+                "r2",
+                "y1",
+                "b4",
+                "b5"
+              ],
+              "count": 8
+            },
+            {
+              "exited": [
+                "g1",
+                "r1",
+                "r2",
+                "b2",
+                "y1",
+                "b3",
+                "b4",
+                "b5"
+              ],
+              "count": 3
+            },
+            {
+              "exited": [
+                "g1",
+                "b1",
+                "r1",
+                "r2",
+                "b2",
+                "y1",
+                "r3",
+                "b4",
+                "b5"
+              ],
+              "count": 2
+            }
+          ],
+          "medianExitedOnLoss": 9,
+          "firstTouch": {
+            "b5": 61,
+            "r1": 66,
+            "b4": 73
+          },
+          "firstExit": {
+            "b5": 61,
+            "r1": 66,
+            "b4": 73
+          }
+        },
+        {
+          "agent": "randomValid",
+          "label": "rastgele",
+          "runs": 200,
+          "passRate": 0,
+          "medianMoves": null,
+          "medianWastedMoves": null,
+          "medianTimeSec": null,
+          "timeouts": 200,
+          "limits": 0,
+          "stuckRuns": 79,
+          "stuckPoints": [
+            {
+              "exited": [
+                "b4",
+                "b5"
+              ],
+              "count": 15
+            },
+            {
+              "exited": [
+                "r1",
+                "b4"
+              ],
+              "count": 14
+            },
+            {
+              "exited": [
+                "g1",
+                "r1",
+                "r2",
+                "y1",
+                "b4",
+                "b5"
+              ],
+              "count": 11
+            },
+            {
+              "exited": [
+                "g1",
+                "r1",
+                "y1",
+                "b4",
+                "b5"
+              ],
+              "count": 7
+            },
+            {
+              "exited": [
+                "r1",
+                "r2",
+                "y1",
+                "b4",
+                "b5"
+              ],
+              "count": 6
+            }
+          ],
+          "medianExitedOnLoss": 6,
+          "firstTouch": {
+            "b5": 62,
+            "r1": 67,
+            "b4": 71
+          },
+          "firstExit": {
+            "b5": 62,
+            "r1": 67,
+            "b4": 71
+          }
+        },
+        {
+          "agent": "lookahead2",
+          "label": "ileri bakış 2",
+          "runs": 200,
+          "passRate": 1,
+          "medianMoves": 14,
+          "medianWastedMoves": 0,
+          "medianTimeSec": 22.799999999999997,
+          "timeouts": 0,
+          "limits": 0,
+          "stuckRuns": 0,
+          "stuckPoints": [],
+          "medianExitedOnLoss": null,
+          "firstTouch": {
+            "b5": 62,
+            "r1": 67,
+            "b4": 71
+          },
+          "firstExit": {
+            "b5": 62,
+            "r1": 67,
+            "b4": 71
+          }
+        },
+        {
+          "agent": "cautious",
+          "label": "temkinli",
+          "runs": 200,
+          "passRate": 0.585,
+          "medianMoves": 14,
+          "medianWastedMoves": 0,
+          "medianTimeSec": 22.799999999999997,
+          "timeouts": 83,
+          "limits": 0,
+          "stuckRuns": 83,
+          "stuckPoints": [
+            {
+              "exited": [
+                "g1",
+                "b1",
+                "g2",
+                "r1",
+                "r2",
+                "b2",
+                "y1",
+                "r3",
+                "b4",
+                "b5"
+              ],
+              "count": 83
+            }
+          ],
+          "medianExitedOnLoss": 10,
+          "firstTouch": {
+            "b5": 62,
+            "r1": 67,
+            "b4": 71
+          },
+          "firstExit": {
+            "b5": 62,
+            "r1": 67,
+            "b4": 71
+          }
+        }
+      ],
+      "engine": {
+        "greedyStatus": "solved",
+        "optimalStatus": "solved",
+        "optimalExpanded": 383,
+        "scanComplete": true,
+        "ordersStatus": "skipped",
+        "orderMacro": 0,
+        "orderMicro": 0,
+        "simRuns": 200,
+        "optimalMs": 5,
+        "ordersMs": 0,
+        "simMs": 80,
+        "locksMs": 803
       }
     },
     {
@@ -5728,9 +6244,9 @@
         "orderMacro": 2221,
         "orderMicro": 927267,
         "simRuns": 200,
-        "optimalMs": 58,
-        "ordersMs": 2032,
-        "simMs": 2108,
+        "optimalMs": 57,
+        "ordersMs": 1792,
+        "simMs": 2124,
         "locksMs": 0
       }
     }

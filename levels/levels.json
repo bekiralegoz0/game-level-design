@@ -2308,7 +2308,7 @@
     "brief": {
       "section": "tanitim",
       "targetMedianAttempts": 1,
-      "intent": "√ºretici: L08, seed 1",
+      "intent": "Sayaçlı Ghost tanıtımı: köprüdeki hayaletin sayısı her çıkışta azalır, sıfırda katılaşır.",
       "notes": "uygunluk 0.16; indeks 2.3, en kƒ±sa 7 hamle / 0 yer deƒüi≈ütirme, a√ßƒ±cƒ± 2, dalgƒ±n ge√ßme 1, s√ºre oranƒ± 4.8√ó, kilit payƒ± 0"
     }
   },
@@ -2680,6 +2680,346 @@
       "targetFirstTryPass": 0.55,
       "intent": "Örtünün altındaki geçit: iki bölme ayrı oynanır. Dört blok çıkınca örtü kalkar, altından hayalet çıkar ve bölmeleri bağlar.",
       "notes": "Örtü kalkana kadar geçit kapalıdır. Hayalet duvarlarla sabitlenmiştir."
+    }
+  },
+  {
+    "levelId": "L11",
+    "order": 11,
+    "variant": "a",
+    "version": 1,
+    "status": "draft",
+    "width": 6,
+    "height": 7,
+    "walls": [
+      {
+        "x": 2,
+        "y": 0
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "blocks": [
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "color": "green",
+        "cells": [
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "b3",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "p1",
+        "color": "purple",
+        "cells": [
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 6
+          }
+        ],
+        "ghost": true,
+        "ghostCounter": 8
+      },
+      {
+        "id": "r3",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "b4",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "id": "b5",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 6
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "green",
+        "side": "left",
+        "x": 0,
+        "y": 0,
+        "length": 2
+      },
+      {
+        "id": "e2",
+        "color": "green",
+        "side": "top",
+        "x": 3,
+        "y": 0,
+        "length": 2
+      },
+      {
+        "id": "e3",
+        "color": "red",
+        "side": "right",
+        "x": 5,
+        "y": 1,
+        "length": 2
+      },
+      {
+        "id": "e4",
+        "color": "red",
+        "side": "left",
+        "x": 0,
+        "y": 2,
+        "length": 2
+      },
+      {
+        "id": "e5",
+        "color": "blue",
+        "side": "left",
+        "x": 0,
+        "y": 5,
+        "length": 2
+      },
+      {
+        "id": "e6",
+        "color": "blue",
+        "side": "right",
+        "x": 5,
+        "y": 5,
+        "length": 2
+      },
+      {
+        "id": "e7",
+        "color": "purple",
+        "side": "bottom",
+        "x": 2,
+        "y": 6,
+        "length": 1,
+        "iceCount": 11
+      },
+      {
+        "id": "e8",
+        "color": "yellow",
+        "side": "bottom",
+        "x": 4,
+        "y": 6,
+        "length": 2,
+        "iceCount": 3
+      }
+    ],
+    "shutters": [
+      {
+        "id": "S3",
+        "x": 0,
+        "y": 0,
+        "w": 2,
+        "h": 4,
+        "count": 3
+      }
+    ],
+    "timeLimitSec": 65,
+    "brief": {
+      "section": "hard",
+      "targetMedianAttempts": 3,
+      "intent": "Sayaçlı Ghost tanıtımı: köprüdeki hayaletin sayısı her çıkışta azalır, sıfırda katılaşır.",
+      "notes": "uygunluk 0.29; indeks 5.2, en kısa 14 hamle / 2 yer değiştirme, açıcı 3, dalgın geçme 0.24, süre oranı 2.9×, kilit payı 0.25"
     }
   },
   {

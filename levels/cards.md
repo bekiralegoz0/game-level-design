@@ -1,6 +1,6 @@
 # Level kartları
 
-Üretim: 2026-11-26T18:32:50.629Z. 12 kart; referans level'lar ve sıra 16 üstü dışarıda.
+Üretim: 2026-11-27T13:18:34.478Z. 13 kart; referans level'lar ve sıra 16 üstü dışarıda.
 
 Uyarılar öneri değil işarettir; tasarım kararı proje sahibinindir. HATA = kapı açılamıyor ya da çözücü hata işaretli (araç 1 ile çıkar). Zorluk metrikleri `levels/difficulty.json`, gerçek veri `analysis/levels.csv`, dokunuş ısısı `analysis/analysis.json` kaynaklıdır.
 
@@ -17,9 +17,10 @@ Uyarılar öneri değil işarettir; tasarım kararı proje sahibinindir. HATA = 
 | 7 | L07 a v1 | Normal | 1.7 | – | – | 16 | 4 | 1 uyarı |
 | 7 | L07 b v1 | Normal | 2.3 | – | – | 17 (+1) | 5 | 2 uyarı |
 | 7 | L07 c v1 | Normal | 2.5 | – | – | 17 (+1) | 4 | temiz |
-| 8 | L08 a v1 | Hard | 2.7 | 3 | – | 13 | 4 | 1 uyarı |
+| 8 | L08 a v1 | Tanıtım | 2.8 | 1 | – | 7 | 2 | temiz |
 | 9 | L09 a v1 | Nefes | 1.6 | 1 | – | 4 | 2 | temiz |
 | 10 | L10 a v1 | Normal | 2.0 | 2 | – | 8 | 5 | 1 uyarı |
+| 11 | L11 a v1 | Hard | 5.8 | 3 | – | 14 (+2) | 3 | temiz |
 
 `*` küçük örneklem (10 oyuncudan az).
 
@@ -262,24 +263,24 @@ Henüz yok.
 
 - bilgi `brief.missing`: Brief eksik: targetMedianAttempts.
 
-## 8. L08 a v1 — Hard (draft)
+## 8. L08 a v1 — Tanıtım (draft)
 
 ![L08 a](cards/L08-a-v1.svg)
 
 **Brief**
 
-- Hedef medyan deneme 3, ilk denemede geçme 30%.
-- Niyet: Borçlu sayaç: sol üstteki mor kapının sayacı 10, ama sol bölmede yalnızca dört blok var. Kapı ancak sağ bölme boşalıp soldaki bloklar hayaletten geçerek çıkınca açılır.
-- Not: Hayalet duvarlarla sabitlenmiştir. Geçiş olmadan en fazla sekiz blok çıkabilir, mor kapı ise on ister.
-- 6×7, 13 blok (1 ghost), 6 çıkış (2 Ice Door), 0 Shutter, süre 105 s.
+- Hedef medyan deneme 1, ilk denemede geçme –.
+- Niyet: Sayaçlı Ghost tanıtımı: köprüdeki hayaletin sayısı her çıkışta azalır, sıfırda katılaşır.
+- Not: uygunluk 0.16; indeks 2.3, en kƒ±sa 7 hamle / 0 yer deƒüi≈ütirme, a√ßƒ±cƒ± 2, dalgƒ±n ge√ßme 1, s√ºre oranƒ± 4.8√ó, kilit payƒ± 0
+- 5×7, 7 blok (1 ghost), 4 çıkış (1 Ice Door), 0 Shutter, süre 39 s.
 
 **Çözücü**
 
-- Zorluk indeksi 2.7 / 10.
-- En kısa çözüm 13 hamle, 0 yer değiştirme; karar adımı 0; zorunlu hamle 23%.
-- Açılışta çıkabilen 4; sıra serbestliği 58% (435298 sıra); ölü uç 0.
-- Ghost zorunlu: evet, en az 3 geçiş. Kapı 2, borç 19, açılamayan 0.
-- Süre oranı 5.2× (tahmini en kısa 20 s). Simüle geçme: dalgın 99%, rastgele 3%.
+- Zorluk indeksi 2.8 / 10.
+- En kısa çözüm 7 hamle, 0 yer değiştirme; karar adımı 0; zorunlu hamle 43%.
+- Açılışta çıkabilen 2; sıra serbestliği –; ölü uç 0.
+- Ghost zorunlu: evet, en az 3 geçiş. Kapı 0, borç 0, açılamayan 0. Kilit payı 0%.
+- Süre oranı 4.8× (tahmini en kısa 8 s). Simüle geçme: dalgın 100%, rastgele 5%.
 
 **Gerçek veri**
 
@@ -287,9 +288,7 @@ Henüz yok.
 
 **Uyarılar**
 
-- bilgi `gate.debt`: Borçlu kapı e1: sayaç 10, bölgeden 3 blok; açılması için 7 çıkış başka bölmeden gelmeli (ardında: p1).
-- bilgi `gate.debt`: Borçlu kapı e5: sayaç 12, bölgeden 0 blok; açılması için 12 çıkış başka bölmeden gelmeli (ardında: p2).
-- uyarı `openers.tooMany`: Açılışta 4 blok çıkabiliyor; Hard için üst sınır 3.
+Temiz.
 
 ## 9. L09 a v1 — Nefes (draft)
 
@@ -346,4 +345,31 @@ Henüz yok.
 - bilgi `gate.debt`: Borçlu kapı S4: sayaç 4, bölgeden 3 blok; açılması için 1 çıkış başka bölmeden gelmeli (ardında: p1).
 - uyarı `openers.tooMany`: Açılışta 5 blok çıkabiliyor; Normal için üst sınır 4.
 - bilgi `block.decorative`: Süs blok adayı: r1, y1, g1, b2, b3 (açılışta çıkabiliyor ve hiçbir bloğun çıkış şeridinde değil).
+
+## 11. L11 a v1 — Hard (draft)
+
+![L11 a](cards/L11-a-v1.svg)
+
+**Brief**
+
+- Hedef medyan deneme 3, ilk denemede geçme –.
+- Niyet: Sayaçlı Ghost tanıtımı: köprüdeki hayaletin sayısı her çıkışta azalır, sıfırda katılaşır.
+- Not: uygunluk 0.29; indeks 5.2, en kısa 14 hamle / 2 yer değiştirme, açıcı 3, dalgın geçme 0.24, süre oranı 2.9×, kilit payı 0.25
+- 6×7, 12 blok (1 ghost), 8 çıkış (2 Ice Door), 1 Shutter, süre 65 s.
+
+**Çözücü**
+
+- Zorluk indeksi 5.8 / 10.
+- En kısa çözüm 14 hamle, 2 yer değiştirme; karar adımı 2; zorunlu hamle 64%.
+- Açılışta çıkabilen 3; sıra serbestliği –; ölü uç 0.
+- Ghost zorunlu: evet, en az 2 geçiş. Kapı 0, borç 0, açılamayan 0. Kilit payı 25%.
+- Süre oranı 2.9× (tahmini en kısa 23 s). Simüle geçme: dalgın 22%, rastgele 0%.
+
+**Gerçek veri**
+
+Henüz yok.
+
+**Uyarılar**
+
+Temiz.
 
