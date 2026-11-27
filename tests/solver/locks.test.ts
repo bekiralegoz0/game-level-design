@@ -48,4 +48,17 @@ describe('scanLocks (kilit payı)', () => {
     expect(['estimated', 'partial']).toContain(r.status);
     expect(r.lockShare === null).toBe(r.status === 'partial');
   });
+
+  it('köprü kilidi kestirimle yakalanır: sıkışmış katı hayaletin ardında kalan blok ölü durum', () => {
+    // Sol bölme: A (kırmızı, çıkışı sağ üstte: geçiş zorunlu), B (mavi, çıkışı solda). Sağ bölme: C (yeşil, çıkışı sağda).
+    // Sütun 2: üstte duvar, altta ghost G (sayaç 1), G'nin çıkışı altta Ice Door 3 (en son çıkar); köşeler duvar.
+    const lvl = board(['A.#.C', 'B.#..', '..G..', '.#G#.'], { A: 'red', B: 'blue', C: 'green', G: 'purple' }, {
+      ghosts: ['G'], ghostCounters: { G: 1 },
+      exits: [exit('ea', 'red', 'right', 4, 0), exit('eb', 'blue', 'left', 0, 1), exit('ec', 'green', 'right', 4, 1), exit('eg', 'purple', 'bottom', 2, 3, 1, 3)],
+    });
+    const r = scanLocks(lvl, { maxStates: 10, estimateMaxStates: 5 });
+    expect(r.status).toBe('estimated');
+    expect(r.lockShare!).toBeGreaterThan(0.2);
+    expect(r.examples.some((e) => e.exits[0] === 'B' || e.exits[0] === 'C')).toBe(true);
+  });
 });
