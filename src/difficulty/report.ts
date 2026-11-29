@@ -11,6 +11,11 @@ export function stripCounters<T extends { blocks: { ghostCounter?: number }[] }>
   return levels.map((l) => ({ ...l, blocks: l.blocks.map(({ ghostCounter: _c, ...b }) => ({ ...b })) })) as T[];
 }
 
+/** Önce/sonra ölçümü: Flip Door'ları normal çıkışa çevirir; girdiyi değiştirmez. */
+export function stripFlips<T extends { exits: { flip?: true }[] }>(levels: T[]): T[] {
+  return levels.map((l) => ({ ...l, exits: l.exits.map(({ flip: _f, ...e }) => ({ ...e })) })) as T[];
+}
+
 export interface DifficultyMeta {
   generatedAt: Date;
   weights: Weights;
@@ -43,7 +48,7 @@ export function renderDifficultyReport(entries: DifficultyEntry[], meta: Difficu
   L.push(`Üretim: ${meta.generatedAt.toISOString()}. Ağırlıklar: ${meta.weightsSource}. Simülasyon: ajan başına ${meta.simRuns} koşu. Gerçek veri: ${meta.realSource ?? 'yok'}.`);
   L.push('');
   L.push(
-    'İndeks = 10 × Σ ağırlık × özellik; her özellik 0–1, toplam ağırlık 1. Kilitleyen öğesiz tahtalarda çıkışlar her zaman güvenlidir (bkz. docs/karar-gunlugu.md): zorluk yer değiştirme anlarından, çıkışı fark etmekten ve süreden gelir; sayaçlı Ghost olan tahtalarda kilit payı da sayılır. Ağırlıklar ilk tahmindir; `--calibrate` gerçek medyan denemeyle uyarlar.',
+    'İndeks = 10 × Σ ağırlık × özellik; her özellik 0–1, toplam ağırlık 1. Kilitleyen öğesiz tahtalarda çıkışlar her zaman güvenlidir (bkz. docs/karar-gunlugu.md): zorluk yer değiştirme anlarından, çıkışı fark etmekten ve süreden gelir; sayaçlı Ghost ya da Flip Door olan tahtalarda kilit payı da sayılır. Ağırlıklar ilk tahmindir; `--calibrate` gerçek medyan denemeyle uyarlar.',
   );
   L.push('');
   L.push('| Sıra | Level | Tahmini indeks | Hedef medyan deneme | Gerçek medyan deneme | En kısa (hamle / yer değ.) | Açılışta çıkabilen | Sıra serbestliği | Karar adımı | Ghost | Kilit payı | Süre oranı | Sim geçme (dalgın / rastgele) | Durum |');

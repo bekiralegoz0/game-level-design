@@ -22,7 +22,7 @@ export const levels: LevelRecord[] = [rec('L01', 1), ghostLevel('L05', 5), ghost
 
 export const dl = (levelId: string, order: number, over: Partial<DifficultyLevel['metrics']> & { index?: number }): DifficultyLevel => ({
   levelId, variant: 'a', version: 1, order, status: 'draft', index: over.index ?? 2, flags: [], contributions: null, features: null, brief: null, real: null,
-  metrics: { blocks: 3, exits: 2, ghosts: 0, iceDoors: 0, shutters: 0, timeLimitSec: 30, openers: 2, solvable: true, ghostRequired: false, optimalMoves: 4, repositions: 1, lowerBound: 4, decisionSteps: 1, forcedShare: 0.5, minGhostPasses: 0, orderFreedom: 0.6, exitOrdersTotal: 4, deadEnds: 0, gates: 0, gateDebt: 0, gatesUnreachable: 0, estimatedOptimalSec: 6, timeBudgetRatio: 5, simPass: { noisy25: 0.9, randomValid: 0.4 }, ...over },
+  metrics: { blocks: 3, exits: 2, ghosts: 0, iceDoors: 0, flipDoors: 0, shutters: 0, timeLimitSec: 30, openers: 2, solvable: true, ghostRequired: false, optimalMoves: 4, repositions: 1, lowerBound: 4, decisionSteps: 1, forcedShare: 0.5, minGhostPasses: 0, orderFreedom: 0.6, exitOrdersTotal: 4, deadEnds: 0, gates: 0, gateDebt: 0, gatesUnreachable: 0, estimatedOptimalSec: 6, timeBudgetRatio: 5, simPass: { noisy25: 0.9, randomValid: 0.4 }, ...over },
   gates: { gates: [] },
 });
 export const difficulty: DifficultyFile = { generatedAt: 't', weightsSource: 'default', levels: [dl('L05', 5, { ghosts: 1, repositions: 0, simPass: { noisy25: 1, randomValid: 0.5 } }), dl('L08', 8, { ghosts: 1, index: 5.2, lockShare: 0.2 })] };

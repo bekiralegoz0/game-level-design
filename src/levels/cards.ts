@@ -127,7 +127,7 @@ export function renderCardsMarkdown(cards: Card[], opts: CardsRenderOptions): st
     L.push(`- Hedef medyan deneme ${num(b.targetMedianAttempts)}, ilk denemede geçme ${pct(b.targetFirstTryPass)}${b.predictedIndex !== undefined ? `, tasarımcı indeksi ${b.predictedIndex}` : ''}.`);
     if (b.intent) L.push(`- Niyet: ${b.intent}`);
     if (b.notes) L.push(`- Not: ${b.notes}`);
-    L.push(`- ${l.width}×${l.height}, ${l.blocks.length} blok (${l.blocks.filter((x) => x.ghost).length} ghost), ${l.exits.length} çıkış (${l.exits.filter((e) => (e.iceCount ?? 0) > 0).length} Ice Door), ${(l.shutters ?? []).length} Shutter, süre ${l.timeLimitSec} s.`, '');
+    L.push(`- ${l.width}×${l.height}, ${l.blocks.length} blok (${l.blocks.filter((x) => x.ghost).length} ghost), ${l.exits.length} çıkış (${l.exits.filter((e) => (e.iceCount ?? 0) > 0).length} Ice Door, ${l.exits.filter((e) => e.flip).length} Flip Door), ${(l.shutters ?? []).length} Shutter, süre ${l.timeLimitSec} s.`, '');
     L.push('**Çözücü**', '');
     if (!c.difficulty) L.push('Çözücü verisi yok: `npm run levels:difficulty` çalıştır.', '');
     else if (!m) L.push(`Çözücü metrikleri yok (${c.difficulty.flags.join('; ') || 'bilinmeyen neden'}).`, '');

@@ -134,6 +134,10 @@ export function detectAntiPatterns(level: LevelRecord, ctx: AntiPatternContext =
       out.push({ code: 'gate.debt', severity: 'info', message: `Borçlu kapı ${g.id}: sayaç ${g.count}, bölgeden ${g.regionSupply.length} blok; açılması için ${g.debt} çıkış başka bölmeden gelmeli (ardında: ${g.blocksBehind.join(', ') || '–'}).` });
     }
   }
+  // Flip Door (RULES §14): parite kilidi bilgi notu
+  if (level.exits.some((e) => e.flip) && m && m.lockShare !== null && m.lockShare !== undefined && m.lockShare > 0) {
+    out.push({ code: 'flip.lock', severity: 'info', message: `Flip Door var: yanlış paritede kalan blok kilitlenir; dikkatsiz sıraların %${Math.round(m.lockShare * 100)}'i kilitleniyor.` });
+  }
   // kilit payı (RULES §5): bölüm bandının üstünde ise uyarı
   if (m && m.lockShare !== null && m.lockShare !== undefined && (m.locksStatus === 'complete' || m.locksStatus === 'estimated') && spec?.lockBand) {
     const [, hi] = spec.lockBand;

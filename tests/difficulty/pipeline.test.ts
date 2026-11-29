@@ -181,3 +181,20 @@ describe('kilitleyen level + Ice Door', () => {
     expect(e.metrics!.gatesUnreachable).toBe(0);
   });
 });
+
+describe('Flip Door zorluk hattı', () => {
+  it('flipDoors sayılır, kilit payı ölçülür (complete), kapı yapısı yok', () => {
+    const level = { ...board(['A.C', 'B..'], { A: 'red', B: 'blue', C: 'green' }, {
+      exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'left', 0, 1), exit('ec', 'green', 'right', 2, 0, 1, { flip: true })],
+      timeLimitSec: 20,
+    }), brief: {} };
+    const e = analyzeDifficulty(level, { sim: false });
+    expect(e.metrics!.flipDoors).toBe(1);
+    expect(e.metrics!.locksStatus).toBe('complete');
+    expect(e.metrics!.lockShare!).toBeGreaterThan(0);
+    expect(e.features!.lock).toBeGreaterThan(0);
+    expect(e.gates).toBeNull();
+    expect(e.flags).not.toContain('açılamayan kapı');
+  });
+});
+

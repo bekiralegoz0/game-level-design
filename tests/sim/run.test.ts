@@ -116,3 +116,29 @@ describe('simüle oyuncular', () => {
     expect(s.medianExitedOnLoss).not.toBeNull();
   });
 });
+
+describe('simüle oyuncular: Flip Door', () => {
+  // A ve B soldan, C sağdaki Flip Door'dan çıkar; C yalnız tek sayıda çıkıştan sonra çıkabilir.
+  const flip = board(['A.C', 'B..'], { A: 'red', B: 'blue', C: 'green' }, {
+    exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'left', 0, 1), exit('ec', 'green', 'right', 2, 0, 1, { flip: true })],
+    timeLimitSec: 30,
+  });
+
+  it('açgözlü ajan yanlış sırada kilitlenir ve koşu kayıpla biter; takılma noktası çıkmış kümeyi yazar', () => {
+    const s = runAgent(flip, greedyExit, { runs: 40, seed: 1 });
+    expect(s.passRate).toBeLessThan(1);
+    expect(s.stuckRuns).toBeGreaterThan(0);
+    expect(s.stuckPoints.some((p) => p.exited.includes('A') && p.exited.includes('B'))).toBe(true);
+  });
+
+  it('2 adım ileri bakan ajan doğru sırayı bulur', () => {
+    const look = AGENTS.find((a) => a.name === 'lookahead2')!;
+    const s = runAgent(flip, look, { runs: 20, seed: 1 });
+    expect(s.passRate).toBe(1);
+  });
+
+  it('core ve hızlı motor Flip Door tahtasında aynı izi verir', () => {
+    for (const agent of AGENTS) expect(traceOf(flip, agent, false), agent.name).toBe(traceOf(flip, agent, true));
+  });
+});
+

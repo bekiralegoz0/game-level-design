@@ -23,6 +23,8 @@ export interface LevelMetrics {
   exits: number;
   ghosts: number;
   iceDoors: number;
+  /** Flip Door sayısı (RULES §14). */
+  flipDoors: number;
   shutters: number;
   timeLimitSec: number;
   /** Açılışta çıkabilen blok (açgözlü çözücü). */
@@ -120,6 +122,7 @@ export function computeLevelMetrics(level: LevelDef, parts: MetricParts): LevelM
     exits: level.exits.length,
     ghosts: level.blocks.filter((b) => b.ghost).length,
     iceDoors: level.exits.filter((e) => (e.iceCount ?? 0) > 0).length,
+    flipDoors: level.exits.filter((e) => e.flip === true).length,
     shutters: (level.shutters ?? []).length,
     timeLimitSec: level.timeLimitSec,
     openers: greedy?.openingExitable ?? 0,

@@ -20,6 +20,7 @@ export interface DifficultyMetrics {
   exits: number;
   ghosts: number;
   iceDoors: number;
+  flipDoors?: number;
   shutters: number;
   timeLimitSec: number;
   openers: number;
