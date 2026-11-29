@@ -56,3 +56,18 @@ describe('ilerleme kaydı', () => {
     expect(p.data.currentIndex).toBe(0);
   });
 });
+
+describe('deney turu depoları', () => {
+  it('ayrı anahtar ayrı ilerleme, oyuncu kimliği paylaşılır, var olan depo ezilmez', () => {
+    const storage = new MemoryStorage();
+    const main = new ProgressStore(storage, () => 'ana');
+    main.markResolved('L08', 'win');
+    const tour = new ProgressStore(storage, () => 'yeni', { key: 'gb.progress.deney-x.v1', playerId: main.data.playerId });
+    expect(tour.data.playerId).toBe('ana');
+    expect(tour.data.resolved).toEqual({});
+    tour.markResolved('L11', 'skip');
+    expect(new ProgressStore(storage, () => 'z').data.resolved).toEqual({ L08: 'win' });
+    expect(new ProgressStore(storage, () => 'z', { key: 'gb.progress.deney-x.v1', playerId: 'baska' }).data).toMatchObject({ playerId: 'ana', resolved: { L11: 'skip' } });
+  });
+});
+

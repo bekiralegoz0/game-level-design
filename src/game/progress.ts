@@ -22,6 +22,13 @@ export interface ProgressData {
 
 const KEY = 'gb.progress.v1';
 
+export interface ProgressOptions {
+  /** Depo anahtarı; deney turları kendi anahtarında ilerler (ana paket etkilenmez). */
+  key?: string;
+  /** Yeni depo açılırken kullanılacak oyuncu kimliği (ana depoyla paylaşmak için). Var olan depoyu ezmez. */
+  playerId?: string;
+}
+
 export function randomId(): string {
   const c = globalThis.crypto;
   if (c && typeof c.randomUUID === 'function') return c.randomUUID();
@@ -31,14 +38,17 @@ export function randomId(): string {
 export class ProgressStore {
   data: ProgressData;
 
-  constructor(private readonly storage: StorageLike, makeId: () => string = randomId) {
-    this.data = this.load() ?? { playerId: makeId(), currentIndex: 0, resolved: {}, attempts: {}, failed: {}, introsSeen: [] };
+  private readonly key: string;
+
+  constructor(private readonly storage: StorageLike, makeId: () => string = randomId, opts: ProgressOptions = {}) {
+    this.key = opts.key ?? KEY;
+    this.data = this.load() ?? { playerId: opts.playerId ?? makeId(), currentIndex: 0, resolved: {}, attempts: {}, failed: {}, introsSeen: [] };
     this.save();
   }
 
   private load(): ProgressData | null {
     try {
-      const raw = this.storage.getItem(KEY);
+      const raw = this.storage.getItem(this.key);
       if (!raw) return null;
       const d = JSON.parse(raw) as Partial<ProgressData>;
       if (typeof d.playerId !== 'string') return null;
@@ -59,7 +69,7 @@ export class ProgressStore {
 
   save(): void {
     try {
-      this.storage.setItem(KEY, JSON.stringify(this.data));
+      this.storage.setItem(this.key, JSON.stringify(this.data));
     } catch {
       // Depolama kapalıysa oyun yine de oynanır, ilerleme tutulmaz.
     }

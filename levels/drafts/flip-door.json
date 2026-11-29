@@ -1,0 +1,501 @@
+[
+  {
+    "levelId": "L12",
+    "order": 12,
+    "variant": "a",
+    "version": 1,
+    "status": "draft",
+    "width": 5,
+    "height": 7,
+    "walls": [],
+    "blocks": [
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 5
+          }
+        ],
+        "ghost": true
+      },
+      {
+        "id": "r1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 1,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "color": "green",
+        "cells": [
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 1,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "y2",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "yellow",
+        "side": "left",
+        "x": 0,
+        "y": 0,
+        "length": 3,
+        "flip": true
+      },
+      {
+        "id": "e2",
+        "color": "blue",
+        "side": "right",
+        "x": 4,
+        "y": 4,
+        "length": 3
+      },
+      {
+        "id": "e3",
+        "color": "red",
+        "side": "bottom",
+        "x": 1,
+        "y": 6,
+        "length": 2
+      },
+      {
+        "id": "e4",
+        "color": "green",
+        "side": "top",
+        "x": 0,
+        "y": 0,
+        "length": 1
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 65,
+    "brief": {
+      "section": "tanitim",
+      "targetMedianAttempts": 1,
+      "intent": "Flip Door tanıtımı: sarı bloğun tek çıkışı kapı; kapalı başlar, bir blok çıkınca açılır. Sarıyı ilk çıkışın hemen ardından çıkar, yoksa kapı yeniden kapanır."
+    }
+  },
+  {
+    "levelId": "L13",
+    "order": 13,
+    "variant": "a",
+    "version": 1,
+    "status": "draft",
+    "width": 6,
+    "height": 7,
+    "walls": [
+      {
+        "x": 2,
+        "y": 0
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "blocks": [
+      {
+        "id": "r1",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "color": "red",
+        "cells": [
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "color": "red",
+        "cells": [
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "id": "b3",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "id": "b4",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "r4",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "color": "green",
+        "cells": [
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "b5",
+        "color": "red",
+        "cells": [
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "id": "b6",
+        "color": "blue",
+        "cells": [
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "r5",
+        "color": "red",
+        "cells": [
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "id": "y1",
+        "color": "yellow",
+        "cells": [
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 6
+          }
+        ],
+        "ghost": true
+      }
+    ],
+    "exits": [
+      {
+        "id": "e1",
+        "color": "red",
+        "side": "left",
+        "x": 0,
+        "y": 0,
+        "length": 3
+      },
+      {
+        "id": "e2",
+        "color": "red",
+        "side": "right",
+        "x": 5,
+        "y": 0,
+        "length": 3
+      },
+      {
+        "id": "e3",
+        "color": "blue",
+        "side": "top",
+        "x": 4,
+        "y": 0,
+        "length": 2,
+        "flip": true
+      },
+      {
+        "id": "e4",
+        "color": "blue",
+        "side": "top",
+        "x": 0,
+        "y": 0,
+        "length": 2,
+        "flip": true
+      },
+      {
+        "id": "e5",
+        "color": "green",
+        "side": "right",
+        "x": 5,
+        "y": 3,
+        "length": 2
+      },
+      {
+        "id": "e6",
+        "color": "yellow",
+        "side": "bottom",
+        "x": 2,
+        "y": 6,
+        "length": 1,
+        "iceCount": 12
+      }
+    ],
+    "shutters": [],
+    "timeLimitSec": 74,
+    "brief": {
+      "section": "hard",
+      "targetMedianAttempts": 3,
+      "intent": "Flip Door hard: mavinin iki çıkışı da kapı; iki mavi arka arkaya çıkamaz, araya başka renk girmeli. Hayalet en sona kalır (Ice Door 12)."
+    }
+  }
+]

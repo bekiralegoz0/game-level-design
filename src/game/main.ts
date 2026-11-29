@@ -2,7 +2,7 @@ import { GameApp } from './app';
 import { Designer } from './designer';
 import { EventLogger } from './events';
 import { bundledLevels, sheetUrl } from './levels';
-import { selectLevels } from './flow';
+import { selectLevels, tourOptions, type Tour } from './flow';
 import { PlayFlow } from './play';
 import { ProgressStore, randomId } from './progress';
 
@@ -25,6 +25,7 @@ if (params.get('design') === '1') {
 } else {
   const progress = new ProgressStore(localStorage);
   const isTest = params.get('test') === '1';
+  const isTour = params.get('deney') === '1';
   const logger = new EventLogger({
     url: sheetUrl(),
     storage: localStorage,
@@ -41,12 +42,50 @@ if (params.get('design') === '1') {
     },
   });
   const levels = selectLevels(bundledLevels(), progress.data.playerId);
-  let flow: PlayFlow;
+  let flow: PlayFlow | null = null;
   const app = new GameApp({
-    onOutcome: (o, s) => flow.onOutcome(o, s),
-    onRestart: (s) => flow.onRestart(s),
+    onOutcome: (o, s) => flow?.onOutcome(o, s),
+    onRestart: (s) => flow?.onRestart(s),
   });
-  flow = new PlayFlow(app, progress, logger, levels);
   if (isTest) document.body.classList.add('test-mode');
-  flow.start();
+  if (!isTour) {
+    flow = new PlayFlow(app, progress, logger, levels);
+    flow.start();
+  } else {
+    // Deney turu (tek link): seçici ekran; her deney kendi ilerleme deposunda, oyuncu kimliği ortak.
+    const startTour = (tour: Tour, list: typeof levels): void => {
+      const store = new ProgressStore(localStorage, randomId, { key: tour.storageKey, playerId: progress.data.playerId });
+      if (store.data.experienced === undefined && progress.data.experienced !== undefined) store.setExperienced(progress.data.experienced);
+      if (store.data.finished) store.resetProgress();
+      flow = new PlayFlow(app, store, logger, list, () => performance.now(), {
+        label: 'Deney',
+        finished: {
+          title: 'Deney bitti',
+          text: `${tour.title}: ${list.length} level. Ölçümler ve iki deneyin karşılaştırması PDF'in 4. ve 5. bölümünde.`,
+          secondary: { label: 'Diğer deneyler', onClick: () => showChooser() },
+        },
+      });
+      flow.start();
+    };
+    const showChooser = (): void => {
+      const options = tourOptions(levels);
+      app.showOverlay({
+        title: 'Ghost Block deney turu',
+        text: 'Bir engel deneyi seç: iki level, önce tanıtım sonra zor. Ya da paketi baştan oyna.',
+        buttons: [
+          ...options.map((o) => ({ label: o.tour.title, onClick: () => startTour(o.tour, o.levels) })),
+          {
+            label: 'Tüm paket',
+            primary: false,
+            onClick: () => {
+              if (progress.data.finished) progress.resetProgress();
+              flow = new PlayFlow(app, progress, logger, levels);
+              flow.start();
+            },
+          },
+        ],
+      });
+    };
+    showChooser();
+  }
 }

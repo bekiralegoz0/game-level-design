@@ -140,3 +140,10 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **Ayırt etme:** açgözlü, dalgın ve temkinli ajanlar iki deneyde de farkı görüyor (|Δ geçme| ≥ 10 puan, yön indeksle uyumlu). Rastgele ajan her iki durumda da kaybediyor (taban), 2 adım ileri bakan ajan iki durumda da doğru sırayı buluyor (tavan): bu ikisi engel kararına girdi vermez. Eşik ve tablo: `src/report/discrimination.ts`, `docs/sunum/deneyler.md`.
 - **Tabloda yer:** FD-tanitim (L12 kimliği, 5 aday) ve FD-hard (L13 kimliği, 4 aday) yalnız `levels/generated/` altında; Sheet'e ne gireceği ve 16'lık tablodaki sıra proje sahibinin kararı.
 
+### 2026-11-30 — Tek link deney turu (`?deney=1`)
+
+- **Neden:** Head of Product'a tek link gidecek; paketi L01'den oynamak 11 level sonra engele ulaşır. Tur: açılışta seçici (Sayaçlı Ghost deneyi, Flip Door deneyi, Tüm paket); deney = o engeli içeren level'lar sırayla (veriden, kodda level yok), tanıtım ekranları turun içinde, sonunda "Deney bitti" ve seçiciye dönüş.
+- **İlerleme:** her tur kendi `localStorage` anahtarında (`gb.progress.deney-<engel>.v1`), oyuncu kimliği ana depoyla ortak; ana paketin ilerlemesine dokunmaz. Bitmiş tur yeniden seçilince baştan başlar.
+- **Olay şeması değişmedi:** tur oyunları normal `level_start`/`level_end`; Apps Script yeniden dağıtımı gerekmesin diye tur alanı eklenmedi. Oturum kimliği ayırır.
+- **Flip Door level'ları:** üreticiden L12 a (tanıtım; uygunluk en iyi, sarının tek çıkışı kapı) ve L13 b → `L13 a` (hard; PDF'teki panel: indeks 3.2 → 6.3). `levels/drafts/flip-door.json` ve `levels/import.json` hazır; Sheet'e alma proje sahibinde. Tabloda L12/L13 sırası geçici: 16'lık tablodaki yer proje sahibinin kararı.
+

@@ -8,6 +8,13 @@ import { encodeMoveLog } from './movelog';
 import type { ProgressStore } from './progress';
 import type { Session } from './session';
 
+export interface FlowOptions {
+  /** HUD etiketi öneki; varsayılan 'Level'. */
+  label?: string;
+  /** Paket bitince gösterilecek ekran; verilmezse varsayılan "Bitti". */
+  finished?: { title: string; text: string; secondary?: { label: string; onClick: () => void } };
+}
+
 export class PlayFlow {
   private attemptOpen = false;
   private attemptNo = 0;
@@ -19,6 +26,7 @@ export class PlayFlow {
     private readonly logger: EventLogger,
     private readonly levels: LevelRecord[],
     private readonly now: () => number = () => performance.now(),
+    private readonly options: FlowOptions = {},
   ) {
     this.firstObstacle = firstObstacleLevels(levels);
     window.addEventListener('pagehide', () => this.onPageHide());
@@ -70,7 +78,7 @@ export class PlayFlow {
       return;
     }
     this.app.load(level);
-    this.app.setLabel(`Level ${this.levelIndex + 1} / ${this.levels.length}`);
+    this.app.setLabel(`${this.options.label ?? 'Level'} ${this.levelIndex + 1} / ${this.levels.length}`);
     const intros = levelObstacles(level).filter((o) => this.firstObstacle[o] === level.levelId && !this.progress.introSeen(o));
     this.showIntros(intros, () => this.beginAttempt());
   }
@@ -193,19 +201,19 @@ export class PlayFlow {
 
   private finished(): void {
     this.progress.setFinished();
+    const f = this.options.finished;
+    const replay = {
+      label: 'Baştan oyna',
+      primary: false,
+      onClick: () => {
+        this.progress.resetProgress();
+        this.startLevel();
+      },
+    };
     this.app.showOverlay({
-      title: 'Bitti',
-      text: 'Tüm level\'ları tamamladın. Teşekkürler!',
-      buttons: [
-        {
-          label: 'Baştan oyna',
-          primary: false,
-          onClick: () => {
-            this.progress.resetProgress();
-            this.startLevel();
-          },
-        },
-      ],
+      title: f?.title ?? 'Bitti',
+      text: f?.text ?? "Tüm level'ları tamamladın. Teşekkürler!",
+      buttons: f?.secondary ? [{ label: f.secondary.label, onClick: f.secondary.onClick }, replay] : [replay],
     });
   }
 

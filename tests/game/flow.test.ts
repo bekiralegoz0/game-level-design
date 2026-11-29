@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assignVariant, canSkip, firstObstacleLevels, levelObstacles, hashString, selectLevels } from '../../src/game/flow';
+import { assignVariant, canSkip, firstObstacleLevels, levelObstacles, hashString, selectLevels, tourLevels, tourOptions } from '../../src/game/flow';
 import type { LevelRecord } from '../../src/levels/schema';
 import { board, exit, shutter } from '../helpers';
 
@@ -66,3 +66,24 @@ describe('akış (PLAN 3. aşama)', () => {
     expect(levelObstacles({ ...counter, levelId: 'L08', order: 8, variant: 'a', status: 'draft' })).toEqual(['ghost', 'counterGhost']);
   });
 });
+
+describe('deney turu', () => {
+  const counter = (id: string, order: number): LevelRecord => ({
+    ...board(['AG'], { A: 'red', G: 'blue' }, { ghosts: ['G'], ghostCounters: { G: 1 }, exits: [exit('e', 'red', 'left', 0, 0), exit('g', 'blue', 'right', 1, 0)] }),
+    levelId: id, order, variant: 'a', status: 'draft',
+  });
+  const flip = (id: string, order: number): LevelRecord => rec(id, order, 'a', 'draft', { exits: [exit('e', 'red', 'left', 0, 0, 1, { flip: true })] });
+
+  it('engeli içeren level\'lar sırayla; level yoksa deney listelenmez', () => {
+    const base = [rec('L01', 1), counter('L08', 8), rec('L09', 9), counter('L11', 11)];
+    expect(tourLevels(base, 'counterGhost').map((l) => l.levelId)).toEqual(['L08', 'L11']);
+    expect(tourLevels(base, 'flipDoor')).toEqual([]);
+    expect(tourOptions(base).map((o) => o.tour.obstacle)).toEqual(['counterGhost']);
+    const withFlip = [...base, flip('L12', 12), flip('L13', 13)];
+    expect(tourOptions(withFlip).map((o) => [o.tour.obstacle, o.levels.map((l) => l.levelId)])).toEqual([
+      ['counterGhost', ['L08', 'L11']],
+      ['flipDoor', ['L12', 'L13']],
+    ]);
+  });
+});
+

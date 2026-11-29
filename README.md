@@ -196,6 +196,7 @@ Rapordaki "Karar adımı" sütunu, çözüm boyunca hiçbir bloğun çıkamadı�
 - Her deneme Sheet'in `events` sekmesine bir satır olarak gider (`level_start`, `level_end`, `session_start`). Gönderim başarısız olursa kuyruk tarayıcıda saklanır ve yeniden denenir. Sayfa kapanırken açık deneme `quit` olarak gönderilir.
 - `?test=1`: olaylar `isTest=true` ile yazılır, ekranın köşesinde TEST yazar. Kendi denemelerin için bunu kullan.
 - `?design=1`: tasarımcı modu, olay kaydı yapmaz.
+- `?deney=1`: deney turu (tek link, Head of Product için). Açılışta seçici: "Sayaçlı Ghost deneyi" (o engeli içeren level'lar sırayla, bugün L08 → L11), "Flip Door deneyi" (L12 → L13; Sheet'e girince görünür) ve "Tüm paket". Her deney kendi ilerlemesini tutar (ana paketi etkilemez), tanıtım ekranları turun içinde yeniden gösterilir, sonunda "Deney bitti" ekranı ve seçiciye dönüş. Olaylar normal kayıt (`isTest` yok).
 - Olaydaki `build` alanı yayın kimliğidir (git commit + tarih); hangi sürümde oynandığını gösterir.
 - Her `level_end` satırı hamle kaydı taşır (`moveLog`): oyuncunun hangi bloğu ne zaman nereye bıraktığı ve çıkardığı. Deneme başına en çok 200 giriş; alan listesi `docs/olay-semasi.md`.
 
@@ -322,6 +323,8 @@ Bayraklar: `--seed`, `--count`, `--keep`, `--rounds`, `--budget`, `--time` brief
 4. Üretici bandı (`src/generate/spec.ts`, `place.ts`, `search.ts` mutasyonu) ve bir brief dosyası.
 5. `npm run levels:generate -- --spec levels/specs/<ad>.json`; seçilen aday dosyası için `npm run levels:difficulty levels/generated/<ad>-1.json -- --json <engelli>.json --out <engelli>.md` ve `-- --strip-<engel>` ile engelsiz eşi.
 6. `docs/sunum/sunum.json` `experiments` listesine ekle; `npm run report:pdf` önce/sonra panellerini, "aynı hat, iki fikir" tablosunu ve ajan ayırt etme tablosunu üretir.
+
+**Flip Door level'larını Sheet'e almak (hazır):** `levels/drafts/flip-door.json` seçilen iki adayı (L12 a tanıtım, L13 a hard; üreticideki L13 b) niyet metniyle tutar; `levels/import.json` ondan üretildi. Sheet'te `import` sekmesine yapıştır, `importLevels` çalıştır, sonra `npm run levels:pull`, `npm run levels:check -- --difficulty`, `npm run levels:difficulty`, `npm run levels:cards`, `npm run report:pdf` ve `npm run deploy`. Deney turunda "Flip Door deneyi" düğmesi o anda görünür.
 
 **Seçtiğin adayı Sheet'e almak:**
 

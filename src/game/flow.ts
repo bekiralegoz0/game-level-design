@@ -74,3 +74,26 @@ export function nextLevelIndex(levels: LevelRecord[], resolved: Record<string, R
   }
   return levels.length;
 }
+
+/** Deney turu: tek linkten (`?deney=1`) seçilen engelin level'ları, sırayla; ilerleme kendi deposunda. */
+export interface Tour {
+  obstacle: Obstacle;
+  title: string;
+  storageKey: string;
+}
+
+export const TOURS: readonly Tour[] = [
+  { obstacle: 'counterGhost', title: 'Sayaçlı Ghost deneyi', storageKey: 'gb.progress.deney-counterGhost.v1' },
+  { obstacle: 'flipDoor', title: 'Flip Door deneyi', storageKey: 'gb.progress.deney-flipDoor.v1' },
+];
+
+/** Seçilmiş (sıralı, tek varyantlı) listede o engeli içeren level'lar; sıra korunur. */
+export function tourLevels(levels: LevelRecord[], obstacle: Obstacle): LevelRecord[] {
+  return levels.filter((l) => levelObstacles(l).includes(obstacle));
+}
+
+/** Seçici ekrandaki deneyler: level'ı olmayan deney listelenmez (ör. Flip Door Sheet'e girmeden). */
+export function tourOptions(levels: LevelRecord[]): { tour: Tour; levels: LevelRecord[] }[] {
+  return TOURS.map((tour) => ({ tour, levels: tourLevels(levels, tour.obstacle) })).filter((x) => x.levels.length > 0);
+}
+
