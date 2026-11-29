@@ -1,8 +1,8 @@
 # Zorluk raporu
 
-Üretim: 2026-11-27T13:18:12.762Z. Ağırlıklar: varsayılan. Simülasyon: ajan başına 200 koşu. Gerçek veri: analysis/levels.csv.
+Üretim: 2026-11-29T22:56:21.578Z. Ağırlıklar: varsayılan. Simülasyon: ajan başına 200 koşu. Gerçek veri: analysis/levels.csv.
 
-İndeks = 10 × Σ ağırlık × özellik; her özellik 0–1, toplam ağırlık 1. Kilitleyen öğesiz tahtalarda çıkışlar her zaman güvenlidir (bkz. docs/karar-gunlugu.md): zorluk yer değiştirme anlarından, çıkışı fark etmekten ve süreden gelir; sayaçlı Ghost olan tahtalarda kilit payı da sayılır. Ağırlıklar ilk tahmindir; `--calibrate` gerçek medyan denemeyle uyarlar.
+İndeks = 10 × Σ ağırlık × özellik; her özellik 0–1, toplam ağırlık 1. Kilitleyen öğesiz tahtalarda çıkışlar her zaman güvenlidir (bkz. docs/karar-gunlugu.md): zorluk yer değiştirme anlarından, çıkışı fark etmekten ve süreden gelir; sayaçlı Ghost ya da Flip Door olan tahtalarda kilit payı da sayılır. Ağırlıklar ilk tahmindir; `--calibrate` gerçek medyan denemeyle uyarlar.
 
 | Sıra | Level | Tahmini indeks | Hedef medyan deneme | Gerçek medyan deneme | En kısa (hamle / yer değ.) | Açılışta çıkabilen | Sıra serbestliği | Karar adımı | Ghost | Kilit payı | Süre oranı | Sim geçme (dalgın / rastgele) | Durum |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,6 +19,8 @@
 | 9 | L09 a v1 | 1.6 | 1 | - | 4 / 0 | 2 | 44% | 0 | - | - | 13.0× | 100% / 18% | tamam |
 | 10 | L10 a v1 | 2.0 | 2 | - | 8 / 0 | 5 | 55% | 0 | zorunlu (2 geçiş) | - | 6.0× | 100% / 52% | tamam |
 | 11 | L11 a v1 | 5.8 | 3 | - | 14 / 2 | 3 | 21% | 2 | zorunlu (2 geçiş) | 25% | 2.9× | 22% / 0% | tamam |
+| 12 | L12 a v1 | 1.8 | 1 | - | 8 / 0 | 2 | 50% | 0 | var | 0% | 5.0× | 94% / 0% | kilit payı kestirim |
+| 13 | L13 a v1 | 6.3 | 3 | - | 16 / 3 | 1 | 10% | 3 | zorunlu (2 geçiş) | 0% | 2.9× | 13% / 0% | kilit payı kestirim |
 | 75 | L75 a v1 | 5.9 | - | -* (n=2) | 24 / 4 | 1 | 52% | 4 | - | - | 2.5× | 74% / 0% | tamam |
 
 Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 oyuncudan az). Süre oranı = süre limiti / en kısa çözümün süre modeliyle tahmini süresi.
@@ -55,7 +57,7 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - ileri bakış 2: geçme 100%, medyan hamle 3 (+0), medyan süre 3 s; ilk dokunuş b1 36%, r1 34%, y1 31%
   - temkinli: geçme 100%, medyan hamle 3 (+0), medyan süre 3 s; ilk dokunuş b1 36%, r1 34%, y1 31%
 - Gerçek veri (v1): 2 oyuncu, medyan deneme 1, ilk denemede geçme 50% (küçük örneklem).
-- Motor: en kısa solved (4 durum, tarama tam, 5 ms); sıra complete (8 makro, 63 mikro, 0 ms); sim 40 ms.
+- Motor: en kısa solved (4 durum, tarama tam, 7 ms); sıra complete (8 makro, 63 mikro, 0 ms); sim 40 ms.
 
 ## L02 (a) v1 — indeks 1.0
 
@@ -72,7 +74,7 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - ileri bakış 2: geçme 100%, medyan hamle 11 (+0), medyan süre 21 s; ilk dokunuş p2 100%
   - temkinli: geçme 100%, medyan hamle 11 (+0), medyan süre 20 s; ilk dokunuş y1 24%, r1 21%, g3 19%
 - Gerçek veri (v1): 1 oyuncu, medyan deneme -, ilk denemede geçme 0% (küçük örneklem).
-- Motor: en kısa solved (12 durum, tarama tam, 6 ms); sıra complete (566 makro, 19278 mikro, 35 ms); sim 45 ms.
+- Motor: en kısa solved (12 durum, tarama tam, 7 ms); sıra complete (566 makro, 19278 mikro, 36 ms); sim 46 ms.
 
 ## L03 (a) v1 — indeks 1.4
 
@@ -90,7 +92,7 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - rastgele: geçme 3%, medyan hamle 24.5 (+20.5), medyan süre 49 s, süre aşımı 194, takılma 7; ilk dokunuş r1 30%, y1 28%, b1 24%; takılma noktaları {b1, y1}×3 {başlangıç}×1 {r1}×1
   - ileri bakış 2: geçme 100%, medyan hamle 4 (+0), medyan süre 5 s; ilk dokunuş r1 36%, b1 34%, y1 31%
   - temkinli: geçme 100%, medyan hamle 4 (+0), medyan süre 5 s; ilk dokunuş r1 36%, b1 34%, y1 31%
-- Motor: en kısa solved (5 durum, tarama tam, 6 ms); sıra complete (9 makro, 4598 mikro, 13 ms); sim 36 ms.
+- Motor: en kısa solved (5 durum, tarama tam, 10 ms); sıra complete (9 makro, 4598 mikro, 14 ms); sim 36 ms.
 
 ## L04 (a) v1 — indeks 1.5
 
@@ -109,7 +111,7 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - rastgele: geçme 1%, medyan hamle 36 (+25), medyan süre 73 s, süre aşımı 199, takılma 22; ilk dokunuş b1 36%, r1 34%, y3 31%; takılma noktaları {r1, b1}×4 {b1}×3 {r1, b1, y3}×2
   - ileri bakış 2: geçme 100%, medyan hamle 11 (+0), medyan süre 19 s; ilk dokunuş y3 100%
   - temkinli: geçme 100%, medyan hamle 11 (+0), medyan süre 19 s; ilk dokunuş b1 36%, r1 34%, y3 31%
-- Motor: en kısa solved (12 durum, tarama tam, 6 ms); sıra complete (697 makro, 29547 mikro, 39 ms); sim 46 ms.
+- Motor: en kısa solved (12 durum, tarama tam, 6 ms); sıra complete (697 makro, 29547 mikro, 40 ms); sim 48 ms.
 
 ## L05 (a) v1 — indeks 2.6
 
@@ -127,7 +129,7 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - rastgele: geçme 85%, medyan hamle 18 (+14), medyan süre 30 s, süre aşımı 30, takılma 111; ilk dokunuş b2 44%, r1 43%, b1 14%; takılma noktaları {b2, r1}×48 {b2}×25 {r1}×24
   - ileri bakış 2: geçme 100%, medyan hamle 4 (+0), medyan süre 5 s; ilk dokunuş b2 51%, r1 49%
   - temkinli: geçme 100%, medyan hamle 4 (+0), medyan süre 5 s; ilk dokunuş b2 51%, r1 49%
-- Motor: en kısa solved (5 durum, tarama tam, 4 ms); sıra complete (6 makro, 74 mikro, 0 ms); sim 11 ms.
+- Motor: en kısa solved (5 durum, tarama tam, 5 ms); sıra complete (6 makro, 74 mikro, 0 ms); sim 12 ms.
 
 ## L06 (a) v1 — indeks 3.6
 
@@ -148,7 +150,7 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - rastgele: geçme 0%, süre aşımı 200, takılma 162; ilk dokunuş r2 100%; takılma noktaları {r2}×138 {r1, r2}×18 {r1, r2, r3}×3
   - ileri bakış 2: geçme 100%, medyan hamle 11 (+0), medyan süre 19 s; ilk dokunuş r2 100%
   - temkinli: geçme 100%, medyan hamle 11 (+0), medyan süre 19 s; ilk dokunuş r2 100%
-- Motor: en kısa solved (12 durum, tarama tam, 3 ms); sıra complete (18 makro, 9095 mikro, 26 ms); sim 50 ms.
+- Motor: en kısa solved (12 durum, tarama tam, 2 ms); sıra complete (18 makro, 9095 mikro, 25 ms); sim 51 ms.
 
 ## L07 (a) v1 — indeks 1.7
 
@@ -166,7 +168,7 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - rastgele: geçme 0%, süre aşımı 200, takılma 21; ilk dokunuş r1 26%, b1 26%, g5 26%; takılma noktaları {r1, b1, p2}×2 {r1, b1}×2 {r1, r2, g4, g5, p2}×1
   - ileri bakış 2: geçme 100%, medyan hamle 16 (+0), medyan süre 34 s; ilk dokunuş r1 26%, b1 26%, g5 26%
   - temkinli: geçme 100%, medyan hamle 16 (+0), medyan süre 33 s; ilk dokunuş r1 26%, b1 26%, g5 26%
-- Motor: en kısa solved (17 durum, tarama tam, 18 ms); sıra complete (24561 makro, 2137636 mikro, 3911 ms); sim 144 ms.
+- Motor: en kısa solved (17 durum, tarama tam, 20 ms); sıra complete (24561 makro, 2137636 mikro, 3990 ms); sim 148 ms.
 
 ## L07 (b) v1 — indeks 2.3
 
@@ -184,7 +186,7 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - rastgele: geçme 0%, süre aşımı 200, takılma 16; ilk dokunuş y2 24%, r1 21%, p2 19%; takılma noktaları {p2}×2 {p1, y1, g4, y2, g5, p2}×1 {b1, b2, y2, p2}×1
   - ileri bakış 2: geçme 100%, medyan hamle 17 (+0), medyan süre 37 s; ilk dokunuş y2 24%, r1 21%, p2 19%
   - temkinli: geçme 100%, medyan hamle 17 (+0), medyan süre 36 s; ilk dokunuş y2 24%, r1 21%, p2 19%
-- Motor: en kısa solved (60 durum, tarama tam, 186 ms); sıra complete (17039 makro, 3551515 mikro, 6696 ms); sim 629 ms.
+- Motor: en kısa solved (60 durum, tarama tam, 194 ms); sıra complete (17039 makro, 3551515 mikro, 6851 ms); sim 643 ms.
 
 ## L07 (c) v1 — indeks 2.5
 
@@ -202,7 +204,7 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - rastgele: geçme 0%, süre aşımı 200, takılma 20; ilk dokunuş r1 26%, b1 26%, g5 26%; takılma noktaları {r1, b1}×2 {r1, r2, g4, g5, p2}×1 {b1, p2}×1
   - ileri bakış 2: geçme 100%, medyan hamle 17 (+0), medyan süre 35 s; ilk dokunuş r1 26%, b1 26%, g5 26%
   - temkinli: geçme 100%, medyan hamle 17 (+0), medyan süre 36 s; ilk dokunuş r1 26%, b1 26%, g5 26%
-- Motor: en kısa solved (60 durum, tarama tam, 87 ms); sıra complete (15015 makro, 2861804 mikro, 4055 ms); sim 607 ms.
+- Motor: en kısa solved (60 durum, tarama tam, 87 ms); sıra complete (15015 makro, 2861804 mikro, 4127 ms); sim 619 ms.
 
 ## L08 (a) v1 — indeks 2.8
 
@@ -217,7 +219,7 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - rastgele: geçme 5%, medyan hamle 19 (+12), medyan süre 33 s, süre aşımı 191, takılma 42; ilk dokunuş r1 46%, r4 29%, b1 25%; takılma noktaları {başlangıç}×18 {r1}×7 {r4}×4
   - ileri bakış 2: geçme 100%, medyan hamle 7 (+0), medyan süre 9 s; ilk dokunuş r4 100%
   - temkinli: geçme 100%, medyan hamle 7 (+0), medyan süre 8 s; ilk dokunuş r1 51%, r4 49%
-- Motor: en kısa solved (11 durum, tarama tam, 4 ms); sıra skipped (0 makro, 0 mikro, 0 ms); sim 17 ms.
+- Motor: en kısa solved (11 durum, tarama tam, 6 ms); sıra skipped (0 makro, 0 mikro, 0 ms); sim 18 ms.
 
 ## L09 (a) v1 — indeks 1.6
 
@@ -235,7 +237,7 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - rastgele: geçme 18%, medyan hamle 27 (+23), medyan süre 48 s, süre aşımı 165, takılma 105; ilk dokunuş r1 51%, b1 49%; takılma noktaları {b1}×37 {r1}×25 {başlangıç}×22
   - ileri bakış 2: geçme 100%, medyan hamle 4 (+0), medyan süre 5 s; ilk dokunuş r1 51%, b1 49%
   - temkinli: geçme 100%, medyan hamle 4 (+0), medyan süre 5 s; ilk dokunuş r1 51%, b1 49%
-- Motor: en kısa solved (5 durum, tarama tam, 9 ms); sıra complete (7 makro, 166 mikro, 0 ms); sim 20 ms.
+- Motor: en kısa solved (5 durum, tarama tam, 10 ms); sıra complete (7 makro, 166 mikro, 1 ms); sim 20 ms.
 
 ## L10 (a) v1 — indeks 2.0
 
@@ -254,7 +256,7 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - rastgele: geçme 52%, medyan hamle 29 (+21), medyan süre 55 s, süre aşımı 96, takılma 127; ilk dokunuş g1 24%, r1 21%, b3 19%; takılma noktaları {r1, y1, g1, b2, b3}×52 {r1, y1, b1, g1, b2, b3}×26 {r1, y1, g1, b3}×9
   - ileri bakış 2: geçme 100%, medyan hamle 8 (+0), medyan süre 12 s; ilk dokunuş g1 24%, r1 21%, b3 19%
   - temkinli: geçme 100%, medyan hamle 8 (+0), medyan süre 12 s; ilk dokunuş g1 24%, r1 21%, b3 19%
-- Motor: en kısa solved (9 durum, tarama tam, 5 ms); sıra complete (44 makro, 755 mikro, 1 ms); sim 19 ms.
+- Motor: en kısa solved (9 durum, tarama tam, 7 ms); sıra complete (44 makro, 755 mikro, 1 ms); sim 19 ms.
 
 ## L11 (a) v1 — indeks 5.8
 
@@ -269,7 +271,39 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - rastgele: geçme 0%, süre aşımı 200, takılma 79; ilk dokunuş b4 36%, r1 34%, b5 31%; takılma noktaları {b4, b5}×15 {r1, b4}×14 {g1, r1, r2, y1, b4, b5}×11
   - ileri bakış 2: geçme 100%, medyan hamle 14 (+0), medyan süre 23 s; ilk dokunuş b4 36%, r1 34%, b5 31%
   - temkinli: geçme 59%, medyan hamle 14 (+0), medyan süre 23 s, süre aşımı 83, takılma 83; ilk dokunuş b4 36%, r1 34%, b5 31%; takılma noktaları {g1, b1, g2, r1, r2, b2, y1, r3, b4, b5}×83
-- Motor: en kısa solved (383 durum, tarama tam, 5 ms); sıra skipped (0 makro, 0 mikro, 0 ms); sim 80 ms.
+- Motor: en kısa solved (383 durum, tarama tam, 5 ms); sıra skipped (0 makro, 0 mikro, 0 ms); sim 81 ms.
+
+## L12 (a) v1 — indeks 1.8
+
+- Bölüm: tanitim; niyet: Flip Door tanıtımı: sarı bloğun tek çıkışı kapı; kapalı başlar, bir blok çıkınca açılır. Sarıyı ilk çıkışın hemen ardından çıkar, yoksa kapı yeniden kapanır.
+- uyarı: kilit payı kestirim
+- Özellikler (değer × ağırlık = katkı): moves 0.24×0.07=0.17; repo 0.00×0.13=0.00; openers 0.75×0.09=0.67; decision 0.00×0.09=0.00; options 0.00×0.07=0.00; freedom 0.50×0.07=0.36; gates 0.00×0.05=0.00; ghost 0.00×0.09=0.00; time 0.00×0.07=0.00; sim 0.06×0.11=0.07; random 1.00×0.05=0.54; lock 0.00×0.10=0.00
+- En kısa çözüm: 8 hamle (0 yer değiştirme), tahmini süre 13 s / limit 65 s; zorunlu hamle payı 25%; en az ghost geçişi 0.
+- En kısa yol: b1↗, y2↗, g1↗, g2↗, b2↗, y1↗, r1↗, r2↗
+- Karar adımı yok: her an en az bir blok çıkabiliyor.
+- Simüle oyuncular:
+  - açgözlü: geçme 91%, medyan hamle 8 (+0), medyan süre 13 s, süre aşımı 19; ilk dokunuş b1 51%, b2 49%
+  - dalgın 25%: geçme 94%, medyan hamle 11 (+3), medyan süre 20 s, süre aşımı 13; ilk dokunuş b2 45%, b1 41%, g2 7%
+  - rastgele: geçme 0%, süre aşımı 200, takılma 4; ilk dokunuş y1 31%, b2 26%, g2 20%; takılma noktaları {başlangıç}×2 {b2}×1 {b1}×1
+  - ileri bakış 2: geçme 100%, medyan hamle 8 (+0), medyan süre 14 s; ilk dokunuş b2 100%
+  - temkinli: geçme 94%, medyan hamle 8 (+0), medyan süre 13 s, süre aşımı 12; ilk dokunuş b1 51%, b2 49%
+- Motor: en kısa solved (52 durum, tarama tam, 4 ms); sıra skipped (0 makro, 0 mikro, 0 ms); sim 185 ms.
+
+## L13 (a) v1 — indeks 6.3
+
+- Bölüm: hard; niyet: Flip Door hard: mavinin iki çıkışı da kapı; iki mavi arka arkaya çıkamaz, araya başka renk girmeli. Hayalet en sona kalır (Ice Door 12).
+- uyarı: kilit payı kestirim
+- Özellikler (değer × ağırlık = katkı): moves 0.62×0.07=0.45; repo 0.75×0.13=0.95; openers 1.00×0.09=0.90; decision 0.50×0.09=0.45; options 0.52×0.07=0.37; freedom 0.90×0.07=0.65; gates 0.00×0.05=0.00; ghost 1.00×0.09=0.90; time 0.18×0.07=0.13; sim 0.87×0.11=0.94; random 1.00×0.05=0.54; lock 0.00×0.10=0.00
+- En kısa çözüm: 16 hamle (3 yer değiştirme), tahmini süre 25 s / limit 74 s; zorunlu hamle payı 38%; en az ghost geçişi 2.
+- En kısa yol: r2↗, b2↗, r3↗, b5↗, b4→(3,0), b6→(3,2), g1↗, b4↗, r4↗, b6↗, r5↗, b1↗, b3→(0,3), r1↗, b3↗, y1↗
+- Karar adımları: adım 5 b4: 7 seçenekten 2 en kısada; adım 6 b6: 13 seçenekten 2 en kısada; adım 13 b3: 13 seçenekten 13 en kısada
+- Simüle oyuncular:
+  - açgözlü: geçme 17%, medyan hamle 29 (+13), medyan süre 56 s, süre aşımı 167, takılma 137; ilk dokunuş r2 100%; takılma noktaları {b1, r2}×102 {b1, r2, r3, b2}×27 {r2, r3, b2, b5}×8
+  - dalgın 25%: geçme 13%, medyan hamle 28 (+12), medyan süre 55 s, süre aşımı 174, takılma 148; ilk dokunuş r2 100%; takılma noktaları {b1, r2}×103 {b1, r2, r3, b2}×29 {r2, r3, b2, b5}×16
+  - rastgele: geçme 0%, süre aşımı 200, takılma 171; ilk dokunuş r2 100%; takılma noktaları {b1, r2}×99 {r2, b2}×33 {b1, r2, r3, b2}×17
+  - ileri bakış 2: geçme 96%, medyan hamle 17 (+1), medyan süre 28 s, süre aşımı 8, takılma 8; ilk dokunuş r2 100%; takılma noktaları {b1, r2, r3, b2}×8
+  - temkinli: geçme 27%, medyan hamle 19 (+3), medyan süre 32 s, süre aşımı 147, takılma 125; ilk dokunuş r2 100%; takılma noktaları {b1, r2}×102 {b1, r2, r3, b2}×23
+- Motor: en kısa solved (915 durum, tarama tam, 16 ms); sıra skipped (0 makro, 0 mikro, 1 ms); sim 494 ms.
 
 ## L75 (a) v1 — indeks 5.9
 
@@ -296,4 +330,4 @@ Gerçek medyan deneme: `analysis/levels.csv` içinden; * küçük örneklem (10 
   - ileri bakış 2: geçme 100%, medyan hamle 24 (+0), medyan süre 49 s; ilk dokunuş b2 100%
   - temkinli: geçme 100%, medyan hamle 24 (+0), medyan süre 50 s; ilk dokunuş b2 100%
 - Gerçek veri (v1): 2 oyuncu, medyan deneme -, ilk denemede geçme 0% (küçük örneklem).
-- Motor: en kısa solved (841 durum, tarama tam, 57 ms); sıra complete (2221 makro, 927267 mikro, 1792 ms); sim 2124 ms.
+- Motor: en kısa solved (841 durum, tarama tam, 69 ms); sıra complete (2221 makro, 927267 mikro, 1822 ms); sim 2168 ms.

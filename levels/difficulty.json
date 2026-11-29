@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T13:18:12.762Z",
+  "generatedAt": "2026-11-29T22:56:21.578Z",
   "weights": {
     "moves": 0.072,
     "repo": 0.126,
@@ -67,6 +67,7 @@
         "exits": 3,
         "ghosts": 0,
         "iceDoors": 0,
+        "flipDoors": 0,
         "shutters": 0,
         "timeLimitSec": 60,
         "openers": 3,
@@ -341,7 +342,7 @@
         "orderMacro": 8,
         "orderMicro": 63,
         "simRuns": 200,
-        "optimalMs": 5,
+        "optimalMs": 7,
         "ordersMs": 0,
         "simMs": 40,
         "locksMs": 0
@@ -388,6 +389,7 @@
         "exits": 5,
         "ghosts": 0,
         "iceDoors": 0,
+        "flipDoors": 0,
         "shutters": 0,
         "timeLimitSec": 90,
         "openers": 5,
@@ -719,9 +721,9 @@
         "orderMacro": 566,
         "orderMicro": 19278,
         "simRuns": 200,
-        "optimalMs": 6,
-        "ordersMs": 35,
-        "simMs": 45,
+        "optimalMs": 7,
+        "ordersMs": 36,
+        "simMs": 46,
         "locksMs": 0
       }
     },
@@ -766,6 +768,7 @@
         "exits": 4,
         "ghosts": 0,
         "iceDoors": 1,
+        "flipDoors": 0,
         "shutters": 0,
         "timeLimitSec": 60,
         "openers": 3,
@@ -1067,8 +1070,8 @@
         "orderMacro": 9,
         "orderMicro": 4598,
         "simRuns": 200,
-        "optimalMs": 6,
-        "ordersMs": 13,
+        "optimalMs": 10,
+        "ordersMs": 14,
         "simMs": 36,
         "locksMs": 0
       }
@@ -1114,6 +1117,7 @@
         "exits": 5,
         "ghosts": 0,
         "iceDoors": 2,
+        "flipDoors": 0,
         "shutters": 0,
         "timeLimitSec": 90,
         "openers": 3,
@@ -1497,8 +1501,8 @@
         "orderMicro": 29547,
         "simRuns": 200,
         "optimalMs": 6,
-        "ordersMs": 39,
-        "simMs": 46,
+        "ordersMs": 40,
+        "simMs": 48,
         "locksMs": 0
       }
     },
@@ -1543,6 +1547,7 @@
         "exits": 3,
         "ghosts": 1,
         "iceDoors": 1,
+        "flipDoors": 0,
         "shutters": 0,
         "timeLimitSec": 60,
         "openers": 2,
@@ -1834,9 +1839,9 @@
         "orderMacro": 6,
         "orderMicro": 74,
         "simRuns": 200,
-        "optimalMs": 4,
+        "optimalMs": 5,
         "ordersMs": 0,
-        "simMs": 11,
+        "simMs": 12,
         "locksMs": 0
       }
     },
@@ -1881,6 +1886,7 @@
         "exits": 5,
         "ghosts": 1,
         "iceDoors": 4,
+        "flipDoors": 0,
         "shutters": 0,
         "timeLimitSec": 120,
         "openers": 1,
@@ -2361,9 +2367,9 @@
         "orderMacro": 18,
         "orderMicro": 9095,
         "simRuns": 200,
-        "optimalMs": 3,
-        "ordersMs": 26,
-        "simMs": 50,
+        "optimalMs": 2,
+        "ordersMs": 25,
+        "simMs": 51,
         "locksMs": 0
       }
     },
@@ -2408,6 +2414,7 @@
         "exits": 6,
         "ghosts": 1,
         "iceDoors": 1,
+        "flipDoors": 0,
         "shutters": 0,
         "timeLimitSec": 120,
         "openers": 4,
@@ -2821,9 +2828,9 @@
         "orderMacro": 24561,
         "orderMicro": 2137636,
         "simRuns": 200,
-        "optimalMs": 18,
-        "ordersMs": 3911,
-        "simMs": 144,
+        "optimalMs": 20,
+        "ordersMs": 3990,
+        "simMs": 148,
         "locksMs": 0
       }
     },
@@ -2868,6 +2875,7 @@
         "exits": 6,
         "ghosts": 1,
         "iceDoors": 1,
+        "flipDoors": 0,
         "shutters": 0,
         "timeLimitSec": 120,
         "openers": 5,
@@ -3308,9 +3316,9 @@
         "orderMacro": 17039,
         "orderMicro": 3551515,
         "simRuns": 200,
-        "optimalMs": 186,
-        "ordersMs": 6696,
-        "simMs": 629,
+        "optimalMs": 194,
+        "ordersMs": 6851,
+        "simMs": 643,
         "locksMs": 0
       }
     },
@@ -3355,6 +3363,7 @@
         "exits": 6,
         "ghosts": 0,
         "iceDoors": 1,
+        "flipDoors": 0,
         "shutters": 0,
         "timeLimitSec": 120,
         "openers": 4,
@@ -3780,8 +3789,8 @@
         "orderMicro": 2861804,
         "simRuns": 200,
         "optimalMs": 87,
-        "ordersMs": 4055,
-        "simMs": 607,
+        "ordersMs": 4127,
+        "simMs": 619,
         "locksMs": 0
       }
     },
@@ -3826,6 +3835,7 @@
         "exits": 4,
         "ghosts": 1,
         "iceDoors": 1,
+        "flipDoors": 0,
         "shutters": 0,
         "timeLimitSec": 39,
         "openers": 2,
@@ -4079,10 +4089,10 @@
         "orderMacro": 0,
         "orderMicro": 0,
         "simRuns": 200,
-        "optimalMs": 4,
+        "optimalMs": 6,
         "ordersMs": 0,
-        "simMs": 17,
-        "locksMs": 377
+        "simMs": 18,
+        "locksMs": 402
       }
     },
     {
@@ -4126,6 +4136,7 @@
         "exits": 4,
         "ghosts": 0,
         "iceDoors": 0,
+        "flipDoors": 0,
         "shutters": 1,
         "timeLimitSec": 60,
         "openers": 2,
@@ -4412,8 +4423,8 @@
         "orderMacro": 7,
         "orderMicro": 166,
         "simRuns": 200,
-        "optimalMs": 9,
-        "ordersMs": 0,
+        "optimalMs": 10,
+        "ordersMs": 1,
         "simMs": 20,
         "locksMs": 0
       }
@@ -4459,6 +4470,7 @@
         "exits": 5,
         "ghosts": 1,
         "iceDoors": 1,
+        "flipDoors": 0,
         "shutters": 1,
         "timeLimitSec": 75,
         "openers": 5,
@@ -4876,7 +4888,7 @@
         "orderMacro": 44,
         "orderMicro": 755,
         "simRuns": 200,
-        "optimalMs": 5,
+        "optimalMs": 7,
         "ordersMs": 1,
         "simMs": 19,
         "locksMs": 0
@@ -4923,6 +4935,7 @@
         "exits": 8,
         "ghosts": 1,
         "iceDoors": 2,
+        "flipDoors": 0,
         "shutters": 1,
         "timeLimitSec": 65,
         "openers": 3,
@@ -5394,8 +5407,738 @@
         "simRuns": 200,
         "optimalMs": 5,
         "ordersMs": 0,
-        "simMs": 80,
-        "locksMs": 803
+        "simMs": 81,
+        "locksMs": 837
+      }
+    },
+    {
+      "levelId": "L12",
+      "variant": "a",
+      "version": 1,
+      "order": 12,
+      "status": "draft",
+      "index": 1.8156053599052318,
+      "flags": [
+        "kilit payı kestirim"
+      ],
+      "features": {
+        "moves": 0.23809523809523808,
+        "repo": 0,
+        "openers": 0.75,
+        "decision": 0,
+        "options": 0,
+        "freedom": 0.4985788728842505,
+        "gates": 0,
+        "ghost": 0,
+        "time": 0,
+        "sim": 0.06499999999999995,
+        "random": 1,
+        "lock": 0
+      },
+      "contributions": {
+        "moves": 0.1714285714285714,
+        "repo": 0,
+        "openers": 0.6749999999999999,
+        "decision": 0,
+        "options": 0,
+        "freedom": 0.35897678847666037,
+        "gates": 0,
+        "ghost": 0,
+        "time": 0,
+        "sim": 0.07019999999999994,
+        "random": 0.54,
+        "lock": 0
+      },
+      "metrics": {
+        "blocks": 8,
+        "exits": 4,
+        "ghosts": 1,
+        "iceDoors": 0,
+        "flipDoors": 1,
+        "shutters": 0,
+        "timeLimitSec": 65,
+        "openers": 2,
+        "solvable": true,
+        "ghostRequired": false,
+        "optimalMoves": 8,
+        "repositions": 0,
+        "lowerBound": 8,
+        "decisionSteps": 0,
+        "decisions": [],
+        "optionRatio": null,
+        "forcedShare": 0.25,
+        "optimalStates": 51,
+        "minGhostPasses": 0,
+        "ghostPassesInPath": 0,
+        "optimalOrderFreedom": 0.5014211271157495,
+        "orderFreedom": null,
+        "exitOrdersTotal": null,
+        "maxExitOrders": 1,
+        "mustPrecede": 0,
+        "deadEnds": 0,
+        "orderMaxRepos": 2,
+        "gates": 0,
+        "gateDebt": 0,
+        "gatesUnreachable": 0,
+        "estimatedOptimalSec": 12.950000000000001,
+        "timeBudgetRatio": 5.019305019305019,
+        "simPass": {
+          "greedyExit": 0.905,
+          "noisy25": 0.935,
+          "randomValid": 0,
+          "lookahead2": 1,
+          "cautious": 0.94
+        },
+        "simMedianTimeSec": {
+          "greedyExit": 13.450000000000001,
+          "noisy25": 20.449999999999996,
+          "randomValid": null,
+          "lookahead2": 13.950000000000001,
+          "cautious": 13.450000000000001
+        },
+        "simMedianWasted": {
+          "greedyExit": 0,
+          "noisy25": 3,
+          "randomValid": null,
+          "lookahead2": 0,
+          "cautious": 0
+        },
+        "simStuckRuns": {
+          "greedyExit": 0,
+          "noisy25": 0,
+          "randomValid": 4,
+          "lookahead2": 0,
+          "cautious": 0
+        },
+        "lockShare": 0,
+        "locksStatus": "estimated"
+      },
+      "brief": {
+        "section": "tanitim",
+        "targetMedianAttempts": 1,
+        "intent": "Flip Door tanıtımı: sarı bloğun tek çıkışı kapı; kapalı başlar, bir blok çıkınca açılır. Sarıyı ilk çıkışın hemen ardından çıkar, yoksa kapı yeniden kapanır."
+      },
+      "real": null,
+      "path": [
+        {
+          "blockId": "b1",
+          "kind": "exit"
+        },
+        {
+          "blockId": "y2",
+          "kind": "exit"
+        },
+        {
+          "blockId": "g1",
+          "kind": "exit"
+        },
+        {
+          "blockId": "g2",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b2",
+          "kind": "exit"
+        },
+        {
+          "blockId": "y1",
+          "kind": "exit"
+        },
+        {
+          "blockId": "r1",
+          "kind": "exit"
+        },
+        {
+          "blockId": "r2",
+          "kind": "exit"
+        }
+      ],
+      "gates": null,
+      "sims": [
+        {
+          "agent": "greedyExit",
+          "label": "açgözlü",
+          "runs": 200,
+          "passRate": 0.905,
+          "medianMoves": 8,
+          "medianWastedMoves": 0,
+          "medianTimeSec": 13.450000000000001,
+          "timeouts": 19,
+          "limits": 0,
+          "stuckRuns": 0,
+          "stuckPoints": [],
+          "medianExitedOnLoss": 6,
+          "firstTouch": {
+            "b2": 98,
+            "b1": 102
+          },
+          "firstExit": {
+            "b2": 98,
+            "b1": 102
+          }
+        },
+        {
+          "agent": "noisy25",
+          "label": "dalgın 25%",
+          "runs": 200,
+          "passRate": 0.935,
+          "medianMoves": 11,
+          "medianWastedMoves": 3,
+          "medianTimeSec": 20.449999999999996,
+          "timeouts": 13,
+          "limits": 0,
+          "stuckRuns": 0,
+          "stuckPoints": [],
+          "medianExitedOnLoss": 6,
+          "firstTouch": {
+            "b2": 90,
+            "g2": 13,
+            "b1": 82,
+            "y1": 11,
+            "r2": 4
+          },
+          "firstExit": {
+            "b2": 107,
+            "b1": 89,
+            "r1": 4
+          }
+        },
+        {
+          "agent": "randomValid",
+          "label": "rastgele",
+          "runs": 200,
+          "passRate": 0,
+          "medianMoves": null,
+          "medianWastedMoves": null,
+          "medianTimeSec": null,
+          "timeouts": 200,
+          "limits": 0,
+          "stuckRuns": 4,
+          "stuckPoints": [
+            {
+              "exited": [],
+              "count": 2
+            },
+            {
+              "exited": [
+                "b2"
+              ],
+              "count": 1
+            },
+            {
+              "exited": [
+                "b1"
+              ],
+              "count": 1
+            }
+          ],
+          "medianExitedOnLoss": 1,
+          "firstTouch": {
+            "b2": 51,
+            "g2": 39,
+            "b1": 29,
+            "y1": 62,
+            "r2": 19
+          },
+          "firstExit": {
+            "b1": 35,
+            "b2": 51,
+            "r1": 22,
+            "g2": 3,
+            "g1": 2
+          }
+        },
+        {
+          "agent": "lookahead2",
+          "label": "ileri bakış 2",
+          "runs": 200,
+          "passRate": 1,
+          "medianMoves": 8,
+          "medianWastedMoves": 0,
+          "medianTimeSec": 13.950000000000001,
+          "timeouts": 0,
+          "limits": 0,
+          "stuckRuns": 0,
+          "stuckPoints": [],
+          "medianExitedOnLoss": null,
+          "firstTouch": {
+            "b2": 200
+          },
+          "firstExit": {
+            "b2": 200
+          }
+        },
+        {
+          "agent": "cautious",
+          "label": "temkinli",
+          "runs": 200,
+          "passRate": 0.94,
+          "medianMoves": 8,
+          "medianWastedMoves": 0,
+          "medianTimeSec": 13.450000000000001,
+          "timeouts": 12,
+          "limits": 0,
+          "stuckRuns": 0,
+          "stuckPoints": [],
+          "medianExitedOnLoss": 6,
+          "firstTouch": {
+            "b2": 98,
+            "b1": 102
+          },
+          "firstExit": {
+            "b2": 98,
+            "b1": 102
+          }
+        }
+      ],
+      "engine": {
+        "greedyStatus": "solved",
+        "optimalStatus": "solved",
+        "optimalExpanded": 52,
+        "scanComplete": true,
+        "ordersStatus": "skipped",
+        "orderMacro": 0,
+        "orderMicro": 0,
+        "simRuns": 200,
+        "optimalMs": 4,
+        "ordersMs": 0,
+        "simMs": 185,
+        "locksMs": 1445
+      }
+    },
+    {
+      "levelId": "L13",
+      "variant": "a",
+      "version": 1,
+      "order": 13,
+      "status": "draft",
+      "index": 6.2736103836581085,
+      "flags": [
+        "kilit payı kestirim"
+      ],
+      "features": {
+        "moves": 0.6190476190476191,
+        "repo": 0.75,
+        "openers": 1,
+        "decision": 0.5,
+        "options": 0.5201465201465202,
+        "freedom": 0.9017549672379181,
+        "gates": 0,
+        "ghost": 1,
+        "time": 0.17989864864864846,
+        "sim": 0.87,
+        "random": 1,
+        "lock": 0
+      },
+      "contributions": {
+        "moves": 0.44571428571428573,
+        "repo": 0.9450000000000001,
+        "openers": 0.8999999999999999,
+        "decision": 0.44999999999999996,
+        "options": 0.37450549450549453,
+        "freedom": 0.6492635764113011,
+        "gates": 0,
+        "ghost": 0.8999999999999999,
+        "time": 0.1295270270270269,
+        "sim": 0.9396000000000001,
+        "random": 0.54,
+        "lock": 0
+      },
+      "metrics": {
+        "blocks": 13,
+        "exits": 6,
+        "ghosts": 1,
+        "iceDoors": 1,
+        "flipDoors": 2,
+        "shutters": 0,
+        "timeLimitSec": 74,
+        "openers": 1,
+        "solvable": true,
+        "ghostRequired": true,
+        "optimalMoves": 16,
+        "repositions": 3,
+        "lowerBound": 16,
+        "decisionSteps": 3,
+        "decisions": [
+          {
+            "step": 5,
+            "blockId": "b4",
+            "movesAvailable": 7,
+            "optimalMoves": 2
+          },
+          {
+            "step": 6,
+            "blockId": "b6",
+            "movesAvailable": 13,
+            "optimalMoves": 2
+          },
+          {
+            "step": 13,
+            "blockId": "b3",
+            "movesAvailable": 13,
+            "optimalMoves": 13
+          }
+        ],
+        "optionRatio": 0.5201465201465202,
+        "forcedShare": 0.375,
+        "optimalStates": 246,
+        "minGhostPasses": 2,
+        "ghostPassesInPath": 3,
+        "optimalOrderFreedom": 0.09824503276208184,
+        "orderFreedom": null,
+        "exitOrdersTotal": null,
+        "maxExitOrders": 1,
+        "mustPrecede": 0,
+        "deadEnds": 0,
+        "orderMaxRepos": 2,
+        "gates": 0,
+        "gateDebt": 0,
+        "gatesUnreachable": 0,
+        "estimatedOptimalSec": 25.449999999999992,
+        "timeBudgetRatio": 2.9076620825147357,
+        "simPass": {
+          "greedyExit": 0.165,
+          "noisy25": 0.13,
+          "randomValid": 0,
+          "lookahead2": 0.96,
+          "cautious": 0.265
+        },
+        "simMedianTimeSec": {
+          "greedyExit": 55.94999999999999,
+          "noisy25": 55.19999999999999,
+          "randomValid": null,
+          "lookahead2": 27.949999999999992,
+          "cautious": 32.44999999999999
+        },
+        "simMedianWasted": {
+          "greedyExit": 13,
+          "noisy25": 12,
+          "randomValid": null,
+          "lookahead2": 1,
+          "cautious": 3
+        },
+        "simStuckRuns": {
+          "greedyExit": 137,
+          "noisy25": 148,
+          "randomValid": 171,
+          "lookahead2": 8,
+          "cautious": 125
+        },
+        "lockShare": 0,
+        "locksStatus": "estimated"
+      },
+      "brief": {
+        "section": "hard",
+        "targetMedianAttempts": 3,
+        "intent": "Flip Door hard: mavinin iki çıkışı da kapı; iki mavi arka arkaya çıkamaz, araya başka renk girmeli. Hayalet en sona kalır (Ice Door 12)."
+      },
+      "real": null,
+      "path": [
+        {
+          "blockId": "r2",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b2",
+          "kind": "exit"
+        },
+        {
+          "blockId": "r3",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b5",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b4",
+          "kind": "move",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "blockId": "b6",
+          "kind": "move",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "blockId": "g1",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b4",
+          "kind": "exit"
+        },
+        {
+          "blockId": "r4",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b6",
+          "kind": "exit"
+        },
+        {
+          "blockId": "r5",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b1",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b3",
+          "kind": "move",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "blockId": "r1",
+          "kind": "exit"
+        },
+        {
+          "blockId": "b3",
+          "kind": "exit"
+        },
+        {
+          "blockId": "y1",
+          "kind": "exit"
+        }
+      ],
+      "gates": null,
+      "sims": [
+        {
+          "agent": "greedyExit",
+          "label": "açgözlü",
+          "runs": 200,
+          "passRate": 0.165,
+          "medianMoves": 29,
+          "medianWastedMoves": 13,
+          "medianTimeSec": 55.94999999999999,
+          "timeouts": 167,
+          "limits": 0,
+          "stuckRuns": 137,
+          "stuckPoints": [
+            {
+              "exited": [
+                "b1",
+                "r2"
+              ],
+              "count": 102
+            },
+            {
+              "exited": [
+                "b1",
+                "r2",
+                "r3",
+                "b2"
+              ],
+              "count": 27
+            },
+            {
+              "exited": [
+                "r2",
+                "r3",
+                "b2",
+                "b5"
+              ],
+              "count": 8
+            }
+          ],
+          "medianExitedOnLoss": 2,
+          "firstTouch": {
+            "r2": 200
+          },
+          "firstExit": {
+            "r2": 200
+          }
+        },
+        {
+          "agent": "noisy25",
+          "label": "dalgın 25%",
+          "runs": 200,
+          "passRate": 0.13,
+          "medianMoves": 28,
+          "medianWastedMoves": 12,
+          "medianTimeSec": 55.19999999999999,
+          "timeouts": 174,
+          "limits": 0,
+          "stuckRuns": 148,
+          "stuckPoints": [
+            {
+              "exited": [
+                "b1",
+                "r2"
+              ],
+              "count": 103
+            },
+            {
+              "exited": [
+                "b1",
+                "r2",
+                "r3",
+                "b2"
+              ],
+              "count": 29
+            },
+            {
+              "exited": [
+                "r2",
+                "r3",
+                "b2",
+                "b5"
+              ],
+              "count": 16
+            }
+          ],
+          "medianExitedOnLoss": 2,
+          "firstTouch": {
+            "r2": 200
+          },
+          "firstExit": {
+            "r2": 200
+          }
+        },
+        {
+          "agent": "randomValid",
+          "label": "rastgele",
+          "runs": 200,
+          "passRate": 0,
+          "medianMoves": null,
+          "medianWastedMoves": null,
+          "medianTimeSec": null,
+          "timeouts": 200,
+          "limits": 0,
+          "stuckRuns": 171,
+          "stuckPoints": [
+            {
+              "exited": [
+                "b1",
+                "r2"
+              ],
+              "count": 99
+            },
+            {
+              "exited": [
+                "r2",
+                "b2"
+              ],
+              "count": 33
+            },
+            {
+              "exited": [
+                "b1",
+                "r2",
+                "r3",
+                "b2"
+              ],
+              "count": 17
+            },
+            {
+              "exited": [
+                "r2",
+                "r3",
+                "b2",
+                "b5"
+              ],
+              "count": 11
+            },
+            {
+              "exited": [
+                "r2"
+              ],
+              "count": 6
+            }
+          ],
+          "medianExitedOnLoss": 2,
+          "firstTouch": {
+            "r2": 200
+          },
+          "firstExit": {
+            "r2": 200
+          }
+        },
+        {
+          "agent": "lookahead2",
+          "label": "ileri bakış 2",
+          "runs": 200,
+          "passRate": 0.96,
+          "medianMoves": 17,
+          "medianWastedMoves": 1,
+          "medianTimeSec": 27.949999999999992,
+          "timeouts": 8,
+          "limits": 0,
+          "stuckRuns": 8,
+          "stuckPoints": [
+            {
+              "exited": [
+                "b1",
+                "r2",
+                "r3",
+                "b2"
+              ],
+              "count": 8
+            }
+          ],
+          "medianExitedOnLoss": 10,
+          "firstTouch": {
+            "r2": 200
+          },
+          "firstExit": {
+            "r2": 200
+          }
+        },
+        {
+          "agent": "cautious",
+          "label": "temkinli",
+          "runs": 200,
+          "passRate": 0.265,
+          "medianMoves": 19,
+          "medianWastedMoves": 3,
+          "medianTimeSec": 32.44999999999999,
+          "timeouts": 147,
+          "limits": 0,
+          "stuckRuns": 125,
+          "stuckPoints": [
+            {
+              "exited": [
+                "b1",
+                "r2"
+              ],
+              "count": 102
+            },
+            {
+              "exited": [
+                "b1",
+                "r2",
+                "r3",
+                "b2"
+              ],
+              "count": 23
+            }
+          ],
+          "medianExitedOnLoss": 2,
+          "firstTouch": {
+            "r2": 200
+          },
+          "firstExit": {
+            "r2": 200
+          }
+        }
+      ],
+      "engine": {
+        "greedyStatus": "solved",
+        "optimalStatus": "solved",
+        "optimalExpanded": 915,
+        "scanComplete": true,
+        "ordersStatus": "skipped",
+        "orderMacro": 0,
+        "orderMicro": 0,
+        "simRuns": 200,
+        "optimalMs": 16,
+        "ordersMs": 1,
+        "simMs": 494,
+        "locksMs": 3425
       }
     },
     {
@@ -5439,6 +6182,7 @@
         "exits": 10,
         "ghosts": 0,
         "iceDoors": 9,
+        "flipDoors": 0,
         "shutters": 0,
         "timeLimitSec": 120,
         "openers": 1,
@@ -6244,9 +6988,9 @@
         "orderMacro": 2221,
         "orderMicro": 927267,
         "simRuns": 200,
-        "optimalMs": 57,
-        "ordersMs": 1792,
-        "simMs": 2124,
+        "optimalMs": 69,
+        "ordersMs": 1822,
+        "simMs": 2168,
         "locksMs": 0
       }
     }

@@ -1,6 +1,6 @@
 # Level kartları
 
-Üretim: 2026-11-27T13:18:34.478Z. 13 kart; referans level'lar ve sıra 16 üstü dışarıda.
+Üretim: 2026-11-29T22:56:21.890Z. 15 kart; referans level'lar ve sıra 16 üstü dışarıda.
 
 Uyarılar öneri değil işarettir; tasarım kararı proje sahibinindir. HATA = kapı açılamıyor ya da çözücü hata işaretli (araç 1 ile çıkar). Zorluk metrikleri `levels/difficulty.json`, gerçek veri `analysis/levels.csv`, dokunuş ısısı `analysis/analysis.json` kaynaklıdır.
 
@@ -21,6 +21,8 @@ Uyarılar öneri değil işarettir; tasarım kararı proje sahibinindir. HATA = 
 | 9 | L09 a v1 | Nefes | 1.6 | 1 | – | 4 | 2 | temiz |
 | 10 | L10 a v1 | Normal | 2.0 | 2 | – | 8 | 5 | 1 uyarı |
 | 11 | L11 a v1 | Hard | 5.8 | 3 | – | 14 (+2) | 3 | temiz |
+| 12 | L12 a v1 | Tanıtım | 1.8 | 1 | – | 8 | 2 | temiz |
+| 13 | L13 a v1 | Hard | 6.3 | 3 | – | 16 (+3) | 1 | temiz |
 
 `*` küçük örneklem (10 oyuncudan az).
 
@@ -32,7 +34,7 @@ Uyarılar öneri değil işarettir; tasarım kararı proje sahibinindir. HATA = 
 
 - Hedef medyan deneme 1, ilk denemede geçme 95%.
 - Niyet: Sürüklemeyi, köşe dönmeyi ve bloğu kendi rengindeki çıkışa itmeyi öğretir.
-- 5×6, 3 blok (0 ghost), 3 çıkış (0 Ice Door), 0 Shutter, süre 60 s.
+- 5×6, 3 blok (0 ghost), 3 çıkış (0 Ice Door, 0 Flip Door), 0 Shutter, süre 60 s.
 
 **Çözücü**
 
@@ -58,7 +60,7 @@ Temiz.
 
 - Hedef medyan deneme 1, ilk denemede geçme 90%.
 - Niyet: Tam dolu tahtada sıra fikrini öğretir: önce çıkışa komşu bloklar, sonra arkadakiler.
-- 5×6, 11 blok (0 ghost), 5 çıkış (0 Ice Door), 0 Shutter, süre 90 s.
+- 5×6, 11 blok (0 ghost), 5 çıkış (0 Ice Door, 0 Flip Door), 0 Shutter, süre 90 s.
 
 **Çözücü**
 
@@ -84,7 +86,7 @@ Temiz.
 
 - Hedef medyan deneme 1, ilk denemede geçme 90%.
 - Niyet: Ice Door tanıtımı: boşaltılmış tahtada, üç blok çıkınca açılan tek bir Ice Door.
-- 5×6, 4 blok (0 ghost), 4 çıkış (1 Ice Door), 0 Shutter, süre 60 s.
+- 5×6, 4 blok (0 ghost), 4 çıkış (1 Ice Door, 0 Flip Door), 0 Shutter, süre 60 s.
 
 **Çözücü**
 
@@ -110,7 +112,7 @@ Temiz.
 
 - Hedef medyan deneme 1, ilk denemede geçme 85%.
 - Niyet: Tam dolu tahtada iki Ice Door: sayaçların sırayı nasıl belirlediğini gösterir.
-- 5×6, 11 blok (0 ghost), 5 çıkış (2 Ice Door), 0 Shutter, süre 90 s.
+- 5×6, 11 blok (0 ghost), 5 çıkış (2 Ice Door, 0 Flip Door), 0 Shutter, süre 90 s.
 
 **Çözücü**
 
@@ -137,7 +139,7 @@ Temiz.
 - Hedef medyan deneme 1, ilk denemede geçme 70%.
 - Niyet: Ghost tanıtımı: iki bölmeyi yalnızca hayalet bağlar. Soldaki kırmızı blok tek sürüklemeyle hayaletin içinden geçip sağdaki çıkıştan çıkar.
 - Not: Boşaltılmış tanıtım tahtası. Hayalet duvarlarla sabitlenmiştir, yana çekilemez: geçiş zorunludur.
-- 5×6, 4 blok (1 ghost), 3 çıkış (1 Ice Door), 0 Shutter, süre 60 s.
+- 5×6, 4 blok (1 ghost), 3 çıkış (1 Ice Door, 0 Flip Door), 0 Shutter, süre 60 s.
 
 **Çözücü**
 
@@ -164,7 +166,7 @@ Henüz yok.
 - Hedef medyan deneme 2, ilk denemede geçme 60%.
 - Niyet: Tam dolu tahtada hayalet koridoru: sol taraftaki bloklar sağdaki çıkışlara ancak orta sütundaki hayaletin içinden geçerek ulaşır. Sırayı beş Ice Door belirler.
 - Not: Hayalet komşu bloklarla sabitlenmiştir: sağındaki mavi blok ve üstündeki sarı blok Ice Door açılana kadar çıkamaz.
-- 5×6, 11 blok (1 ghost), 5 çıkış (4 Ice Door), 0 Shutter, süre 120 s.
+- 5×6, 11 blok (1 ghost), 5 çıkış (4 Ice Door, 0 Flip Door), 0 Shutter, süre 120 s.
 
 **Çözücü**
 
@@ -190,7 +192,7 @@ Henüz yok.
 
 - Hedef medyan deneme –, ilk denemede geçme –.
 - Niyet: Konum testi. Üç versiyonda tahta ve çıkışlar aynıdır, yalnızca hayaletin yeri değişir. Bu versiyonda hayalet iki bölmeyi bağlayan koridordadır (X).
-- 6×7, 16 blok (1 ghost), 6 çıkış (1 Ice Door), 0 Shutter, süre 120 s.
+- 6×7, 16 blok (1 ghost), 6 çıkış (1 Ice Door, 0 Flip Door), 0 Shutter, süre 120 s.
 
 **Çözücü**
 
@@ -217,7 +219,7 @@ Henüz yok.
 
 - Hedef medyan deneme –, ilk denemede geçme –.
 - Niyet: Konum testi. Üç versiyonda tahta ve çıkışlar aynıdır, yalnızca hayaletin yeri değişir. Bu versiyonda hayalet sağ alt köşede, sarı çıkışın önündedir (Z).
-- 6×7, 16 blok (1 ghost), 6 çıkış (1 Ice Door), 0 Shutter, süre 120 s.
+- 6×7, 16 blok (1 ghost), 6 çıkış (1 Ice Door, 0 Flip Door), 0 Shutter, süre 120 s.
 
 **Çözücü**
 
@@ -245,7 +247,7 @@ Henüz yok.
 
 - Hedef medyan deneme –, ilk denemede geçme –.
 - Niyet: Konum testi. Üç versiyonda tahta ve çıkışlar aynıdır, yalnızca hayaletin yeri değişir. Bu versiyonda hayalet yoktur.
-- 6×7, 16 blok (0 ghost), 6 çıkış (1 Ice Door), 0 Shutter, süre 120 s.
+- 6×7, 16 blok (0 ghost), 6 çıkış (1 Ice Door, 0 Flip Door), 0 Shutter, süre 120 s.
 
 **Çözücü**
 
@@ -272,7 +274,7 @@ Henüz yok.
 - Hedef medyan deneme 1, ilk denemede geçme –.
 - Niyet: Sayaçlı Ghost tanıtımı: köprüdeki hayaletin sayısı her çıkışta azalır, sıfırda katılaşır.
 - Not: uygunluk 0.16; indeks 2.3, en kƒ±sa 7 hamle / 0 yer deƒüi≈ütirme, a√ßƒ±cƒ± 2, dalgƒ±n ge√ßme 1, s√ºre oranƒ± 4.8√ó, kilit payƒ± 0
-- 5×7, 7 blok (1 ghost), 4 çıkış (1 Ice Door), 0 Shutter, süre 39 s.
+- 5×7, 7 blok (1 ghost), 4 çıkış (1 Ice Door, 0 Flip Door), 0 Shutter, süre 39 s.
 
 **Çözücü**
 
@@ -298,7 +300,7 @@ Temiz.
 
 - Hedef medyan deneme 1, ilk denemede geçme 85%.
 - Niyet: Nefes ve Shutter tanıtımı: iki blok çıkınca örtü kalkar ve altındaki iki blok görünür.
-- 5×6, 4 blok (0 ghost), 4 çıkış (0 Ice Door), 1 Shutter, süre 60 s.
+- 5×6, 4 blok (0 ghost), 4 çıkış (0 Ice Door, 0 Flip Door), 1 Shutter, süre 60 s.
 
 **Çözücü**
 
@@ -325,7 +327,7 @@ Temiz.
 - Hedef medyan deneme 2, ilk denemede geçme 55%.
 - Niyet: Örtünün altındaki geçit: iki bölme ayrı oynanır. Dört blok çıkınca örtü kalkar, altından hayalet çıkar ve bölmeleri bağlar.
 - Not: Örtü kalkana kadar geçit kapalıdır. Hayalet duvarlarla sabitlenmiştir.
-- 5×6, 8 blok (1 ghost), 5 çıkış (1 Ice Door), 1 Shutter, süre 75 s.
+- 5×6, 8 blok (1 ghost), 5 çıkış (1 Ice Door, 0 Flip Door), 1 Shutter, süre 75 s.
 
 **Çözücü**
 
@@ -355,7 +357,7 @@ Henüz yok.
 - Hedef medyan deneme 3, ilk denemede geçme –.
 - Niyet: Sayaçlı Ghost tanıtımı: köprüdeki hayaletin sayısı her çıkışta azalır, sıfırda katılaşır.
 - Not: uygunluk 0.29; indeks 5.2, en kısa 14 hamle / 2 yer değiştirme, açıcı 3, dalgın geçme 0.24, süre oranı 2.9×, kilit payı 0.25
-- 6×7, 12 blok (1 ghost), 8 çıkış (2 Ice Door), 1 Shutter, süre 65 s.
+- 6×7, 12 blok (1 ghost), 8 çıkış (2 Ice Door, 0 Flip Door), 1 Shutter, süre 65 s.
 
 **Çözücü**
 
@@ -364,6 +366,58 @@ Henüz yok.
 - Açılışta çıkabilen 3; sıra serbestliği –; ölü uç 0.
 - Ghost zorunlu: evet, en az 2 geçiş. Kapı 0, borç 0, açılamayan 0. Kilit payı 25%.
 - Süre oranı 2.9× (tahmini en kısa 23 s). Simüle geçme: dalgın 22%, rastgele 0%.
+
+**Gerçek veri**
+
+Henüz yok.
+
+**Uyarılar**
+
+Temiz.
+
+## 12. L12 a v1 — Tanıtım (draft)
+
+![L12 a](cards/L12-a-v1.svg)
+
+**Brief**
+
+- Hedef medyan deneme 1, ilk denemede geçme –.
+- Niyet: Flip Door tanıtımı: sarı bloğun tek çıkışı kapı; kapalı başlar, bir blok çıkınca açılır. Sarıyı ilk çıkışın hemen ardından çıkar, yoksa kapı yeniden kapanır.
+- 5×7, 8 blok (1 ghost), 4 çıkış (0 Ice Door, 1 Flip Door), 0 Shutter, süre 65 s.
+
+**Çözücü**
+
+- Zorluk indeksi 1.8 / 10 (kilit payı kestirim).
+- En kısa çözüm 8 hamle, 0 yer değiştirme; karar adımı 0; zorunlu hamle 25%.
+- Açılışta çıkabilen 2; sıra serbestliği –; ölü uç 0.
+- Ghost zorunlu: hayır. Kapı 0, borç 0, açılamayan 0. Kilit payı 0%.
+- Süre oranı 5.0× (tahmini en kısa 13 s). Simüle geçme: dalgın 94%, rastgele 0%.
+
+**Gerçek veri**
+
+Henüz yok.
+
+**Uyarılar**
+
+Temiz.
+
+## 13. L13 a v1 — Hard (draft)
+
+![L13 a](cards/L13-a-v1.svg)
+
+**Brief**
+
+- Hedef medyan deneme 3, ilk denemede geçme –.
+- Niyet: Flip Door hard: mavinin iki çıkışı da kapı; iki mavi arka arkaya çıkamaz, araya başka renk girmeli. Hayalet en sona kalır (Ice Door 12).
+- 6×7, 13 blok (1 ghost), 6 çıkış (1 Ice Door, 2 Flip Door), 0 Shutter, süre 74 s.
+
+**Çözücü**
+
+- Zorluk indeksi 6.3 / 10 (kilit payı kestirim).
+- En kısa çözüm 16 hamle, 3 yer değiştirme; karar adımı 3; zorunlu hamle 38%.
+- Açılışta çıkabilen 1; sıra serbestliği –; ölü uç 0.
+- Ghost zorunlu: evet, en az 2 geçiş. Kapı 0, borç 0, açılamayan 0. Kilit payı 0%.
+- Süre oranı 2.9× (tahmini en kısa 25 s). Simüle geçme: dalgın 13%, rastgele 0%.
 
 **Gerçek veri**
 
