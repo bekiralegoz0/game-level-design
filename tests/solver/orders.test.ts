@@ -91,7 +91,8 @@ describe('çıkış sırası grafiği', () => {
     const rng = mulberry32(77);
     let checked = 0;
     for (let n = 0; n < 150 && checked < 60; n++) {
-      const level = someRandomBoard(rng, { maxSize: 4, maxBlocks: 4 });
+      // Teorem kilitleyen öğesiz tahtalar içindir: Flip Door dışarıda.
+      const level = someRandomBoard(rng, { maxSize: 4, maxBlocks: 4, flip: false });
       const opt = solveOptimal(level, { scan: false });
       if (opt.status !== 'solved') continue;
       const g = scanOrders(level, { maxRepos: 255, maxMicroPerNode: 50_000, maxMicro: 400_000 });

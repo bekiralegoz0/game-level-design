@@ -86,3 +86,35 @@ describe('scanLocks (kilit payı)', () => {
     expect(r.exitEdges).toBeGreaterThan(0);
   });
 });
+
+describe('scanLocks: Flip Door (parite kilidi)', () => {
+  // A ve B soldan, C sağdaki Flip Door'dan çıkar. C ancak tek sayıda çıkıştan sonra çıkabilir: A→C→B ve B→C→A canlı, A→B(→C) ölü.
+  const flipExits = [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'left', 0, 1), exit('ec', 'green', 'right', 2, 0, 1, { flip: true })];
+  const flip = board(['A.C', 'B..'], { A: 'red', B: 'blue', C: 'green' }, { exits: flipExits });
+
+  it('kilitleyen öğe sayılır, kilit payı > 0 ve örnek dizi son blokta kapalı kapı', () => {
+    const r = scanLocks(flip);
+    expect(r.status).toBe('complete');
+    expect(r.deadStates).toBeGreaterThan(0);
+    expect(r.exactShare!).toBeGreaterThan(0);
+    expect(r.lockShare!).toBeGreaterThan(0);
+    expect(r.examples.some((ex) => ex.exits.length === 2 && !ex.exits.includes('C'))).toBe(true);
+  });
+
+  it('kapı normal çıkış olunca kilit yok', () => {
+    const plain = board(['A.C', 'B..'], { A: 'red', B: 'blue', C: 'green' }, { exits: [flipExits[0]!, flipExits[1]!, exit('ec', 'green', 'right', 2, 0)] });
+    expect(scanLocks(plain).status).toBe('none');
+  });
+
+  it('quickDead: iki blok kalmışken kapalı kapı ölü değildir, son blokta kapalı kapı ölüdür', () => {
+    const cl = compileLevel(flip);
+    const s0 = initialState(cl);
+    expect(quickDead(cl, s0)).toBe(false);
+    const a = cl.blockIds.indexOf('A');
+    const b = cl.blockIds.indexOf('B');
+    const afterA = applyMoveCopy(cl, s0, a, EXITED);
+    expect(quickDead(cl, afterA)).toBe(false);
+    const afterAB = applyMoveCopy(cl, afterA, b, EXITED);
+    expect(quickDead(cl, afterAB)).toBe(true);
+  });
+});

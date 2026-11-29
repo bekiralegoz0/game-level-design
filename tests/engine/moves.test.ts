@@ -75,6 +75,18 @@ describe('generateMoves = core blockMoves', () => {
     sameMoves(level, state);
   });
 
+  it('Flip Door: kapalı, açık ve yeniden kapalı paritede core ile aynı', () => {
+    const level = board(['A.C', 'B..'], { A: 'red', B: 'blue', C: 'green' }, {
+      exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'left', 0, 1), exit('ec', 'green', 'right', 2, 0, 1, { flip: true })],
+    });
+    let state = createGame(level);
+    sameMoves(level, state);
+    state = applyExit(state, 'A');
+    sameMoves(level, state);
+    state = applyExit(state, 'B');
+    sameMoves(level, state);
+  });
+
   it('ghost geçişi: ghost içinden geçmeden ulaşılamayan hedefler işaretlenir', () => {
     const level = board(['AG..', 'B...'], { A: 'red', G: 'blue', B: 'green' }, { ghosts: ['G'], exits: [exit('e', 'red', 'right', 3, 0)] });
     const cl = compileLevel(level);

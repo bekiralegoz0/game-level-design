@@ -197,3 +197,17 @@ describe('en kısa çözüm çözücüsü', () => {
     expect(r.error).toMatch(/kenarda/);
   });
 });
+
+describe('solveOptimal: Flip Door', () => {
+  it('kapı sırayı zorlar: C ancak tek sayıda çıkıştan sonra çıkar, en kısa çözüm 3 hamle ve çıkış-önce budaması kapalı', () => {
+    const level = board(['A.C', 'B..'], { A: 'red', B: 'blue', C: 'green' }, {
+      exits: [exit('ea', 'red', 'left', 0, 0), exit('eb', 'blue', 'left', 0, 1), exit('ec', 'green', 'right', 2, 0, 1, { flip: true })],
+    });
+    const r = solveOptimal(level);
+    expect(r.status).toBe('solved');
+    expect(r.moves).toBe(3);
+    expect(r.pruned).toBe(false);
+    const order = r.path.filter((p) => p.kind === 'exit').map((p) => p.blockId);
+    expect(order[1]).toBe('C');
+  });
+});

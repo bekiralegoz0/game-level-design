@@ -29,6 +29,8 @@ export interface ExitDef {
   length: number;
   /** Ice Door: açılması için gereken toplam çıkış sayısı. */
   iceCount?: number;
+  /** Flip Door (RULES §14): kapalı başlar, her çıkışta açılır ya da kapanır. iceCount ile birlikte olamaz. */
+  flip?: true;
 }
 
 export interface ShutterDef {

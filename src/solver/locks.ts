@@ -294,16 +294,20 @@ function estimateByPlayouts(cl: CompiledLevel, opts: Required<Pick<LockOptions, 
 }
 
 /** Tek bloklu indirgenmiş tahtada bloğun hamleleri (diğer bloklar yok, verilen hücreler duvar); kurulamazsa null. */
-export function soloMoves(level: LevelDef, b: { id: string; color: BlockDef['color']; cells: Cell[]; ghost?: boolean; ghostCounter?: number }, extraWalls: Cell[], exitedCount: number): { exits: number; positions: number } | null {
+export function soloMoves(level: LevelDef, b: { id: string; color: BlockDef['color']; cells: Cell[]; ghost?: boolean; ghostCounter?: number }, extraWalls: Cell[], exitedCount: number, openFlips = false): { exits: number; positions: number } | null {
   try {
     const wallSet = new Set(extraWalls.map((c) => `${c.x},${c.y}`));
     // Duvar sayılan hücrelere bağlı çıkış hücreleri kırpılır; kalan bitişik parçalar ayrı çıkış olur (uzun çıkışın boş kalan ucu kullanılabilir).
+    // openFlips: Flip Door'lar normal çıkış sayılır (iyimser test: başka bir çıkış pariteyi döndürebilir).
     const exits: ExitDef[] = [];
     for (const e of level.exits) {
       const cells = exitCells(e);
       let seg: Cell[] = [];
       const flush = (): void => {
-        if (seg.length > 0) exits.push({ ...e, id: `${e.id}_${exits.length}`, x: seg[0]!.x, y: seg[0]!.y, length: seg.length });
+        if (seg.length > 0) {
+          const { flip: _flip, ...rest } = e;
+          exits.push({ ...(openFlips ? rest : e), id: `${e.id}_${exits.length}`, x: seg[0]!.x, y: seg[0]!.y, length: seg.length });
+        }
         seg = [];
       };
       for (const c of cells) {
@@ -321,26 +325,33 @@ export function soloMoves(level: LevelDef, b: { id: string; color: BlockDef['col
   }
 }
 
-/** Ucuz ölü-durum testi (köprü kilidi): sıkışmış (kıpırdayamayan) ve b'den önce çıkamayan katı hayaletler duvar sayılır;
- *  bir blok diğer bloklar yokken bile kendi çıkışına ulaşamıyorsa durum ölüdür. İyimser test: 'false' canlı demek değildir. */
+/** Ucuz ölü-durum testi (köprü kilidi ve parite kilidi): sıkışmış (kıpırdayamayan) ve b'den önce çıkamayan katı hayaletler
+ *  duvar sayılır; bir blok diğer bloklar yokken bile kendi çıkışına ulaşamıyorsa durum ölüdür. Flip Door: kalan blok ikiden
+ *  azsa gerçek parite kesindir, değilse kapı açık sayılır (başka bir çıkış pariteyi döndürür). İyimser test: 'false' canlı demek değildir. */
 export function quickDead(cl: CompiledLevel, s: FastState): boolean {
   const core = toCoreState(cl, s);
   const level = core.level;
   const N = cl.blockCount;
   const remaining = core.blocks.filter((b) => !b.exited);
   const optimistic = Math.max(s.exitedCount, N - 2);
+  const openFlips = remaining.length >= 2;
   const def = (b: (typeof remaining)[number]) => ({ id: b.id, color: b.color, cells: blockCells(b), ghost: b.ghost, ghostCounter: b.ghostCounter });
   const obstacles: Cell[] = [];
   for (const g of remaining) {
     if (!isGhostSolid(core, g)) continue;
-    const m = soloMoves(level, def(g), [], optimistic);
+    const m = soloMoves(level, def(g), [], optimistic, openFlips);
     if (m && m.exits === 0 && m.positions === 0) obstacles.push(...blockCells(g));
+  }
+  // Son blok ve tek çıkışı kapalı Flip Door: tek başına bile çıkamıyorsa ölü (parite bir daha dönmez).
+  if (remaining.length === 1 && level.exits.some((e) => e.flip)) {
+    const m = soloMoves(level, def(remaining[0]!), obstacles, s.exitedCount, false);
+    if (m && m.exits === 0) return true;
   }
   if (obstacles.length === 0) return false;
   const obstacleSet = new Set(obstacles.map((c) => `${c.x},${c.y}`));
   for (const b of remaining) {
     if (blockCells(b).some((c) => obstacleSet.has(`${c.x},${c.y}`))) continue;
-    const m = soloMoves(level, def(b), obstacles, optimistic);
+    const m = soloMoves(level, def(b), obstacles, optimistic, openFlips);
     if (m && m.exits === 0) return true;
   }
   return false;

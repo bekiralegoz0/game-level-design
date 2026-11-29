@@ -56,10 +56,12 @@ export function exit(
   x: number,
   y: number,
   length = 1,
-  iceCount?: number,
+  ice?: number | { iceCount?: number; flip?: boolean },
 ): ExitDef {
   const def: ExitDef = { id, color, side, x, y, length };
-  if (iceCount !== undefined) def.iceCount = iceCount;
+  const opts = typeof ice === 'number' ? { iceCount: ice } : (ice ?? {});
+  if (opts.iceCount !== undefined) def.iceCount = opts.iceCount;
+  if (opts.flip) def.flip = true;
   return def;
 }
 
@@ -93,6 +95,8 @@ export interface RandomBoardOptions {
   ghosts?: boolean;
   walls?: boolean;
   ice?: boolean;
+  /** Ice'siz çıkışların bir kısmı Flip Door (RULES §14). */
+  flip?: boolean;
   shutters?: boolean;
   /** Ghost'ların yarısına sayaç [1, blok − 1] (sayaçlı Ghost, RULES §13). */
   ghostCounters?: boolean;
@@ -170,6 +174,7 @@ export function randomBoard(rng: Rng, opts: RandomBoardOptions = {}): LevelDef |
     }
     const def: ExitDef = { id: `e${i + 1}`, color: rng() < 0.8 ? pick(rng, usedColors) : pick(rng, RANDOM_COLORS), side: c.side, x: c.x, y: c.y, length };
     if (opts.ice !== false && rng() < 0.25) def.iceCount = 1 + randInt(rng, 3);
+    else if (opts.flip !== false && rng() < 0.15) def.flip = true;
     exits.push(def);
   }
 

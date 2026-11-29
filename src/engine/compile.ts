@@ -53,6 +53,8 @@ export interface CompiledExit {
   side: number;
   /** Ice Door için gereken çıkış sayısı; Ice Door değilse 0. */
   ice: number;
+  /** Flip Door (RULES §14): yalnız tek sayıda çıkıştan sonra açık. */
+  flip: boolean;
   /** Çıkış kenarının koordinatı: left/right için x, top/bottom için y. */
   edge: number;
   /** Şerit başlangıcı: left/right için y, top/bottom için x. */
@@ -200,6 +202,7 @@ export function compileLevel(level: LevelDef): CompiledLevel {
       colorIdx: COLOR_INDEX[e.color],
       side: SIDES.indexOf(e.side),
       ice: e.iceCount ?? 0,
+      flip: e.flip === true,
       edge: horizontal ? e.x : e.y,
       start: horizontal ? e.y : e.x,
       length: e.length,
@@ -265,7 +268,7 @@ export function compileLevel(level: LevelDef): CompiledLevel {
     ghost,
     ghostCount,
     ghostCounter,
-    hasLocking: Array.from(ghostCounter).some((c) => c > 0),
+    hasLocking: Array.from(ghostCounter).some((c) => c > 0) || exits.some((e) => e.flip),
     startPos,
     exits,
     shutters,

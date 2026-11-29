@@ -33,8 +33,15 @@ export function inExitSpace(exit: ExitDef, c: Cell): boolean {
   }
 }
 
+/** Çıkış şu an açık mı: Ice Door sayısı dolmuş olmalı; Flip Door yalnız tek sayıda çıkıştan sonra açıktır (RULES §7, §14). */
 export function isExitOpen(state: GameState, exit: ExitDef): boolean {
+  if (exit.flip) return state.exitedCount % 2 === 1;
   return exit.iceCount === undefined || state.exitedCount >= exit.iceCount;
+}
+
+/** Flip Door ve şu an kapalı: çizimde renk gizlenir. Flip Door değilse false. */
+export function isFlipClosed(state: GameState, exit: ExitDef): boolean {
+  return exit.flip === true && state.exitedCount % 2 === 0;
 }
 
 /** Ice Door üzerindeki sayı. Ice Door değilse 0. */
@@ -45,6 +52,7 @@ export function exitRemaining(state: GameState, exit: ExitDef): number {
 
 export function validateExit(level: LevelDef, exit: ExitDef): void {
   if (exit.length < 1) throw new Error(`Çıkış ${exit.id} uzunluğu en az 1 olmalı`);
+  if (exit.flip && exit.iceCount !== undefined) throw new Error(`Çıkış ${exit.id}: Flip Door ile Ice Door sayısı birlikte olamaz`);
   const d = sideDelta[exit.side];
   for (const c of exitCells(exit)) {
     if (!isFloor(level, c.x, c.y)) {

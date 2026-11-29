@@ -149,7 +149,9 @@ export function generateMoves(cl: CompiledLevel, s: FastState, ws: Workspace, ou
         let chosen = -1;
         for (let m = mask; m !== 0; m &= m - 1) {
           const e = 31 - Math.clz32(m & -m);
-          if (exits[e]!.ice <= s.exitedCount) {
+          const ex = exits[e]!;
+          // Ice Door sayısı dolmuş ve Flip Door ise parite tek olmalı (core isExitOpen aynası).
+          if (ex.ice <= s.exitedCount && (!ex.flip || s.exitedCount % 2 === 1)) {
             chosen = e;
             break;
           }

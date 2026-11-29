@@ -63,9 +63,18 @@ describe('compileLevel', () => {
     const cl = compileLevel(level);
     expect(cl.exits[0]!.ice).toBe(1);
     expect(cl.exits[1]!.ice).toBe(0);
+    expect(cl.exits[0]!.flip).toBe(false);
     expect(cl.coveredAt[0]![idx(cl, 1, 1)]).toBe(1);
     expect(cl.coveredAt[1]![idx(cl, 1, 1)]).toBe(0);
     expect(cl.coveredAt[0]![idx(cl, 0, 1)]).toBe(0);
+  });
+
+  it('Flip Door derlenir ve hasLocking olur', () => {
+    const level = board(['A..'], { A: 'red' }, { exits: [exit('ea', 'red', 'right', 2, 0, 1, { flip: true })] });
+    const cl = compileLevel(level);
+    expect(cl.exits[0]!.flip).toBe(true);
+    expect(cl.exits[0]!.ice).toBe(0);
+    expect(cl.hasLocking).toBe(true);
   });
 
   it('sayaçlı ghost ayrı sınıf; ghostCounter ve hasLocking derlenir', () => {

@@ -36,7 +36,7 @@ Kural motoru yalnızca bu dosyaya göre yazılır. Tüm maddeler proje sahibi ta
 
 - Tüm bloklar çıkınca level kazanılır.
 - Tek kaybetme nedeni sürenin bitmesidir.
-- Her tahta çözülebilir kurulur. Sayaçlı Ghost (§13) ve planlanan tek yönlü Arrow dışında yanlış sıra oyunu kilitlemez, yalnızca yolu uzatır; çözücü bunu her level için doğrular. Kilitleyen öğeli level'larda çözücü kilit payını ölçer (Normal 0, Hard en çok %30, Super Hard en çok %60); kilitlenen oyuncu yeniden başlatır, geri alma yoktur.
+- Her tahta çözülebilir kurulur. Sayaçlı Ghost (§13), Flip Door (§14) ve planlanan tek yönlü Arrow dışında yanlış sıra oyunu kilitlemez, yalnızca yolu uzatır; çözücü bunu her level için doğrular. Kilitleyen öğeli level'larda çözücü kilit payını ölçer (Normal 0, Hard en çok %30, Super Hard en çok %60); kilitlenen oyuncu yeniden başlatır, geri alma yoktur.
 
 ## 6. Süre ve ekran
 
@@ -112,6 +112,7 @@ Aşağıdaki maddeler 1. aşama başında sorulmuş ve proje sahibi tarafından 
 - L gibi düz olmayan bloklarda "çıkışa bakan kenar", bloğun o yöndeki izdüşümünün tamamıdır. İzdüşümün tamamı çıkışın hizasında olmalıdır.
 - 1 hücre genişliğindeki blok 2 hücrelik çıkışın her konumundan çıkabilir. Aynı renkte birden fazla çıkış olabilir.
 - Ice Door kapalıyken altındaki çıkışın rengi görünmez, yalnızca sayı görünür.
+- Flip Door kapalıyken de rengi görünmez; açıkken normal çıkış gibi davranır.
 
 ### Süre ve yeniden başlatma
 
@@ -143,3 +144,12 @@ Aşağıdaki maddeler 1. aşama başında sorulmuş ve proje sahibi tarafından 
 - Sayaçsız ghost §9'daki gibidir. "En fazla iki ghost" sınırı sayaçlı ghost için de geçerlidir. Sayaç diğer blok sayısından büyükse ghost hiç katılaşmaz; araç bunu uyarı olarak söyler.
 - Sheet hücre kodu: `g1*3` (yıldızdan sonra sayı; bloğun her hücresinde aynı).
 - Tanıtım cümlesi: "Sayı sıfırlanınca hayalet katılaşır."
+
+## 14. Flip Door
+
+- Flip Door bir çıkıştır. Oyun başında kapalıdır. Tahtadan her blok çıktığında durumu değişir: açıksa kapanır, kapalıysa açılır. Ice Door ve Shutter gibi tahtanın neresinden olursa olsun tüm çıkışlar sayılır.
+- Yani çıkmış blok sayısı tek iken açık, çift iken kapalıdır. Ayrı durum tutulmaz; açıklık çıkmış blok sayısının fonksiyonudur.
+- Kapalıyken altındaki renk görünmez; açıkken normal çıkış gibi davranır. Kapı yeniden kapanabildiği için oyunu kilitleyebilir: kalan son bloğun tek çıkışı Flip Door ise ve kapı kapalıysa oyuncu yeniden başlatır. §5'teki kilit payı bantları buna da uygulanır.
+- Bir çıkış aynı anda hem Flip Door hem Ice Door olamaz.
+- Sheet hücre kodu: renk harfinden sonra `~` (`r~`; iç duvarda `#r~>`).
+- Tanıtım cümlesi: "Her çıkışta kapı açılır ya da kapanır."

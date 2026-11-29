@@ -13,7 +13,7 @@ export function ghostRemaining(state: GameState, block: BlockState): number | nu
   return Math.max(0, block.ghostCounter - state.exitedCount);
 }
 
-/** Level'da kilitleyebilen öğe var mı: sayaçlı ghost (ileride tek yönlü Arrow). */
+/** Level'da kilitleyebilen öğe var mı: sayaçlı ghost ya da Flip Door (ileride tek yönlü Arrow). */
 export function hasLockingElements(level: LevelDef): boolean {
-  return level.blocks.some((b) => b.ghost === true && b.ghostCounter !== undefined);
+  return level.blocks.some((b) => b.ghost === true && b.ghostCounter !== undefined) || level.exits.some((e) => e.flip === true);
 }
