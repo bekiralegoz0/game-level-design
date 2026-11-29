@@ -99,3 +99,25 @@ describe('search', () => {
     expect(sel[1]!.fitness).toBe(1);
   });
 });
+
+describe('flipToggle mutasyonu', () => {
+  it('Flip Door ekler ya da kaldırır, bant içinde kalır ve anahtar değişir', () => {
+    const g = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, width: 6, height: 7, walls: 'bridge', blocks: [9, 12], colors: [4, 5], obstacles: { ghost: [1, 1], flip: [1, 2] } }).spec!;
+    let l = null;
+    for (let s = 1; s <= 20 && !l; s++) l = buildCandidate(mulberry32(s), g);
+    expect(l).not.toBeNull();
+    let changed = 0;
+    for (let s = 1; s <= 30; s++) {
+      const m = mutate(mulberry32(s), l!, g, 'flipToggle');
+      if (!m) continue;
+      changed++;
+      expect(canonicalKey(m)).not.toBe(canonicalKey(l!));
+      const flips = m.exits.filter((e) => e.flip).length;
+      expect(flips).toBeGreaterThanOrEqual(1);
+      expect(flips).toBeLessThanOrEqual(2);
+      expect(m.exits.every((e) => !(e.flip && e.iceCount))).toBe(true);
+    }
+    expect(changed).toBeGreaterThan(0);
+  });
+});
+

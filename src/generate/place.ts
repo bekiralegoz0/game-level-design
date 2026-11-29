@@ -351,6 +351,18 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
     [iceIdx[i], iceIdx[j]] = [iceIdx[j]!, iceIdx[i]!];
     exits[iceIdx[i]!]!.iceCount = 1 + randInt(rng, Math.max(1, n - 1));
   }
+  // Flip Door (RULES §14): Ice Door'suz ve hayalete ait olmayan çıkışlardan brief bandı kadarı; köprü hayaletinin çıkışı olamaz.
+  const flipCount = between(rng, spec.obstacles.flip);
+  const flipIdx = exits.map((_, i) => i).filter((i) => exits[i]!.iceCount === undefined && exits[i]!.color !== ghostColor);
+  for (let i = 0; i < Math.min(flipCount, flipIdx.length); i++) {
+    const j = i + randInt(rng, flipIdx.length - i);
+    [flipIdx[i], flipIdx[j]] = [flipIdx[j]!, flipIdx[i]!];
+    exits[flipIdx[i]!]!.flip = true;
+  }
+  if (flipCount > 0 && flipIdx.length === 0) {
+    why?.push('flip kapı için uygun çıkış yok');
+    return null;
+  }
   const shutters = placeShutters(rng, spec, blocks, between(rng, spec.obstacles.shutter));
   if (!shutters) {
     why?.push('shutter yerleşmedi');

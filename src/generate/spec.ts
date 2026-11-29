@@ -7,10 +7,10 @@ export type Range = [number, number];
 /** Paletteki en büyük şekil (2x2 ve büyük L): blok şekilleri sabittir, birleştirme palet dışına çıkmaz. */
 export const MAX_CELLS_PER_BLOCK = 4;
 
-export const OBSTACLE_KEYS = ['ghost', 'counterGhost', 'ice', 'shutter', 'arrow', 'lockKey', 'fixed'] as const;
+export const OBSTACLE_KEYS = ['ghost', 'counterGhost', 'ice', 'shutter', 'flip', 'arrow', 'lockKey', 'fixed'] as const;
 export type ObstacleKey = (typeof OBSTACLE_KEYS)[number];
 /** Motorda bugün olan engeller; diğerleri kendi planlarıyla eklenir. */
-export const SUPPORTED_OBSTACLES: ReadonlySet<ObstacleKey> = new Set<ObstacleKey>(['ghost', 'counterGhost', 'ice', 'shutter']);
+export const SUPPORTED_OBSTACLES: ReadonlySet<ObstacleKey> = new Set<ObstacleKey>(['ghost', 'counterGhost', 'ice', 'shutter', 'flip']);
 
 export interface GenSpec {
   name: string;

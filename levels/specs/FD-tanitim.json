@@ -1,0 +1,16 @@
+{
+  "name": "FD-tanitim",
+  "section": "tanitim",
+  "levelId": "L12",
+  "order": 12,
+  "width": 5,
+  "height": 7,
+  "blocks": [5, 8],
+  "colors": [3, 4],
+  "obstacles": { "ghost": [0, 1], "ice": [0, 0], "shutter": [0, 0], "flip": [1, 1] },
+  "targets": { "repositions": [0, 1] },
+  "seed": 1,
+  "candidates": 1000,
+  "keep": 5,
+  "rounds": 8
+}

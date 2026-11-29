@@ -193,3 +193,24 @@ describe('buildCandidate', () => {
     expect(buildCandidate(mulberry32(1), s3)).toBeNull();
   });
 });
+
+describe('Flip Door yerleşimi', () => {
+  it('brief bandı kadar Flip Door, Ice Door ile aynı çıkışta değil ve köprü hayaletinin çıkışında değil', () => {
+    const g = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, width: 6, height: 7, walls: 'bridge', blocks: [9, 12], colors: [4, 5], obstacles: { ghost: [1, 1], ice: [0, 1], flip: [1, 2] } }).spec!;
+    let seen = 0;
+    for (let s = 1; s <= 30; s++) {
+      const l = buildCandidate(mulberry32(s), g);
+      if (!l) continue;
+      seen++;
+      const flips = l.exits.filter((e) => e.flip);
+      expect(flips.length).toBeGreaterThanOrEqual(1);
+      expect(flips.length).toBeLessThanOrEqual(2);
+      for (const e of flips) expect(e.iceCount).toBeUndefined();
+      const ghost = l.blocks.find((b) => b.ghost)!;
+      expect(flips.some((e) => e.color === ghost.color)).toBe(false);
+      expect(validateLevel(l).errors).toEqual([]);
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+});
+

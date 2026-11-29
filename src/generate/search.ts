@@ -25,14 +25,14 @@ export function canonicalKey(level: LevelRecord): string {
     for (const c of b.cells) cells.push(`${key(c)}=${sig}`);
   }
   const walls = level.walls.map(key).sort().join(' ');
-  const exits = level.exits.map((e) => `${e.side}${e.x},${e.y}+${e.length}${e.color}${e.iceCount ?? ''}`).sort().join(' ');
+  const exits = level.exits.map((e) => `${e.side}${e.x},${e.y}+${e.length}${e.color}${e.iceCount ?? ''}${e.flip ? '~' : ''}`).sort().join(' ');
   const shutters = (level.shutters ?? []).map((s) => `${s.x},${s.y},${s.w},${s.h}:${s.count}`).sort().join(' ');
   // Süre ölçümden türetilen bir değerdir, anahtara girmez.
   return `${level.width}x${level.height}|${walls}|${cells.sort().join(' ')}|${exits}|${shutters}`;
 }
 
-export type MutationKind = 'recolor' | 'exitShift' | 'iceCount' | 'ghostMove' | 'ghostCounter' | 'split' | 'merge';
-export const MUTATION_KINDS: readonly MutationKind[] = ['recolor', 'exitShift', 'iceCount', 'ghostMove', 'ghostCounter', 'split', 'merge'];
+export type MutationKind = 'recolor' | 'exitShift' | 'iceCount' | 'flipToggle' | 'ghostMove' | 'ghostCounter' | 'split' | 'merge';
+export const MUTATION_KINDS: readonly MutationKind[] = ['recolor', 'exitShift', 'iceCount', 'flipToggle', 'ghostMove', 'ghostCounter', 'split', 'merge'];
 
 /** Blok şekilleri sabit: birleşim paletten bir şekil olmalı (place.ts ile aynı kural). */
 const PALETTE = new Set(SHAPES.map((sh) => shapeSig(sh.slice())));
@@ -120,9 +120,25 @@ function applyMutation(rng: Rng, level: LevelRecord, spec: ResolvedSpec, kind: M
         else e.iceCount = v;
         return l;
       }
-      const plain = l.exits.filter((e) => !(e.iceCount && e.iceCount > 0) && !isGhostExit(e));
+      const plain = l.exits.filter((e) => !(e.iceCount && e.iceCount > 0) && !isGhostExit(e) && !e.flip);
       if (plain.length === 0 || iced.length >= hi) return null;
       pick(rng, plain).iceCount = 1 + randInt(rng, Math.max(1, n - 1));
+      return l;
+    }
+    case 'flipToggle': {
+      // Flip Door'u bir çıkıştan kaldır ya da Ice Door'suz, hayalete ait olmayan bir çıkışa koy; brief bandı içinde kal.
+      const ghostCells = new Set(l.blocks.filter((b) => b.ghost).flatMap((b) => b.cells.map(key)));
+      const isGhostExit = (e: ExitDef): boolean => ghostCells.has(key({ x: e.x, y: e.y }));
+      const [lo, hi] = spec.obstacles.flip;
+      const flips = l.exits.filter((e) => e.flip);
+      if (flips.length > 0 && (rng() < 0.5 || flips.length >= hi)) {
+        if (flips.length - 1 < lo) return null;
+        delete pick(rng, flips).flip;
+        return l;
+      }
+      const plain = l.exits.filter((e) => !e.flip && !(e.iceCount && e.iceCount > 0) && !isGhostExit(e));
+      if (plain.length === 0 || flips.length >= hi) return null;
+      pick(rng, plain).flip = true;
       return l;
     }
     case 'ghostMove': {
