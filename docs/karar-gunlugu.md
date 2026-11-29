@@ -147,3 +147,9 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **Olay şeması değişmedi:** tur oyunları normal `level_start`/`level_end`; Apps Script yeniden dağıtımı gerekmesin diye tur alanı eklenmedi. Oturum kimliği ayırır.
 - **Flip Door level'ları:** üreticiden L12 a (tanıtım; uygunluk en iyi, sarının tek çıkışı kapı) ve L13 b → `L13 a` (hard; PDF'teki panel: indeks 3.2 → 6.3). `levels/drafts/flip-door.json` ve `levels/import.json` hazır; Sheet'e alma proje sahibinde. Tabloda L12/L13 sırası geçici: 16'lık tablodaki yer proje sahibinin kararı.
 
+### 2026-11-30 — Yayın GitHub Pages'e taşındı
+
+- **Neden:** Netlify ekip kredisi bitince production dağıtımları durdu; canlı site eski derlemede kaldı. GitHub Pages ücretsiz ve repo zaten GitHub'da.
+- **Nasıl:** `.github/workflows/pages.yml` main'e push'ta kontrol + derleme + `dist/` yayını. Vite tabanı `./` olduğu için alt yol (`/game-level-design/`) sorun çıkarmaz; olay kaydı (Apps Script) ve Sheet bağlantısı sunucudan bağımsız. `netlify.toml` yedek olarak kaldı.
+- **Adres:** `https://bekiralegoz0.github.io/game-level-design/` (deney turu `?deney=1`, PDF `/ghost-block.pdf`). Mesaj, `docs/sunum/sunum.json` ve README buna göre güncellendi.
+

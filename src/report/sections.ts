@@ -41,7 +41,7 @@ const COMMAND_NOTES: Record<string, string> = {
   'levels:check': 'Şema doğrulaması ve çözücü; çözümsüz level yayını durdurur.',
   'levels:difficulty': 'En kısa çözüm, sıra grafiği, simüle oyuncular, zorluk indeksi.',
   'levels:cards': 'İnceleme kartları, zorluk eğrisi, anti-pattern uyarıları.',
-  deploy: 'Kontrol, derleme, push; Netlify yayınlar.',
+  deploy: 'Kontrol, derleme, push; GitHub Pages yayınlar.',
   analyze: 'Olay analizi, 17 veri kalite kontrolü, istatistik, grafikler.',
 };
 

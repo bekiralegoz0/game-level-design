@@ -50,15 +50,14 @@ Analiz araçları `src/engine` altındaki hızlı motoru kullanır. Bu motor `sr
 npm run bench:engine
 ```
 
-## Yayın (Netlify)
+## Yayın (GitHub Pages)
 
-Yayın Netlify ile yapılır: repo bir kez Netlify'a bağlanır, sonra `main` dalına her push otomatik derlenir ve yayınlanır. Repo özel kalabilir.
+Yayın GitHub Pages ile yapılır: `main` dalına her push'ta `.github/workflows/pages.yml` kontrol ve derlemeyi çalıştırıp `dist/` klasörünü yayınlar. Adres: `https://bekiralegoz0.github.io/game-level-design/` (deney turu: `https://bekiralegoz0.github.io/game-level-design/?deney=1`, PDF: `https://bekiralegoz0.github.io/game-level-design/ghost-block.pdf`).
 
-1. GitHub'a push edilmiş olmalı (ilk kurulum: `git remote add origin ...` ve `git push -u origin main`).
-2. [app.netlify.com](https://app.netlify.com) adresinde ücretsiz hesap aç (GitHub ile giriş en kolayı).
-3. **Add new site → Import an existing project → GitHub**. İlk kez soruyorsa Netlify'ın GitHub uygulamasına bu repo için izin ver.
-4. `game-level-design` reposunu seç. Derleme ayarları `netlify.toml` dosyasından gelir (komut `npm run check && npm run build`, klasör `dist`); bir şey değiştirmeden **Deploy**.
-5. 1–2 dakika sonra site adresi görünür: `https://RASTGELE-AD.netlify.app`. **Site configuration → Change site name** ile adı değiştirebilirsin, örn. `ghost-block`.
+1. İlk kez: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. İş akışı bunu kendisi açmayı dener; açamazsa bu ayarı yap ve **Actions** sekmesinden "Yayın (GitHub Pages)" iş akışını yeniden çalıştır.
+2. Sonraki her yayın için push yeterlidir; durum **Actions** sekmesinde görünür, yayın 1–2 dakika sürer.
+
+Netlify (`netlify.toml`) yedek olarak duruyor; ücretsiz kredi bitince dağıtımları durdurduğu için ana yayın GitHub Pages'e taşındı (2026-11-30).
 
 Sonraki her yayın için yalnızca push yeterlidir. Kod değişikliklerini commit'ledikten sonra:
 
@@ -66,7 +65,7 @@ Sonraki her yayın için yalnızca push yeterlidir. Kod değişikliklerini commi
 npm run deploy
 ```
 
-Komut önce `levels:check`, testleri ve derlemeyi çalıştırır, `levels/` değişikliklerini commit'ler ve push eder; Netlify yayınlar. Testler ya da çözücü hata verirse push olmaz.
+Komut önce `levels:check`, testleri ve derlemeyi çalıştırır, `levels/` değişikliklerini commit'ler ve push eder; GitHub Pages yayınlar. Testler ya da çözücü hata verirse push olmaz.
 
 Oyun linkinin sonuna `?test=1` ekleyerek kendi denemelerini test olarak işaretleyebilirsin.
 
@@ -74,7 +73,7 @@ Oyun linkinin sonuna `?test=1` ekleyerek kendi denemelerini test olarak işaretl
 
 Repodaki mevcut çıktılardan on bölümlük bir sunum üretir: `docs/sunum/ghost-block.html` ve `docs/sunum/ghost-block.pdf`. Hiçbir veri dosyasını değiştirmez.
 
-1. Oyunun Netlify adresini `docs/sunum/sunum.json` içine yaz (`"gameUrl": "https://…"`), ya da komuta `-- --url https://…` ekle.
+1. Oyunun adresini `docs/sunum/sunum.json` içine yaz (`"gameUrl": "https://…"`), ya da komuta `-- --url https://…` ekle.
 2. Çalıştır:
 
 ```bash
@@ -210,7 +209,7 @@ Hamle kaydı Sheet'e üç yeni sütunla gider. `tools/sheets/Code.gs` içeriğin
 npm run deploy
 ```
 
-Sırayla `levels:check -- --difficulty`, tip kontrolü ve testler, derleme çalışır; `levels/` altındaki değişiklikler commit'lenir ve `main` dalı GitHub'a gönderilir. Yayını Netlify yapar (1–2 dakika). Kod değişikliği commit'lenmemişse komut durur.
+Sırayla `levels:check -- --difficulty`, tip kontrolü ve testler, derleme çalışır; `levels/` altındaki değişiklikler commit'lenir ve `main` dalı GitHub'a gönderilir. Yayını GitHub Pages yapar (1–2 dakika). Kod değişikliği commit'lenmemişse komut durur.
 
 ## Analiz
 
@@ -380,7 +379,7 @@ Kural kodları: `door.unreachable` (kapı hiç açılamaz; HATA, araç 1 ile ç�
 | `npm run build` | `dist/` altına yayın derlemesi |
 | `npm run preview` | Derlenmiş sürümü yerelde açar |
 | `npm run levels:pull` | Sheet'ten level'ları çeker, `levels/levels.json` yazar |
-| `npm run deploy` | Kontrol, derleme, levels commit'i ve push; Netlify yayınlar |
+| `npm run deploy` | Kontrol, derleme, levels commit'i ve push; GitHub Pages yayınlar |
 | `npm run analyze` | Olayları çeker, veri kalite kontrollerini çalıştırır, `analysis/` altına rapor, `stats.json`, `checks.json`, CSV ve grafik yazar. `-- --strict` ile veri kalitesinde HATA varsa 2 ile çıkar; `-- --source dosya.json` yerel dosyadan okur |
 | `npm run levels:to-sheet -- dosya.json` | Level dosyasını Sheet içe aktarma JSON'una çevirir (`levels/import.json`) |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
