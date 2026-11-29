@@ -63,3 +63,14 @@ describe('tahta SVG', () => {
     expect(svg).toMatch(/class="ghost-count"[^>]*>2</);
   });
 });
+
+describe('Flip Door çizimi', () => {
+  it('kapalı kapı nötr dolgu, renk konturu ve ~ işaretiyle çizilir', () => {
+    const lvl = board(['A.'], { A: 'red' }, { exits: [exit('ef', 'red', 'right', 1, 0, 1, { flip: true })] });
+    const svg = renderBoardSvg(lvl);
+    expect(svg).toContain('class="exit flip" data-exit="ef"');
+    expect(svg).toContain('class="flip-mark"');
+    expect(svg).toContain('>~</text>');
+  });
+});
+

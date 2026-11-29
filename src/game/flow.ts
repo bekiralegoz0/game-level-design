@@ -40,7 +40,7 @@ export function canSkip(failedAttempts: number): boolean {
   return failedAttempts >= SKIP_AFTER_FAILS;
 }
 
-export type Obstacle = 'iceDoor' | 'ghost' | 'shutter' | 'counterGhost';
+export type Obstacle = 'iceDoor' | 'ghost' | 'shutter' | 'counterGhost' | 'flipDoor';
 
 export function levelObstacles(level: LevelRecord): Obstacle[] {
   const out: Obstacle[] = [];
@@ -48,6 +48,7 @@ export function levelObstacles(level: LevelRecord): Obstacle[] {
   if (level.blocks.some((b) => b.ghost)) out.push('ghost');
   if (level.blocks.some((b) => b.ghost && b.ghostCounter !== undefined)) out.push('counterGhost');
   if ((level.shutters ?? []).length > 0) out.push('shutter');
+  if (level.exits.some((e) => e.flip === true)) out.push('flipDoor');
   return out;
 }
 

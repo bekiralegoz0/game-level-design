@@ -18,4 +18,6 @@ export const BOARD_COLORS = {
   iceDark: '#7fc4e8',
   wall: '#141729',
   shutter: '#8a93b8',
+  /** Kapalı Flip Door (RULES §14). */
+  flip: '#3b3f4a',
 };

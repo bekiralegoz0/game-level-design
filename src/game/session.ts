@@ -38,7 +38,7 @@ export class Session {
   private startedAt: number | null = null;
   private shownAtMs: number | null = null;
   private timeLimitMs: number;
-  /** Tüm kapıların (Ice Door, Shutter) açılması için gereken en büyük çıkış sayısı. */
+  /** Tüm kapıların (Ice Door, Shutter) açılması için gereken en büyük çıkış sayısı. Flip Door sayılmaz: tek bir "son açılış" anı yoktur. */
   private readonly lastGateCount: number;
 
   constructor(readonly level: LevelDef) {

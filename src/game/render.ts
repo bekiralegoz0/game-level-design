@@ -1,5 +1,5 @@
 // Çizim katmanı: parlak "şeker" tarzı. Kural motoruna dokunmaz, yalnızca durumu çizer.
-import { exitCells, exitRemaining, sideDelta } from '../core/exits';
+import { exitCells, exitRemaining, isFlipClosed, sideDelta } from '../core/exits';
 import { ghostRemaining, isGhostSolid } from '../core/ghost';
 import { isBlockHidden, isShutterOpen, shutterRemaining } from '../core/shutter';
 import type { BlockState, Color, ExitDef, GameState, LevelDef, ShutterDef } from '../core/types';
@@ -15,6 +15,8 @@ const FLOOR_INNER = '#232848';
 const ICE = '#cfeeff';
 const ICE_DARK = '#7fc4e8';
 const ICE_TEXT = '#163a52';
+const FLIP = '#3b3f4a';
+const FLIP_LIGHT = '#c3c9d6';
 const SHUTTER = '#5d6478';
 const SHUTTER_DARK = '#3f4556';
 const SHUTTER_TEXT = '#f6f7fb';
@@ -250,7 +252,39 @@ function drawExit(ctx: CanvasRenderingContext2D, state: GameState, exit: ExitDef
     text(ctx, String(remaining), r.x + r.w / 2, r.y + r.h / 2 + 1, size * 0.8, ICE_TEXT);
     return;
   }
+  if (isFlipClosed(state, exit)) {
+    // Flip Door kapalı: nötr koyu bar, ortada iki yönlü dönüş oku; renk gizli (RULES §14)
+    glossyBar(ctx, r, FLIP, radius);
+    drawFlipArrow(ctx, r.x + r.w / 2, r.y + r.h / 2, Math.min(r.w, r.h) * 0.32);
+    return;
+  }
   glossyBar(ctx, r, COLORS[exit.color], radius);
+}
+
+/** İki yönlü dönüş oku: iki yarım yay ve uçları. Kapalı Flip Door'un işareti. */
+function drawFlipArrow(ctx: CanvasRenderingContext2D, cx: number, cy: number, rad: number): void {
+  ctx.save();
+  ctx.strokeStyle = FLIP_LIGHT;
+  ctx.fillStyle = FLIP_LIGHT;
+  ctx.lineWidth = Math.max(1.5, rad * 0.28);
+  ctx.lineCap = 'round';
+  for (const start of [0.15, Math.PI + 0.15]) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, start, start + Math.PI * 0.7);
+    ctx.stroke();
+    const end = start + Math.PI * 0.7;
+    const tx = cx + Math.cos(end) * rad;
+    const ty = cy + Math.sin(end) * rad;
+    const dir = end + Math.PI / 2;
+    const head = rad * 0.55;
+    ctx.beginPath();
+    ctx.moveTo(tx + Math.cos(dir) * head, ty + Math.sin(dir) * head);
+    ctx.lineTo(tx + Math.cos(dir + 2.4) * head, ty + Math.sin(dir + 2.4) * head);
+    ctx.lineTo(tx + Math.cos(dir - 2.4) * head, ty + Math.sin(dir - 2.4) * head);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
 }
 
 // ---------- bloklar ----------
@@ -482,7 +516,8 @@ export function makeConfetti(nowMs: number, count = 70): ConfettiAnim {
 export function gateRects(state: GameState, L: Layout, exitedCount: number): GateAnim[] {
   const out: GateAnim[] = [];
   for (const e of state.level.exits) {
-    if (e.iceCount === exitedCount) {
+    // Ice Door tam sayısında bir kez, Flip Door her açılışında (tek sayı) parıldar.
+    if (e.iceCount === exitedCount || (e.flip && exitedCount % 2 === 1)) {
       const r = exitRect(e, L);
       out.push({ x: r.x, y: r.y, w: r.w, h: r.h, startMs: 0 });
     }

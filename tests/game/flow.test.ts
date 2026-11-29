@@ -54,6 +54,11 @@ describe('akış (PLAN 3. aşama)', () => {
     expect(firstObstacleLevels(list)).toEqual({ iceDoor: 'L03', ghost: 'L05', shutter: 'L13' });
   });
 
+  it('Flip Door ayrı engel: flipDoor', () => {
+    const lv = board(['A.'], { A: 'red' }, { exits: [exit('e', 'red', 'left', 0, 0, 1, { flip: true })] });
+    expect(levelObstacles({ ...lv, levelId: 'L12', order: 12, variant: 'a', status: 'draft' })).toEqual(['flipDoor']);
+  });
+
   it('sayaçlı ghost ayrı engel: counterGhost (sayaçsız ghost yalnız ghost)', () => {
     const plain = board(['AG'], { A: 'red', G: 'blue' }, { ghosts: ['G'], exits: [exit('e', 'red', 'left', 0, 0), exit('g', 'blue', 'right', 1, 0)] });
     const counter = board(['AG'], { A: 'red', G: 'blue' }, { ghosts: ['G'], ghostCounters: { G: 1 }, exits: [exit('e', 'red', 'left', 0, 0), exit('g', 'blue', 'right', 1, 0)] });

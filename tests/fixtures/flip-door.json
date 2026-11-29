@@ -1,0 +1,23 @@
+{
+  "levelId": "T-FD",
+  "order": 12,
+  "variant": "a",
+  "version": 1,
+  "status": "draft",
+  "width": 3,
+  "height": 2,
+  "walls": [],
+  "blocks": [
+    { "id": "A", "color": "red", "cells": [{ "x": 0, "y": 0 }] },
+    { "id": "B", "color": "blue", "cells": [{ "x": 0, "y": 1 }] },
+    { "id": "C", "color": "green", "cells": [{ "x": 2, "y": 0 }] }
+  ],
+  "exits": [
+    { "id": "ea", "color": "red", "side": "left", "x": 0, "y": 0, "length": 1 },
+    { "id": "eb", "color": "blue", "side": "left", "x": 0, "y": 1, "length": 1 },
+    { "id": "ec", "color": "green", "side": "right", "x": 2, "y": 0, "length": 1, "flip": true }
+  ],
+  "shutters": [],
+  "timeLimitSec": 45,
+  "brief": { "intent": "Flip Door tanıtımı: yeşil blok yalnız bir blok çıktıktan sonra çıkabilir; iki blok çıkarsa kapı yeniden kapanır." }
+}

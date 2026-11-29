@@ -107,4 +107,29 @@ export const INTROS: Record<Obstacle, IntroSpec> = {
       label(ctx, '2', x0 + 2 * s, y0 + s / 2, 18, '#f2f2f2');
     },
   },
+  flipDoor: {
+    title: 'Flip Door',
+    sentence: 'Her çıkışta kapı açılır ya da kapanır.',
+    image: (ctx, w, h) => {
+      // Solda kapalı kapı (koyu, dönüş işareti), ortada ok, sağda açık kapı (renkli); ortada yeşil blok.
+      const s = 44;
+      const x0 = w / 2 - s * 1.5;
+      const y0 = h / 2 - s / 2 + 8;
+      for (let i = 0; i < 3; i++) floor(ctx, x0 + i * s, y0, s);
+      cell(ctx, x0 + s, y0, s, COLORS.green);
+      const door = (x: number, open: boolean): void => {
+        ctx.fillStyle = open ? COLORS.green : '#3b3f4a';
+        ctx.beginPath();
+        ctx.roundRect(x + 4, y0 - 20, s - 8, 16, 6);
+        ctx.fill();
+        if (!open) label(ctx, '⟲', x + s / 2, y0 - 12, 13, '#c3c9d6');
+      };
+      door(x0, false);
+      door(x0 + 2 * s, true);
+      ctx.fillStyle = '#9aa1b1';
+      ctx.font = '18px -apple-system, Segoe UI, Roboto, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('→', x0 + 1.5 * s, y0 - 8);
+    },
+  },
 };

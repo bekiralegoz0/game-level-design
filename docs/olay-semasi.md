@@ -35,7 +35,7 @@ Oyun her olayı Sheet'in `events` sekmesine bir satır olarak gönderir. Alan li
 | `timeLeftMs` | Kalan süre |
 | `blocksLeft` | Çıkmamış blok sayısı |
 | `exitTimesMs` | Her çıkışın zamanı, sırayla |
-| `lastGateOpenMs` | Son Ice Door ya da Shutter'ın açıldığı an; kapı yoksa boş |
+| `lastGateOpenMs` | Son Ice Door ya da Shutter'ın açıldığı an; kapı yoksa boş. Flip Door sayılmaz (her çıkışta döner, tek bir son açılış anı yok) |
 | `ghostPasses` | Ghost içinden geçiş sayısı |
 | `moveLog` | v2: hamle kaydı (aşağıda) |
 | `moveLogDropped` | v2: sınır yüzünden düşen en eski giriş sayısı; `-1` = tarayıcı depolama kotası dolunca kayıt silindi |

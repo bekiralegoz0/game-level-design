@@ -51,9 +51,16 @@ export function renderBoardSvg(level: LevelDef, opts: BoardSvgOptions = {}): str
     else if (exit.side === 'top') [x, y, ew, eh] = [exit.x, exit.y - 0.5, len, 0.42];
     else [x, y, ew, eh] = [exit.x, exit.y + 1.08, len, 0.42];
     const ice = exit.iceCount !== undefined && exit.iceCount > 0;
-    const fill = ice ? BOARD_COLORS.ice : COLORS[exit.color];
-    const stroke = ice ? `stroke="${COLORS[exit.color]}" stroke-width="2"` : '';
-    out.push(`<rect class="exit${ice ? ' ice' : ''}" data-exit="${esc(exit.id)}" data-color="${exit.color}" x="${px(x)}" y="${py(y)}" width="${r(ew * cell)}" height="${r(eh * cell)}" rx="4" fill="${fill}" ${stroke}/>`);
+    const flip = exit.flip === true;
+    const fill = ice ? BOARD_COLORS.ice : flip ? BOARD_COLORS.flip : COLORS[exit.color];
+    const stroke = ice || flip ? `stroke="${COLORS[exit.color]}" stroke-width="2"` : '';
+    out.push(`<rect class="exit${ice ? ' ice' : flip ? ' flip' : ''}" data-exit="${esc(exit.id)}" data-color="${exit.color}" x="${px(x)}" y="${py(y)}" width="${r(ew * cell)}" height="${r(eh * cell)}" rx="4" fill="${fill}" ${stroke}/>`);
+    if (flip) {
+      // Flip Door: kapalı başlar; işaret '~'.
+      const cx = x + ew / 2;
+      const cy = y + eh / 2;
+      out.push(`<text class="flip-mark" x="${px(cx)}" y="${r(parseFloat(py(cy)) + 4)}" text-anchor="middle" font-size="${r(cell * 0.36)}" font-weight="700" fill="#ffffff" ${FONT}>~</text>`);
+    }
     if (ice) {
       const cx = x + ew / 2;
       const cy = y + eh / 2;
