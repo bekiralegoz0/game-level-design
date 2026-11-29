@@ -91,7 +91,7 @@ Bölümler verisini şu dosyalardan alır; dosya yoksa bölüm "Henüz yok" kutu
 - Gerçek veri: `analysis/levels.csv` (`npm run analyze`); 10 oyuncu altı "yalnızca betimleyici", 30 ve üstü "tam".
 - Commit, test ve gün sayıları git'ten ve `tests/` taramasından ölçülür.
 
-Head of PM mesaj taslağı `docs/sunum/mesaj.md` dosyasındadır; PDF ve oyun linki eklenince gönderilir.
+Mesaj taslağı `docs/sunum/mesaj.md` yalnız yerelde tutulur (`.gitignore`); repoya girmez.
 
 ## Google Sheet ve Apps Script
 
