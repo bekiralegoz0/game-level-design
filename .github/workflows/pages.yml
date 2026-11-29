@@ -1,7 +1,7 @@
 name: Yayın (GitHub Pages)
 
 # main'e her push'ta kontrol, derleme ve dist/ klasörünün GitHub Pages'e yayını.
-# İlk kez: repo Settings → Pages → Source "GitHub Actions" (configure-pages enablement bunu dener; yetki yoksa elle).
+# İlk kez: repo Settings → Pages → Build and deployment → Source "GitHub Actions" (elle; iş akışı token'ı Pages'i açamaz).
 on:
   push:
     branches: [main]
@@ -29,8 +29,6 @@ jobs:
       - run: npm run check
       - run: npm run build
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
