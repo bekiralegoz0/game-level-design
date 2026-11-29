@@ -55,12 +55,14 @@ export function cellAddress(col: number, row: number): string {
 
 // Blok: renk + numara, ghost için '*', sayaçlı ghost için '*N' (RULES §13).
 const BLOCK_RE = /^([rbgyp])(\d+)(?:(\*)(\d*))?$/;
-const EXIT_RE = /^(#?)([rbgyp])(\d*)([<>^v]?)$/;
+// Çıkış: (# iç duvar) renk (+ Ice Door sayısı) (+ ~ Flip Door, RULES §14) (+ yön oku).
+const EXIT_RE = /^(#?)([rbgyp])(\d*)(~?)([<>^v]?)$/;
 const SHUTTER_RE = /^S(\d+)([a-z]?)$/;
 
 interface ExitCell {
   color: Color;
   ice: number | undefined;
+  flip: boolean;
   side: Side;
   /** Bağlı olduğu zemin hücresi (tahta koordinatı). */
   x: number;
@@ -100,11 +102,16 @@ export function parseSheet(sheetName: string, grid: SheetData, width: number, he
             errors.push(`${at(c, r)}: çerçeveye yalnızca çıkış yazılabilir, '${token}' anlaşılmadı`);
             continue;
           }
-          const dir = m[4] || (r === 0 ? '^' : r === height + 1 ? 'v' : c === 0 ? '<' : '>');
+          const dir = m[5] || (r === 0 ? '^' : r === height + 1 ? 'v' : c === 0 ? '<' : '>');
           const d = DIR_DELTA[dir]!;
+          if (m[3] && m[4]) {
+            errors.push(`${at(c, r)}: '${token}' hem Ice Door sayısı hem Flip Door olamaz`);
+            continue;
+          }
           exitCells.push({
             color: COLOR_BY_LETTER[m[2]!]!,
             ice: m[3] ? Number(m[3]) : undefined,
+            flip: m[4] === '~',
             side: DIR_SIDE[dir]!,
             x: bx + d.x,
             y: by + d.y,
@@ -150,22 +157,27 @@ export function parseSheet(sheetName: string, grid: SheetData, width: number, he
         const em = EXIT_RE.exec(token);
         if (em && em[1] === '#') {
           walls.push({ x: bx, y: by });
-          if (!em[4]) {
-            errors.push(`${at(c, r)}: iç duvardaki çıkış için yön gerekli, örn. '#${em[2]}${em[3]}>'`);
+          if (!em[5]) {
+            errors.push(`${at(c, r)}: iç duvardaki çıkış için yön gerekli, örn. '#${em[2]}${em[3]}${em[4]}>'`);
             continue;
           }
-          const d = DIR_DELTA[em[4]]!;
+          if (em[3] && em[4]) {
+            errors.push(`${at(c, r)}: '${token}' hem Ice Door sayısı hem Flip Door olamaz`);
+            continue;
+          }
+          const d = DIR_DELTA[em[5]]!;
           exitCells.push({
             color: COLOR_BY_LETTER[em[2]!]!,
             ice: em[3] ? Number(em[3]) : undefined,
-            side: DIR_SIDE[em[4]]!,
+            flip: em[4] === '~',
+            side: DIR_SIDE[em[5]]!,
             x: bx + d.x,
             y: by + d.y,
             addr: at(c, r),
           });
           continue;
         }
-        errors.push(`${at(c, r)}: '${token}' bilinmeyen kod. Zemin '.', duvar '#', blok 'r1', ghost 'r1*', sayaçlı ghost 'g1*3', Shutter 'S2', çıkış 'r' / 'r3' / '#r>'`);
+        errors.push(`${at(c, r)}: '${token}' bilinmeyen kod. Zemin '.', duvar '#', blok 'r1', ghost 'r1*', sayaçlı ghost 'g1*3', Shutter 'S2', çıkış 'r' / 'r3' / 'r~' / '#r>'`);
       }
     }
   }
@@ -192,7 +204,7 @@ export function parseSheet(sheetName: string, grid: SheetData, width: number, he
     shutters.push({ id, x, y, w, h, count: s.count });
   }
 
-  // Bitişik, aynı renk, aynı kenar ve aynı Ice Door sayılı çıkış hücrelerini birleştir.
+  // Bitişik, aynı renk, aynı kenar, aynı Ice Door sayılı ve aynı Flip Door durumlu çıkış hücrelerini birleştir.
   const exits: ExitDef[] = [];
   const used = new Set<number>();
   const sorted = exitCells.map((e, i) => ({ e, i })).sort((a, b) => a.e.y - b.e.y || a.e.x - b.e.x);
@@ -205,7 +217,7 @@ export function parseSheet(sheetName: string, grid: SheetData, width: number, he
       const nx = horizontal ? e.x + length : e.x;
       const ny = horizontal ? e.y : e.y + length;
       const next = sorted.find(
-        (o) => !used.has(o.i) && o.e.side === e.side && o.e.color === e.color && o.e.ice === e.ice && o.e.x === nx && o.e.y === ny,
+        (o) => !used.has(o.i) && o.e.side === e.side && o.e.color === e.color && o.e.ice === e.ice && o.e.flip === e.flip && o.e.x === nx && o.e.y === ny,
       );
       if (!next) break;
       used.add(next.i);
@@ -213,6 +225,7 @@ export function parseSheet(sheetName: string, grid: SheetData, width: number, he
     }
     const def: ExitDef = { id: `e${exits.length + 1}`, color: e.color, side: e.side, x: e.x, y: e.y, length };
     if (e.ice !== undefined) def.iceCount = e.ice;
+    if (e.flip) def.flip = true;
     exits.push(def);
   }
 

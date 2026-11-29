@@ -132,7 +132,8 @@ Hücre kodları:
 | `r1*` | ghost: blok koduna yıldız, bloğun her hücresinde |
 | `r` | çerçevede kırmızı çıkış. Bitişik aynı kodlu çerçeve hücreleri tek çıkıştır |
 | `r3` | Ice Door: çıkış rengi + sayı |
-| `#r>` | iç duvarda çıkış: `#` + renk (+ Ice Door sayısı) + yön oku (`^` `v` `<` `>`, bloğun gidiş yönü) |
+| `r~` | Flip Door: çıkış rengi + `~`. Kapalı başlar, her blok çıkışında açılır ya da kapanır (RULES §14) |
+| `#r>` | iç duvarda çıkış: `#` + renk (+ Ice Door sayısı ya da `~`) + yön oku (`^` `v` `<` `>`, bloğun gidiş yönü) |
 | `S2` | Shutter: hücreye ikinci kelime olarak, örn. `g3 S2`. Aynı kodlu hücreler bölgeyi oluşturur, dikdörtgen olmalı. Aynı sayılı iki örtü: `S2a`, `S2b` |
 
 ### 3b. Hazır level dosyasını Sheet'e aktarma

@@ -77,3 +77,15 @@ describe('level şeması', () => {
     expect(big.warnings.some((w) => w.includes('katılaşmaz'))).toBe(true);
   });
 });
+
+describe('Flip Door şeması', () => {
+  it('flip yalnız true; Ice Door sayısıyla birlikte hata', () => {
+    const good = { ...ok(), exits: [exit('ea', 'red', 'left', 0, 0, 1, { flip: true }), exit('eb', 'blue', 'left', 0, 1)] };
+    expect(validateLevel(good).errors).toEqual([]);
+    const both = { ...ok(), exits: [exit('ea', 'red', 'left', 0, 0, 1, { flip: true, iceCount: 1 }), exit('eb', 'blue', 'left', 0, 1)] };
+    expect(validateLevel(both).errors.some((e) => e.includes('hem Flip Door'))).toBe(true);
+    const bad = { ...ok(), exits: [{ ...exit('ea', 'red', 'left', 0, 0), flip: false }, exit('eb', 'blue', 'left', 0, 1)] };
+    expect(validateLevel(bad).errors.some((e) => e.includes('flip'))).toBe(true);
+  });
+});
+

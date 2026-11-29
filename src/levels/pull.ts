@@ -13,7 +13,7 @@ export function layoutFingerprint(level: LevelRecord): string {
       .map((b) => ({ id: b.id, color: b.color, ghost: b.ghost ?? false, ghostCounter: b.ghostCounter ?? 0, cells: sortCells(b.cells) }))
       .sort((a, b) => a.id.localeCompare(b.id)),
     exits: [...level.exits]
-      .map((e) => ({ color: e.color, side: e.side, x: e.x, y: e.y, length: e.length, iceCount: e.iceCount ?? 0 }))
+      .map((e) => ({ color: e.color, side: e.side, x: e.x, y: e.y, length: e.length, iceCount: e.iceCount ?? 0, ...(e.flip ? { flip: true } : {}) }))
       .sort((a, b) => a.y - b.y || a.x - b.x || a.side.localeCompare(b.side)),
     shutters: [...(level.shutters ?? [])].sort((a, b) => a.id.localeCompare(b.id)),
     timeLimitSec: level.timeLimitSec,

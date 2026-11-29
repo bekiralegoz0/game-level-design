@@ -13,7 +13,7 @@ interface Draft {
   targetMedianAttempts: number | null; targetFirstTryPass: number | null; predictedIndex: number | null; timeLimitSec: number;
   width: number; height: number; walls: [number, number][];
   blocks: { id: string; color: string; cells: [number, number][]; ghost: boolean; ghostCounter?: number }[];
-  doors: { side: Side; start: number; length: number; color: string; ice: number }[];
+  doors: { side: Side; start: number; length: number; color: string; ice: number; flip?: boolean }[];
   shutters?: { cells: [number, number][]; counter: number }[];
   notes?: string;
   check?: { solvable: boolean; openingOptions: number; ghostRequired: boolean | null; repositions?: number };
@@ -41,6 +41,7 @@ function fromDraft(d: Draft): LevelRecord {
       y: door.side === 'left' || door.side === 'right' ? door.start : door.side === 'top' ? 0 : d.height - 1,
     };
     if (door.ice > 0) e.iceCount = door.ice;
+    if (door.flip) e.flip = true;
     return e;
   });
   return {

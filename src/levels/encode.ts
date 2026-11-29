@@ -38,7 +38,7 @@ export function encodeLevel(level: LevelRecord): SheetData {
   }
   for (const e of level.exits) {
     const d = sideDelta[e.side];
-    const base = `${LETTER[e.color]}${e.iceCount ?? ''}`;
+    const base = `${LETTER[e.color]}${e.iceCount ?? ''}${e.flip ? '~' : ''}`;
     for (const c of exitCells(e)) {
       const bx = c.x + d.x;
       const by = c.y + d.y;

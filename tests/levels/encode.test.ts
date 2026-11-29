@@ -63,3 +63,18 @@ describe('kodlayıcı: level → Sheet hücre kodları', () => {
     expect(r.levels[0]!.blocks).toHaveLength(1);
   });
 });
+
+describe('Flip Door kodlama', () => {
+  it("çerçevede 'r~', iç duvarda '#b~>' yazılır ve gidiş dönüş korunur", () => {
+    const lv = rec(board(['A#.', 'B..'], { A: 'red', B: 'blue' }, {
+      exits: [exit('e', 'red', 'right', 0, 0, 1, { flip: true }), exit('f', 'blue', 'left', 0, 1, 1, { flip: true })],
+    }));
+    const grid = encodeLevel(lv);
+    expect(grid[1]![2]).toBe('#r~>');
+    expect(grid[2]![0]).toBe('b~');
+    const back = parseSheet(lv.levelId, grid, lv.width, lv.height);
+    expect(back.errors).toEqual([]);
+    expect(back.exits.filter((e) => e.flip)).toHaveLength(2);
+  });
+});
+

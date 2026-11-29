@@ -200,3 +200,43 @@ describe('index ve level kayıtları', () => {
     expect(r.errors.join('\n')).toMatch(/L01.*a.*tekrar/);
   });
 });
+
+describe('Flip Door hücre kodu (RULES 14)', () => {
+  it("çerçevede 'r~' Flip Door olur, bitişik aynı kodlar birleşir, '~'sız komşu ayrı kalır", () => {
+    const g: SheetData = [
+      ['', '', '', '', ''],
+      ['', 'r1', 'r1', '.', 'b~'],
+      ['', '.', '.', '.', 'b~'],
+      ['', '.', '.', '.', 'b'],
+      ['', '', '', '', ''],
+    ];
+    const r = parseSheet('L12', g, 3, 3);
+    expect(r.errors).toEqual([]);
+    const flips = r.exits.filter((e) => e.flip);
+    expect(flips).toHaveLength(1);
+    expect(flips[0]).toMatchObject({ color: 'blue', side: 'right', x: 2, y: 0, length: 2, flip: true });
+    expect(r.exits.find((e) => !e.flip)).toMatchObject({ color: 'blue', y: 2, length: 1 });
+    expect(r.exits.every((e) => e.iceCount === undefined)).toBe(true);
+  });
+
+  it("iç duvarda '#g~^' Flip Door", () => {
+    const g: SheetData = [
+      ['', '', '', ''],
+      ['', 'g1', '#g~v', ''],
+      ['', '', '', ''],
+    ];
+    const r = parseSheet('L12', g, 2, 1);
+    expect(r.errors).toEqual([]);
+    expect(r.exits[0]).toMatchObject({ color: 'green', side: 'bottom', flip: true });
+  });
+
+  it("'r2~' hata: hem Ice Door hem Flip Door", () => {
+    const g: SheetData = [
+      ['', 'r2~', ''],
+      ['', 'r1', ''],
+      ['', '', ''],
+    ];
+    expect(parseSheet('L12', g, 1, 1).errors.some((e) => e.includes('hem Ice Door'))).toBe(true);
+  });
+});
+

@@ -117,6 +117,8 @@ export function validateLevel(input: unknown): ValidationResult {
     if (!isInt(e.x) || !isInt(e.y)) errors.push(`${id}: çıkış ${e.id} konumu tam sayı olmalı`);
     if (!isInt(e.length) || e.length < 1) errors.push(`${id}: çıkış ${e.id} uzunluğu en az 1 olmalı`);
     if (e.iceCount !== undefined && (!isInt(e.iceCount) || e.iceCount < 1)) errors.push(`${id}: çıkış ${e.id} Ice Door sayısı en az 1 olmalı`);
+    if (e.flip !== undefined && e.flip !== true) errors.push(`${id}: çıkış ${e.id} flip yalnız true olabilir`);
+    if (e.flip === true && e.iceCount !== undefined) errors.push(`${id}: çıkış ${e.id} hem Flip Door hem Ice Door olamaz`);
   });
 
   shutters.forEach((s, i) => {

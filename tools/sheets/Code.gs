@@ -121,7 +121,8 @@ function setupTemplate() {
     ['g1*3', 'sayaçlı ghost: yıldızdan sonra sayı (her hücrede aynı); o kadar blok çıkınca hayalet katılaşır'],
     ['r', 'çerçevede kırmızı çıkış. Bitişik aynı kodlu çerçeve hücreleri tek çıkıştır'],
     ['r3', 'Ice Door: çıkış rengi + sayı'],
-    ['#r>', 'iç duvarda çıkış: # + renk (+ Ice Door sayısı) + yön oku (^ v < >, bloğun gidiş yönü)'],
+    ['r~', 'Flip Door: çıkış rengi + ~. Kapalı başlar, her blok çıkışında açılır ya da kapanır'],
+    ['#r>', 'iç duvarda çıkış: # + renk (+ Ice Door sayısı ya da ~) + yön oku (^ v < >, bloğun gidiş yönü)'],
     ['S2', 'Shutter: hücreye ikinci kelime olarak, örn. "g3 S2". Aynı kodlu hücreler bölgeyi oluşturur, dikdörtgen olmalı. Aynı sayılı iki örtü: S2a, S2b'],
   ];
   readme.getRange(2, 1, lines.length, 2).setValues(lines.map(function (l) { return [l[0] || '', l[1] || '']; }));

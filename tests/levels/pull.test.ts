@@ -20,6 +20,10 @@ describe('levels:pull sürüm kontrolü', () => {
     const g1 = { ...g, levelId: 'L08', variant: 'a', version: 1, status: 'live' as const };
     const g2 = { ...g1, blocks: g1.blocks.map((b) => (b.id === 'G' ? { ...b, ghostCounter: 2 } : b)) };
     expect(layoutFingerprint(g1)).not.toBe(layoutFingerprint(g2));
+    // Flip Door da yerleşimin parçasıdır; alan yokken parmak izi eskisiyle aynı kalır.
+    const f = rec({ exits: [exit('e', 'red', 'left', 0, 0, 1, { flip: true })] });
+    expect(layoutFingerprint(f)).not.toBe(layoutFingerprint(a));
+    expect(layoutFingerprint(a)).not.toContain('flip');
   });
 
   it('yayındaki level değişmiş ama sürüm artmamışsa hata', () => {
