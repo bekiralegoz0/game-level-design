@@ -1,0 +1,104 @@
+{
+  "name": "FD-hard",
+  "seed": 1,
+  "generatedAt": "2026-11-29T17:40:05.572Z",
+  "candidates": 803,
+  "unique": 491,
+  "duplicates": 27,
+  "rounds": 8,
+  "funnel": {
+    "schema": {
+      "in": 803,
+      "out": 312
+    },
+    "solvable": {
+      "in": 491,
+      "out": 283
+    },
+    "optimal": {
+      "in": 208,
+      "out": 47
+    },
+    "locks": {
+      "in": 161,
+      "out": 12
+    },
+    "bands": {
+      "in": 149,
+      "out": 120
+    },
+    "sim": {
+      "in": 29,
+      "out": 11
+    },
+    "diversity": {
+      "in": 18,
+      "out": 14
+    }
+  },
+  "unverified": 59,
+  "rejections": {
+    "schema": {
+      "çıkış yerleşmedi": 312
+    },
+    "solvable": {
+      "çözümsüz": 283
+    },
+    "bands": {
+      "ghost zorunlu hayır": 19,
+      "dalgın geçme": 39,
+      "yer değiştirme": 72,
+      "ghost zorunlu bilinmiyor": 77,
+      "indeks": 47,
+      "açıcı": 11
+    },
+    "optimal": {
+      "en kısa çözüm bütçede doğrulanamadı": 47
+    },
+    "locks": {
+      "kilit payı bütçede doğrulanamadı": 12
+    },
+    "sim": {
+      "dalgın geçme": 11
+    }
+  },
+  "kept": [
+    {
+      "variant": "a",
+      "fitness": 0.2618557142857143,
+      "index": 4.481442857142857,
+      "repositions": 1,
+      "openers": 2,
+      "simNoisy": 0.34,
+      "lockShare": 0
+    },
+    {
+      "variant": "b",
+      "fitness": 0.3601210383658107,
+      "index": 5.701210383658108,
+      "repositions": 3,
+      "openers": 1,
+      "simNoisy": 0.16,
+      "lockShare": 0
+    },
+    {
+      "variant": "c",
+      "fitness": 0.3656365310094648,
+      "index": 4.843634689905352,
+      "repositions": 2,
+      "openers": 3,
+      "simNoisy": 0.2,
+      "lockShare": 0
+    },
+    {
+      "variant": "d",
+      "fitness": 0.3947174270446793,
+      "index": 4.752825729553207,
+      "repositions": 2,
+      "openers": 2,
+      "simNoisy": 0.18,
+      "lockShare": 0
+    }
+  ],
+  "elapsedMs": 155454
+}

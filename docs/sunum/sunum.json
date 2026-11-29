@@ -1,1 +1,11 @@
-{ "gameUrl": "https://game-level-design.netlify.app" }
+{
+  "gameUrl": "https://game-level-design.netlify.app",
+  "experiments": [
+    {
+      "name": "Flip Door",
+      "obstacle": "flip",
+      "with": "levels/generated/FD-hard-1-flipli.json",
+      "without": "levels/generated/FD-hard-1-flipsiz.json"
+    }
+  ]
+}

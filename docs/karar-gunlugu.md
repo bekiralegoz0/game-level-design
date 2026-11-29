@@ -133,3 +133,10 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 - **Kapı raporu ve indeks:** `gateStructure`'a flip türü eklenmedi (arz/borç kavramı pariteye uymuyor); yeni zorluk özelliği de eklenmedi, kilit payı ve simüle oyuncu kaybı zaten yakalıyor. Önce/sonra ölçümü sayaçlı Ghost'la aynı yöntem: `--strip-flip` kapıyı normal çıkışa çevirir.
 - **Tabloda yeri:** 16'lık level tablosunda Flip Door'un sırası proje sahibinin kararıdır; üretici yalnız `levels/generated/FD-*` adayları yazar.
 
+### 2026-11-29 — Flip Door deneyi sonucu ve simüle oyuncuların ayırt etme gücü
+
+- **Üretici bandı:** `obstacles.flip` kapılı renk sayısıdır; seçilen rengin bütün çıkışları kapı olur. İlk sürüm çıkış başına kapı koyuyordu: rengin başka çıkışı kalınca kapı beklenmiyor, kilit ve zorluk doğmuyordu (hard brief hunisi boş). En çok bloklu renk seçilir; hayalet rengi ve Ice Door'lu renk seçilmez.
+- **Ölçüm (FD-hard, 4 aday, 13 blok):** Flip Door'suz → Flip Door'lu: indeks ortalama +1.5, yer değiştirme +1.0, dalgın geçme 100% → ~16%. Kilit payı (dikkatsiz oyun) 0 → 0: kapı bloklarının kilidi dikkatsiz oyunda nadir (son kalan bloklar o renkten olmalı); tam taramada kenar payı bir adayda %12. Zorluk kilitten değil sıra ve yer değiştirmeden geliyor. Sayaçlı Ghost deneyinde (L08, L11) ise kilit payı +13 puan, dalgın geçme −32 puan.
+- **Ayırt etme:** açgözlü, dalgın ve temkinli ajanlar iki deneyde de farkı görüyor (|Δ geçme| ≥ 10 puan, yön indeksle uyumlu). Rastgele ajan her iki durumda da kaybediyor (taban), 2 adım ileri bakan ajan iki durumda da doğru sırayı buluyor (tavan): bu ikisi engel kararına girdi vermez. Eşik ve tablo: `src/report/discrimination.ts`, `docs/sunum/deneyler.md`.
+- **Tabloda yer:** FD-tanitim (L12 kimliği, 5 aday) ve FD-hard (L13 kimliği, 4 aday) yalnız `levels/generated/` altında; Sheet'e ne gireceği ve 16'lık tablodaki sıra proje sahibinin kararı.
+

@@ -1,6 +1,6 @@
 // Sunum raporunun on bölümü (spec §8 sırası). Her bölüm `<section class="page">`; verisi yoksa "Henüz yok" kutusu.
 import { beforeAfterChart, curveChart, flowChart, funnelChart } from '../analysis/charts';
-import { discriminationConclusion, DISCRIMINATION_THRESHOLD } from './discrimination';
+import { discriminationConclusion, DISCRIMINATION_THRESHOLD, readExperiment } from './discrimination';
 import { escapeHtml as esc } from './html';
 import type { ReportModel } from './model';
 
@@ -72,14 +72,15 @@ ${m.ghost.map((r) => `<tr><td>${esc(r.label)}</td><td>${num(r.index)}</td><td>${
 const delta1 = (v: number | null): string => (v === null ? '–' : (v >= 0 ? '+' : '') + v.toFixed(1));
 const deltaPts = (v: number | null): string => (v === null ? '–' : `${v >= 0 ? '+' : ''}${Math.round(v * 100)} puan`);
 
-function s4(m: ReportModel): string {
+function s4(m: ReportModel): string | string[] {
   if (m.experiments.length === 0) return `<p>Sayaçlı Ghost (RULES.md §13) ve Flip Door (RULES.md §14): iki bağımsız engel fikri aynı hattan geçti: kural, motor, çözücü, simülasyon, hücre kodu, görsel, üretici.</p>
 ${placeholder('Önce/sonra ölçümü', 'levels/difficulty-sayacsiz.json ve docs/sunum/sunum.json içindeki deney dosyaları gelince dolar: aynı tahtada engelsiz ve engelli indeks, yer değiştirme, kilit payı ve dalgın geçme.')}`;
   const panels = m.experiments
     .map(
-      (x) => `<h3>${esc(x.name)}: önce / sonra</h3>
-${x.pairs
-        .slice(0, 2)
+      (x) => `<h3>${esc(x.name)}: önce / sonra (${esc(x.pairs.length > 1 ? `en çok değişen tahta, ${x.pairs.length} tahtadan` : 'tek tahta')})</h3>
+${[...x.pairs]
+        .sort((a, b) => Math.abs((b.after.index ?? 0) - (b.before.index ?? 0)) - Math.abs((a.after.index ?? 0) - (a.before.index ?? 0)))
+        .slice(0, 1)
         .map((p) =>
           panel(
             beforeAfterChart(p.label, [
@@ -107,11 +108,13 @@ ${x.pairs
     ['Δ dalgın geçme', (e) => deltaPts(e.deltaNoisyPass)],
     ['Farkı gören ajan', (e) => `${e.discriminating} / ${e.agents.length}`],
   ];
-  return `<p>Aynı hat, iki bağımsız fikir. Her engel aynı adımlardan geçti: kural maddesi, kural motoru, hızlı ayna, çözücü ve kilit payı, simüle oyuncular, Sheet hücre kodu, görsel ve tanıtım ekranı, üretici bandı. Değişen tek şey fikrin kendisi; ölçüm aynı.</p>
-${panels}
-<h3>Aynı hat, iki fikir</h3>
+  const first = `<p>Aynı hat, iki bağımsız fikir. Her engel aynı adımlardan geçti: kural maddesi, kural motoru, hızlı ayna, çözücü ve kilit payı, simüle oyuncular, Sheet hücre kodu, görsel ve tanıtım ekranı, üretici bandı. Değişen tek şey fikrin kendisi; ölçüm aynı.</p>
+${panels}`;
+  const second = `<h3>Aynı hat, iki fikir</h3>
 <table><tr><th>Adım</th>${s.map((e) => `<th>${esc(e.name)}</th>`).join('')}</tr>
-${rows.map(([name, fn]) => `<tr><td>${esc(name)}</td>${s.map((e) => `<td>${esc(fn(e))}</td>`).join('')}</tr>`).join('')}</table>`;
+${rows.map(([name, fn]) => `<tr><td>${esc(name)}</td>${s.map((e) => `<td>${esc(fn(e))}</td>`).join('')}</tr>`).join('')}</table>
+<ul>${s.map((e) => `<li>${esc(readExperiment(e))}</li>`).join('')}</ul>`;
+  return [first, second];
 }
 
 function s5(m: ReportModel): string {

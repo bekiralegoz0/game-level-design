@@ -1,0 +1,110 @@
+{
+  "name": "FD-tanitim",
+  "seed": 1,
+  "generatedAt": "2026-11-29T17:37:29.764Z",
+  "candidates": 1203,
+  "unique": 1203,
+  "duplicates": 57,
+  "rounds": 8,
+  "funnel": {
+    "schema": {
+      "in": 1203,
+      "out": 0
+    },
+    "solvable": {
+      "in": 1203,
+      "out": 0
+    },
+    "optimal": {
+      "in": 1203,
+      "out": 281
+    },
+    "locks": {
+      "in": 922,
+      "out": 284
+    },
+    "bands": {
+      "in": 638,
+      "out": 83
+    },
+    "sim": {
+      "in": 555,
+      "out": 359
+    },
+    "diversity": {
+      "in": 196,
+      "out": 191
+    }
+  },
+  "unverified": 291,
+  "rejections": {
+    "locks": {
+      "kilit payı": 274,
+      "indeks": 259,
+      "dalgın geçme": 274,
+      "yer değiştirme": 12,
+      "kilit payı bütçede doğrulanamadı": 10,
+      "açıcı": 2
+    },
+    "sim": {
+      "dalgın geçme": 359
+    },
+    "bands": {
+      "açıcı": 12,
+      "dalgın geçme": 69,
+      "indeks": 71,
+      "yer değiştirme": 21
+    },
+    "optimal": {
+      "en kısa çözüm bütçede doğrulanamadı": 281
+    }
+  },
+  "kept": [
+    {
+      "variant": "a",
+      "fitness": 0.010137459067446276,
+      "index": 1.2513745906744627,
+      "repositions": 0,
+      "openers": 2,
+      "simNoisy": 0.96,
+      "lockShare": 0
+    },
+    {
+      "variant": "b",
+      "fitness": 0.11417593534269277,
+      "index": 2.0917593534269274,
+      "repositions": 1,
+      "openers": 3,
+      "simNoisy": 0.98,
+      "lockShare": 0
+    },
+    {
+      "variant": "c",
+      "fitness": 0.10741050793564769,
+      "index": 2.2241050793564767,
+      "repositions": 1,
+      "openers": 1,
+      "simNoisy": 0.96,
+      "lockShare": 0
+    },
+    {
+      "variant": "d",
+      "fitness": 0.09778571428571432,
+      "index": 1.7278571428571428,
+      "repositions": 0,
+      "openers": 1,
+      "simNoisy": 1,
+      "lockShare": 0
+    },
+    {
+      "variant": "e",
+      "fitness": 0.10674038896711109,
+      "index": 1.8174038896711104,
+      "repositions": 1,
+      "openers": 3,
+      "simNoisy": 1,
+      "lockShare": 0
+    }
+  ],
+  "elapsedMs": 307876
+}
