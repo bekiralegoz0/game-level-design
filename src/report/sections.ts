@@ -1,5 +1,6 @@
 // Sunum raporunun on bölümü (spec §8 sırası). Her bölüm `<section class="page">`; verisi yoksa "Henüz yok" kutusu.
 import { beforeAfterChart, curveChart, flowChart, funnelChart } from '../analysis/charts';
+import { discriminationConclusion, DISCRIMINATION_THRESHOLD } from './discrimination';
 import { escapeHtml as esc } from './html';
 import type { ReportModel } from './model';
 
@@ -7,8 +8,8 @@ export const SECTION_TITLES: readonly string[] = [
   'Özet',
   'Sistem',
   'Ghost neden kolay',
-  'Sayaçlı Ghost deneyi',
-  'Kombinasyon engelleri',
+  'İki engel deneyi',
+  'Simüle oyuncular neyi ayırt ediyor',
   'Üretici',
   'Paket',
   'Gerçek veri',
@@ -68,28 +69,68 @@ ${m.ghost.map((r) => `<tr><td>${esc(r.label)}</td><td>${num(r.index)}</td><td>${
 <p>Karşılaştırma: Gecko Out'taki Hollow Gecko (level ~797) aynı mekanik; geç ve başka mekaniklerin üstüne bindirilerek veriliyor. Ghost bir <strong>kombinasyon</strong> mekaniği. Çözüm iki yönlü: Ghost'un kendi varyantı (sayaçlı Ghost) ve Ghost'la etkileşen engeller.</p>`;
 }
 
+const delta1 = (v: number | null): string => (v === null ? '–' : (v >= 0 ? '+' : '') + v.toFixed(1));
+const deltaPts = (v: number | null): string => (v === null ? '–' : `${v >= 0 ? '+' : ''}${Math.round(v * 100)} puan`);
+
 function s4(m: ReportModel): string {
-  if (!m.counterGhost) return `<p>Sayaçlı Ghost: üzerindeki sayı her çıkışta azalır, sıfırlanınca katılaşır (RULES.md §13). Bu, sırayı kilitleyebilen ilk öğe.</p>
-${placeholder('Önce/sonra ölçümü', 'Sayaçlı Ghost planının 10. görevi (levels/difficulty-sayacsiz.json) bitince dolar: aynı tahtada sayaçsız ve sayaçlı indeks, yer değiştirme, kilit payı ve dalgın geçme.')}`;
-  return `<p>Aynı tahta, sayaçsız (önce) ve sayaçlı (sonra): indeks, yer değiştirme, kilit payı, dalgın simüle oyuncu geçme.</p>
-${m.counterGhost.pairs
-    .map((p) =>
-      panel(
-        beforeAfterChart(p.label, [
-          { label: 'İndeks', before: p.before.index, after: p.after.index },
-          { label: 'Yer değiştirme', before: p.before.metrics?.repositions ?? null, after: p.after.metrics?.repositions ?? null },
-          { label: 'Kilit payı', before: p.before.metrics?.lockShare ?? null, after: p.after.metrics?.lockShare ?? null },
-          { label: 'Dalgın geçme', before: p.before.metrics?.simPass?.noisy25 ?? null, after: p.after.metrics?.simPass?.noisy25 ?? null },
-        ]),
-      ),
+  if (m.experiments.length === 0) return `<p>Sayaçlı Ghost (RULES.md §13) ve Flip Door (RULES.md §14): iki bağımsız engel fikri aynı hattan geçti: kural, motor, çözücü, simülasyon, hücre kodu, görsel, üretici.</p>
+${placeholder('Önce/sonra ölçümü', 'levels/difficulty-sayacsiz.json ve docs/sunum/sunum.json içindeki deney dosyaları gelince dolar: aynı tahtada engelsiz ve engelli indeks, yer değiştirme, kilit payı ve dalgın geçme.')}`;
+  const panels = m.experiments
+    .map(
+      (x) => `<h3>${esc(x.name)}: önce / sonra</h3>
+${x.pairs
+        .slice(0, 2)
+        .map((p) =>
+          panel(
+            beforeAfterChart(p.label, [
+              { label: 'İndeks', before: p.before.index, after: p.after.index },
+              { label: 'Yer değiştirme', before: p.before.metrics?.repositions ?? null, after: p.after.metrics?.repositions ?? null },
+              { label: 'Kilit payı', before: p.before.metrics?.lockShare ?? null, after: p.after.metrics?.lockShare ?? null },
+              { label: 'Dalgın geçme', before: p.before.metrics?.simPass?.noisy25 ?? null, after: p.after.metrics?.simPass?.noisy25 ?? null },
+            ]),
+          ),
+        )
+        .join('')}`,
     )
-    .join('')}`;
+    .join('');
+  const s = m.experiments.map((x) => x.summary);
+  const rows: [string, (e: (typeof s)[number]) => string][] = [
+    ['Kural', (e) => e.facts?.rule ?? '–'],
+    ['Veri alanı', (e) => e.facts?.field ?? '–'],
+    ['Sheet hücre kodu', (e) => e.facts?.cellCode ?? '–'],
+    ['Kilit kaynağı', (e) => e.facts?.lockSource ?? '–'],
+    ['Tanıtım cümlesi', (e) => e.facts?.intro ?? '–'],
+    ['Ölçülen tahta', (e) => String(e.pairs)],
+    ['Δ indeks', (e) => delta1(e.deltaIndex)],
+    ['Δ yer değiştirme', (e) => delta1(e.deltaRepositions)],
+    ['Δ kilit payı', (e) => deltaPts(e.deltaLock)],
+    ['Δ dalgın geçme', (e) => deltaPts(e.deltaNoisyPass)],
+    ['Farkı gören ajan', (e) => `${e.discriminating} / ${e.agents.length}`],
+  ];
+  return `<p>Aynı hat, iki bağımsız fikir. Her engel aynı adımlardan geçti: kural maddesi, kural motoru, hızlı ayna, çözücü ve kilit payı, simüle oyuncular, Sheet hücre kodu, görsel ve tanıtım ekranı, üretici bandı. Değişen tek şey fikrin kendisi; ölçüm aynı.</p>
+${panels}
+<h3>Aynı hat, iki fikir</h3>
+<table><tr><th>Adım</th>${s.map((e) => `<th>${esc(e.name)}</th>`).join('')}</tr>
+${rows.map(([name, fn]) => `<tr><td>${esc(name)}</td>${s.map((e) => `<td>${esc(fn(e))}</td>`).join('')}</tr>`).join('')}</table>`;
 }
 
 function s5(m: ReportModel): string {
-  return `<p>Ghost'la etkileşen üç bilinen engel; her biri önce kural, sonra motor, çözücü, simülasyon, görsel ve üretici zincirinden geçer.</p>
-<div class="obst">${m.obstacles.map((o) => `<div class="o"><div class="n">${esc(o.name)}</div><div>${esc(o.rule)}</div><div style="margin-top:8px"><span class="badge${o.inEngine ? ' on' : ''}">${o.inEngine ? 'motorda' : 'planlı'}</span></div></div>`).join('')}</div>
-<p style="margin-top:12px">Her engel için önce/sonra ölçümü kendi planında eklenir.</p>`;
+  const s = m.experiments.map((x) => x.summary);
+  const obst = `<h3>Sıradaki engeller</h3>
+<div class="obst">${m.obstacles.map((o) => `<div class="o"><div class="n">${esc(o.name)}</div><div>${esc(o.rule)}</div><div style="margin-top:8px"><span class="badge${o.inEngine ? ' on' : ''}">${o.inEngine ? 'motorda' : 'planlı'}</span></div></div>`).join('')}</div>`;
+  if (s.length === 0) return `${placeholder('Ajan karşılaştırması', 'Deney ölçümleri gelince dolar: beş simüle oyuncunun her deneyde önce/sonra geçme farkı ve çözücüyle uyumu.')}
+${obst}`;
+  const agents = s[0]!.agents.map((a) => a.agent);
+  const cell = (e: (typeof s)[number], a: string): string => {
+    const v = e.agents.find((x) => x.agent === a)!;
+    const cls = v.verdict === 'ayırt ediyor' ? 'mode-auto' : v.verdict === 'ayırt etmiyor' ? 'mode-manual' : '';
+    return `<td>${esc(deltaPts(v.deltaPass))}</td><td class="${cls}">${esc(v.verdict)}${v.agrees === false ? ' (çözücüyle ters)' : ''}</td>`;
+  };
+  return `<p>Soru: bir engel fikrini elerken simüle oyunculara ne kadar güvenebiliriz? Ölçü: her ajanın engelsiz ve engelli tahtadaki geçme oranı farkı. Fark ${Math.round(DISCRIMINATION_THRESHOLD * 100)} puanın üstündeyse ajan farkı görüyor; yön çözücüyle uyumluysa (indeks artınca geçme düşer) karara girdi verir.</p>
+<table><tr><th>Simüle oyuncu</th>${s.map((e) => `<th>${esc(e.name)}: Δ geçme</th><th>Hüküm</th>`).join('')}</tr>
+${agents.map((a) => `<tr><td>${esc(s[0]!.agents.find((x) => x.agent === a)!.label)}</td>${s.map((e) => cell(e, a)).join('')}</tr>`).join('')}</table>
+<ul>${discriminationConclusion(s).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+${obst}`;
 }
 
 function s6(m: ReportModel): string {

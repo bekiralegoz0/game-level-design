@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { realKey } from '../../src/analysis/csv';
 import { buildReport, mechanicsPresent } from '../../src/report/model';
 import { board, exit } from '../helpers';
-import { input, rec, row, summary } from './fixture';
+import type { DifficultyFile } from '../../src/levels/difficulty';
+import { dl, input, rec, row, summary } from './fixture';
 
 const m = buildReport(input);
 
@@ -29,6 +30,19 @@ describe('rapor modeli', () => {
     expect(m.counterGhost!.pairs[0]!.after.index).toBe(5.2);
   });
 
+  it('deneyler: sayaçlı ghost otomatik, sunum.json deneyleri dosyadan; Flip Door motorda', () => {
+    expect(m.experiments.map((e) => e.name)).toEqual(['Sayaçlı Ghost']);
+    expect(m.experiments[0]!.summary.deltaIndex).toBeCloseTo(2.2);
+    const withFlip: DifficultyFile = { generatedAt: 't', weightsSource: 'default', levels: [dl('L13', 13, { index: 6, lockShare: 0.3, simPass: { noisy25: 0.4 } })] };
+    const withoutFlip: DifficultyFile = { generatedAt: 't', weightsSource: 'default', levels: [dl('L13', 13, { index: 4, lockShare: 0, simPass: { noisy25: 0.9 } })] };
+    const m2 = buildReport({ ...input, experiments: [{ name: 'Flip Door', obstacle: 'flip', with: withFlip, without: withoutFlip }] });
+    expect(m2.experiments.map((e) => e.name)).toEqual(['Sayaçlı Ghost', 'Flip Door']);
+    expect(m2.experiments[1]!.pairs[0]!.label).toBe('L13 a v1');
+    expect(m2.experiments[1]!.summary.agents.find((a) => a.agent === 'noisy25')!.verdict).toBe('ayırt ediyor');
+    expect(m2.obstacles.find((o) => o.key === 'flip')!.inEngine).toBe(true);
+    expect(m2.automation.iterations.some((i) => i.title.includes('Flip Door') && i.result.includes('1 tahtada'))).toBe(true);
+  });
+
   it('huni: aşamalar ve kalan', () => {
     expect(m.funnel!.stages.map((s) => s.label)).toEqual(['Şema', 'Çözülebilir', 'En kısa çözüm', 'Kilit', 'Bantlar', 'Simülasyon', 'Çeşitlilik']);
     expect(m.funnel!.stages[0]!.count).toBe(1255);
@@ -49,8 +63,8 @@ describe('rapor modeli', () => {
   it('paket: kartlar ve eğri; engeller planlı', () => {
     expect(m.pack.cards).toHaveLength(3);
     expect(m.pack.curve).toHaveLength(3);
-    expect(m.obstacles.map((o) => o.key)).toEqual(['arrow', 'lockKey', 'fixed']);
-    expect(m.obstacles.every((o) => !o.inEngine)).toBe(true);
+    expect(m.obstacles.map((o) => o.key)).toEqual(['flip', 'arrow', 'lockKey', 'fixed']);
+    expect(m.obstacles.filter((o) => !o.inEngine).map((o) => o.key)).toEqual(['arrow', 'lockKey', 'fixed']);
     expect(m.pipeline[0]).toBe('Sheet');
   });
 });

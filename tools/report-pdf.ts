@@ -3,6 +3,7 @@
 // Repodaki çıktılardan (levels.json, difficulty.json, difficulty-sayacsiz.json, levels/generated/*.summary.json,
 // analysis/levels.csv, git) sunum HTML'ini yazar; Chrome ile A4 PDF'e basar. Eksik girdi hata değildir, ilgili
 // bölüm "Henüz yok" çıkar. Yalnız levels/levels.json zorunludur. Hiçbir veri dosyasını değiştirmez.
+import { renderExperimentsMarkdown } from '../src/report/discrimination';
 import { execFileSync, execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -10,7 +11,7 @@ import { realLevelStats } from '../src/analysis/csv';
 import { parseDifficulty } from '../src/levels/difficulty';
 import type { LevelRecord } from '../src/levels/schema';
 import { renderReportHtml } from '../src/report/html';
-import { buildReport, type GeneratedSummary, type ReportInput, type RepoFacts } from '../src/report/model';
+import { buildReport, type ExperimentInput, type GeneratedSummary, type ReportInput, type RepoFacts } from '../src/report/model';
 
 const args = process.argv.slice(2);
 const opt = (name: string): string | undefined => {
@@ -82,18 +83,31 @@ function repoFacts(): RepoFacts {
 }
 
 let gameUrl: string | null = opt('--url') ?? null;
-if (!gameUrl && existsSync(configPath)) {
+const experiments: ExperimentInput[] = [];
+if (existsSync(configPath)) {
   try {
-    const cfg = JSON.parse(readFileSync(configPath, 'utf8')) as { gameUrl?: string | null };
-    gameUrl = cfg.gameUrl ?? null;
+    const cfg = JSON.parse(readFileSync(configPath, 'utf8')) as { gameUrl?: string | null; experiments?: { name: string; obstacle: string; with: string; without: string }[] };
+    if (!gameUrl) gameUrl = cfg.gameUrl ?? null;
+    // Deney listesi: aynı tahtaların engelli (with) ve engelsiz (without) zorluk dosyaları (levels:difficulty --strip-*).
+    for (const x of cfg.experiments ?? []) {
+      const w = readDifficulty(resolve(x.with));
+      const wo = readDifficulty(resolve(x.without));
+      if (!w || !wo) {
+        console.warn(`Uyarı: deney '${x.name}' için dosya yok (${!w ? x.with : x.without}); bölüm yer tutucu kalır.`);
+        continue;
+      }
+      experiments.push({ name: x.name, obstacle: x.obstacle, with: w, without: wo });
+    }
   } catch (e) {
     console.error(`${rel(configPath)} okunamadı: ${(e as Error).message}. Örnek içerik: { "gameUrl": "https://…" }`);
     process.exit(1);
   }
 }
 
-const input: ReportInput = { levels, difficulty, difficultyNoCounter, summaries, real, repo: repoFacts(), gameUrl, generatedAt: new Date() };
-const html = renderReportHtml(buildReport(input));
+const input: ReportInput = { levels, difficulty, difficultyNoCounter, experiments, summaries, real, repo: repoFacts(), gameUrl, generatedAt: new Date() };
+const model = buildReport(input);
+const html = renderReportHtml(model);
+writeFileSync(resolve('docs/sunum/deneyler.md'), renderExperimentsMarkdown(model.experiments.map((e) => e.summary)));
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, html);
 const missing = [difficulty ? null : 'difficulty.json', difficultyNoCounter ? null : 'difficulty-sayacsiz.json', summaries.length ? null : 'üretici özeti', real ? null : 'levels.csv'].filter(Boolean);

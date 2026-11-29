@@ -21,7 +21,8 @@ describe('rapor HTML', () => {
 
   it('eksik veri yer tutucu', () => {
     const html = renderReportHtml(buildReport({ ...input, difficultyNoCounter: null, summaries: [], real: null }));
-    expect((html.match(/class="placeholder"/g) ?? []).length).toBe(3);
+    // Önce/sonra, ajan karşılaştırması, üretici hunisi, gerçek veri.
+    expect((html.match(/class="placeholder"/g) ?? []).length).toBe(4);
     expect(html).toContain('Henüz yok');
   });
 

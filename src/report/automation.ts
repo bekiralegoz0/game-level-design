@@ -1,4 +1,5 @@
 // Dokuzuncu bölüm: otomasyon haritası ve sahiplik. Metin sabittir; sayılar repodan ölçülmüş girdiden gelir.
+import type { ExperimentSummary } from './discrimination';
 import type { RepoFacts } from './types';
 
 export interface AutomationRow {
@@ -49,8 +50,13 @@ export interface AutomationContent {
   limits: string[];
 }
 
-export function automationContent(repo: RepoFacts, realPlayers: number, mechanics: readonly string[]): AutomationContent {
+export function automationContent(repo: RepoFacts, realPlayers: number, mechanics: readonly string[], experiments: readonly ExperimentSummary[] = []): AutomationContent {
   void repo.srcLines;
+  const pts = (v: number | null): string => (v === null ? '–' : `${Math.round(Math.abs(v) * 100)} puan`);
+  const flipExp = experiments.find((e) => e.obstacle === 'flip') ?? null;
+  const flipResult = flipExp
+    ? `Aynı hat, ikinci fikir: Flip Door ${flipExp.pairs} tahtada ölçüldü; indeks ${flipExp.deltaIndex === null ? '–' : (flipExp.deltaIndex >= 0 ? '+' : '') + flipExp.deltaIndex.toFixed(1)}, kilit payı ${pts(flipExp.deltaLock)}, dalgın geçme ${pts(flipExp.deltaNoisyPass)} ${flipExp.deltaNoisyPass !== null && flipExp.deltaNoisyPass < 0 ? 'düştü' : 'değişti'}; ${flipExp.agents.length} simüle oyuncudan ${flipExp.discriminating}'i farkı gördü.`
+    : 'Aynı hat ikinci bir engel fikrine (Flip Door: her çıkışta dönen kapı) uygulandı; önce/sonra ölçümü ve ajan karşılaştırması deney dosyaları gelince dolar.';
   const rows: AutomationRow[] = [
     { step: 'Çözülebilirlik ve en kısa çözüm', mode: 'otomatik', command: 'npm run levels:check -- --difficulty' },
     { step: 'Zorluk indeksi ve simüle oyuncu geçme oranı', mode: 'otomatik', command: 'npm run levels:difficulty' },
@@ -86,6 +92,13 @@ export function automationContent(repo: RepoFacts, realPlayers: number, mechanic
     secondExample:
       'Rastgele tahta fuzz testi iki çekirdek hatası buldu: iç duvar çıkışının öbür tarafı ve aynı şeritte iki çıkış (docs/karar-gunlugu.md, 2026-11-24). Mevcut level\'larda ikisi de görünmüyordu; test olmasa yayına girerdi.',
     production: [
+      {
+        title: 'Yeni engel fikri aynı hatta',
+        trigger: 'Tasarımcı bir engel fikri getirir (örnek: Flip Door).',
+        today: 'Kural bölümü, motor, çözücü, simülasyon, hücre kodu ve üretici bandı elle eklenir; önce/sonra ölçümü --strip-* ile alınır.',
+        live: 'Fikir bir brief ve kural maddesiyle girer; önce/sonra ölçümü, ajan ayırt etme tablosu ve aday turu tek komutla üretilir; karar tabloya bakılarak verilir.',
+        measure: 'Fikirden ölçülmüş adaya geçen süre ve iki deneyde de farkı gören ajan sayısı.',
+      },
       {
         title: 'Yayın kapısı',
         trigger: "Sheet'te bir level değişir ya da yeni level eklenir.",
@@ -171,6 +184,11 @@ export function automationContent(repo: RepoFacts, realPlayers: number, mechanic
         title: 'Hamle kaydı ve canlı ölçüm',
         why: 'Oyuncunun nerede takıldığı toplam sayılardan görünmüyordu.',
         result: 'Her denemede hamle kaydı; boşa hamle, ilk çıkışa kadar süre, takılma noktaları ve dokunuş ısısı raporda ve tasarımcı modunda canlı.',
+      },
+      {
+        title: 'İkinci engel deneyi: Flip Door',
+        why: 'Tek deneyle hattın yeniden kullanılabilirliği ve simüle oyuncuların engel fikirlerini ayırt etme gücü bilinemezdi.',
+        result: flipResult,
       },
     ],
     next: [

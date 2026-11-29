@@ -9,5 +9,5 @@ export interface RepoFacts {
   days: number;
 }
 
-export const MECHANICS = ['Ice Door', 'Shutter', 'Ghost', 'Sayaçlı Ghost'] as const;
+export const MECHANICS = ['Ice Door', 'Shutter', 'Ghost', 'Sayaçlı Ghost', 'Flip Door'] as const;
 export type Mechanic = (typeof MECHANICS)[number];

@@ -8,6 +8,7 @@ import { buildCards, curvePoints, type Card } from '../levels/cards';
 import { findDifficulty, type DifficultyFile, type DifficultyLevel } from '../levels/difficulty';
 import type { LevelRecord } from '../levels/schema';
 import { automationContent, type AutomationContent } from './automation';
+import { discrimination, type Experiment, type ExperimentPair, type ExperimentSummary } from './discrimination';
 import { MECHANICS, type Mechanic, type RepoFacts } from './types';
 
 export type { Mechanic, RepoFacts } from './types';
@@ -30,6 +31,8 @@ export interface ReportInput {
   difficulty: DifficultyFile | null;
   /** levels/difficulty-sayacsiz.json: aynı level'lar ghostCounter atılarak ölçülmüş. */
   difficultyNoCounter: DifficultyFile | null;
+  /** Diğer engel deneyleri (docs/sunum/sunum.json): aynı tahtaların engelli (with) ve engelsiz (without) ölçümü. */
+  experiments?: ExperimentInput[];
   summaries: GeneratedSummary[];
   /** Anahtar realKey(levelId, variant, version). */
   real: Map<string, RealLevelStats> | null;
@@ -38,11 +41,19 @@ export interface ReportInput {
   generatedAt: Date;
 }
 
-/** Level verisinde geçen mekanikler: Ice Door sayaçlı çıkış, Shutter listesi, ghost bloğu, sayaçlı ghost. */
+export interface ExperimentInput {
+  name: string;
+  obstacle: string;
+  with: DifficultyFile;
+  without: DifficultyFile;
+}
+
+/** Level verisinde geçen mekanikler: Ice Door sayaçlı çıkış, Shutter listesi, ghost bloğu, sayaçlı ghost, Flip Door. */
 export function mechanicsPresent(levels: LevelRecord[]): Mechanic[] {
-  const has: Record<Mechanic, boolean> = { 'Ice Door': false, Shutter: false, Ghost: false, 'Sayaçlı Ghost': false };
+  const has: Record<Mechanic, boolean> = { 'Ice Door': false, Shutter: false, Ghost: false, 'Sayaçlı Ghost': false, 'Flip Door': false };
   for (const l of levels) {
     if (l.exits.some((e) => (e.iceCount ?? 0) > 0)) has['Ice Door'] = true;
+    if (l.exits.some((e) => e.flip === true)) has['Flip Door'] = true;
     if ((l.shutters?.length ?? 0) > 0) has.Shutter = true;
     for (const b of l.blocks) {
       if (b.ghost) has.Ghost = true;
@@ -60,14 +71,14 @@ export interface GhostRow {
   noisyPass: number | null;
 }
 
-export interface CounterPair {
-  label: string;
-  before: DifficultyLevel;
-  after: DifficultyLevel;
+export type CounterPair = ExperimentPair;
+
+export interface ExperimentModel extends Experiment {
+  summary: ExperimentSummary;
 }
 
 export interface ObstaclePlan {
-  key: 'arrow' | 'lockKey' | 'fixed';
+  key: 'flip' | 'arrow' | 'lockKey' | 'fixed';
   name: string;
   rule: string;
   inEngine: boolean;
@@ -91,7 +102,10 @@ export interface ReportModel {
   pipeline: string[];
   generatorLoop: string[];
   ghost: GhostRow[];
+  /** İlk deney (Sayaçlı Ghost); geriye uyum. */
   counterGhost: { pairs: CounterPair[] } | null;
+  /** Tüm engel deneyleri, ölçüm sırasıyla. */
+  experiments: ExperimentModel[];
   obstacles: ObstaclePlan[];
   funnel: { summaries: GeneratedSummary[]; highlighted: GeneratedSummary | null; stages: FunnelStage[]; kept: number } | null;
   pack: { cards: Card[]; curve: CurvePoint[] };
@@ -121,6 +135,7 @@ export function buildReport(input: ReportInput): ReportModel {
       noisyPass: d.metrics?.simPass?.noisy25 ?? null,
     }));
 
+  const experiments: ExperimentModel[] = [];
   let counterGhost: ReportModel['counterGhost'] = null;
   if (difficulty && difficultyNoCounter) {
     const pairs: CounterPair[] = [];
@@ -130,10 +145,26 @@ export function buildReport(input: ReportInput): ReportModel {
       const before = findDifficulty(difficultyNoCounter, l.levelId, l.variant);
       if (after && before) pairs.push({ label: label(after), before, after });
     }
-    if (pairs.length > 0) counterGhost = { pairs };
+    if (pairs.length > 0) {
+      counterGhost = { pairs };
+      const exp: Experiment = { name: 'Sayaçlı Ghost', obstacle: 'counterGhost', pairs };
+      experiments.push({ ...exp, summary: discrimination(exp) });
+    }
+  }
+  for (const x of input.experiments ?? []) {
+    // Deney dosyaları o deney için üretilir: engelli dosyadaki her level, engelsiz dosyadaki eşiyle çift olur.
+    const pairs: ExperimentPair[] = [];
+    for (const after of x.with.levels) {
+      const before = findDifficulty(x.without, after.levelId, after.variant);
+      if (before) pairs.push({ label: label(after), before, after });
+    }
+    if (pairs.length === 0) continue;
+    const exp: Experiment = { name: x.name, obstacle: x.obstacle, pairs };
+    experiments.push({ ...exp, summary: discrimination(exp) });
   }
 
   const obstacles: ObstaclePlan[] = [
+    { key: 'flip', name: 'Flip Door', rule: 'Kapı her çıkışta açılır ya da kapanır.', inEngine: true },
     { key: 'arrow', name: 'Arrow Block', rule: 'Ok bloğu yalnız ok yönünde kayar.', inEngine: false },
     { key: 'lockKey', name: 'Lock & Key', rule: 'Anahtarlı bloklar çıkınca kilit açılır.', inEngine: false },
     { key: 'fixed', name: 'Sabit blok', rule: 'Sabit blok yalnız çıkışa kayar.', inEngine: false },
@@ -167,10 +198,11 @@ export function buildReport(input: ReportInput): ReportModel {
     generatorLoop: ['Brief', 'Aday üretimi', 'Çözücü', 'Simülasyon', 'Çeşitlilik', 'Seçim (tasarımcı)'],
     ghost,
     counterGhost,
+    experiments,
     obstacles,
     funnel,
     pack,
     real,
-    automation: automationContent(input.repo, real?.players ?? 0, mechanics),
+    automation: automationContent(input.repo, real?.players ?? 0, mechanics, experiments.map((e) => e.summary)),
   };
 }
