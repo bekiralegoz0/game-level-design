@@ -101,8 +101,8 @@ describe('search', () => {
 });
 
 describe('flipToggle mutasyonu', () => {
-  it('Flip Door ekler ya da kaldırır, bant içinde kalır ve anahtar değişir', () => {
-    const g = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, width: 6, height: 7, walls: 'bridge', blocks: [9, 12], colors: [4, 5], obstacles: { ghost: [1, 1], flip: [1, 2] } }).spec!;
+  it('kapılı rengi başka renkle takas eder: kapılı renk sayısı aynı kalır, anahtar değişir', () => {
+    const g = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, width: 6, height: 7, walls: 'bridge', blocks: [9, 12], colors: [4, 5], obstacles: { ghost: [1, 1], flip: [1, 1] } }).spec!;
     let l = null;
     for (let s = 1; s <= 20 && !l; s++) l = buildCandidate(mulberry32(s), g);
     expect(l).not.toBeNull();
@@ -112,10 +112,9 @@ describe('flipToggle mutasyonu', () => {
       if (!m) continue;
       changed++;
       expect(canonicalKey(m)).not.toBe(canonicalKey(l!));
-      const flips = m.exits.filter((e) => e.flip).length;
-      expect(flips).toBeGreaterThanOrEqual(1);
-      expect(flips).toBeLessThanOrEqual(2);
-      expect(m.exits.every((e) => !(e.flip && e.iceCount))).toBe(true);
+      const colors = [...new Set(m.exits.filter((e) => e.flip).map((e) => e.color))];
+      expect(colors).toHaveLength(1);
+      expect(m.exits.filter((e) => e.color === colors[0]).every((e) => e.flip && !e.iceCount)).toBe(true);
     }
     expect(changed).toBeGreaterThan(0);
   });

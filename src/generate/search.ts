@@ -126,19 +126,25 @@ function applyMutation(rng: Rng, level: LevelRecord, spec: ResolvedSpec, kind: M
       return l;
     }
     case 'flipToggle': {
-      // Flip Door'u bir çıkıştan kaldır ya da Ice Door'suz, hayalete ait olmayan bir çıkışa koy; brief bandı içinde kal.
+      // Flip Door rengini değiştir: bir rengin bütün kapılarını kaldır ve başka bir rengin (hayalet değil, Ice Door'suz,
+      // çıkış sayısı bant içinde) bütün çıkışlarını kapı yap. place.ts ile aynı kural: kapı rengin tek çıkış türüdür.
       const ghostCells = new Set(l.blocks.filter((b) => b.ghost).flatMap((b) => b.cells.map(key)));
       const isGhostExit = (e: ExitDef): boolean => ghostCells.has(key({ x: e.x, y: e.y }));
-      const [lo, hi] = spec.obstacles.flip;
-      const flips = l.exits.filter((e) => e.flip);
-      if (flips.length > 0 && (rng() < 0.5 || flips.length >= hi)) {
-        if (flips.length - 1 < lo) return null;
-        delete pick(rng, flips).flip;
-        return l;
+      // Bant kapılı renk sayısıdır; burada bir kapılı renk başka bir renkle takas edilir (sayı değişmez).
+      if (spec.obstacles.flip[1] === 0) return null;
+      const flipColors = [...new Set(l.exits.filter((e) => e.flip).map((e) => e.color))];
+      if (flipColors.length === 0) return null;
+      const candidates = [...new Set(l.exits.map((e) => e.color))].filter((c) => {
+        const ex = l.exits.filter((e) => e.color === c);
+        return !flipColors.includes(c) && ex.every((e) => e.iceCount === undefined && !isGhostExit(e));
+      });
+      if (candidates.length === 0) return null;
+      const next = pick(rng, candidates);
+      const drop = pick(rng, flipColors);
+      for (const e of l.exits) {
+        if (e.color === drop) delete e.flip;
+        if (e.color === next) e.flip = true;
       }
-      const plain = l.exits.filter((e) => !e.flip && !(e.iceCount && e.iceCount > 0) && !isGhostExit(e));
-      if (plain.length === 0 || flips.length >= hi) return null;
-      pick(rng, plain).flip = true;
       return l;
     }
     case 'ghostMove': {

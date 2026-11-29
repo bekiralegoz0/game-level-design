@@ -195,19 +195,25 @@ describe('buildCandidate', () => {
 });
 
 describe('Flip Door yerleşimi', () => {
-  it('brief bandı kadar Flip Door, Ice Door ile aynı çıkışta değil ve köprü hayaletinin çıkışında değil', () => {
-    const g = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, width: 6, height: 7, walls: 'bridge', blocks: [9, 12], colors: [4, 5], obstacles: { ghost: [1, 1], ice: [0, 1], flip: [1, 2] } }).spec!;
+  it('brief bandı kadar kapılı renk: o rengin bütün çıkışları Flip Door, Ice Door ile aynı çıkışta değil, köprü hayaletinin rengi değil, en çok bloklu renk', () => {
+    const g = parseSpec({ name: 't', section: 'hard', levelId: 'L13', order: 13, width: 6, height: 7, walls: 'bridge', blocks: [9, 12], colors: [4, 5], obstacles: { ghost: [1, 1], ice: [0, 1], flip: [1, 1] } }).spec!;
     let seen = 0;
     for (let s = 1; s <= 30; s++) {
       const l = buildCandidate(mulberry32(s), g);
       if (!l) continue;
       seen++;
       const flips = l.exits.filter((e) => e.flip);
-      expect(flips.length).toBeGreaterThanOrEqual(1);
-      expect(flips.length).toBeLessThanOrEqual(2);
-      for (const e of flips) expect(e.iceCount).toBeUndefined();
+      const flipColors = [...new Set(flips.map((e) => e.color))];
+      expect(flipColors).toHaveLength(1);
+      const c = flipColors[0]!;
+      expect(l.exits.filter((e) => e.color === c).every((e) => e.flip && e.iceCount === undefined)).toBe(true);
       const ghost = l.blocks.find((b) => b.ghost)!;
-      expect(flips.some((e) => e.color === ghost.color)).toBe(false);
+      expect(c).not.toBe(ghost.color);
+      const count = (col: string): number => l.blocks.filter((b) => b.color === col).length;
+      for (const other of new Set(l.exits.map((e) => e.color))) {
+        if (other === ghost.color || l.exits.some((e) => e.color === other && e.iceCount !== undefined)) continue;
+        expect(count(c)).toBeGreaterThanOrEqual(count(other));
+      }
       expect(validateLevel(l).errors).toEqual([]);
     }
     expect(seen).toBeGreaterThan(0);

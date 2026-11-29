@@ -351,17 +351,21 @@ export function buildCandidate(rng: Rng, spec: ResolvedSpec, variant = 'a', why?
     [iceIdx[i], iceIdx[j]] = [iceIdx[j]!, iceIdx[i]!];
     exits[iceIdx[i]!]!.iceCount = 1 + randInt(rng, Math.max(1, n - 1));
   }
-  // Flip Door (RULES §14): Ice Door'suz ve hayalete ait olmayan çıkışlardan brief bandı kadarı; köprü hayaletinin çıkışı olamaz.
-  const flipCount = between(rng, spec.obstacles.flip);
-  const flipIdx = exits.map((_, i) => i).filter((i) => exits[i]!.iceCount === undefined && exits[i]!.color !== ghostColor);
-  for (let i = 0; i < Math.min(flipCount, flipIdx.length); i++) {
-    const j = i + randInt(rng, flipIdx.length - i);
-    [flipIdx[i], flipIdx[j]] = [flipIdx[j]!, flipIdx[i]!];
-    exits[flipIdx[i]!]!.flip = true;
-  }
-  if (flipCount > 0 && flipIdx.length === 0) {
-    why?.push('flip kapı için uygun çıkış yok');
-    return null;
+  // Flip Door (RULES §14): brief bandı kapılı RENK sayısıdır; seçilen rengin bütün çıkışları kapı olur (başka çıkışı
+  // kalan renk kapıyı beklemez, kilit doğmaz). Renk: hayalet rengi değil, çıkışları Ice Door'suz; çok bloklu renk önde
+  // (son kalan bloklar o renkten olursa parite kilidi doğar), eşitlikte tohumlu karışım.
+  const flipColors = between(rng, spec.obstacles.flip);
+  if (flipColors > 0) {
+    const ranked = [...new Set(exits.map((e) => e.color))]
+      .filter((c) => c !== ghostColor && exits.filter((e) => e.color === c).every((e) => e.iceCount === undefined))
+      .map((c) => ({ c, k: blocks.filter((b) => b.color === c).length, r: rng() }))
+      .sort((a, b) => b.k - a.k || a.r - b.r);
+    if (ranked.length === 0) {
+      why?.push('flip kapı için uygun renk yok');
+      return null;
+    }
+    const chosen = new Set(ranked.slice(0, Math.min(flipColors, ranked.length)).map((x) => x.c));
+    for (const e of exits) if (chosen.has(e.color)) e.flip = true;
   }
   const shutters = placeShutters(rng, spec, blocks, between(rng, spec.obstacles.shutter));
   if (!shutters) {
