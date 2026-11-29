@@ -37,7 +37,7 @@ Telefonda linkle açılan, 16 level'lık bir blok kaydırma bulmacası ve level'
 - `npm run build`: yayın derlemesi
 - `npm run levels:check`: level doğrulama, çözücü ve rapor; `-- --difficulty` ile en kısa çözüm ve karar adımları
 - `npm run bench:engine`: hızlı motorun hızını ölçer, core ile hamle eşitliğini doğrular
-- `npm run levels:difficulty`: zorluk indeksi raporu (`levels/difficulty.md`, `.json`, grafikler); `-- --calibrate` gerçek veriyle ağırlık uyarlar; `-- --strip-counter` sayaçsız önce/sonra raporu
+- `npm run levels:difficulty`: zorluk indeksi raporu (`levels/difficulty.md`, `.json`, grafikler); `-- --calibrate` gerçek veriyle ağırlık uyarlar; `-- --strip-counter` sayaçsız, `-- --strip-flip` Flip Door'suz önce/sonra raporu
 - `npm run levels:cards`: level inceleme kartları (`levels/cards.md`, SVG'ler, zorluk eğrisi, anti-pattern uyarıları)
 - `npm run levels:pull`: Sheet'ten level'ları çeker
 - `npm run levels:to-sheet -- dosya.json`: level dosyasını Sheet içe aktarma JSON'una çevirir

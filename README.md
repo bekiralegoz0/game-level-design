@@ -86,7 +86,8 @@ PDF bu Mac'teki Google Chrome ile basılır. Chrome yoksa ya da başka yerdeyse 
 Bölümler verisini şu dosyalardan alır; dosya yoksa bölüm "Henüz yok" kutusuyla çıkar:
 
 - Ghost tablosu ve paket eğrisi: `levels/difficulty.json` (`npm run levels:difficulty`).
-- Sayaçlı Ghost önce/sonra: `levels/difficulty-sayacsiz.json` (sayaçlı Ghost planının son görevi).
+- Sayaçlı Ghost önce/sonra: `levels/difficulty-sayacsiz.json` (`npm run levels:difficulty -- --strip-counter`).
+- Diğer engel deneyleri (Flip Door): `docs/sunum/sunum.json` içindeki `experiments` listesi; her girdi bir ad, engel anahtarı (`flip`) ve aynı tahtaların engelli (`with`) ve engelsiz (`without`) zorluk dosyası. Dosya yoksa bölüm yer tutucu kalır. Aynı tablolar `docs/sunum/deneyler.md` olarak da yazılır.
 - Üretici hunisi: `levels/generated/*.summary.json` (`npm run levels:generate`).
 - Gerçek veri: `analysis/levels.csv` (`npm run analyze`); 10 oyuncu altı "yalnızca betimleyici", 30 ve üstü "tam".
 - Commit, test ve gün sayıları git'ten ve `tests/` taramasından ölçülür.
@@ -296,14 +297,14 @@ Brief dosyasından aday level üretir, çözücü ve simülasyonla eler, en iyi 
 | `walls` | `none`; `corridor` (yatay duvar satırı, 1 hücrelik geçit); `bridge` (dikey duvar sütunu, alttaki boşluğu sıkışmış bir hayalet doldurur ve iki bölmeyi yalnız o bağlar: sayaçlı ghost için önerilen şablon) | `none` |
 | `singleMax` | 1x1 blok payı üst sınırı | `0.25` |
 | `emptyCells` | Boş hücre bırak (az bloklu tahta); yalnız ısınma, tanıtım ve nefeste (RULES §1) | o bölümlerde `true`, diğerlerinde `false` |
-| `obstacles` | `ghost`, `counterGhost` (sayaçlı ghost; ghost sayısını aşamaz), `ice`, `shutter` aralıkları; `arrow`, `lockKey`, `fixed` motora girene kadar `[0, 0]` | ghost `[0, 1]`, diğerleri `[0, 0]` |
+| `obstacles` | `ghost`, `counterGhost` (sayaçlı ghost; ghost sayısını aşamaz), `ice`, `shutter`, `flip` (Flip Door, RULES §14; Ice Door'suz ve hayalete ait olmayan çıkışlara) aralıkları; `arrow`, `lockKey`, `fixed` motora girene kadar `[0, 0]` | ghost `[0, 1]`, diğerleri `[0, 0]` |
 | `targets.repositions` | En kısa çözümdeki yer değiştirme bandı | `[0, 2]` |
 | `targets.ghostRequired` | Ghost geçişi zorunlu olsun mu (`true`/`false`; yoksa serbest) | serbest |
 | `targets.openersMax` | Açılışta çıkabilen üst sınırı | bölümden (tanıtım 3, normal 4, hard 3, super hard 2) |
 | `targets.simNoisyPass` | Dalgın simüle oyuncunun geçme bandı | bölümden (ısınma/tanıtım/nefes 0.9–1, normal 0.7–1, hard 0.3–0.8, super hard 0.1–0.5) |
 | `targets.indexBand` | Zorluk indeksi bandı | bölümden (ısınma/tanıtım/nefes 0–2.5, normal 1.5–4, hard 4–6.5, super hard 6–10) |
 | `targets.timeBand` | Süre / en kısa çözüm süresi bandı; süre bunun ortasından türetilir | bölümden (1.8–8× ya da 1.8–4×) |
-| `targets.lockShare` | Kilit payı bandı (sayaçlı ghost'lu adaylarda; RULES §5) | bölümden (normal ve altı 0, hard 0–0.3, super hard 0–0.6) |
+| `targets.lockShare` | Kilit payı bandı (sayaçlı ghost ya da Flip Door'lu adaylarda; RULES §5) | bölümden (normal ve altı 0, hard 0–0.3, super hard 0–0.6) |
 | `seed`, `candidates`, `keep`, `rounds` | Tohum, aday sayısı, seçilecek sayı, mutasyon turu | 1, 300, 5, 3 |
 | `maxStates`, `timeLimitMs` | Aday başına en kısa çözüm bütçesi; hard ve super hard için 1 000 000 / 10 000 önerilir | 200 000, 2 000 |
 
@@ -312,6 +313,15 @@ Bayraklar: `--seed`, `--count`, `--keep`, `--rounds`, `--budget`, `--time` brief
 **Çıktılar** (`levels/generated/<ad>-<tohum>`): `.json` (seçilen adaylar, Sheet'e aktarılabilir), `.summary.json` (huni sayıları), `.md` (huni tablosu ve her aday için kart), `/*.svg` (tahta resimleri). Araç `levels/levels.json`'da aynı `levelId` varsa varyant harflerini ondan sonra verir (L07 a/b/c varken d, e…) ve bunu söyler.
 
 **Huni aşamaları**: şema geçerli → çözülebilir → en kısa çözüm bulundu (bütçe aşanlar "doğrulanamadı" olarak elenir) → kilit ve açılamayan kapı yok → bantlar (yer değiştirme, açıcı, ghost, süre oranı, indeks) → simülasyon geçme bandı → çeşitlilik (özellik uzayında birbirinden en uzak `keep` aday). Huni boş kalırsa araç hangi aşamada ve en sık hangi nedenle elendiğini söyler; brief'teki bantları gevşet, blok aralığını düşür ya da `--count` artır. Çözümsüz adaylar en kısa çözüme girmeden elenir; en kısa çözüm bütçesini aşan adaylar "doğrulanamadı" sayılır.
+
+**Yeni bir engel fikrini aynı hatta denemek** (Sayaçlı Ghost ve Flip Door bu adımlardan geçti):
+
+1. `RULES.md`'ye kural bölümü (tek cümlelik tanıtım cümlesiyle); `docs/karar-gunlugu.md`'ye neden.
+2. `src/core` kuralı ve testi; `src/engine` aynası (`tests/engine` fuzz'ı geçmeli); engel sırayı kilitleyebiliyorsa `hasLockingElements`'e eklenir, çözücü budamaları kendiliğinden kapanır ve kilit payı ölçülür.
+3. Sheet hücre kodu (`src/levels/parse.ts`, `encode.ts`, `schema.ts`, `tools/sheets/Code.gs` README satırı), oyun görseli ve tanıtım ekranı (`src/game/render.ts`, `intro.ts`, `flow.ts`), kart resmi (`src/analysis/board-svg.ts`).
+4. Üretici bandı (`src/generate/spec.ts`, `place.ts`, `search.ts` mutasyonu) ve bir brief dosyası.
+5. `npm run levels:generate -- --spec levels/specs/<ad>.json`; seçilen aday dosyası için `npm run levels:difficulty levels/generated/<ad>-1.json -- --json <engelli>.json --out <engelli>.md` ve `-- --strip-<engel>` ile engelsiz eşi.
+6. `docs/sunum/sunum.json` `experiments` listesine ekle; `npm run report:pdf` önce/sonra panellerini, "aynı hat, iki fikir" tablosunu ve ajan ayırt etme tablosunu üretir.
 
 **Seçtiğin adayı Sheet'e almak:**
 
@@ -371,7 +381,7 @@ Kural kodları: `door.unreachable` (kapı hiç açılamaz; HATA, araç 1 ile ç�
 | `npm run analyze` | Olayları çeker, veri kalite kontrollerini çalıştırır, `analysis/` altına rapor, `stats.json`, `checks.json`, CSV ve grafik yazar. `-- --strict` ile veri kalitesinde HATA varsa 2 ile çıkar; `-- --source dosya.json` yerel dosyadan okur |
 | `npm run levels:to-sheet -- dosya.json` | Level dosyasını Sheet içe aktarma JSON'una çevirir (`levels/import.json`) |
 | `npm run levels:check` | `levels/levels.json` içindeki level'ları doğrular, çözer ve `levels/report.md` yazar. Hatalı ya da çözülemeyen level varsa durur. Başka bir dosya için: `npm run levels:check -- dosya.json` |
-| `npm run levels:difficulty` | Zorluk raporu: her level için en kısa çözüm, sıra grafiği, kapılar, simüle oyuncular, 12 özellik ve 0–10 zorluk indeksi. `levels/difficulty.md`, `levels/difficulty.json` ve `levels/charts/` yazar. Seçenekler: `-- --sim-runs 50` hızlı tur, `-- --no-sim`, `-- --calibrate` (gerçek medyan denemeyle ağırlık uyumu), `-- --write-weights` (uyarlanan ağırlıkları `levels/difficulty.weights.json`'a yazar; sonraki koşular onu kullanır); `-- --strip-counter` sayaçlı ghost'ların sayacını silip aynı raporu `levels/difficulty-sayacsiz.*` ve `levels/charts-sayacsiz/` olarak yazar (önce/sonra karşılaştırması) |
+| `npm run levels:difficulty` | Zorluk raporu: her level için en kısa çözüm, sıra grafiği, kapılar, simüle oyuncular, 12 özellik ve 0–10 zorluk indeksi. `levels/difficulty.md`, `levels/difficulty.json` ve `levels/charts/` yazar. Seçenekler: `-- --sim-runs 50` hızlı tur, `-- --no-sim`, `-- --calibrate` (gerçek medyan denemeyle ağırlık uyumu), `-- --write-weights` (uyarlanan ağırlıkları `levels/difficulty.weights.json`'a yazar; sonraki koşular onu kullanır); `-- --strip-counter` sayaçlı ghost'ların sayacını silip aynı raporu `levels/difficulty-sayacsiz.*` ve `levels/charts-sayacsiz/` olarak yazar (önce/sonra karşılaştırması); `-- --strip-flip` aynı şeyi Flip Door'lar için yapar (`levels/difficulty-flipsiz.*`, `levels/charts-flipsiz/`) |
 | `npm run levels:generate -- --spec levels/specs/<ad>.json` | Brief'ten aday level üretir, çözücü ve simülasyonla eler; `levels/generated/` altına seçilen adaylar, huni özeti, kartlı Markdown ve SVG yazar. Sheet'e yazmaz |
 | `npm run levels:cards` | Level inceleme kartları: `levels/cards.md`, `levels/cards/*.svg`, zorluk eğrisi. Kapı açılamıyorsa 1 ile çıkar |
 | `npm run levels:check -- --difficulty` | Ek olarak en kısa çözümü (A*) bulur: hamle ve yer değiştirme sayısı, karar adımları, zorunlu hamle payı, en az ghost geçişi. Çıkış sırası grafiğini tarar: kaç farklı sıra mümkün, hangi blok hangisinden önce çıkmak zorunda, her bloğun en erken çıkışı. Kapıları (Ice Door, Shutter) bölge, arz ve borç olarak çözümler. Rapora "En kısa", "Karar adımı", "Sıra serbestliği" ve "Ölü uç" sütunları eklenir |
