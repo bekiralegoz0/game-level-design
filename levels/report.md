@@ -1,6 +1,6 @@
 # Level raporu
 
-Üretim: 2026-11-29T22:55:49.070Z
+Üretim: 2026-11-29T22:56:53.770Z
 
 | Sıra | Level | Varyant | Sürüm | Durum | Sonuç | Hamle | Açılışta çıkabilen | Ghost zorunlu | Taranan durum | En kısa (hamle / yer değ.) | Karar adımı | Sıra serbestliği | Ölü uç | Sim geçme (açgözlü / dalgın 25% / rastgele / ileri bakış 2 / temkinli) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
