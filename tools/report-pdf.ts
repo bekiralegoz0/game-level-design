@@ -1,4 +1,4 @@
-// npm run report:pdf [--out docs/sunum/ghost-block.html] [--pdf docs/sunum/ghost-block.pdf] [--no-pdf]
+// npm run report:pdf [--out docs/sunum/block-out-level-hatti.html] [--pdf docs/sunum/block-out-level-hatti.pdf] [--no-pdf]
 //   [--chrome "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"] [--url https://…]
 // Repodaki çıktılardan (levels.json, difficulty.json, difficulty-sayacsiz.json, levels/generated/*.summary.json,
 // analysis/levels.csv, git) sunum HTML'ini yazar; Chrome ile A4 PDF'e basar. Eksik girdi hata değildir, ilgili
@@ -18,8 +18,8 @@ const opt = (name: string): string | undefined => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const outPath = resolve(opt('--out') ?? 'docs/sunum/ghost-block.html');
-const pdfPath = resolve(opt('--pdf') ?? 'docs/sunum/ghost-block.pdf');
+const outPath = resolve(opt('--out') ?? 'docs/sunum/block-out-level-hatti.html');
+const pdfPath = resolve(opt('--pdf') ?? 'docs/sunum/block-out-level-hatti.pdf');
 const noPdf = args.includes('--no-pdf');
 const chrome = opt('--chrome') ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const configPath = resolve('docs/sunum/sunum.json');

@@ -52,7 +52,7 @@ npm run bench:engine
 
 ## Yayın (GitHub Pages)
 
-Yayın GitHub Pages ile yapılır: `main` dalına her push'ta `.github/workflows/pages.yml` kontrol ve derlemeyi çalıştırıp `dist/` klasörünü yayınlar. Adres: `https://bekiralegoz0.github.io/game-level-design/` (deney turu: `https://bekiralegoz0.github.io/game-level-design/?deney=1`, PDF: `https://bekiralegoz0.github.io/game-level-design/ghost-block.pdf`).
+Yayın GitHub Pages ile yapılır: `main` dalına her push'ta `.github/workflows/pages.yml` kontrol ve derlemeyi çalıştırıp `dist/` klasörünü yayınlar. Adres: `https://bekiralegoz0.github.io/game-level-design/` (deney turu: `https://bekiralegoz0.github.io/game-level-design/?deney=1`, PDF: `https://bekiralegoz0.github.io/game-level-design/block-out-level-hatti.pdf`).
 
 1. İlk kez: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. İş akışı bunu kendisi açmayı dener; açamazsa bu ayarı yap ve **Actions** sekmesinden "Yayın (GitHub Pages)" iş akışını yeniden çalıştır.
 2. Sonraki her yayın için push yeterlidir; durum **Actions** sekmesinde görünür, yayın 1–2 dakika sürer.
@@ -71,7 +71,7 @@ Oyun linkinin sonuna `?test=1` ekleyerek kendi denemelerini test olarak işaretl
 
 ## Sunum PDF'i
 
-Repodaki mevcut çıktılardan on bölümlük bir sunum üretir: `docs/sunum/ghost-block.html` ve `docs/sunum/ghost-block.pdf`. Hiçbir veri dosyasını değiştirmez.
+Repodaki mevcut çıktılardan on bölümlük bir sunum üretir: `docs/sunum/block-out-level-hatti.html` ve `docs/sunum/block-out-level-hatti.pdf`. Hiçbir veri dosyasını değiştirmez.
 
 1. Oyunun adresini `docs/sunum/sunum.json` içine yaz (`"gameUrl": "https://…"`), ya da komuta `-- --url https://…` ekle.
 2. Çalıştır:

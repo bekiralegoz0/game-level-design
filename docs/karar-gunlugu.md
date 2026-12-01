@@ -151,5 +151,6 @@ Rapor: `npm run analyze` → `analysis/report.md`, "Sürüm karşılaştırması
 
 - **Neden:** Netlify ekip kredisi bitince production dağıtımları durdu; canlı site eski derlemede kaldı. GitHub Pages ücretsiz ve repo zaten GitHub'da.
 - **Nasıl:** `.github/workflows/pages.yml` main'e push'ta kontrol + derleme + `dist/` yayını. Vite tabanı `./` olduğu için alt yol (`/game-level-design/`) sorun çıkarmaz; olay kaydı (Apps Script) ve Sheet bağlantısı sunucudan bağımsız. `netlify.toml` yedek olarak kaldı.
-- **Adres:** `https://bekiralegoz0.github.io/game-level-design/` (deney turu `?deney=1`, PDF `/ghost-block.pdf`). Mesaj, `docs/sunum/sunum.json` ve README buna göre güncellendi.
+- **Adres:** `https://bekiralegoz0.github.io/game-level-design/` (deney turu `?deney=1`, PDF `/block-out-level-hatti.pdf`). Mesaj, `docs/sunum/sunum.json` ve README buna göre güncellendi.
+- **Dosya adı (2026-12-01):** PDF `block-out-level-hatti.pdf` oldu; kapak başlığıyla aynı şeyi söylüyor. Eski `ghost-block.*` dosyaları kaldırıldı.
 
