@@ -1,4 +1,4 @@
-// Sunum raporunun on bölümü (spec §8 sırası). Her bölüm `<section class="page">`; verisi yoksa "Henüz yok" kutusu.
+// Sunum raporunun dokuz bölümü (spec §8 sırası). Her bölüm `<section class="page">`; verisi yoksa "Henüz yok" kutusu.
 import { beforeAfterChart, curveChart, flowChart, funnelChart } from '../analysis/charts';
 import { discriminationConclusion, DISCRIMINATION_THRESHOLD, readExperiment } from './discrimination';
 import { escapeHtml as esc } from './html';
@@ -12,7 +12,6 @@ export const SECTION_TITLES: readonly string[] = [
   'Simüle oyuncular neyi ayırt ediyor',
   'Üretici',
   'Paket',
-  'Gerçek veri',
   'Otomasyon haritası ve sahiplik',
   'Sonraki adımlar',
 ];
@@ -49,8 +48,8 @@ function s1(m: ReportModel): string {
   const claim = m.automation.ownership.split('. ')[0] + '.';
   const levels = m.headline.draftLevels + m.headline.liveLevels;
   return `<p class="claim">${esc(claim)}</p>
-<div class="bigs">${big(String(m.headline.candidates), 'üretilen aday')}${big(String(levels), `level (${m.headline.liveLevels} yayında)`)}${big(String(m.headline.mechanics.length), 'ölçülen mekanik')}</div>
-<p>Çalışmanın omurgası dört adımlık bir döngü. Bir fikir önce bir brief'e dönüşüyor; üretici o brief'ten aday level'lar çıkarıyor; adaylar çözücü ve simüle oyuncularla ölçülüyor; ölçüm de gerekçesiyle karar günlüğüne yazılıyor. Oyun yayına çıktıktan sonra gerçek oyuncu verisi aynı döngüye giriyor ve ayar kararlarını besliyor.</p>
+<div class="bigs">${big(String(m.headline.candidates), 'üretilen aday')}${big(String(levels), 'level')}${big(String(m.headline.mechanics.length), 'ölçülen mekanik')}</div>
+<p>Çalışmanın omurgası dört adımlık bir döngü. Bir fikir önce bir brief'e dönüşüyor; üretici o brief'ten aday level'lar çıkarıyor; adaylar çözücü ve simüle oyuncularla ölçülüyor; ölçüm de gerekçesiyle karar günlüğüne yazılıyor. Canlı bir oyunda oyuncu davranışı da aynı döngüye girer ve ayar kararlarını besler.</p>
 ${panel(flowChart('Döngü', ['Fikir', 'Üretim', 'Ölçüm', 'Karar']))}`;
 }
 
@@ -159,14 +158,6 @@ function s7(m: ReportModel): string[] {
   return [first, ...pages.slice(1)];
 }
 
-function s8(m: ReportModel): string {
-  if (!m.real) return placeholder('Gerçek veri', 'Henüz gerçek oyuncu verisi yok. Veri gelince her level için medyan deneme sayısı, ilk denemede geçme oranı ve "az kaldı" kayıpları burada görünecek; on oyuncuda ön sonuç, otuz oyuncuda tam sonuç sayacağım.');
-  return `<p>Şu ana kadar ${m.real.players} oyuncu oynadı; bu örneklemi "${esc(m.real.label)}" katmanında sayıyorum. Tablo her level için oyuncu ve deneme sayısını, medyan denemeyi ve ilk denemede geçme oranını gösteriyor.</p>
-<table><tr><th>Level</th><th>Oyuncu</th><th>Deneme</th><th>Medyan deneme</th><th>İlk denemede geçme</th></tr>
-${m.real.rows.map((r) => `<tr><td>${esc(`${r.levelId} ${r.variant} v${r.version}`)}</td><td>${r.players}</td><td>${r.attempts}</td><td>${num(r.medianAttempts)}</td><td>${pct(r.firstTryPass)}</td></tr>`).join('')}</table>
-${m.real.tier === 'descriptive' ? '<p>Bu örneklemle karşılaştırma cümlesi kurmuyorum; sayılar yalnız durumu betimliyor. On oyuncuda ön sonuç, otuz oyuncuda tam sonuç diyeceğim.</p>' : ''}`;
-}
-
 function s9(m: ReportModel): string[] {
   const a = m.automation;
   const first = `<div class="bigs">${a.big.map((b) => big(b.value, b.label)).join('')}</div>
@@ -202,11 +193,11 @@ function s10(m: ReportModel): string {
   return `<p>Buradan sonra üç şey yapmak istiyorum.</p>
 <ul>
 <li>${esc(remaining.length ? `Planlı engelleri (${remaining.join(', ')}) sırayla aynı hattan geçirmek: önce kural, sonra motor, çözücü, simülasyon, görsel ve üretici.` : 'Planlı engel kalmadı; sıradaki fikirler aynı hattan geçecek.')}</li>
-<li>Gerçek oyuncu verisi gelince zorluk indeksinin ağırlıklarını gerçek medyan denemeyle kalibre etmek. Komut hazır (<code>npm run levels:difficulty -- --calibrate</code>); otuz oyuncuda tam uyum bekliyorum.</li>
+<li>Zorluk indeksinin ağırlıklarını oyuncuların medyan deneme sayısıyla kalibre etmek. Komut hazır (<code>npm run levels:difficulty -- --calibrate</code>); otuz oyuncuda tam uyum bekliyorum.</li>
 <li>Yedinci level'daki varyant testini yürütmek. Varyant karşılaştırması ve dağılım kontrolü analiz komutunun içinde hazır; on oyuncuda ön sonuç, otuz oyuncuda karar vereceğim.</li>
 </ul>`;
 }
 
 export function renderSections(m: ReportModel): string[] {
-  return [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10].map((f, i) => section(i + 1, f(m)));
+  return [s1, s2, s3, s4, s5, s6, s7, s9, s10].map((f, i) => section(i + 1, f(m)));
 }

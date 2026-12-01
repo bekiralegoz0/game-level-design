@@ -5,7 +5,7 @@ import { renderSections, SECTION_TITLES } from './sections';
 /** Kapak başlığı: çalışmanın tamamını söyler (hat, ölçüm, üretici, deneyler, otomasyon). */
 export const REPORT_TITLE = 'Block Out için bir level hattı: üretim, ölçüm ve iki engel deneyi';
 export const REPORT_SUBTITLE =
-  "Ghost Block prototipiyle brief'ten yayına uçtan uca bir level hattı kurdum: üretici aday level'lar çıkarıyor, çözücü ve simüle oyuncular zorluğu ölçüyor, iki engel fikri aynı hattan geçip önce/sonra ölçümüyle karşılaştırılıyor, gerçek oyuncu verisi ve canlıda nelerin otomatikleşeceği haritası aynı dosyada.";
+  "Ghost Block prototipiyle brief'ten yayına uçtan uca bir level hattı kurdum: üretici aday level'lar çıkarıyor, çözücü ve simüle oyuncular zorluğu ölçüyor, iki engel fikri aynı hattan geçip önce/sonra ölçümüyle karşılaştırılıyor ve canlıda nelerin otomatikleşeceğinin haritası aynı dosyada.";
 
 export function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

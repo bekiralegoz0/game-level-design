@@ -52,7 +52,9 @@ if (existsSync(genDir)) {
 }
 
 const realPath = resolve('analysis/levels.csv');
-const real = existsSync(realPath) ? realLevelStats(readFileSync(realPath, 'utf8')) : null;
+// Sunumda gerçek oyuncu verisi bölümü yok; model alanı boş kalır.
+const real = null as ReturnType<typeof realLevelStats> | null;
+void realPath;
 
 // Repo bilgisi: git ve dosya taraması. Git yoksa sıfır ve uyarı.
 function repoFacts(): RepoFacts {
@@ -110,7 +112,7 @@ const html = renderReportHtml(model);
 writeFileSync(resolve('docs/sunum/deneyler.md'), renderExperimentsMarkdown(model.experiments.map((e) => e.summary)));
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, html);
-const missing = [difficulty ? null : 'difficulty.json', difficultyNoCounter ? null : 'difficulty-sayacsiz.json', summaries.length ? null : 'üretici özeti', real ? null : 'levels.csv'].filter(Boolean);
+const missing = [difficulty ? null : 'difficulty.json', difficultyNoCounter ? null : 'difficulty-sayacsiz.json', summaries.length ? null : 'üretici özeti'].filter(Boolean);
 console.log(`HTML yazıldı: ${rel(outPath)}${missing.length ? ` (yer tutucu: ${missing.join(', ')})` : ''}.`);
 
 if (noPdf) process.exit(0);

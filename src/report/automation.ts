@@ -52,6 +52,7 @@ export interface AutomationContent {
 
 export function automationContent(repo: RepoFacts, realPlayers: number, mechanics: readonly string[], experiments: readonly ExperimentSummary[] = []): AutomationContent {
   void repo.srcLines;
+  void realPlayers;
   const pts = (v: number | null): string => (v === null ? '–' : `${Math.round(Math.abs(v) * 100)} puan`);
   const flipExp = experiments.find((e) => e.obstacle === 'flip') ?? null;
   const flipResult = flipExp
@@ -80,7 +81,7 @@ export function automationContent(repo: RepoFacts, realPlayers: number, mechanic
       "Sheet'te çizilen bir level bir dakika içinde telefonda tasarımcı modunda oynanabiliyor.",
       'Yayın tek komut: deploy komutu testleri, derlemeyi ve push işlemini kendisi yapıyor.',
       'Rapor tek komut: analiz komutu veri kalitesini, istatistiği ve grafikleri tek seferde üretiyor.',
-      'Block Out ölçeğinde bunun karşılığı haftalık bir level teslimatı, her level için bir çözücü raporu ve ilk gerçek veriyle karşılaştırma olur.',
+      'Block Out ölçeğinde bunun karşılığı haftalık bir level teslimatı, her level için bir çözücü raporu ve canlıdaki oyuncu davranışıyla karşılaştırma olur.',
     ],
     chain: [
       { title: 'Ölçüm', evidence: "Hayalet olan altı level'ın hiçbirinde en kısa çözüm yer değiştirme istemiyordu ve dalgın simüle oyuncu biri dışında hepsini yüzde yüz geçiyordu." },
@@ -121,7 +122,7 @@ export function automationContent(repo: RepoFacts, realPlayers: number, mechanic
         measure: 'Bant dışı level sayısı ve bu level\'ların bant dışında ne kadar kaldığı.',
       },
       {
-        title: 'Gerçek veriyle kalibrasyon',
+        title: 'Canlı oyuncu davranışıyla kalibrasyon',
         trigger: 'Bir level-sürüm 30 oyuncuya ulaşır.',
         today: 'Kalibrasyon komutunu elle çalıştırıyorum ve ağırlıkları dosyaya elle yazıyorum.',
         live: 'Zorluk ağırlıkları ve simüle oyuncuların zaman modeli her hafta gerçek medyan deneme, ilk denemede geçme ve hamle kayıtlarıyla yeniden uyarlanır; tahmin ile gerçek arasındaki fark raporlanır.',
@@ -158,7 +159,7 @@ export function automationContent(repo: RepoFacts, realPlayers: number, mechanic
       {
         title: 'Olay kaydı ve veri kalitesi',
         why: 'Karar vermek için ölçüm, ölçüme güvenmek için de kalite kontrolü gerekiyordu.',
-        result: "On yedi adlı veri kontrolü yazdım. İlk gerçek veride iki şey yakaladılar: bir level sürüm numarası artmadan değişmişti ve test cihazı gerçek oyuncu sayılıyordu.",
+        result: "On yedi adlı veri kontrolü yazdım. İlk test oyunlarında iki şey yakaladılar: bir level sürüm numarası artmadan değişmişti ve test cihazı gerçek oyuncu sayılıyordu.",
       },
       {
         title: 'Hızlı çözücü ve sıra taraması',
@@ -167,8 +168,8 @@ export function automationContent(repo: RepoFacts, realPlayers: number, mechanic
       },
       {
         title: 'Zorluk indeksi ve simüle oyuncular',
-        why: "Oyuncu verisi gelmeden level'ları zorluğa göre sıralamak istedim.",
-        result: 'On iki özellikten oluşan bir zorluk indeksi, beş simüle oyuncu, bölüm bantları ve inceleme kartları çıktı. Gerçek veri gelince indeksi kalibre edecek komut da hazır.',
+        why: "Level'ları daha oyuncu oynamadan zorluğa göre sıralamak istedim.",
+        result: 'On iki özellikten oluşan bir zorluk indeksi, beş simüle oyuncu, bölüm bantları ve inceleme kartları çıktı. Canlıda indeksi oyuncu davranışıyla kalibre edecek komut da hazır.',
       },
       {
         title: 'Ghost ölçümü ve Sayaçlı Ghost',
@@ -199,10 +200,10 @@ export function automationContent(repo: RepoFacts, realPlayers: number, mechanic
     ownership:
       "Block Out level hattını brief'ten yayına, ölçümden ayara uçtan uca üstlenmek istiyorum. Araç seti ve döngü bu repoda çalışıyor: tasarımcı brief yazar ve seçer, sistem üretir, çözer, simüle eder ve ölçer; her sürüm karar günlüğüne gerekçesiyle girer. Level tasarımı bir retention kaldıracıdır; onu ölçülebilir yönetmek istiyorum.",
     limits: [
-      `Gerçek oyuncu verisi şimdilik ${realPlayers} oyuncudan ibaret. Bu dosyada iddia ettiğim şey ölçüm sistemi, henüz ölçüm sonucu değil.`,
+      'Bu dosyada iddia ettiğim şey ölçüm sistemi; sonuçlar prototipin kendi ölçümleri.',
       'Prototip küçük bir ölçekte: 5–6 sütun, 6–9 satırlık tahtalar ve on altı level.',
       `Block Out sözlüğünün yalnız ${mechanics.length} mekaniği var: ${mechanics.join(', ')}.`,
-      'Simüle oyuncular gerçek veriyle henüz kalibre edilmedi; geçme oranları bir tahmin.',
+      'Simüle oyuncuların geçme oranları birer tahmin; gerçek oyuncu davranışıyla kalibre edilmesi gerekiyor.',
     ],
   };
 }
