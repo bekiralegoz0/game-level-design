@@ -14,7 +14,7 @@ describe('rapor HTML', () => {
     expect(html).toContain('@page');
     expect(html).toContain('size: A4 portrait');
     expect(html).toContain('https://ornek.netlify.app');
-    expect(html).toContain('Ghost Block: level hattı');
+    expect(html).toContain('Block Out için bir level hattı');
     expect(SECTION_TITLES).toHaveLength(10);
     for (const t of SECTION_TITLES) expect(html).toContain(escapeHtml(t));
   });

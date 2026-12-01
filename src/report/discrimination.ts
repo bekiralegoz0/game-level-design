@@ -137,7 +137,7 @@ export function discriminationConclusion(summaries: ExperimentSummary[]): string
   const some = agents.filter((a) => !all.includes(a) && !none.includes(a));
   const out: string[] = [];
   const names = summaries.map((s) => s.name).join(' ve ');
-  if (all.length) out.push(`${all.map(label).join(', ')}: ${names} deneylerinin ${summaries.length > 1 ? 'hepsinde' : 'tamamında'} önce/sonra farkını görüyor; engel fikri elemede bu ajanlara bakılır.`);
+  if (all.length) out.push(`${all.map(label).join(', ')}: bu oyuncular ${names} deneylerinin ${summaries.length > 1 ? 'hepsinde' : 'tamamında'} engelsiz ve engelli tahta arasındaki farkı görüyor. Bir engel fikrini elerken bu oyunculara bakmak yeterli.`);
   // Fark görmeyenlerin nedeni geçme düzeyinden okunur: hep kaybeden (taban) ya da hep bulan (tavan).
   const levelOf = (a: string): 'taban' | 'tavan' | 'orta' => {
     const vals = summaries.flatMap((s) => {
@@ -151,24 +151,25 @@ export function discriminationConclusion(summaries: ExperimentSummary[]): string
   const floor = none.filter((a) => levelOf(a) === 'taban');
   const ceiling = none.filter((a) => levelOf(a) === 'tavan');
   const other = none.filter((a) => !floor.includes(a) && !ceiling.includes(a));
-  if (floor.length) out.push(`${floor.map(label).join(', ')}: her iki durumda da hemen hep kaybediyor (taban etkisi); bu ajan engel kararına girdi vermez.`);
-  if (ceiling.length) out.push(`${ceiling.map(label).join(', ')}: doğru sırayı iki durumda da buluyor (tavan etkisi); engelin "çözülebilir ama dikkatsizi yakalar" olduğunu doğrular, farkı ölçmez.`);
-  if (other.length) out.push(`${other.map(label).join(', ')}: hiçbir deneyde fark görmüyor.`);
+  if (floor.length) out.push(`${floor.map(label).join(', ')}: bu oyuncu engel olsa da olmasa da hemen her zaman kaybediyor; geçme oranı tabanda olduğu için engel kararına bir şey katmıyor.`);
+  if (ceiling.length) out.push(`${ceiling.map(label).join(', ')}: bu oyuncu doğru sırayı iki durumda da buluyor. Bu, engelin çözülebilir kaldığını ve yalnız dikkatsiz oyuncuyu yakaladığını doğruluyor; ama farkı ölçmüyor.`);
+  if (other.length) out.push(`${other.map(label).join(', ')}: bu oyuncu hiçbir deneyde fark görmüyor.`);
   for (const a of some) {
     const seen = summaries.filter((s) => s.agents.find((v) => v.agent === a)?.verdict === 'ayırt ediyor').map((s) => s.name);
     const missed = summaries.filter((s) => s.agents.find((v) => v.agent === a)?.verdict !== 'ayırt ediyor').map((s) => s.name);
-    out.push(`${label(a)}: ${seen.join(', ')} deneyinde farkı görüyor, ${missed.join(', ')} deneyinde görmüyor; bu engeli yalnız kilit payı ve indeks ayırt ediyor.`);
+    out.push(`${label(a)}: bu oyuncu ${seen.join(', ')} deneyinde farkı görüyor ama ${missed.join(', ')} deneyinde görmüyor; o engeli yalnız kilit payı ve zorluk indeksi ayırt ediyor.`);
   }
   return out;
 }
 
 /** Deney başına tek cümlelik okuma: fark nereden geliyor (kilit mi, sıra ve yer değiştirme mi). */
 export function readExperiment(s: ExperimentSummary): string {
-  const idx = s.deltaIndex === null ? 'indeks ölçülmedi' : `indeks ${(s.deltaIndex >= 0 ? '+' : '') + s.deltaIndex.toFixed(1)}`;
-  const repo = s.deltaRepositions === null ? '' : `, yer değiştirme ${(s.deltaRepositions >= 0 ? '+' : '') + s.deltaRepositions.toFixed(1)}`;
-  const lock = s.deltaLock === null ? '' : s.deltaLock >= 0.02 ? `; kilit payı +${Math.round(s.deltaLock * 100)} puan: yanlış sıra kilitliyor` : '; kilit payı değişmedi: dikkatsiz oyunda kilit nadir, zorluk sıra ve yer değiştirmeden geliyor';
-  const noisy = s.deltaNoisyPass === null ? '' : `; dalgın geçme ${s.deltaNoisyPass >= 0 ? '+' : ''}${Math.round(s.deltaNoisyPass * 100)} puan`;
-  return `${s.name}: ${s.pairs} tahtada ${idx}${repo}${lock}${noisy}.`;
+  const signed = (v: number): string => (v >= 0 ? '+' : '') + v.toFixed(1);
+  const idx = s.deltaIndex === null ? 'zorluk indeksi ölçülemedi' : `zorluk indeksi ${signed(s.deltaIndex)} değişti`;
+  const repo = s.deltaRepositions === null ? '' : `, en kısa çözümdeki yer değiştirme sayısı ${signed(s.deltaRepositions)} değişti`;
+  const lock = s.deltaLock === null ? '' : s.deltaLock >= 0.02 ? ` Kilit payı ${Math.round(s.deltaLock * 100)} puan arttı; yani yanlış sıra oyuncuyu gerçekten kilitliyor.` : ' Kilit payı değişmedi: dikkatsiz oyunda kilit nadir, zorluk kilitten değil sıra ve yer değiştirmeden geliyor.';
+  const noisy = s.deltaNoisyPass === null ? '' : ` Dalgın oyuncunun geçme oranı ${Math.abs(Math.round(s.deltaNoisyPass * 100))} puan ${s.deltaNoisyPass < 0 ? 'düştü' : 'yükseldi'}.`;
+  return `${s.name}: ${s.pairs} tahtada ${idx}${repo}.${lock}${noisy}`;
 }
 
 const f1 = (v: number | null): string => (v === null ? '–' : (v >= 0 ? '+' : '') + v.toFixed(1));

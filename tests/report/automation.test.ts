@@ -45,7 +45,7 @@ describe('otomasyon haritası ve sahiplik', () => {
 
   it('sahiplik cümlesi ve dürüst sınırlar', () => {
     expect(c.ownership).toContain('Block Out level hattını');
-    expect(c.limits[0]).toBe('Gerçek veri: 2 oyuncu; ölçüm sistemi iddia ediliyor, ölçüm sonucu değil.');
+    expect(c.limits[0]).toBe('Gerçek oyuncu verisi şimdilik 2 oyuncudan ibaret. Bu dosyada iddia ettiğim şey ölçüm sistemi, henüz ölçüm sonucu değil.');
     expect(c.limits.some((l) => l.includes('Ghost, Sayaçlı Ghost'))).toBe(true);
   });
 });

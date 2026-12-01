@@ -41,17 +41,17 @@ describe('ayırt etme gücü', () => {
     const other = discrimination({ name: 'Sayaçlı Ghost', obstacle: 'counterGhost', pairs: [pair('L11 a', { index: 4.5, simPass: { noisy25: 0.87, randomValid: 0.1, cautious: 0.9 } }, { index: 5.8, simPass: { noisy25: 0.22, randomValid: 0.05, cautious: 0.4 } })] });
     const lines = discriminationConclusion([other, s]);
     expect(lines.some((l) => l.startsWith('Dalgın (%25)') && l.includes('hepsinde'))).toBe(true);
-    expect(lines.some((l) => l.startsWith('Rastgele') && l.includes('taban etkisi'))).toBe(true);
+    expect(lines.some((l) => l.startsWith('Rastgele') && l.includes('tabanda'))).toBe(true);
     expect(lines.some((l) => l.startsWith('Temkinli') && l.includes('Sayaçlı Ghost deneyinde farkı görüyor'))).toBe(true);
     const ceiling = discrimination({ ...exp, pairs: [pair('x', { index: 3, simPass: { lookahead2: 1 } }, { index: 5, simPass: { lookahead2: 0.97 } })] });
-    expect(discriminationConclusion([ceiling]).some((l) => l.startsWith('2 adım ileri bakan') && l.includes('tavan etkisi'))).toBe(true);
+    expect(discriminationConclusion([ceiling]).some((l) => l.startsWith('2 adım ileri bakan') && l.includes('iki durumda da buluyor'))).toBe(true);
   });
 
   it('deney okuması: kilit değişmediyse sıra ve yer değiştirme cümlesi', () => {
-    expect(readExperiment(s)).toContain('kilit payı +25 puan');
+    expect(readExperiment(s)).toContain('Kilit payı 25 puan arttı');
     const noLock = discrimination({ ...exp, pairs: [pair('x', { index: 3, lockShare: 0, simPass: { noisy25: 1 } }, { index: 5, lockShare: 0, simPass: { noisy25: 0.2 } })] });
-    expect(readExperiment(noLock)).toContain('kilit payı değişmedi');
-    expect(readExperiment(noLock)).toContain('dalgın geçme -80 puan');
+    expect(readExperiment(noLock)).toContain('Kilit payı değişmedi');
+    expect(readExperiment(noLock)).toContain('geçme oranı 80 puan düştü');
   });
 
   it('markdown: iki tablo ve eşik notu; deney yoksa yer tutucu', () => {

@@ -26,11 +26,11 @@
 | 2 adım ileri bakan | +0 puan | ayırt etmiyor | -1 puan | ayırt etmiyor |
 | Temkinli | -21 puan | ayırt ediyor | -70 puan | ayırt ediyor |
 
-- Sayaçlı Ghost: 2 tahtada indeks +0.7, yer değiştirme +0.5; kilit payı +13 puan: yanlış sıra kilitliyor; dalgın geçme -32 puan.
-- Flip Door: 4 tahtada indeks +1.5, yer değiştirme +1.0; kilit payı değişmedi: dikkatsiz oyunda kilit nadir, zorluk sıra ve yer değiştirmeden geliyor; dalgın geçme -74 puan.
+- Sayaçlı Ghost: 2 tahtada zorluk indeksi +0.7 değişti, en kısa çözümdeki yer değiştirme sayısı +0.5 değişti. Kilit payı 13 puan arttı; yani yanlış sıra oyuncuyu gerçekten kilitliyor. Dalgın oyuncunun geçme oranı 32 puan düştü.
+- Flip Door: 4 tahtada zorluk indeksi +1.5 değişti, en kısa çözümdeki yer değiştirme sayısı +1.0 değişti. Kilit payı değişmedi: dikkatsiz oyunda kilit nadir, zorluk kilitten değil sıra ve yer değiştirmeden geliyor. Dalgın oyuncunun geçme oranı 74 puan düştü.
 
-- Açgözlü, Dalgın (%25), Temkinli: Sayaçlı Ghost ve Flip Door deneylerinin hepsinde önce/sonra farkını görüyor; engel fikri elemede bu ajanlara bakılır.
-- Rastgele: her iki durumda da hemen hep kaybediyor (taban etkisi); bu ajan engel kararına girdi vermez.
-- 2 adım ileri bakan: doğru sırayı iki durumda da buluyor (tavan etkisi); engelin "çözülebilir ama dikkatsizi yakalar" olduğunu doğrular, farkı ölçmez.
+- Açgözlü, Dalgın (%25), Temkinli: bu oyuncular Sayaçlı Ghost ve Flip Door deneylerinin hepsinde engelsiz ve engelli tahta arasındaki farkı görüyor. Bir engel fikrini elerken bu oyunculara bakmak yeterli.
+- Rastgele: bu oyuncu engel olsa da olmasa da hemen her zaman kaybediyor; geçme oranı tabanda olduğu için engel kararına bir şey katmıyor.
+- 2 adım ileri bakan: bu oyuncu doğru sırayı iki durumda da buluyor. Bu, engelin çözülebilir kaldığını ve yalnız dikkatsiz oyuncuyu yakaladığını doğruluyor; ama farkı ölçmüyor.
 
 Eşik: |Δ geçme| ≥ 10 puan "ayırt ediyor". Yön çözücüyle uyum: indeks artınca geçme düşmeli.
