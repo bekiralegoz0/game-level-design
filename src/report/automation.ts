@@ -159,7 +159,7 @@ export function automationContent(repo: RepoFacts, realPlayers: number, mechanic
       {
         title: 'Olay kaydı ve veri kalitesi',
         why: 'Karar vermek için ölçüm, ölçüme güvenmek için de kalite kontrolü gerekiyordu.',
-        result: "On yedi adlı veri kontrolü yazdım. İlk test oyunlarında iki şey yakaladılar: bir level sürüm numarası artmadan değişmişti ve test cihazı gerçek oyuncu sayılıyordu.",
+        result: "On yedi adlı veri kontrolü yazdım. İlk test oyunlarında iki şey yakaladılar: bir level sürüm numarası artmadan değişmişti ve test cihazı normal oyuncu sayılıyordu.",
       },
       {
         title: 'Hızlı çözücü ve sıra taraması',
