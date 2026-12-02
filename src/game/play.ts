@@ -43,7 +43,7 @@ export class PlayFlow {
     if (this.progress.data.experienced === undefined) {
       this.app.showOverlay({
         title: 'Ghost Block',
-        text: 'Blokları kendi renklerindeki çıkışlardan çıkar. Sonuçlar anonim olarak kaydedilir.\n\nBlock Out ya da benzeri bir oyun oynadınız mı?',
+        text: 'Blokları kendi renklerindeki çıkışlardan çıkar. Sonuçlar anonim olarak kaydedilir.\n\nBu türe benzer bir oyun oynadınız mı?',
         buttons: [
           { label: 'Evet', onClick: () => this.answerExperienced(true) },
           { label: 'Hayır', onClick: () => this.answerExperienced(false), primary: false },

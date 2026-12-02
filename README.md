@@ -189,7 +189,7 @@ Rapordaki "Karar adımı" sütunu, çözüm boyunca hiçbir bloğun çıkamadı�
 
 ## Oyun akışı ve olay kaydı
 
-- Normal mod (`/`): açılışta tek cümle ve "Block Out ya da benzeri bir oyun oynadınız mı?" sorusu, sonra level'lar `order` sırasıyla. Kaybedince aynı level yeniden başlar; 5 başarısız denemeden sonra "Geç" düğmesi çıkar. Her engel ilk göründüğü level'ın başında tanıtım ekranıyla sunulur. İlerleme tarayıcıda saklanır.
+- Normal mod (`/`): açılışta tek cümle ve "Bu türe benzer bir oyun oynadınız mı?" sorusu, sonra level'lar `order` sırasıyla. Kaybedince aynı level yeniden başlar; 5 başarısız denemeden sonra "Geç" düğmesi çıkar. Her engel ilk göründüğü level'ın başında tanıtım ekranıyla sunulur. İlerleme tarayıcıda saklanır.
 - Sheet'te `status` değeri `live` olan level varsa yalnızca onlar oynatılır; hiç `live` yoksa tüm level'lar (geliştirme için).
 - 7. level gibi birden fazla varyantı olan sıralarda oyuncu kimliğinden deterministik bir varyant seçilir; aynı oyuncu hep aynı varyantı görür.
 - Her deneme Sheet'in `events` sekmesine bir satır olarak gider (`level_start`, `level_end`, `session_start`). Gönderim başarısız olursa kuyruk tarayıcıda saklanır ve yeniden denenir. Sayfa kapanırken açık deneme `quit` olarak gönderilir.
